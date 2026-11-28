@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "79-b7fab78326",
+ "version": "79-056a7d0ca0",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -596,7 +596,7 @@
   {
    "id": "tycoon-shogun",
    "day": 50,
-   "hash": "0874a95601d03f4d",
+   "hash": "936b09e89c7743f8",
    "ep": "episodes/tycoon-shogun.json",
    "i18n": {
     "en": "i18n/en/tycoon-shogun.json",
