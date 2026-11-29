@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>Tycoon 原本是用来称呼将军的词</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/tycoon-shogun/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/tycoon-shogun/</guid>
+    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
+    <description>Tycoon 来自日语 taikun（大君）。它最初是称呼将军的词，“商业大亨”的意思是第1次世界大战之后才有的。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/tycoon-shogun-perry.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>老鼠一受冻，起鸡皮疙瘩的神经还会让新毛长出来</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/goosebumps-hair/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/goosebumps-hair/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Sat, 31 Oct 2026 15:00:00 GMT</pubDate>
     <description>连接奥克尼群岛韦斯特雷岛和帕帕韦斯特雷岛的航班，只飞2.7公里，1分钟出头就到。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/flight-plane.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>金星上，太阳真的从西边出来</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/venus-west/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/venus-west/</guid>
-    <pubDate>Fri, 30 Oct 2026 15:00:00 GMT</pubDate>
-    <description>金星是倒着转的，太阳从西边升起；它自转一圈，比金星上的一年还长。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/venus.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

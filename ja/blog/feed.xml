@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>タイクーンはもともと将軍を呼ぶ言葉だった</title>
+    <link>https://dumbgamelab.com/ja/blog/tycoon-shogun/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/tycoon-shogun/</guid>
+    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
+    <description>tycoonは日本語の大君（たいくん）から来た。最初は将軍を呼ぶ言葉で、大物実業家という意味は第1次世界大戦のあとについた。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/tycoon-shogun-perry.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>ネズミは寒いと、鳥肌を作る神経が新しい毛まで育てた</title>
     <link>https://dumbgamelab.com/ja/blog/goosebumps-hair/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/goosebumps-hair/</guid>
@@ -222,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/roblox-asmr-tower-on-phone/</guid>
     <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
     <description>ロブロックスのASMRタワーをスマホで遊びたい人向けの整理です。ロブロックスアプリで入る道と、ロブロックスなしでアプリ1本で登る8マップのASMRジャンプゲーム、ワクプタワーの違いをまとめました。</description>
-  </item>
-  <item>
-    <title>ごはんはあっち。でも先にボール遊び</title>
-    <link>https://dumbgamelab.com/ja/blog/bee-ball-play/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/bee-ball-play/</guid>
-    <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
-    <description>マルハナバチはエサのごほうびがなくても、小さなボールを繰り返し転がした。研究チームは動物の遊びの基準に合う行動だと考えた。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/bee-ball-cover.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
