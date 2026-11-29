@@ -89,8 +89,8 @@
     document.write(
       '<script src="locales/' +
         locale +
-        '.js" onerror="window.__DGL_L_FAIL=1"><\/script>',
-    );
+        '.js" onerror="window.__DGL_L_FAIL=1"><\/script>'
+    ); /* 끝 쉼표 금지 — 호출 끝 쉼표(es2017)는 Chrome 58 미만 웹뷰에서 «Unexpected token )» 로 이 파일이 통째로 안 실린다(주유소 t-261129-msz5) */
   }
 
   /* ── 치환: '남은 {0}초' + [12] → '남은 12초'
