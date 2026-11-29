@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "79-056a7d0ca0",
+ "version": "79-d210ca30be",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -620,7 +620,7 @@
   {
    "id": "chopsticks-waltz",
    "day": 52,
-   "hash": "9e052840c9849868",
+   "hash": "c476a99a964065b9",
    "ep": "episodes/chopsticks-waltz.json",
    "i18n": {
     "en": "i18n/en/chopsticks-waltz.json",
@@ -920,7 +920,7 @@
   {
    "id": "chessboxing-comic-to-sport",
    "day": 77,
-   "hash": "e90186d8e61be3ac",
+   "hash": "ad3b1404aac05466",
    "ep": "episodes/chessboxing-comic-to-sport.json",
    "i18n": {
     "en": "i18n/en/chessboxing-comic-to-sport.json",
