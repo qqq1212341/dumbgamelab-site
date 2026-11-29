@@ -1092,5 +1092,12 @@ window.__DGL_STRINGS = {
 "크리에이터 코드 넣기":"Nhập mã nhà sáng tạo",
 "팬이 모이면 이 코드를 쓴 사람 모두 받아요":"Khi đủ fan, tất cả những ai đã dùng mã này đều được nhận thưởng",
 "주유 40번":"Đổ xăng 40 lần",
-"주유기 4대 놓기":"Đặt 4 trụ bơm"
+"주유기 4대 놓기":"Đặt 4 trụ bơm",
+"1시간마다 +{0}":"+{0} mỗi giờ",
+"1회":"Mua 1 lần",
+"모든 수입 ×{0}":"Mọi thu nhập ×{0}",
+"지금 벌이 {0}시간치":"Thu nhập trong {0} giờ theo mức hiện tại",
+"팩":"Gói",
+"최고 가치":"Đáng giá nhất",
+"하루 +{0}":"+{0} mỗi ngày"
 };

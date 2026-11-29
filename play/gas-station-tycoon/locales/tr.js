@@ -1091,5 +1091,12 @@ window.__DGL_STRINGS = {
 "크리에이터 코드 넣기":"İçerik üreticisi kodu gir",
 "팬이 모이면 이 코드를 쓴 사람 모두 받아요":"Yeterince hayran toplanınca bu kodu kullanan herkes ödülü alır",
 "주유 40번":"40 yakıt doldurma",
-"주유기 4대 놓기":"4 pompa koy"
+"주유기 4대 놓기":"4 pompa koy",
+"1시간마다 +{0}":"Saatte +{0}",
+"1회":"Tek seferlik · Kalıcı",
+"모든 수입 ×{0}":"Tüm gelir ×{0}",
+"지금 벌이 {0}시간치":"{0} saatlik mevcut gelir",
+"팩":"Paketler",
+"최고 가치":"En İyi Değer",
+"하루 +{0}":"Günde +{0}"
 };

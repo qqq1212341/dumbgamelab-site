@@ -1091,5 +1091,12 @@ window.__DGL_STRINGS = {
 "크리에이터 코드 넣기":"Enter a creator code",
 "팬이 모이면 이 코드를 쓴 사람 모두 받아요":"When enough fans join with this code, everyone who used it gets the reward",
 "주유 40번":"Fill up 40 times",
-"주유기 4대 놓기":"Place 4 pumps"
+"주유기 4대 놓기":"Place 4 pumps",
+"1시간마다 +{0}":"+{0} every hour",
+"1회":"Buy once · Forever",
+"모든 수입 ×{0}":"All income ×{0}",
+"지금 벌이 {0}시간치":"{0} hrs of current income",
+"팩":"Packs",
+"최고 가치":"Best Value",
+"하루 +{0}":"+{0} a day"
 };

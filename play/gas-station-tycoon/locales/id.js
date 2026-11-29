@@ -327,7 +327,7 @@ window.__DGL_STRINGS = {
 "달성":"Tercapai",
 "대기 {0}":"Antre {0}",
 "대상":"Sasaran",
-"대표":"Perwakilan",
+"대표":"Direktur",
 "더 볼래요":"Lihat lagi",
 "더 올라갈 곳이 없어요":"Sudah di puncak",
 "더 올릴 수 없어요":"Tidak bisa ditingkatkan lagi",
@@ -1092,5 +1092,12 @@ window.__DGL_STRINGS = {
 "크리에이터 코드 넣기":"Masukkan kode kreator",
 "팬이 모이면 이 코드를 쓴 사람 모두 받아요":"Kalau jumlah penggemar yang masuk lewat kode ini mencapai target, semua yang memakainya dapat hadiah",
 "주유 40번":"Isi bensin 40 kali",
-"주유기 4대 놓기":"Pasang 4 pompa"
+"주유기 4대 놓기":"Pasang 4 pompa",
+"1시간마다 +{0}":"+{0} tiap jam",
+"1회":"Sekali beli",
+"모든 수입 ×{0}":"Semua pemasukan ×{0}",
+"지금 벌이 {0}시간치":"Pendapatan selama {0} jam (laju pendapatan saat ini)",
+"팩":"Paket",
+"최고 가치":"Nilai Terbaik",
+"하루 +{0}":"+{0} per hari"
 };
