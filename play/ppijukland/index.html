@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="UTF-8">
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"ppijukland","build":"b741c73dd","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"ppijukland","build":"961ed5193d","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -46,8 +46,9 @@
     try { if (navigator.sendBeacon && navigator.sendBeacon(URL_ + path, body)) return; } catch (e) { /* 아래로 */ }
     try { origFetch(URL_ + path, { method: "POST", body: body, mode: "no-cors", keepalive: true }); } catch (e) { /* 못 보내면 그만 — 게임을 막지 않는다 */ }
   }
-  /* DGL.ctx 는 함수다(타이쿤 엔진 setTrackContext · analytics.js 규약) — 객체로만 읽어 타이쿤 판의 «화면» 빵부스러기가 늘 비었다(주유소 1.0.0 «화면 -» 0칸 · t-261103-xdg6) */
-  function where() { try { var x = window.DGL && window.DGL.ctx; if (typeof x === "function") x = x(); if (!x) return ""; var w = String(x.where || ""), st = x.stage; return w ? w + (st != null && st !== "" ? " " + st : "") : String(st == null ? "" : st); } catch (e) { return ""; } }
+  /* DGL.ctx 는 함수다(타이쿤 엔진 setTrackContext · analytics.js 규약) — 객체로만 읽어 타이쿤 판의 «화면» 빵부스러기가 늘 비었다(주유소 1.0.0 «화면 -» 0칸 · t-261103-xdg6).
+   * 타이쿤 부팅 ctx 는 where 없이 screen 만 준다(gameTrack trackBootContext) — screen 으로 받는다(t-261126-tga4) */
+  function where() { try { var x = window.DGL && window.DGL.ctx; if (typeof x === "function") x = x(); if (!x) return ""; var w = String(x.where || x.screen || ""), st = x.stage; return w ? w + (st != null && st !== "" ? " " + st : "") : String(st == null ? "" : st); } catch (e) { return ""; } }
   function report(k, msg, stack, src, line, col, extra) {
     msg = String(msg || "").slice(0, 300);
     var key = k + "|" + msg + "|" + src + ":" + line;
@@ -155,7 +156,8 @@
     }
     post("/e", o);
   }
-  window.__DGL_CRASH = { report: function (msg, stack) { report("error", msg, stack, "manual", 0, 0); }, crumb: crumb, prevEnd: prevEnd, leaving: leaving };
+  /* crumbs()·sid·t0 = 피드백 위젯이 제보에 «직전 행동»을 붙인다(feedback-widget.js profile · 2026-11-29 사장님 «원인 파악이 쉽도록») */
+  window.__DGL_CRASH = { report: function (msg, stack) { report("error", msg, stack, "manual", 0, 0); }, crumb: crumb, prevEnd: prevEnd, leaving: leaving, crumbs: function () { return crumbs.slice(); }, sid: sid, t0: t0 };
   post("/s", { g: CFG.game, v: ver, p: plat, t: CFG.target || "store", sid: sid });
   /* 아이폰 앱이 «다시 읽기»로 뜬 판 = 앱은 살아 있고 웹 콘텐츠 프로세스만 죽어 Capacitor 가 reload 한 판(엔진 새로고침은 leaving 이 fg 를 0 으로 둔다).
    * 그 죽음은 네이티브 가드가 이미 k:"webview" 로 보냈다 — 또 보내면 한 번 죽은 걸 두 지문이 센다(안드로이드 prevEnd("gone") 과 같은 판정 · t-261027-zke9) */
@@ -216,6 +218,19 @@
   def(Array.prototype, 'flat', flat);
   def(Array.prototype, 'flatMap', function (f, t) { var out = []; for (var i = 0; i < this.length; i++) { if (!(i in this)) continue; var v = f.call(t, this[i], i, this); if (Array.isArray(v)) for (var j = 0; j < v.length; j++) { if (j in v) out.push(v[j]); } else out.push(v); } return out; });
   def(Object, 'fromEntries', function (it) { var o = {}; Array.from(it, function (e) { o[e[0]] = e[1]; }); return o; });
+  /* trimStart·trimEnd(Chrome 66) · queueMicrotask(Chrome 71) — 옛 웹뷰는 «n.trimEnd is not a function»(DotClan data/chatter.ts 말머리 · 1.0.3 판의 75% · 수집기 b5ed4d311fd142b2).
+   * 옛 이름 trimLeft·trimRight 는 그때도 있다 */
+  def(String.prototype, 'trimStart', String.prototype.trimLeft || function () { return String(this).replace(/^\s+/, ''); });
+  def(String.prototype, 'trimEnd', String.prototype.trimRight || function () { return String(this).replace(/\s+$/, ''); });
+  if (typeof window.queueMicrotask !== 'function') window.queueMicrotask = function (f) { Promise.resolve().then(f).catch(function (e) { setTimeout(function () { throw e; }); }); };
+  /* Promise.allSettled(Chrome 76·iOS 13) — vite 5 의 동적 import 도우미(__vitePreload)가 부른다 → 옛 웹뷰는 entry.ts 의 import('./main') 에서
+   * «Promise.allSettled is not a function» 으로 부팅째 죽는다(뿌주크랜드 1.0.16 판의 10% · t-261126-7z8r). 모든 vite 게임이 같은 도우미를 쓴다 */
+  if (typeof Promise !== 'undefined') def(Promise, 'allSettled', function (it) {
+    var P = this || Promise;
+    return P.all(Array.from(it, function (x) {
+      return P.resolve(x).then(function (v) { return { status: 'fulfilled', value: v }; }, function (e) { return { status: 'rejected', reason: e }; });
+    }));
+  });
   def(Object, 'hasOwn', function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); });
   /* replaceChildren(Chrome 86·iOS 14) — 옛 웹뷰는 첫 화면 mount 에서 «replaceChildren is not a function»(wordchain t-261028-fecr · 엔진 대화창·여러 게임이 쓴다) */
   function replaceChildren() {
@@ -254,11 +269,51 @@
     this.lineTo(x, y + tl); this.arcTo(x, y, x + tl, y, tl); this.closePath();
   }
   ['CanvasRenderingContext2D', 'OffscreenCanvasRenderingContext2D', 'Path2D'].forEach(function (n) { if (window[n]) def(window[n].prototype, 'roundRect', roundRect); });
+  /* getTransform(Chrome 68) — 옛 웹뷰는 첫 프레임에서 «ctx.getTransform is not a function»(머지 스탬피드 2.0.8 render.js layer · t-261126-0l83).
+   * 없는 판만 변환 함수를 감싸 행렬을 직접 센다 · 캔버스 크기가 바뀌면(브라우저가 변환을 초기화한다) 단위 행렬로 돌아간다.
+   * setTransform(행렬 객체) 꼴도 옛 판은 못 받으니 여섯 숫자로 풀어 넘긴다 */
+  ['CanvasRenderingContext2D', 'OffscreenCanvasRenderingContext2D'].forEach(function (n) {
+    var P = window[n] && window[n].prototype;
+    if (!P || P.getTransform || !P.setTransform) return;
+    var o = { setTransform: P.setTransform, transform: P.transform, translate: P.translate, scale: P.scale, rotate: P.rotate, save: P.save, restore: P.restore, resetTransform: P.resetTransform };
+    function st(c) {
+      var cv = c.canvas, w = cv ? cv.width : 0, h = cv ? cv.height : 0, s = c.__dglTf;
+      if (!s || s.w !== w || s.h !== h) s = c.__dglTf = { w: w, h: h, m: [1, 0, 0, 1, 0, 0], k: [] };
+      return s;
+    }
+    function mul(s, a, b, c2, d, e, f) {
+      var m = s.m;
+      s.m = [m[0] * a + m[2] * b, m[1] * a + m[3] * b, m[0] * c2 + m[2] * d, m[1] * c2 + m[3] * d, m[0] * e + m[2] * f + m[4], m[1] * e + m[3] * f + m[5]];
+    }
+    var wrap = function (k, f) { if (o[k]) P[k] = f; };
+    wrap('setTransform', function (a, b, c2, d, e, f) {
+      if (arguments.length <= 1) { var q = a || {}; a = q.a == null ? 1 : q.a; b = q.b || 0; c2 = q.c || 0; d = q.d == null ? 1 : q.d; e = q.e || 0; f = q.f || 0; }
+      st(this).m = [+a, +b, +c2, +d, +e, +f];
+      return o.setTransform.call(this, a, b, c2, d, e, f);
+    });
+    wrap('resetTransform', function () { st(this).m = [1, 0, 0, 1, 0, 0]; return o.resetTransform.call(this); });
+    wrap('transform', function (a, b, c2, d, e, f) { mul(st(this), +a, +b, +c2, +d, +e, +f); return o.transform.apply(this, arguments); });
+    wrap('translate', function (x, y) { mul(st(this), 1, 0, 0, 1, +x, +y); return o.translate.apply(this, arguments); });
+    wrap('scale', function (x, y) { mul(st(this), +x, 0, 0, +y, 0, 0); return o.scale.apply(this, arguments); });
+    wrap('rotate', function (t) { var cs = Math.cos(t), sn = Math.sin(t); mul(st(this), cs, sn, -sn, cs, 0, 0); return o.rotate.apply(this, arguments); });
+    wrap('save', function () { var s = st(this); s.k.push(s.m.slice()); return o.save.apply(this, arguments); });
+    wrap('restore', function () { var s = st(this); if (s.k.length) s.m = s.k.pop(); return o.restore.apply(this, arguments); });
+    def(P, 'getTransform', function () {
+      var m = st(this).m;
+      if (typeof window.DOMMatrix === 'function') { try { return new window.DOMMatrix(m); } catch (e) { /* 아래 평범한 객체 */ } }
+      return { a: m[0], b: m[1], c: m[2], d: m[3], e: m[4], f: m[5], m11: m[0], m12: m[1], m21: m[2], m22: m[3], m41: m[4], m42: m[5], is2D: true };
+    });
+  });
   /* Animation.finished(Chrome 84+) — 옛 웹뷰는 el.animate() 는 되는데 .finished 가 undefined 라 «.then of undefined»(0913sample t-261028-wg0m).
-   * ★ 프로토타입의 게터를 읽으면 진짜 브라우저는 Illegal invocation 이라 `in` 으로만 본다. 끝나면 풀고 취소되면 AbortError 로 거른다(표준과 같다). */
-  var A = window.Animation;
-  if (A && A.prototype && !('finished' in A.prototype)) {
-    Object.defineProperty(A.prototype, 'finished', { configurable: true, get: function () {
+   * ★ 프로토타입의 게터를 읽으면 진짜 브라우저는 Illegal invocation 이라 `in` 으로만 본다. 끝나면 풀고 취소되면 AbortError 로 거른다(표준과 같다).
+   * ★ 2026-11-26 같은 지문이 1.0.7(심 들어간 판)에서 또 났다 — Chrome 84 미만은 전역 window.Animation 을 안 내놓고 el.animate() 가 돌려준
+   *   객체만 있다. 그래서 전역이 없으면 실물 한 번(빈 div.animate)의 프로토타입을 메운다. */
+  var AP = window.Animation && window.Animation.prototype;
+  if (!AP && window.Element && window.Element.prototype.animate && window.document && document.createElement) {
+    try { var probe = document.createElement('div').animate([], 0); AP = Object.getPrototypeOf(probe); if (probe.cancel) probe.cancel(); } catch (e) { AP = null; }
+  }
+  if (AP && !('finished' in AP)) {
+    Object.defineProperty(AP, 'finished', { configurable: true, get: function () {
       var a = this;
       if (!a.__dglFinished) a.__dglFinished = new Promise(function (ok, no) {
         if (a.playState === 'finished') return ok(a);
@@ -277,6 +332,10 @@
  *   전송 규칙 = GA 와 같다: 로컬 웹(localhost·127.0.0.1…)은 안 보낸다 · `?dglSend=1` 이면 강제 · 앱(Capacitor)은 localhost 라도 보낸다.
  *   autocapture·pageview 끔(DGL.track 이벤트만) · 사람 프로필은 identify 한 사람만(identify 안 한다 = 익명) · 세션 녹화는 캔버스 포함(2fps·화질 0.4).
  *   유럽·영국·스위스(시간대 Europe/*·Atlantic/Reykjavik)는 쿠키 없이(메모리) · 녹화 끔 — GA 동의 기본 거부(check-ga-consent)와 같은 선.
+ * ★★ iOS 앱(WKWebView)은 세션 녹화 끔 — 이벤트만 보낸다 (2026-11-27 t-261028-9cvc).
+ *   녹화(rrweb)는 WebGL 판을 2fps 로 통째 떠서(그리기 버퍼 보존 + 판 크기 비트맵 + 인코딩 + 전송 대기 버퍼) 웹 콘텐츠 프로세스 메모리를 키운다.
+ *   iOS 는 그 프로세스가 상한을 넘으면 말없이 죽인다 — 녹화가 실린 첫 판 PC방 2.0.61 iOS 웹뷰 종료 8.7%(26/299판 · 11-26) ← 바로 앞 판 2.0.58 1.8%(4/221 · 같은 날).
+ *   4GB 아이폰(iPhone14,5)이 다시 뜰 때마다 20~30초 만에 또 죽었다 — 엔진 해상도 사다리 바닥(1.5배·저메모리 층)에서도. 안드로이드·웹은 그대로 녹화.
  * 헤드리스(UA «HeadlessChrome»)는 posthog-js 의 봇 거르기가 버린다 — 우리 QA 촬영이 지표에 안 섞인다(검증 = ?dglSend=1 이면 거르기를 끈다).
  * 실패해도 게임은 안 깨진다(모든 길이 try). 게이트 = core/tools/check-posthog-wiring.mjs */
 (function () {
@@ -297,6 +356,7 @@
     var localWeb = !native && ['localhost', '127.0.0.1', '[::1]', '0.0.0.0', ''].indexOf(location.hostname) >= 0;
     if (!CFG.token || (localWeb && !force)) return false;
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var ios = native && plat === 'ios';
     var eea = /^Europe\//.test(tz) || tz === 'Atlantic/Reykjavik' || tz === 'Atlantic/Canary' || tz === 'Atlantic/Madeira' || tz === 'Atlantic/Azores';
     var debug = /[?&]dglDebug=1/.test(s);
 
@@ -323,8 +383,8 @@
       disable_surveys: true,
       opt_out_useragent_filter: force,   /* ?dglSend=1(검증)일 때만 헤드리스도 보낸다 */
       persistence: eea ? 'memory' : 'localStorage+cookie',
-      disable_session_recording: eea,
-      session_recording: { captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' } },
+      disable_session_recording: eea || ios,
+      session_recording: ios ? {} : { captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' } },
     });
     props = { dgl_slug: CFG.game || '', platform: plat, target: CFG.target || '' };
     if (debug) props.debug_mode = true;
@@ -346,7 +406,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"ppijukland","build":"b741c73dd","target":"site","links":{"web":"https://dumbgamelab.com/play/ppijukland/"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"ppijukland","build":"961ed5193d","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.ppijukland","ios":"https://apps.apple.com/app/id6829152435","web":"https://dumbgamelab.com/play/ppijukland/"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -898,7 +958,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"b741c73dd","game":"ppijukland"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"961ed5193d","game":"ppijukland"};</script>
 <meta name="description" content="작고 소란스러운 우리 동네 놀이공원. 표를 끊고, 레버를 당기고, 맛있는 하루를 만들어 봐.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="삐죽랜드 · Critter Park">
@@ -911,7 +971,8 @@ window.DGLInvite = {
 <link rel="canonical" href="https://dumbgamelab.com/play/ppijukland/"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4ecd8"><title>삐죽랜드</title>
 <link rel="stylesheet" href="css/i18n-fonts.css">
 <!-- 공장 기본값 3종(순서가 계약): 소리 환경 -> 스튜디오 스플래시 -> 계측(GA4) -> 다국어. 게임 모듈(type=module)은 defer 라 항상 이 뒤에 돈다 -->
-<script src="js/audio-env.js"></script><script src="js/splash.js"></script><script src="js/analytics.js"></script><script src="js/i18n.js"></script>  <script type="module" crossorigin src="./assets/index-BJXEoMCV.js"></script>
+<script src="js/audio-env.js"></script><script src="js/splash.js"></script><script src="js/analytics.js"></script><script src="js/i18n.js"></script>  <script type="module" crossorigin src="./assets/index-koDZM6u5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BqAbk8mU.css">
 </head>
 <body><div id="app"></div><script>"use strict";
 /* 피드백 버튼 — 모든 게임의 모든 빌드에 심는다(2026-10-20 사장님 «1점 리뷰 전에 파악»). SOT = core/tools/feedback/README.md
@@ -931,10 +992,83 @@ window.DGLInvite = {
   var BETA = CFG.target === "beta";
   if (window.__DGL_FEEDBACK_ON) return; /* 두 번 심어도 버튼은 하나 */
   window.__DGL_FEEDBACK_ON = 1;
-  var lastErr = "";
-  function noteErr(m) { lastErr = String(m || "").replace(/\s+/g, " ").slice(0, 100); var b = document.getElementById("dgl-feedback-btn"); if (b) b.style.opacity = ".95"; }
+  var lastErr = "", errs = [], T0 = Date.now();
+  function noteErr(m) { lastErr = String(m || "").replace(/\s+/g, " ").slice(0, 100); errs.push(Math.round((Date.now() - T0) / 1000) + "s " + lastErr); if (errs.length > 5) errs.shift(); var b = document.getElementById("dgl-feedback-btn"); if (b) b.style.opacity = ".95"; }
   window.addEventListener("error", function (e) { noteErr((e && (e.message || (e.error && e.error.message))) || "error"); });
   window.addEventListener("unhandledrejection", function (e) { var r = e && e.reason; noteErr("promise: " + ((r && r.message) || r || "")); });
+  /* ── 제보 프로필(2026-11-29 사장님 «어떤 화면·어떤 유저·히스토리가 넘어와야 픽스할 때 원인 파악이 쉽다») ──
+   * GA 한 칸은 100자라 글·오류 한 줄밖에 못 싣는다 → 같은 제보를 오류 수집기(e.dumbgamelab.com POST /f)에도 통째로 보낸다.
+   * 수집기(feedback/run.mjs)가 글로 이어 붙여 티켓 note 에 «제보 프로필» 로 싣는다(feedback/profile.mjs).
+   * 싣는 것 = 화면(DGL.ctx·주소 #) · 게임 상태(DGL.ctx 값 + 게임이 주면 DGL.profile() + 저장값 맨 윗단 숫자) ·
+   *   이 사람(설치 며칠째·몇 번째 실행·전에 낸 제보 수·무작위 익명 번호) · 이번 판(몇 분째·이번 판 오류 5개·직전 행동 30칸) · 기기(OS 판·화면·언어·시간대·램·망) · PostHog 녹화 주소.
+   * ★ 안 싣는 것 = IP·광고 ID·UA 원문·기기 ID(수집기 원칙 그대로). 익명 번호는 이 기기 저장소의 무작위 값이다 */
+  var PK = "dgl.fb.player", player = {};
+  try {
+    player = JSON.parse(localStorage.getItem(PK) || "{}") || {};
+    if (!player.id) player.id = Math.random().toString(36).slice(2, 10);
+    if (!player.first) player.first = Date.now();
+    player.runs = (player.runs || 0) + 1;
+    localStorage.setItem(PK, JSON.stringify(player));
+  } catch (e) {}
+  function short(v, n) { return String(v == null ? "" : v).replace(/\s+/g, " ").slice(0, n || 60); }
+  /* 값 몇 개만 — 객체·배열은 건너뛰고 숫자·참거짓·짧은 글만 */
+  function flat(o, out, max, pre) {
+    if (!o || typeof o !== "object") return out;
+    for (var k in o) {
+      if (Object.keys(out).length >= max) break;
+      var v = o[k], t = typeof v;
+      if (t === "number" || t === "boolean" || (t === "string" && v.length <= 40)) out[(pre || "") + short(k, 24)] = t === "string" ? short(v, 40) : v;
+    }
+    return out;
+  }
+  /* 게임 저장값 맨 윗단 — 게임마다 코드 없이 «얼마나 했나»(돈·단계·날짜·광고 제거 여부)를 본다. 우리 계측·광고 SDK 칸은 뺀다 */
+  function saveSnap() {
+    var out = {}, keys = 0, bytes = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i), raw = localStorage.getItem(k) || "";
+        keys++; bytes += raw.length;
+        if (/^(dgl\.|_ga|ph_|posthog|firebase|CapacitorStorage\.dgl|__)/i.test(k) || raw.charAt(0) !== "{" || raw.length > 200000) continue;
+        if (Object.keys(out).length >= 24) continue;
+        try { flat(JSON.parse(raw), out, 24, short(k, 16) + "."); } catch (e) {}
+      }
+    } catch (e) {}
+    return { keys: keys, kb: Math.round(bytes / 1024), top: out };
+  }
+  function osName() {
+    var ua = String(navigator.userAgent || ""), m;
+    if ((m = ua.match(/Android [\d.]+/))) return m[0];
+    if ((m = ua.match(/(iPhone|iPad|CPU) OS ([\d_]+)/))) return "iOS " + m[2].replace(/_/g, ".");
+    if ((m = ua.match(/Mac OS X [\d_]+/))) return m[0].replace(/_/g, ".");
+    if (/Windows/.test(ua)) return "Windows";
+    return "";
+  }
+  function profile(text, fid, ctx) {
+    var CR = window.__DGL_CRASH || {}, ph = window.posthog, n = window.navigator || {};
+    var gs = {};
+    try { var P = window.DGL && window.DGL.profile; flat(typeof P === "function" ? P() : P, gs, 30); } catch (e) {}
+    var rep = "", did = "";
+    try { if (ph && ph.get_session_replay_url) rep = ph.get_session_replay_url({ withTimestamp: true, timestampLookBack: 30 }); if (ph && ph.get_distinct_id) did = ph.get_distinct_id(); } catch (e) {}
+    var C = window.Capacitor;
+    return {
+      fid: fid, g: CFG.game || "", v: String(CFG.build || "").replace(/^[a-z]+:/, ""), p: (C && C.getPlatform && C.getPlatform()) || "web", t: robot ? "robot" : BETA ? "beta" : CFG.target || "web", txt: short(text, 300),
+      scr: short(ctx.where || ctx.screen || "", 40) + (ctx.stage != null && ctx.stage !== "" ? " " + short(ctx.stage, 20) : ""), url: short(location.hash || location.pathname, 80),
+      ctx: flat(ctx, {}, 20), gs: gs, save: saveSnap(),
+      pl: { id: player.id || "", days: player.first ? Math.floor((Date.now() - player.first) / 864e5) + 1 : 0, runs: player.runs || 0, fbn: player.fbn || 0 },
+      se: { sec: Math.round((Date.now() - (CR.t0 || T0)) / 1000), sid: CR.sid || "" },
+      err: errs.slice(), b: typeof CR.crumbs === "function" ? CR.crumbs().slice(-30) : [],
+      dev: { os: osName(), w: screen.width || 0, h: screen.height || 0, dpr: Math.round((window.devicePixelRatio || 1) * 10) / 10, lang: short(n.language, 12), tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })(), mem: n.deviceMemory || 0, cpu: n.hardwareConcurrency || 0, net: short(n.connection && n.connection.effectiveType, 8), on: n.onLine === false ? 0 : 1, orient: innerWidth > innerHeight ? "가로" : "세로" },
+      ph: { did: short(did, 64), rep: short(rep, 300) },
+    };
+  }
+  /* 수집기로 — 로컬 미리보기는 안 보낸다(오류 수집기와 같은 선 · ?dglSend=1 이면 강제) */
+  function postProfile(o) {
+    var C = window.Capacitor, native = !!(C && C.isNativePlatform && C.isNativePlatform());
+    if (!native && /^(localhost|127\.|192\.168\.)/.test(location.hostname) && !/[?&]dglSend=1/.test(location.search)) { try { console.log("[feedback] profile " + JSON.stringify(o)); } catch (e) {} return; }
+    var body = JSON.stringify(o);
+    try { if (navigator.sendBeacon && navigator.sendBeacon("https://e.dumbgamelab.com/f", body)) return; } catch (e) {}
+    try { fetch("https://e.dumbgamelab.com/f", { method: "POST", body: body, mode: "no-cors", keepalive: true }); } catch (e) {}
+  }
   /* 보내는 길 — 앱(Capacitor)이면 Firebase 플러그인으로 곧장(게임의 계측이 앱 안에서 꺼져 있어도 제보는 간다), 아니면 게임의 DGL.track */
   function send(name, params) {
     var C = window.Capacitor, FA = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAnalytics;
@@ -1029,7 +1163,10 @@ window.DGLInvite = {
       var where = {};
       try { var cx = window.DGL && window.DGL.ctx; where = (typeof cx === "function" ? cx() : cx) || {}; } catch (er) {}
       var wh = robot ? "robot" : BETA ? "beta" : CFG.target || "web";
-      send("feedback", { feedback_text: text.slice(0, 100), len: text.length, lang: lang(), build: CFG.build || "", where: wh, screen: String(where.where || ""), day: where.day || 0, msg: lastErr });
+      var fid = Math.random().toString(36).slice(2, 10);
+      /* 화면 = 타이쿤 엔진은 `screen`, 옛 analytics.js 게임은 `where` — 하나만 읽어 타이쿤 제보의 화면이 늘 비어 있었다 */
+      send("feedback", { feedback_text: text.slice(0, 100), len: text.length, lang: lang(), build: CFG.build || "", where: wh, screen: String(where.where || where.screen || ""), day: where.day || 0, msg: lastErr, fid: fid });
+      try { postProfile(profile(text, fid, where)); player.fbn = (player.fbn || 0) + 1; localStorage.setItem(PK, JSON.stringify(player)); } catch (er) { /* 프로필이 실패해도 제보는 이미 갔다 */ }
       noteSent(text, wh);
       return true;
     }
