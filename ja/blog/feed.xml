@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>ハンマーで割れる塊が実は液体で、90年以上も一滴ずつ落ちている</title>
+    <link>https://dumbgamelab.com/ja/blog/pitch-drop/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/pitch-drop/</guid>
+    <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
+    <description>ハンマーで割れるピッチは、実はとても遅い液体だ。2014年までに九滴が落ちたが、管理者二人はその瞬間を見られなかった。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/pitch-drop.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>新規ユーザーは同じくらいなのに広告収益が7倍開いた理由</title>
     <link>https://dumbgamelab.com/ja/blog/same-users-7x-ad-revenue/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/same-users-7x-ad-revenue/</guid>
@@ -223,13 +231,6 @@
     <pubDate>Sun, 15 Nov 2026 15:00:00 GMT</pubDate>
     <description>米ウィスコンシン州のジェニーバ湖では、夏に動く船と桟橋を行き来して郵便を配る。戻り損ねても、船長が迎えに来てくれる。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/mailboat-walworth.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Galaxy Store がゲームをリジェクトした理由は「デフォルト言語」の欄だった</title>
-    <link>https://dumbgamelab.com/ja/blog/galaxy-default-language-reject/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/galaxy-default-language-reject/</guid>
-    <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
-    <description>ギャラクシーストアに初めてゲームを申請し、Test Confirmation Rejected になりました。原因はアプリではなくデフォルト言語の設定でした。販売者承認に4回、初回申請では年齢設定の落とし穴にも当たり、最後の壁が言語だったという記録です。</description>
   </item>
 </channel>
 </rss>

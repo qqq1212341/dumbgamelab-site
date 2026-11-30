@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>一敲就碎的黑块其实是液体，90多年来一滴一滴往下掉</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/pitch-drop/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/pitch-drop/</guid>
+    <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
+    <description>一敲就碎的沥青，其实是流得极慢的液体。到2014年共落下九滴，两位负责人都没能看到那一刻。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/pitch-drop.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Tycoon 原本是用来称呼将军的词</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/tycoon-shogun/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/tycoon-shogun/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Sun, 01 Nov 2026 15:00:00 GMT</pubDate>
     <description>空间站每93分钟绕地球一圈，所以一天能看到15到16次日出。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/iss-station.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>世界上最短的航班，1分钟就飞完了</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/shortest-flight/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/shortest-flight/</guid>
-    <pubDate>Sat, 31 Oct 2026 15:00:00 GMT</pubDate>
-    <description>连接奥克尼群岛韦斯特雷岛和帕帕韦斯特雷岛的航班，只飞2.7公里，1分钟出头就到。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/flight-plane.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

@@ -7,6 +7,14 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>망치로 깨지는 덩어리가 액체라서, 90년 넘게 한 방울씩 떨어진다</title>
+    <link>https://dumbgamelab.com/ko/blog/pitch-drop/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/pitch-drop/</guid>
+    <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
+    <description>망치로 치면 깨지는 역청이 사실은 아주 느린 액체다. 2014년까지 아홉 방울이 떨어졌고, 관리자 두 명은 그 순간을 보지 못했다.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/pitch-drop.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>신규 사용자는 비슷한데 광고 수익이 7배 벌어진 이유</title>
     <link>https://dumbgamelab.com/ko/blog/same-users-7x-ad-revenue/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/same-users-7x-ad-revenue/</guid>
@@ -222,13 +230,6 @@
     <pubDate>Mon, 16 Nov 2026 15:00:00 GMT</pubDate>
     <description>페이지 가장자리에 숨긴 그림은 책장을 비스듬히 펼치면 나타난다. 서로 다른 방향으로 펼칠 때 두 그림이 드러나는 책도 있다.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/fore-edge-book.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>슬라임 시뮬레이터 앱 8개를 폰에서 직접 켜 봤습니다</title>
-    <link>https://dumbgamelab.com/ko/blog/best-slime-simulator-games-android/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/best-slime-simulator-games-android/</guid>
-    <pubDate>Sun, 15 Nov 2026 15:00:00 GMT</pubDate>
-    <description>슬라임 시뮬레이터 앱 8개를 삼성 갤럭시 Z플립5에서 직접 켜 보고 비행기 모드로 다시 켰습니다. 설치 구간과 광고 표기는 2026년 11월 16일 Play 스토어에서 확인했습니다.</description>
   </item>
 </channel>
 </rss>
