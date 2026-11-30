@@ -7,6 +7,13 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>신규 사용자는 비슷한데 광고 수익이 7배 벌어진 이유</title>
+    <link>https://dumbgamelab.com/ko/blog/same-users-7x-ad-revenue/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/same-users-7x-ad-revenue/</guid>
+    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
+    <description>모바일 게임 두 개의 28일 신규 사용자는 2,353명과 2,902명으로 비슷했는데 광고 수익은 $41.6 대 $6.1이었습니다. 1일차 복귀율 29% 대 8.6%가 어디서 갈렸는지, 1인 개발자가 숫자로 적었습니다.</description>
+  </item>
+  <item>
     <title>타이쿤은 원래 쇼군을 부르던 말이었다</title>
     <link>https://dumbgamelab.com/ko/blog/tycoon-shogun/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/tycoon-shogun/</guid>
@@ -222,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/best-slime-simulator-games-android/</guid>
     <pubDate>Sun, 15 Nov 2026 15:00:00 GMT</pubDate>
     <description>슬라임 시뮬레이터 앱 8개를 삼성 갤럭시 Z플립5에서 직접 켜 보고 비행기 모드로 다시 켰습니다. 설치 구간과 광고 표기는 2026년 11월 16일 Play 스토어에서 확인했습니다.</description>
-  </item>
-  <item>
-    <title>우편 넣고 뛰어! 배가 그냥 간다</title>
-    <link>https://dumbgamelab.com/ko/blog/mailboat-jumpers/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/mailboat-jumpers/</guid>
-    <pubDate>Sun, 15 Nov 2026 15:00:00 GMT</pubDate>
-    <description>미국 위스콘신의 제네바 호수에서는 여름에 움직이는 배를 오가며 우편을 배달한다. 제때 다시 못 타면 선장이 돌아와 태워 준다.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/mailboat-walworth.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

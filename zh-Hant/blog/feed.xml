@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>新增玩家差不多，廣告收益卻差了7倍的原因</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/same-users-7x-ad-revenue/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/same-users-7x-ad-revenue/</guid>
+    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
+    <description>兩款手遊28天的新增玩家分別是2,353人和2,902人，數字很接近，廣告收益卻是 $41.6 對 $6.1。次日留存(D1)29%對8.6%的差距出在哪裡，一位獨立開發者用數字寫下來。</description>
+  </item>
+  <item>
     <title>加油站遊戲前10分鐘，先擺哪個設備</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/gas-station-game-first-ten-minutes-what-to-place/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/gas-station-game-first-ten-minutes-what-to-place/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/best-pc-cafe-games-2026/</guid>
     <pubDate>Sat, 31 Oct 2026 15:00:00 GMT</pubDate>
     <description>想找網咖模擬器?我們挑出 iPhone、Android、Steam 共 17 款網咖經營遊戲,附上直接在商店頁面讀到的價格、評分、離線標示,也寫出我們自家遊戲的缺點。</description>
-  </item>
-  <item>
-    <title>網咖和汗蒸幕，為什麼很適合做成療癒經營遊戲</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/korean-daily-places-as-tycoon-games/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/korean-daily-places-as-tycoon-games/</guid>
-    <pubDate>Fri, 30 Oct 2026 15:00:00 GMT</pubDate>
-    <description>韓國網咖從 2019 年的 11,801 間減到 2026 年 4 月的 6,658 間，沐浴場業也從高峰約 1 萬間降到 5,991 間。正在消失的街角場所，為什麼是經營遊戲的好題材？我用自己做的遊戲畫面來說明。</description>
   </item>
 </channel>
 </rss>

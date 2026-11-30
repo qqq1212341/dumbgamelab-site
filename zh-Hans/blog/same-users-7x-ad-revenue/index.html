@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新增用户差不多，手游广告收益却差了7倍：Slime Simulator 和 WaxPpuTower 的28天对比</title>
+<meta name="description" content="两款手游28天的新增用户分别是2,353人和2,902人，差不多，广告收益却是$41.6对$6.1。次日留存29%对8.6%到底差在哪，一个独立开发者用数字记了下来。">
+<link rel="canonical" href="https://dumbgamelab.com/zh-Hans/blog/same-users-7x-ad-revenue/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="新增用户差不多，手游广告收益却差了7倍：Slime Simulator 和 WaxPpuTower 的28天对比">
+<meta property="og:description" content="两款手游28天的新增用户分别是2,353人和2,902人，差不多，广告收益却是$41.6对$6.1。次日留存29%对8.6%到底差在哪，一个独立开发者用数字记了下来。">
+<meta property="og:url" content="https://dumbgamelab.com/zh-Hans/blog/same-users-7x-ad-revenue/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/same-users-7x-ad-revenue/wax-climb.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"新增用户差不多，广告收益却差了7倍，原因在哪","description":"两款手游28天的新增用户分别是2,353人和2,902人，差不多，广告收益却是$41.6对$6.1。次日留存29%对8.6%到底差在哪，一个独立开发者用数字记了下来。","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-11-30","image":"https://dumbgamelab.com/blog/img/same-users-7x-ad-revenue/wax-climb.jpg","mainEntityOfPage":"https://dumbgamelab.com/zh-Hans/blog/same-users-7x-ad-revenue/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"史莱姆游戏：治愈 ASMR 捏捏乐模拟器","gamePlatform":["Android"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://dumbgamelab.com/zh-Hans/blog/"},{"@type":"ListItem","position":3,"name":"新增用户差不多，广告收益却差了7倍，原因在哪","item":"https://dumbgamelab.com/zh-Hans/blog/same-users-7x-ad-revenue/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手游广告收益是由用户数决定的吗？","acceptedAnswer":{"@type":"Answer","text":"在我这两款游戏上不是。28天新增分别是2,353人和2,902人，差不多，广告收益却是$41.6对$6.1。我认为是用户再次打开应用的次数拉开了差距。"}},{"@type":"Question","name":"次日留存（D1）平均是多少才算正常？","acceptedAnswer":{"@type":"Answer","text":"平均值我不下定论。我自己游戏的实测是29%和8.6%，Slime Simulator 改版后，安卓新安装的D1涨到了11.2%，目标定在市场中位数附近的22%。"}},{"@type":"Question","name":"D1偏低的时候该先看哪里？","acceptedAnswer":{"@type":"Answer","text":"我先看的不是游戏里面好不好玩，而是第一个画面出现前的流失、权限弹窗的流失，以及走到第一份奖励的比例。Slime Simulator 的启动时间中位数是8.1秒，14%的人在第一个画面出现前就退出了。"}},{"@type":"Question","name":"广告收益差7倍是怎么算出来的？","acceptedAnswer":{"@type":"Answer","text":"$41.6除以$6.1是6.8倍。折到每个新用户，41.6/2,353 ≈ 1.8美分，6.1/2,902 ≈ 0.2美分。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/zh-Hans/games/">游戏</a><a href="/zh-Hans/blog/">博客</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/zh-Hans/blog/">博客</a> · 开发幕后</p>
+    <p class="kicker">独立开发失误记录</p>
+    <h1>新增用户差不多，广告收益却差了7倍，原因在哪</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-11-30">2026-11-30</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/same-users-7x-ad-revenue/wax-climb.jpg" alt="WaxPpuTower 游戏画面。鸭子角色正在薄荷绿的台阶上往上爬" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/slimesimulator.png" alt="史莱姆游戏：治愈 ASMR 捏捏乐模拟器" width="52" height="52">
+  <p class="gs-title">史莱姆游戏：治愈 ASMR 捏捏乐模拟器</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dsame-users-7x-ad-revenue%26utm_content%3Dzh-Hans%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="play">Google Play</a></div>
+</aside>
+    <p class="tldr">截至11月24日的28天统计里，WaxPpuTower 新增2,353人，广告收益$41.6；Slime Simulator 新增2,902人，收益$6.1。用户是 Slime Simulator 更多，钱却少了6.8倍。折算到每个新用户，是1.8美分对0.2美分。差别出在次日回来的比例（D1）：29%对8.6%，Slime Simulator 有不少人在第一个画面出现之前就退出了。</p>
+    <nav class="toc"><p>本文目录</p><ol><li><a href="#s1">两款游戏的28天数据</a></li><li><a href="#s2">我判断错在哪</a></li><li><a href="#s3">Slime Simulator 最先漏掉人的地方</a></li><li><a href="#s4">WaxPpuTower 为什么不一样</a></li><li><a href="#s5">之后我做了什么</a></li></ol></nav>
+    <section id="s1"><h2>两款游戏的28天数据</h2>
+<p>靠广告赚钱的手游，收入大致等于用户数乘以用户打开应用的次数。我之前一直把时间花在拉新上，两款游戏拉来的人差不多，我就以为收益也该差不多。可11月24日打开28天统计一看，完全不是这么回事。</p>
+<div class="tbl"><table><thead><tr><th>项目</th><th>WaxPpuTower</th><th>Slime Simulator</th></tr></thead><tbody><tr><td>28天新增用户</td><td>2,353人</td><td>2,902人</td></tr><tr><td>次日留存（D1）</td><td>29%</td><td>8.6%</td></tr><tr><td>7日留存（D7）</td><td>4.8%</td><td>1.6%</td></tr><tr><td>28天广告收益</td><td>$41.6</td><td>$6.1</td></tr><tr><td>每个新用户的广告收益</td><td>约1.8美分</td><td>约0.2美分</td></tr></tbody></table></div>
+<figure><img src="/blog/img/same-users-7x-ad-revenue/wax-lobby.jpg" alt="WaxPpuTower 的首页。选一张地图卡，点 Play 就直接开始" loading="lazy" decoding="async"><figcaption>WaxPpuTower 选好一张地图卡，点 Play 就直接开爬。</figcaption></figure></section>
+<section id="s2"><h2>我判断错在哪</h2>
+<p>我把这两款游戏归成了一类：都是用手指摸的 ASMR 玩法，新增数字也差不多，所以我估算每天的广告展示也该差不多。</p>
+<p>错就错在，用户数相近并不等于使用时长相近。100个新用户进来，一款游戏明天有29个人回来，另一款只有8个，一个月后的广告展示次数会差得很远，因为广告来自应用被打开的次数。</p>
+<p>这次的失误，就是认定新增用户一样、收益也会一样。我只盯着分母，没有去算分子。</p>
+</section>
+<section id="s3"><h2>Slime Simulator 最先漏掉人的地方</h2>
+<p>D1低，很容易让人觉得是游戏里面不好玩，我一开始也是这么想的。可11月23日我打开安卓14天的数据，发现在玩家看到好玩的东西之前，就已经有人流失了。</p>
+<p>启动时间的中位数是8.1秒，14%的人在第一个画面出现之前就退出了。通知权限弹窗那一步卡住了31%，开了店的人里，走到第一次结算的只有49%。而且不管换哪个版本，D1从8月起一直停在8%到9%没动。这不是改一两行就能解决的事，要改的是第一局的先后顺序。</p>
+<figure><img src="/blog/img/same-users-7x-ad-revenue/slime-play.jpg" alt="Slime Simulator 游戏画面。透明史莱姆上方有手指引导提示" loading="lazy" decoding="async"><figcaption>要玩到用手摸的那个画面，得先过启动和权限弹窗。</figcaption></figure></section>
+<section id="s4"><h2>WaxPpuTower 为什么不一样</h2>
+<p>WaxPpuTower 打开应用就是地图卡，点 Play 就直接往上爬。第一局里基本没有放说明的位置。我不敢断言这就是29%的全部原因，因为用同样的尺子去量 WaxPpuTower 的启动时间和权限弹窗流失，我还没量过。</p>
+<p>能确定的只有一点：两款游戏的新增数字差不多，第一局结束后还留下的人数却不同，而广告收益跟着留下的人数走。</p>
+</section>
+<section id="s5"><h2>之后我做了什么</h2>
+<p>从11月23日起，我改了 Slime Simulator 的首次启动顺序：把启动时弹出的窗口挪到第一个画面之后，调整了通知权限的请求时机，对新来的人把大按钮设成直接进入自由玩法，还加上了第1到第7天的签到礼物。</p>
+<p>11月24日到27日之间安装的671名安卓用户，D1是11.2%。比8.6%高了，但离 WaxPpuTower 的29%还差得远。新来的223人里，走到第一个画面的有151人，其余32%还是在启动阶段就消失了。所以下一版先从缩短启动时间做起。</p>
+<p>同一天，3.0.11、3.0.12、3.0.13接连上了商店。名字相近的版本一天发了三次，到底是哪一版把D1拉高的，已经很难分清。这也是我的失误。</p>
+<figure><img src="/blog/img/same-users-7x-ad-revenue/slime-cover.jpg" alt="Slime Simulator 竖屏画面。粉色背景上放着一只史莱姆" loading="lazy" decoding="async"><figcaption>改版后的首屏。下一次判定在12月7日。</figcaption></figure></section>
+    <section class="faq"><h2>FAQ</h2><details><summary>手游广告收益是由用户数决定的吗？</summary><p>在我这两款游戏上不是。28天新增分别是2,353人和2,902人，差不多，广告收益却是$41.6对$6.1。我认为是用户再次打开应用的次数拉开了差距。</p></details><details><summary>次日留存（D1）平均是多少才算正常？</summary><p>平均值我不下定论。我自己游戏的实测是29%和8.6%，Slime Simulator 改版后，安卓新安装的D1涨到了11.2%，目标定在市场中位数附近的22%。</p></details><details><summary>D1偏低的时候该先看哪里？</summary><p>我先看的不是游戏里面好不好玩，而是第一个画面出现前的流失、权限弹窗的流失，以及走到第一份奖励的比例。Slime Simulator 的启动时间中位数是8.1秒，14%的人在第一个画面出现前就退出了。</p></details><details><summary>广告收益差7倍是怎么算出来的？</summary><p>$41.6除以$6.1是6.8倍。折到每个新用户，41.6/2,353 ≈ 1.8美分，6.1/2,902 ≈ 0.2美分。</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/slimesimulator.png" alt="史莱姆游戏：治愈 ASMR 捏捏乐模拟器" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">史莱姆 ASMR 捏捏乐</p><p class="gb-title">史莱姆游戏：治愈 ASMR 捏捏乐模拟器</p><p class="gb-hook">来用手指摸一摸改版后的 Slime Simulator 吧。</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dsame-users-7x-ad-revenue%26utm_content%3Dzh-Hans%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="play">Google Play</a></div></div>
+</aside>
+    
+    
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>其他语言</span><a href="/en/blog/same-users-7x-ad-revenue/" hreflang="en" lang="en">English</a><a href="/ko/blog/same-users-7x-ad-revenue/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/same-users-7x-ad-revenue/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/same-users-7x-ad-revenue/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>简体中文</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

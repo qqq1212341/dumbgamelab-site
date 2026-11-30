@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>新規ユーザーは同じくらいなのに広告収益が7倍開いた理由</title>
+    <link>https://dumbgamelab.com/ja/blog/same-users-7x-ad-revenue/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/same-users-7x-ad-revenue/</guid>
+    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
+    <description>モバイルゲーム2本の28日間の新規ユーザーは2,353人と2,902人でほぼ同じでしたが、広告収益は$41.6と$6.1でした。翌日継続率(D1)29%と8.6%の差がどこで生まれたのか、個人開発者が数字で書きます。</description>
+  </item>
+  <item>
     <title>タイクーンはもともと将軍を呼ぶ言葉だった</title>
     <link>https://dumbgamelab.com/ja/blog/tycoon-shogun/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/tycoon-shogun/</guid>
@@ -223,13 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/galaxy-default-language-reject/</guid>
     <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
     <description>ギャラクシーストアに初めてゲームを申請し、Test Confirmation Rejected になりました。原因はアプリではなくデフォルト言語の設定でした。販売者承認に4回、初回申請では年齢設定の落とし穴にも当たり、最後の壁が言語だったという記録です。</description>
-  </item>
-  <item>
-    <title>ロブロックスのASMRタワー、スマホで遊ぶ道は2つ</title>
-    <link>https://dumbgamelab.com/ja/blog/roblox-asmr-tower-on-phone/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/roblox-asmr-tower-on-phone/</guid>
-    <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
-    <description>ロブロックスのASMRタワーをスマホで遊びたい人向けの整理です。ロブロックスアプリで入る道と、ロブロックスなしでアプリ1本で登る8マップのASMRジャンプゲーム、ワクプタワーの違いをまとめました。</description>
   </item>
 </channel>
 </rss>

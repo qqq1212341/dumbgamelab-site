@@ -7,6 +7,13 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Why Similar New User Counts Led to 7x the Ad Revenue</title>
+    <link>https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/</guid>
+    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
+    <description>Two mobile games drew 2,353 and 2,902 new users in 28 days, yet ad revenue came to $41.6 versus $6.1. A solo developer lays out where the D1 retention gap (29% vs 8.6%) came from.</description>
+  </item>
+  <item>
     <title>Tycoon Originally Meant the Shogun</title>
     <link>https://dumbgamelab.com/en/blog/tycoon-shogun/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/tycoon-shogun/</guid>
@@ -222,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/best-slime-simulator-games-android/</guid>
     <pubDate>Sun, 15 Nov 2026 15:00:00 GMT</pubDate>
     <description>We opened 8 slime simulator apps on a Samsung Galaxy Z Flip5 and relaunched them in airplane mode. Install tiers and ad labels checked on Google Play, Nov 16, 2026.</description>
-  </item>
-  <item>
-    <title>Deliver the mail. Now catch the boat!</title>
-    <link>https://dumbgamelab.com/en/blog/mailboat-jumpers/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/mailboat-jumpers/</guid>
-    <pubDate>Sun, 15 Nov 2026 15:00:00 GMT</pubDate>
-    <description>On Geneva Lake in Wisconsin, summer mail carriers jump between docks and a moving boat. If they miss the return jump, the captain comes back for them.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/mailboat-walworth.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

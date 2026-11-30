@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Similar User Counts, 7x the Ad Revenue: Slime Simulator vs Wax Ppu Tower Over 28 Days</title>
+<meta name="description" content="Two mobile games drew 2,353 and 2,902 new users in 28 days, yet ad revenue came to $41.6 versus $6.1. A solo developer lays out where the D1 retention gap (29% vs 8.6%) came from.">
+<link rel="canonical" href="https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/same-users-7x-ad-revenue/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/same-users-7x-ad-revenue/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/same-users-7x-ad-revenue/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/">
+<link rel="alternate" type="application/rss+xml" href="/en/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Similar User Counts, 7x the Ad Revenue: Slime Simulator vs Wax Ppu Tower Over 28 Days">
+<meta property="og:description" content="Two mobile games drew 2,353 and 2,902 new users in 28 days, yet ad revenue came to $41.6 versus $6.1. A solo developer lays out where the D1 retention gap (29% vs 8.6%) came from.">
+<meta property="og:url" content="https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/same-users-7x-ad-revenue/wax-climb.jpg">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why Similar New User Counts Led to 7x the Ad Revenue","description":"Two mobile games drew 2,353 and 2,902 new users in 28 days, yet ad revenue came to $41.6 versus $6.1. A solo developer lays out where the D1 retention gap (29% vs 8.6%) came from.","inLanguage":"en","datePublished":"2026-11-30","dateModified":"2026-11-30","image":"https://dumbgamelab.com/blog/img/same-users-7x-ad-revenue/wax-climb.jpg","mainEntityOfPage":"https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Slime Making Simulator: ASMR","gamePlatform":["Android"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/en/blog/"},{"@type":"ListItem","position":3,"name":"Why Similar New User Counts Led to 7x the Ad Revenue","item":"https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is mobile game ad revenue set by the number of users?","acceptedAnswer":{"@type":"Answer","text":"Not in my two games. The 28-day new users were 2,353 and 2,902, close to each other, but ad revenue was $41.6 against $6.1. I think the number of times users reopen the app made the difference."}},{"@type":"Question","name":"What is a normal D1 retention rate?","acceptedAnswer":{"@type":"Answer","text":"I will not name an average. My own measurements were 29% and 8.6%, and Slime rose to 11.2% among Android installs after the fix. My target is 22%, near the market median."}},{"@type":"Question","name":"Where should I look first when D1 is low?","acceptedAnswer":{"@type":"Answer","text":"Before the fun inside the game, I checked drop-off before the first screen, drop-off at the permission prompt, and the share who reach the first reward. Slime's median boot time was 8.1 seconds and 14% left before the first screen."}},{"@type":"Question","name":"How did you get 7x in ad revenue?","acceptedAnswer":{"@type":"Answer","text":"$41.6 divided by $6.1 is 6.8x. Per new user, 41.6 / 2,353 is about 1.8 cents and 6.1 / 2,902 is about 0.2 cents."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/en/games/">Games</a><a href="/en/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/en/blog/">Blog</a> · Behind the scenes</p>
+    <p class="kicker">Solo dev mistake log</p>
+    <h1>Why Similar New User Counts Led to 7x the Ad Revenue</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-11-30">2026-11-30</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/same-users-7x-ad-revenue/wax-climb.jpg" alt="Wax Ppu Tower gameplay. A duck character climbs up mint-colored platforms" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/slimesimulator.png" alt="Slime Making Simulator: ASMR" width="52" height="52">
+  <p class="gs-title">Slime Making Simulator: ASMR</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dsame-users-7x-ad-revenue%26utm_content%3Den%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="play">Google Play</a></div>
+</aside>
+    <p class="tldr">In the 28-day numbers as of November 24, Wax Ppu Tower had 2,353 new users and $41.6 in ad revenue, while Slime Simulator had 2,902 new users and $6.1. Slime had more users and still earned 6.8 times less. Per new user, that is 1.8 cents against 0.2 cents. The split came from the share who return the next day (D1), 29% against 8.6%, and many Slime players left before the first screen even appeared.</p>
+    <nav class="toc"><p>In this post</p><ol><li><a href="#s1">The 28-day numbers for both games</a></li><li><a href="#s2">Where my thinking went wrong</a></li><li><a href="#s3">Where Slime was leaking first</a></li><li><a href="#s4">Why Wax Ppu Tower was different</a></li><li><a href="#s5">What I did next</a></li></ol></nav>
+    <section id="s1"><h2>The 28-day numbers for both games</h2>
+<p>In an ad-funded mobile game, revenue is close to the number of users multiplied by how often each one opens the app. I had been spending my time on getting more users. Both games had gathered about the same number, so I assumed the income would be similar too. Then I opened the 28-day report on November 24 and it was nothing like that.</p>
+<div class="tbl"><table><thead><tr><th>Metric</th><th>Wax Ppu Tower</th><th>Slime Simulator</th></tr></thead><tbody><tr><td>New users, 28 days</td><td>2,353</td><td>2,902</td></tr><tr><td>Next-day return (D1)</td><td>29%</td><td>8.6%</td></tr><tr><td>Day 7 return (D7)</td><td>4.8%</td><td>1.6%</td></tr><tr><td>Ad revenue, 28 days</td><td>$41.6</td><td>$6.1</td></tr><tr><td>Ad revenue per new user</td><td>about 1.8 cents</td><td>about 0.2 cents</td></tr></tbody></table></div>
+<figure><img src="/blog/img/same-users-7x-ad-revenue/wax-lobby.jpg" alt="Wax Ppu Tower start screen. Pick a map card, press Play, and the climb begins right away" loading="lazy" decoding="async"><figcaption>In Wax Ppu Tower you pick one map card, press Play, and you are climbing.</figcaption></figure></section>
+<section id="s2"><h2>Where my thinking went wrong</h2>
+<p>I had filed the two games under one type. Both are hands-on ASMR games and their new-user counts matched, so I figured daily ad impressions would match as well.</p>
+<p>The flaw is that similar user counts do not mean similar play time. Say 100 users arrive. In one game 29 come back tomorrow, in the other 8. A month later their ad impression counts are far apart, since ads come from every time the app is opened.</p>
+<p>That was this mistake: I assumed equal new users meant equal revenue. I looked at the denominator and never worked out the numerator.</p>
+</section>
+<section id="s3"><h2>Where Slime was leaking first</h2>
+<p>A low D1 makes you think the game itself is dull, and I thought so at first. But on November 23 I opened 14 days of Android data and found leaks that happen before anyone sees the fun.</p>
+<p>Median boot time was 8.1 seconds, and 14% quit before the first screen showed. The notification permission prompt stopped 31%. Of the people who started a shop, 49% reached the first settlement. D1 had also sat at 8 to 9% since August, whatever version shipped. A line or two of code would not fix that. The order of the first session had to change.</p>
+<figure><img src="/blog/img/same-users-7x-ad-revenue/slime-play.jpg" alt="Slime Simulator gameplay. A finger hint floats over a clear slime" loading="lazy" decoding="async"><figcaption>To reach the hands-on screen, players first had to get through boot and the permission prompt.</figcaption></figure></section>
+<section id="s4"><h2>Why Wax Ppu Tower was different</h2>
+<p>Open Wax Ppu Tower and there is a map card. Press Play and you climb at once. The first session has almost no room for explanation. I will not claim this is the whole story behind 29%. I have not yet measured Wax Ppu Tower&#39;s boot time or permission-prompt drop-off with the same yardstick.</p>
+<p>One thing I can say for sure. The two games drew similar new-user numbers, the count of people left after the first session differed, and ad revenue followed that count.</p>
+</section>
+<section id="s5"><h2>What I did next</h2>
+<p>From November 23 I reworked Slime&#39;s first-launch order. Popups that fired during boot now wait until after the first screen, the notification prompt moved, newcomers get the big button opened to free play, and a day 1 to 7 attendance gift went in.</p>
+<p>The 671 Android users who installed between November 24 and 27 had a D1 of 11.2%. That is up from 8.6% but nowhere near Wax Ppu Tower&#39;s 29%. Of 223 new people, 151 reached the first screen, and the other 32% still vanished during boot. So the next build cuts boot time first.</p>
+<p>Versions 3.0.11, 3.0.12 and 3.0.13 went to the store on the same day. Three similarly named builds in a day make it hard to tell which one lifted D1. That one is on me too.</p>
+<figure><img src="/blog/img/same-users-7x-ad-revenue/slime-cover.jpg" alt="Slime Simulator portrait screen. A single slime sits on a pink background" loading="lazy" decoding="async"><figcaption>The first screen of the fixed build. The next verdict is due December 7.</figcaption></figure></section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Is mobile game ad revenue set by the number of users?</summary><p>Not in my two games. The 28-day new users were 2,353 and 2,902, close to each other, but ad revenue was $41.6 against $6.1. I think the number of times users reopen the app made the difference.</p></details><details><summary>What is a normal D1 retention rate?</summary><p>I will not name an average. My own measurements were 29% and 8.6%, and Slime rose to 11.2% among Android installs after the fix. My target is 22%, near the market median.</p></details><details><summary>Where should I look first when D1 is low?</summary><p>Before the fun inside the game, I checked drop-off before the first screen, drop-off at the permission prompt, and the share who reach the first reward. Slime&#39;s median boot time was 8.1 seconds and 14% left before the first screen.</p></details><details><summary>How did you get 7x in ad revenue?</summary><p>$41.6 divided by $6.1 is 6.8x. Per new user, 41.6 / 2,353 is about 1.8 cents and 6.1 / 2,902 is about 0.2 cents.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/slimesimulator.png" alt="Slime Making Simulator: ASMR" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Squishy Slime ASMR</p><p class="gb-title"><a href="/en/games/slimesimulator/">Slime Making Simulator: ASMR</a></p><p class="gb-hook">Give the fixed Slime Simulator a tap with your finger.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dsame-users-7x-ad-revenue%26utm_content%3Den%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="play">Google Play</a></div></div>
+</aside>
+    
+    <section class="more"><h2>More from the blog</h2><div class="cards"><a class="pcard" href="/en/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>We ran 9 Android ASMR games on a real phone</b><span class="pc-desc">We installed nine ASMR games on a Samsung Galaxy Z Flip5 and relaunched each in airplane mode. Install size, first screen and whether an ad blocks the game, checked on 20 November 2026.</span></a><a class="pcard" href="/en/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>Onsen and bathhouse games: 8 compared by what the store pages say</b><span class="pc-desc">Onsen and bathhouse games from Steam, Google Play and the App Store in one table: price, rating, idle or not, Korean and Japanese support, plus the weak spots of our own game.</span></a><a class="pcard" href="/en/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-en.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>Idle tycoon games that work offline: 8 picks sorted by store labels</b><span class="pc-desc">Which idle tycoon games work offline? Google Play tag, store wording, list price and ads in one table, plus our own game&#39;s weak spots.</span></a><a class="pcard" href="/en/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-en.jpg" alt="" loading="lazy"><span class="pc-type">Games like</span><b>Finished Kairosoft? 14 games to play next, sorted by what you loved</b><span class="pc-desc">If you have played through Kairosoft, here are 14 games sorted into four flavors: short grow-it sessions, running a shop, watching residents live, and layout puzzles. Steam list prices, review scores and UI languages checked by hand.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Read in</span><b>English</b><a href="/ko/blog/same-users-7x-ad-revenue/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/same-users-7x-ad-revenue/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/same-users-7x-ad-revenue/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>
