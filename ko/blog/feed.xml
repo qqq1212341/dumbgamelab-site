@@ -7,6 +7,13 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>타이쿤 게임이란? 돈 버는 사람을 키우는 게임이 아니라 가게를 키우는 게임</title>
+    <link>https://dumbgamelab.com/ko/blog/what-is-a-tycoon-game/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/what-is-a-tycoon-game/</guid>
+    <pubDate>Fri, 06 Nov 2026 15:00:00 GMT</pubDate>
+    <description>타이쿤 뜻은 사업계의 큰손입니다. 타이쿤 게임은 가게나 사업을 직접 키워 돈을 버는 경영 시뮬레이션입니다. 일본어 大君에서 온 어원, 1990년 레일로드 타이쿤, 로블록스 타이쿤과의 차이까지 게임 화면으로 풀었습니다.</description>
+  </item>
+  <item>
     <title>망치로 깨지는 덩어리가 액체라서, 90년 넘게 한 방울씩 떨어진다</title>
     <link>https://dumbgamelab.com/ko/blog/pitch-drop/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/pitch-drop/</guid>
@@ -222,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/korean-salt-bread-vs-japanese-shiopan/</guid>
     <pubDate>Mon, 16 Nov 2026 15:00:00 GMT</pubDate>
     <description>소금빵은 2003년 일본 에히메현 작은 빵집에서 시작됐고 한국에서는 2021년쯤 유행이 번졌습니다. 속이 비는 이유, 크루아상과 다른 반죽 구조, 가격과 칼로리 범위를 출처와 함께 풀었습니다.</description>
-  </item>
-  <item>
-    <title>이 책, 옆구리에 그림을 숨겼다</title>
-    <link>https://dumbgamelab.com/ko/blog/hidden-book-painting/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/hidden-book-painting/</guid>
-    <pubDate>Mon, 16 Nov 2026 15:00:00 GMT</pubDate>
-    <description>페이지 가장자리에 숨긴 그림은 책장을 비스듬히 펼치면 나타난다. 서로 다른 방향으로 펼칠 때 두 그림이 드러나는 책도 있다.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/fore-edge-book.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
