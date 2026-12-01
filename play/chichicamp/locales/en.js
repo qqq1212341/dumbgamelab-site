@@ -2703,5 +2703,8 @@ window.__DGL_STRINGS = {
 "프리미엄":"Premium",
 "프리미엄 적용 중":"Premium active",
 "하루 광고 최대 {0}번 → 0 · 보상은 그대로, 광고 없이 바로":"Up to {0} ads a day → 0. Same rewards, no ads to watch",
-"앱을 꺼도 통발과 줍기 자리를 비워 두고, 가공기에는 한 번에 {0}개 더 넣어요":"Empties your traps and forage spots while the app is closed. Processors hold {0} more per batch"
+"앱을 꺼도 통발과 줍기 자리를 비워 두고, 가공기에는 한 번에 {0}개 더 넣어요":"Empties your traps and forage spots while the app is closed. Processors hold {0} more per batch",
+"밭에 심은 작물이 다 익었어요. 그동안 거둔 작물은 {n}개예요.":"Every crop in your plots is ripe. You've harvested {n} crops so far.",
+"통발도 가공기도 다 찼어요. 물고기 도감엔 {n}종이 모였어요.":"The traps and the processors are all full. Your Collection now has {n} kinds of fish.",
+"통발마다 물고기가 가득 들었어요. 물고기 도감엔 {n}종이 모였어요.":"Every trap is full of fish. Your Collection now has {n} kinds of fish."
 };

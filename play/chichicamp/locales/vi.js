@@ -2703,5 +2703,8 @@ window.__DGL_STRINGS = {
 "프리미엄":"Premium",
 "프리미엄 적용 중":"Premium đang áp dụng",
 "하루 광고 최대 {0}번 → 0 · 보상은 그대로, 광고 없이 바로":"Tối đa {0} quảng cáo mỗi ngày → 0. Thưởng giữ nguyên, nhận ngay không cần xem",
-"앱을 꺼도 통발과 줍기 자리를 비워 두고, 가공기에는 한 번에 {0}개 더 넣어요":"Tắt ứng dụng vẫn tự động thu gom lờ và điểm hái lượm. Máy chế biến thêm +{0} mỗi mẻ"
+"앱을 꺼도 통발과 줍기 자리를 비워 두고, 가공기에는 한 번에 {0}개 더 넣어요":"Tắt ứng dụng vẫn tự động thu gom lờ và điểm hái lượm. Máy chế biến thêm +{0} mỗi mẻ",
+"밭에 심은 작물이 다 익었어요. 그동안 거둔 작물은 {n}개예요.":"Cây trồng ngoài ruộng đã chín hết rồi. Tới giờ bạn đã thu hoạch {n} nông sản.",
+"통발도 가공기도 다 찼어요. 물고기 도감엔 {n}종이 모였어요.":"Cả lờ lẫn máy chế biến đều đầy rồi. Sổ cá của bạn đã có {n} loài.",
+"통발마다 물고기가 가득 들었어요. 물고기 도감엔 {n}종이 모였어요.":"Lờ nào cũng đầy cá. Sổ cá của bạn đã có {n} loài."
 };
