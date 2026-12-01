@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"gasstation","build":"b998ce3caa","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"gasstation","build":"02f0cb5bb0","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -407,7 +407,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"b998ce3caa","game":"gasstation"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"02f0cb5bb0","game":"gasstation"};</script>
 <meta name="description" content="문 닫은 시골 국도 주유소를 물려받아 7단계로 키워요. 주유기·세차장·편의점을 놓고 차 10종을 받아요. · Idle gas station tycoon. Place pumps, car washes and a store, and serve ten car types that each stop in their own order.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="주유소 키우기 · Gas Station Tycoon">
@@ -516,7 +516,7 @@
     #dgl-boot-static i::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 4px; background: #e8a83c; animation: dgl-boot-static 1.1s ease-in-out infinite; }
     @keyframes dgl-boot-static { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-BemnzSLo.js"></script>
+  <script type="module" crossorigin src="./assets/index-SiTVJl7x.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
@@ -541,7 +541,7 @@
  * 자동 첨부 = 마지막 JS 오류 한 줄(`msg`) · 화면(`screen`) · 빌드. 기기·OS·앱 버전은 GA 가 붙인다. 오류가 나면 버튼이 진해진다(«오류 뒤 창구 안내» — 리뷰 요청을 거르는 게 아니다).
  * 로컬(개발) 트래픽은 analytics.js 가 GA 로 보내지 않는다 → 콘솔 로그만(?dglSend=1 로 강제).
  * «보냈다» 신호(2026-11-03 사장님 «돈 안 쓰고 제보·테스터 늘리기 = 인게임 보상») — 보내고 나면 window 이벤트 `dgl:feedback-sent`
- *   (detail = {len, reward, where}) 와 `DGL_FEEDBACK.onSent(cb)` 를 낸다. reward = 공백 뺀 8자 이상이고 로봇이 아닐 때만 true.
+ *   (detail = {len, reward, where}) 와 `DGL_FEEDBACK.onSent(cb)` 를 낸다. reward = 알맹이 10자·서로 다른 글자 5개 이상·반복/직전 글 아님·로봇 아님일 때만 true.
  *   보상은 «의견 보내기» 에만 붙는다 — 별점·리뷰와 엮지 않는다(review gating 금지). 얼마를 얼마나 주는지는 게임(엔진)이 정한다.
  */
 (function () {
@@ -655,11 +655,22 @@
   };
   /* 설정 줄 문구 — 키는 언어 접두(중국어만 간·번체를 나눈다). 없으면 영어 */
   var MENU_LABEL = { ko: "의견 보내기", en: "Send feedback", ja: "ご意見を送る", "zh-hans": "发送反馈", "zh-hant": "傳送意見", id: "Kirim masukan", th: "ส่งความคิดเห็น", vi: "Gửi góp ý", es: "Enviar comentarios", pt: "Enviar sugestão", tr: "Geri bildirim gönder" };
-  var MIN_REWARD_LEN = 8; /* 공백 뺀 글자 수 — 한두 글자 눌러 보상만 받는 걸 거른다 */
+  var MIN_REWARD_LEN = 10; /* 알맹이 글자 수 — 공백·자음모음(ㅋㅎㅠ)·기호를 뺀 뒤 센다 */
+  var MIN_REWARD_KINDS = 5; /* 서로 다른 글자 수 — «아아아아아아아아아아» 같은 반복을 거른다 */
+  /* 보상 판정 — 알맹이 10자 이상 · 서로 다른 글자 5개 이상 · 한 글자가 절반을 넘지 않음 · 직전 보상 글과 다름 */
+  function rewardable(text) {
+    var core = String(text).replace(/[\s\u3131-\u318E!-\/:-@\[-`{-~\u2026\u00B7\u3000-\u303F\uFF01-\uFF0F]/g, "");
+    if (core.length < MIN_REWARD_LEN) return false;
+    var seen = {}, kinds = 0, top = 0;
+    for (var i = 0; i < core.length; i++) { var c = core[i]; seen[c] = (seen[c] || 0) + 1; if (seen[c] === 1) kinds++; if (seen[c] > top) top = seen[c]; }
+    if (kinds < MIN_REWARD_KINDS || top * 2 > core.length) return false;
+    try { if (localStorage.getItem("dgl_fb_last") === core) return false; localStorage.setItem("dgl_fb_last", core); } catch (e) {}
+    return true;
+  }
   var sentCbs = [];
   function noteSent(text, where) {
     var len = String(text).replace(/\s+/g, "").length;
-    var detail = { len: len, reward: !robot && len >= MIN_REWARD_LEN, where: where };
+    var detail = { len: len, reward: !robot && rewardable(text), where: where };
     sentCbs.forEach(function (cb) { try { cb(detail); } catch (e) {} });
     try { window.dispatchEvent(new CustomEvent("dgl:feedback-sent", { detail: detail })); } catch (e) {}
   }

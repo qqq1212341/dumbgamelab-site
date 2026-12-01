@@ -1120,5 +1120,7 @@ window.__DGL_STRINGS = {
 "주유기 {0}대가 계속 돌아갔어요":"Lúc bạn vắng, {0} trụ bơm vẫn chạy liên tục",
 "주유소가 번 돈이에요. 지금 받을 수 있어요":"Tiền trạm xăng kiếm được lúc bạn vắng. Bạn có thể nhận ngay",
 "지갑에 {0} 있어요":"Trong ví có {0}",
-"직원 {0}명이 주유소를 지켰어요":"Lúc bạn vắng, {0} nhân viên đã trông trạm xăng"
+"직원 {0}명이 주유소를 지켰어요":"Lúc bạn vắng, {0} nhân viên đã trông trạm xăng",
+"광고 보고 계속":"Xem quảng cáo, chơi tiếp",
+"광고 제거 {0}":"Xóa quảng cáo {0}"
 };

@@ -1119,5 +1119,7 @@ window.__DGL_STRINGS = {
 "주유기 {0}대가 계속 돌아갔어요":{"one":"{0} pump kept running","other":"{0} pumps kept running"},
 "주유소가 번 돈이에요. 지금 받을 수 있어요":"Your station earned money while you were away. Claim it now",
 "지갑에 {0} 있어요":"{0} in your wallet",
-"직원 {0}명이 주유소를 지켰어요":{"one":"{0} staff member kept the station running","other":"{0} staff kept the station running"}
+"직원 {0}명이 주유소를 지켰어요":{"one":"{0} staff member kept the station running","other":"{0} staff kept the station running"},
+"광고 보고 계속":"Watch ad & continue",
+"광고 제거 {0}":"Remove ads {0}"
 };

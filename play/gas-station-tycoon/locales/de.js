@@ -1119,5 +1119,7 @@ window.__DGL_STRINGS = {
 "주유기 {0}대가 계속 돌아갔어요":{"one":"{0} Zapfsäule lief durch","other":"{0} Zapfsäulen liefen durch"},
 "주유소가 번 돈이에요. 지금 받을 수 있어요":"Das hat deine Tankstelle verdient. Hol es dir jetzt",
 "지갑에 {0} 있어요":"Du hast {0} im Geldbeutel",
-"직원 {0}명이 주유소를 지켰어요":{"one":"{0} Mitarbeiter hat die Tankstelle am Laufen gehalten","other":"{0} Mitarbeiter haben die Tankstelle am Laufen gehalten"}
+"직원 {0}명이 주유소를 지켰어요":{"one":"{0} Mitarbeiter hat die Tankstelle am Laufen gehalten","other":"{0} Mitarbeiter haben die Tankstelle am Laufen gehalten"},
+"광고 보고 계속":"Werbung ansehen & weiter",
+"광고 제거 {0}":"Werbung entfernen {0}"
 };

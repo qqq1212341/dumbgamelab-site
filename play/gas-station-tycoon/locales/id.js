@@ -1120,5 +1120,7 @@ window.__DGL_STRINGS = {
 "주유기 {0}대가 계속 돌아갔어요":"Selama kamu pergi, {0} pompa terus bekerja",
 "주유소가 번 돈이에요. 지금 받을 수 있어요":"Ini hasil SPBU-mu. Ambil sekarang",
 "지갑에 {0} 있어요":"Di dompet ada {0}",
-"직원 {0}명이 주유소를 지켰어요":"Selama kamu pergi, {0} staf menjalankan SPBU"
+"직원 {0}명이 주유소를 지켰어요":"Selama kamu pergi, {0} staf menjalankan SPBU",
+"광고 보고 계속":"Tonton iklan & lanjut",
+"광고 제거 {0}":"Hapus iklan {0}"
 };
