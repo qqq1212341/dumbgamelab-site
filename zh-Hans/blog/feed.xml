@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>《筷子华尔兹》的作曲者是个16岁的少女</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/chopsticks-waltz/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/chopsticks-waltz/</guid>
+    <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
+    <description>《筷子华尔兹》是1877年16岁的艾伦用化名发表的曲子。原来的曲名是《Chop Waltz》，她出版的曲子只有这一首。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/chopsticks-waltz.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>一敲就碎的黑块其实是液体，90多年来一滴一滴往下掉</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/pitch-drop/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/pitch-drop/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Mon, 02 Nov 2026 15:00:00 GMT</pubDate>
     <description>在太空里，热空气不会往上升，所以烛火会烧得圆圆的、蓝蓝的。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/flame-candle.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>一天能看16次日出的人</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/iss-16-sunrises/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/iss-16-sunrises/</guid>
-    <pubDate>Sun, 01 Nov 2026 15:00:00 GMT</pubDate>
-    <description>空间站每93分钟绕地球一圈，所以一天能看到15到16次日出。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/iss-station.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
