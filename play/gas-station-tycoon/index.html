@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"gasstation","build":"e62427da2c","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"gasstation","build":"b998ce3caa","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -157,7 +157,8 @@
     }
     post("/e", o);
   }
-  window.__DGL_CRASH = { report: function (msg, stack) { report("error", msg, stack, "manual", 0, 0); }, crumb: crumb, prevEnd: prevEnd, leaving: leaving };
+  /* crumbs()·sid·t0 = 피드백 위젯이 제보에 «직전 행동»을 붙인다(feedback-widget.js profile · 2026-11-29 사장님 «원인 파악이 쉽도록») */
+  window.__DGL_CRASH = { report: function (msg, stack) { report("error", msg, stack, "manual", 0, 0); }, crumb: crumb, prevEnd: prevEnd, leaving: leaving, crumbs: function () { return crumbs.slice(); }, sid: sid, t0: t0 };
   post("/s", { g: CFG.game, v: ver, p: plat, t: CFG.target || "store", sid: sid });
   /* 아이폰 앱이 «다시 읽기»로 뜬 판 = 앱은 살아 있고 웹 콘텐츠 프로세스만 죽어 Capacitor 가 reload 한 판(엔진 새로고침은 leaving 이 fg 를 0 으로 둔다).
    * 그 죽음은 네이티브 가드가 이미 k:"webview" 로 보냈다 — 또 보내면 한 번 죽은 걸 두 지문이 센다(안드로이드 prevEnd("gone") 과 같은 판정 · t-261027-zke9) */
@@ -406,7 +407,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"e62427da2c","game":"gasstation"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"b998ce3caa","game":"gasstation"};</script>
 <meta name="description" content="문 닫은 시골 국도 주유소를 물려받아 7단계로 키워요. 주유기·세차장·편의점을 놓고 차 10종을 받아요. · Idle gas station tycoon. Place pumps, car washes and a store, and serve ten car types that each stop in their own order.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="주유소 키우기 · Gas Station Tycoon">
@@ -515,7 +516,7 @@
     #dgl-boot-static i::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 4px; background: #e8a83c; animation: dgl-boot-static 1.1s ease-in-out infinite; }
     @keyframes dgl-boot-static { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-XEStGEzt.js"></script>
+  <script type="module" crossorigin src="./assets/index-BemnzSLo.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
@@ -548,10 +549,83 @@
   var BETA = CFG.target === "beta";
   if (window.__DGL_FEEDBACK_ON) return; /* 두 번 심어도 버튼은 하나 */
   window.__DGL_FEEDBACK_ON = 1;
-  var lastErr = "";
-  function noteErr(m) { lastErr = String(m || "").replace(/\s+/g, " ").slice(0, 100); var b = document.getElementById("dgl-feedback-btn"); if (b) b.style.opacity = ".95"; }
+  var lastErr = "", errs = [], T0 = Date.now();
+  function noteErr(m) { lastErr = String(m || "").replace(/\s+/g, " ").slice(0, 100); errs.push(Math.round((Date.now() - T0) / 1000) + "s " + lastErr); if (errs.length > 5) errs.shift(); var b = document.getElementById("dgl-feedback-btn"); if (b) b.style.opacity = ".95"; }
   window.addEventListener("error", function (e) { noteErr((e && (e.message || (e.error && e.error.message))) || "error"); });
   window.addEventListener("unhandledrejection", function (e) { var r = e && e.reason; noteErr("promise: " + ((r && r.message) || r || "")); });
+  /* ── 제보 프로필(2026-11-29 사장님 «어떤 화면·어떤 유저·히스토리가 넘어와야 픽스할 때 원인 파악이 쉽다») ──
+   * GA 한 칸은 100자라 글·오류 한 줄밖에 못 싣는다 → 같은 제보를 오류 수집기(e.dumbgamelab.com POST /f)에도 통째로 보낸다.
+   * 수집기(feedback/run.mjs)가 글로 이어 붙여 티켓 note 에 «제보 프로필» 로 싣는다(feedback/profile.mjs).
+   * 싣는 것 = 화면(DGL.ctx·주소 #) · 게임 상태(DGL.ctx 값 + 게임이 주면 DGL.profile() + 저장값 맨 윗단 숫자) ·
+   *   이 사람(설치 며칠째·몇 번째 실행·전에 낸 제보 수·무작위 익명 번호) · 이번 판(몇 분째·이번 판 오류 5개·직전 행동 30칸) · 기기(OS 판·화면·언어·시간대·램·망) · PostHog 녹화 주소.
+   * ★ 안 싣는 것 = IP·광고 ID·UA 원문·기기 ID(수집기 원칙 그대로). 익명 번호는 이 기기 저장소의 무작위 값이다 */
+  var PK = "dgl.fb.player", player = {};
+  try {
+    player = JSON.parse(localStorage.getItem(PK) || "{}") || {};
+    if (!player.id) player.id = Math.random().toString(36).slice(2, 10);
+    if (!player.first) player.first = Date.now();
+    player.runs = (player.runs || 0) + 1;
+    localStorage.setItem(PK, JSON.stringify(player));
+  } catch (e) {}
+  function short(v, n) { return String(v == null ? "" : v).replace(/\s+/g, " ").slice(0, n || 60); }
+  /* 값 몇 개만 — 객체·배열은 건너뛰고 숫자·참거짓·짧은 글만 */
+  function flat(o, out, max, pre) {
+    if (!o || typeof o !== "object") return out;
+    for (var k in o) {
+      if (Object.keys(out).length >= max) break;
+      var v = o[k], t = typeof v;
+      if (t === "number" || t === "boolean" || (t === "string" && v.length <= 40)) out[(pre || "") + short(k, 24)] = t === "string" ? short(v, 40) : v;
+    }
+    return out;
+  }
+  /* 게임 저장값 맨 윗단 — 게임마다 코드 없이 «얼마나 했나»(돈·단계·날짜·광고 제거 여부)를 본다. 우리 계측·광고 SDK 칸은 뺀다 */
+  function saveSnap() {
+    var out = {}, keys = 0, bytes = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i), raw = localStorage.getItem(k) || "";
+        keys++; bytes += raw.length;
+        if (/^(dgl\.|_ga|ph_|posthog|firebase|CapacitorStorage\.dgl|__)/i.test(k) || raw.charAt(0) !== "{" || raw.length > 200000) continue;
+        if (Object.keys(out).length >= 24) continue;
+        try { flat(JSON.parse(raw), out, 24, short(k, 16) + "."); } catch (e) {}
+      }
+    } catch (e) {}
+    return { keys: keys, kb: Math.round(bytes / 1024), top: out };
+  }
+  function osName() {
+    var ua = String(navigator.userAgent || ""), m;
+    if ((m = ua.match(/Android [\d.]+/))) return m[0];
+    if ((m = ua.match(/(iPhone|iPad|CPU) OS ([\d_]+)/))) return "iOS " + m[2].replace(/_/g, ".");
+    if ((m = ua.match(/Mac OS X [\d_]+/))) return m[0].replace(/_/g, ".");
+    if (/Windows/.test(ua)) return "Windows";
+    return "";
+  }
+  function profile(text, fid, ctx) {
+    var CR = window.__DGL_CRASH || {}, ph = window.posthog, n = window.navigator || {};
+    var gs = {};
+    try { var P = window.DGL && window.DGL.profile; flat(typeof P === "function" ? P() : P, gs, 30); } catch (e) {}
+    var rep = "", did = "";
+    try { if (ph && ph.get_session_replay_url) rep = ph.get_session_replay_url({ withTimestamp: true, timestampLookBack: 30 }); if (ph && ph.get_distinct_id) did = ph.get_distinct_id(); } catch (e) {}
+    var C = window.Capacitor;
+    return {
+      fid: fid, g: CFG.game || "", v: String(CFG.build || "").replace(/^[a-z]+:/, ""), p: (C && C.getPlatform && C.getPlatform()) || "web", t: robot ? "robot" : BETA ? "beta" : CFG.target || "web", txt: short(text, 300),
+      scr: short(ctx.where || ctx.screen || "", 40) + (ctx.stage != null && ctx.stage !== "" ? " " + short(ctx.stage, 20) : ""), url: short(location.hash || location.pathname, 80),
+      ctx: flat(ctx, {}, 20), gs: gs, save: saveSnap(),
+      pl: { id: player.id || "", days: player.first ? Math.floor((Date.now() - player.first) / 864e5) + 1 : 0, runs: player.runs || 0, fbn: player.fbn || 0 },
+      se: { sec: Math.round((Date.now() - (CR.t0 || T0)) / 1000), sid: CR.sid || "" },
+      err: errs.slice(), b: typeof CR.crumbs === "function" ? CR.crumbs().slice(-30) : [],
+      dev: { os: osName(), w: screen.width || 0, h: screen.height || 0, dpr: Math.round((window.devicePixelRatio || 1) * 10) / 10, lang: short(n.language, 12), tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })(), mem: n.deviceMemory || 0, cpu: n.hardwareConcurrency || 0, net: short(n.connection && n.connection.effectiveType, 8), on: n.onLine === false ? 0 : 1, orient: innerWidth > innerHeight ? "가로" : "세로" },
+      ph: { did: short(did, 64), rep: short(rep, 300) },
+    };
+  }
+  /* 수집기로 — 로컬 미리보기는 안 보낸다(오류 수집기와 같은 선 · ?dglSend=1 이면 강제) */
+  function postProfile(o) {
+    var C = window.Capacitor, native = !!(C && C.isNativePlatform && C.isNativePlatform());
+    if (!native && /^(localhost|127\.|192\.168\.)/.test(location.hostname) && !/[?&]dglSend=1/.test(location.search)) { try { console.log("[feedback] profile " + JSON.stringify(o)); } catch (e) {} return; }
+    var body = JSON.stringify(o);
+    try { if (navigator.sendBeacon && navigator.sendBeacon("https://e.dumbgamelab.com/f", body)) return; } catch (e) {}
+    try { fetch("https://e.dumbgamelab.com/f", { method: "POST", body: body, mode: "no-cors", keepalive: true }); } catch (e) {}
+  }
   /* 보내는 길 — 앱(Capacitor)이면 Firebase 플러그인으로 곧장(게임의 계측이 앱 안에서 꺼져 있어도 제보는 간다), 아니면 게임의 DGL.track */
   function send(name, params) {
     var C = window.Capacitor, FA = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAnalytics;
@@ -646,7 +720,10 @@
       var where = {};
       try { var cx = window.DGL && window.DGL.ctx; where = (typeof cx === "function" ? cx() : cx) || {}; } catch (er) {}
       var wh = robot ? "robot" : BETA ? "beta" : CFG.target || "web";
-      send("feedback", { feedback_text: text.slice(0, 100), len: text.length, lang: lang(), build: CFG.build || "", where: wh, screen: String(where.where || ""), day: where.day || 0, msg: lastErr });
+      var fid = Math.random().toString(36).slice(2, 10);
+      /* 화면 = 타이쿤 엔진은 `screen`, 옛 analytics.js 게임은 `where` — 하나만 읽어 타이쿤 제보의 화면이 늘 비어 있었다 */
+      send("feedback", { feedback_text: text.slice(0, 100), len: text.length, lang: lang(), build: CFG.build || "", where: wh, screen: String(where.where || where.screen || ""), day: where.day || 0, msg: lastErr, fid: fid });
+      try { postProfile(profile(text, fid, where)); player.fbn = (player.fbn || 0) + 1; localStorage.setItem(PK, JSON.stringify(player)); } catch (er) { /* 프로필이 실패해도 제보는 이미 갔다 */ }
       noteSent(text, wh);
       return true;
     }
