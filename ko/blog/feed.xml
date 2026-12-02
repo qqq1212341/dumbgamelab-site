@@ -7,6 +7,13 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>PC방 요금표, 시간당으로 바꿔 읽는 법</title>
+    <link>https://dumbgamelab.com/ko/blog/pc-bang-price-2026/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/pc-bang-price-2026/</guid>
+    <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
+    <description>PC방 가격표는 «2,000원 1시간 10분»처럼 시간 단위가 제각각입니다. 시간당으로 바꿔 보면 정액은 얼마나 싸고 야간은 얼마인지, 2026년 12월에 읽은 요금표로 계산했습니다.</description>
+  </item>
+  <item>
     <title>젓가락 행진곡을 쓴 사람은 16살 소녀였다</title>
     <link>https://dumbgamelab.com/ko/blog/chopsticks-waltz/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/chopsticks-waltz/</guid>
@@ -222,13 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/diary-cache-rewarm-25pct/</guid>
     <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
     <description>AI 에이전트로 게임을 만드는 1인 개발자의 하루 토큰 장부입니다. 90.6M 중 22.7M(25%)이 샜고 가장 큰 칸은 캐시 다시 데우기 13.0M(14.4%)이었습니다. 원인과 프롬프트 캐싱 가격 구조, 다음에 바꾼 방법을 적었습니다.</description>
-  </item>
-  <item>
-    <title>후보 12개가 다 진 꿀 소리, 귀로 들어 보니 북소리였다</title>
-    <link>https://dumbgamelab.com/ko/blog/twelve-sounds-old-honey-won/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/twelve-sounds-old-honey-won/</guid>
-    <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
-    <description>ASMR 오르기 게임의 꿀 밟는 소리를 바꾸려고 유튜브에서 딴 후보 12개를 시험했습니다. 채점표 1등은 옛 소리였는데 귀로 들으니 북소리였어요. 저작권 걱정 없는 Freesound CC0 소리 하나를 변형 없이 10벌로 잘라 바꾼 기록입니다.</description>
   </item>
 </channel>
 </rss>

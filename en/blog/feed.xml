@@ -7,6 +7,13 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>How to Read a PC Bang Price List by the Hour</title>
+    <link>https://dumbgamelab.com/en/blog/pc-bang-price-2026/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/pc-bang-price-2026/</guid>
+    <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Korean PC bang (internet cafe) price lists mix time units, like &quot;2,000 won for 1 hour 10 minutes.&quot; I converted the lists I read in December 2026 to a per-hour price: how cheap a package is, what a night pass costs and how much more guests pay.</description>
+  </item>
+  <item>
     <title>The Person Who Wrote Chopsticks Was a 16-Year-Old Girl</title>
     <link>https://dumbgamelab.com/en/blog/chopsticks-waltz/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/chopsticks-waltz/</guid>
@@ -222,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/twelve-sounds-old-honey-won/</guid>
     <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
     <description>I tested 12 squelch candidates for the honey level of my ASMR climbing game. The old sound won on score, then turned out to be a drum hit. So I swapped in one Freesound CC0 recording, cut into 10 variations with no processing.</description>
-  </item>
-  <item>
-    <title>One glove becomes two for this crab</title>
-    <link>https://dumbgamelab.com/en/blog/boxer-crab-gloves/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/boxer-crab-gloves/</guid>
-    <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
-    <description>In an experiment with one species of boxer crab, crabs split a remaining anemone after losing the other. The two pieces regenerated over several days.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/boxer-crab-anemones.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

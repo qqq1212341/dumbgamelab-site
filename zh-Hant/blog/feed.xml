@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>網咖價目表,換算成每小時來看</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/pc-bang-price-2026/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/pc-bang-price-2026/</guid>
+    <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
+    <description>韓國網咖的價目表常寫成「2,000韓元1小時10分鐘」,時間單位各店不同。我們把2026年12月讀到的價目表換算成每小時價格,算出包時有多便宜、包夜多少錢、非會員要多付多少。</description>
+  </item>
+  <item>
     <title>類似鍵盤ASMR爬塔的手機遊戲，我們開了9款</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/games-like-keyboard-asmr-tower-mobile/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/games-like-keyboard-asmr-tower-mobile/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/pc-bang-customer-ai-devlog/</guid>
     <pubDate>Mon, 02 Nov 2026 15:00:00 GMT</pubDate>
     <description>獨立開發《網咖養成記》的顧客行為邏輯。A* 尋路給「有人站著的格子」加權 12、一格只站一個人、排隊只排在門外一列，還有為什麼要統計沒接到的顧客，附上實測數字。</description>
-  </item>
-  <item>
-    <title>韓國網咖，外國人怎麼用：首爾 PC bang 教學</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/pc-bang-seoul-for-foreigners/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/pc-bang-seoul-for-foreigners/</guid>
-    <pubDate>Sun, 01 Nov 2026 15:00:00 GMT</pubDate>
-    <description>外國人在首爾的 PC방（網咖）不需要韓國手機號碼，用門口機台的「非會員」就能上機。整理每小時 1,000～2,000 韓元的價格、過夜包時、付款方式、22 點未成年限制，以及韓服帳號的問題，並附上出處。</description>
   </item>
 </channel>
 </rss>
