@@ -2706,5 +2706,7 @@ window.__DGL_STRINGS = {
 "앱을 꺼도 통발과 줍기 자리를 비워 두고, 가공기에는 한 번에 {0}개 더 넣어요":"Empties your traps and forage spots while the app is closed. Processors hold {0} more per batch",
 "밭에 심은 작물이 다 익었어요. 그동안 거둔 작물은 {n}개예요.":"Every crop in your plots is ripe. You've harvested {n} crops so far.",
 "통발도 가공기도 다 찼어요. 물고기 도감엔 {n}종이 모였어요.":"The traps and the processors are all full. Your Collection now has {n} kinds of fish.",
-"통발마다 물고기가 가득 들었어요. 물고기 도감엔 {n}종이 모였어요.":"Every trap is full of fish. Your Collection now has {n} kinds of fish."
+"통발마다 물고기가 가득 들었어요. 물고기 도감엔 {n}종이 모였어요.":"Every trap is full of fish. Your Collection now has {n} kinds of fish.",
+"광고 보고 계속":"Watch ad & continue",
+"광고 제거 {0}":"Remove ads {0}"
 };

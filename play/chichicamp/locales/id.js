@@ -2706,5 +2706,7 @@ window.__DGL_STRINGS = {
 "앱을 꺼도 통발과 줍기 자리를 비워 두고, 가공기에는 한 번에 {0}개 더 넣어요":"Hasil dari bubu dan area panen tetap dikumpulkan saat aplikasi ditutup. Mesin pengolah +{0} per pengisian",
 "밭에 심은 작물이 다 익었어요. 그동안 거둔 작물은 {n}개예요.":"Semua tanaman di ladang sudah matang. Sejauh ini kamu sudah memanen {n} tanaman.",
 "통발도 가공기도 다 찼어요. 물고기 도감엔 {n}종이 모였어요.":"Bubu dan mesin pengolah sudah penuh semua. Katalog ikanmu sudah berisi {n} jenis.",
-"통발마다 물고기가 가득 들었어요. 물고기 도감엔 {n}종이 모였어요.":"Setiap bubu penuh ikan. Katalog ikanmu sudah berisi {n} jenis."
+"통발마다 물고기가 가득 들었어요. 물고기 도감엔 {n}종이 모였어요.":"Setiap bubu penuh ikan. Katalog ikanmu sudah berisi {n} jenis.",
+"광고 보고 계속":"Tonton iklan & lanjut",
+"광고 제거 {0}":"Hapus iklan {0}"
 };
