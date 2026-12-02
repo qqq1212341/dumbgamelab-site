@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Most Frogs Pull Their Eyeballs Into Their Mouths When They Swallow</title>
+    <link>https://dumbgamelab.com/en/blog/frog-eyes/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/frog-eyes/</guid>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Most frogs close their eyes when they swallow and pull them down into the mouth. The eyes seem to help push the food toward the throat.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/frog-eyes.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>How to Read a PC Bang Price List by the Hour</title>
     <link>https://dumbgamelab.com/en/blog/pc-bang-price-2026/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/pc-bang-price-2026/</guid>
@@ -222,13 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/diary-cache-rewarm-25pct/</guid>
     <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
     <description>A solo game dev&#39;s daily Claude Code token usage log. 22.7M of 90.6M tokens (25%) went to waste, and the biggest bucket was cache rewarming at 13.0M (14.4%). The cause, how prompt caching is priced, and what I changed.</description>
-  </item>
-  <item>
-    <title>Twelve squelch sounds lost to my old honey sound. Then I actually listened to it.</title>
-    <link>https://dumbgamelab.com/en/blog/twelve-sounds-old-honey-won/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/twelve-sounds-old-honey-won/</guid>
-    <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
-    <description>I tested 12 squelch candidates for the honey level of my ASMR climbing game. The old sound won on score, then turned out to be a drum hit. So I swapped in one Freesound CC0 recording, cut into 10 variations with no processing.</description>
   </item>
 </channel>
 </rss>

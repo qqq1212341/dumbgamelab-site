@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>大多数青蛙吞咽时，会把眼球塞进嘴里</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/frog-eyes/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/frog-eyes/</guid>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+    <description>大多数青蛙吞咽时会闭上眼睛，把眼球往口腔内侧拉。这双眼睛似乎在帮忙把猎物推向喉咙。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/frog-eyes.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>《筷子华尔兹》的作曲者是个16岁的少女</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/chopsticks-waltz/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/chopsticks-waltz/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Tue, 03 Nov 2026 15:00:00 GMT</pubDate>
     <description>乌鸦能一个个认出人脸，据说还会用叫声把危险人物的消息传开。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/crow-banff.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>在太空里，烛火是圆的</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/space-candle/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/space-candle/</guid>
-    <pubDate>Mon, 02 Nov 2026 15:00:00 GMT</pubDate>
-    <description>在太空里，热空气不会往上升，所以烛火会烧得圆圆的、蓝蓝的。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/flame-candle.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
