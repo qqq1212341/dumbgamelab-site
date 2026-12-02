@@ -1,0 +1,51 @@
+{
+  "category": "Sports",
+  "title": "It was an Olympic event, and one person bought a ticket",
+  "hook": "The official report on croquet at the 1900 Paris Olympics said it probably had just one paying spectator",
+  "open": {
+    "title": "Paris 1900: one Englishman in the stands",
+    "line": "In June 1900, an Olympic event was held at a club in Paris's Bois de Boulogne."
+  },
+  "summary": "Croquet was an official Olympic event only once, in Paris 1900. All 10 players were French, and the official report said an Englishman from Nice was probably the only paying spectator.",
+  "panels": [
+    {
+      "text": [
+        "In June 1900, an Olympic event was held at a club in Paris's Bois de Boulogne.",
+        "The sport: croquet, hitting balls with wooden mallets through little hoops."
+      ]
+    },
+    {
+      "text": [
+        "This was the only time croquet was an official Olympic event.",
+        "There were 10 players, all French."
+      ]
+    },
+    {
+      "text": [
+        "France took all 7 medals too.",
+        "The official report said there was hardly anything athletic about it."
+      ]
+    },
+    {
+      "text": "Did a big crowd show up?"
+    },
+    {
+      "text": [
+        "Per the official report, an English croquet fan from Nice came to the first match.",
+        "He'd come all the way from Nice to Paris."
+      ]
+    },
+    {
+      "text": [
+        "But the report added this:",
+        "If I'm not much mistaken, this gentleman was the only paying spectator."
+      ]
+    },
+    {
+      "text": [
+        "Also, 3 women played in the same events as the men.",
+        "It's one of the first Olympic events to feature women."
+      ]
+    }
+  ]
+}

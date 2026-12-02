@@ -1,0 +1,84 @@
+{
+  "id": "pringles-inventor-urn",
+  "contentNotice": null,
+  "day": 86,
+  "category": "생활",
+  "title": "프링글스 통을 만든 사람은 그 통에 묻혔다",
+  "hook": "프링글스 통 포장을 설계한 프레드릭 바우어의 유골 일부가 프링글스 통에 담겨 묻혔다",
+  "open": {
+    "title": "장례식장 가는 길에 산 과자 통",
+    "cover": "pringles-inventor-urn",
+    "line": "2008년, 한 가족이 장례식장 가는 길에 약국에 들러 과자를 샀다."
+  },
+  "summary": "프링글스 통에 칩을 쌓아 담는 포장법을 특허 낸 P&G 화학자 프레드릭 바우어는 2008년 세상을 떠났고, 본인 뜻대로 유골 일부가 오리지널 맛 프링글스 통에 담겨 묻혔다.",
+  "cover": "pringles-inventor-urn",
+  "sources": [
+    {
+      "title": "AP via The Guardian: Pringles can designer buried in one",
+      "url": "https://www.theguardian.com/world/2008/jun/02/usa2"
+    },
+    {
+      "title": "TIME: The man buried in a Pringles can",
+      "url": "https://time.com/archive/6904379/the-man-buried-in-a-pringles-can/"
+    },
+    {
+      "title": "Google Patents: US3498798A",
+      "url": "https://patents.google.com/patent/US3498798A/en"
+    },
+    {
+      "title": "Wikipedia: Fredric Baur",
+      "url": "https://en.wikipedia.org/wiki/Fredric_Baur"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "pringles-inventor-urn",
+      "text": [
+        "2008년, 한 가족이 장례식장 가는 길에 약국에 들러 과자를 샀다.",
+        "프링글스 한 통이었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "세상을 떠난 사람은 프레드릭 바우어, 89세였다.",
+        "P&G에서 일한 화학자다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "pringles-inventor-urn-chip",
+      "text": [
+        "그는 모양과 크기가 똑같이 휜 칩을 차곡차곡 쌓아 통에 넣는 방법을 만들었다.",
+        "이 포장법 특허가 1970년에 나왔다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "설마 그 통에..."
+    },
+    {
+      "type": "text",
+      "text": [
+        "그렇다. 유골 일부를 프링글스 통에 담아 묻었다.",
+        "본인이 1980년대부터 이렇게 해 달라고 했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "사실 가족은 무슨 맛으로 할지 잠깐 의논했다.",
+        "큰아들이 오리지널이어야 한다고 해서 오리지널로 골랐다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "나머지 유골은 보통 유골함에 담아 통과 함께 묻었다.",
+        "손자도 유골함 하나를 받았다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

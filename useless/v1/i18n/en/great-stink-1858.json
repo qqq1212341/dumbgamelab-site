@@ -1,0 +1,57 @@
+{
+  "category": "History",
+  "title": "The stink was so bad, Parliament soaked its curtains in chemicals",
+  "hook": "In 1858, London's Parliament soaked its curtains in chloride of lime to block the river smell",
+  "open": {
+    "title": "Why Parliament soaked its curtains in 1858",
+    "line": "In summer 1858, the curtains in Parliament's windows were drenched in chemicals."
+  },
+  "summary": "In 1858 the Thames stank so badly that Parliament soaked its curtains in chloride of lime and weighed moving. A law then passed in 18 days, giving London the sewers it still uses.",
+  "panels": [
+    {
+      "text": [
+        "In summer 1858, the curtains in Parliament's windows were drenched in chemicals.",
+        "The river-side curtains were soaked in chloride of lime."
+      ]
+    },
+    {
+      "text": [
+        "It was the smell rising from the Thames right next door.",
+        "Factory waste and toilet sewage flowed straight into the river."
+      ]
+    },
+    {
+      "text": [
+        "That summer was hot too, so the whole river reeked.",
+        "It went down in history as the Great Stink."
+      ]
+    },
+    {
+      "text": "Wait, wet curtains get rid of a smell?"
+    },
+    {
+      "text": [
+        "They didn't.",
+        "Parliament even considered moving out to Oxford or St Albans."
+      ]
+    },
+    {
+      "text": [
+        "But that smell actually changed London.",
+        "A sewer bill became law in just 18 days."
+      ]
+    },
+    {
+      "text": [
+        "Engineer Joseph Bazalgette built the sewers from 1859 to 1875.",
+        "About 82 miles of big brick tunnels, plus over 1,100 miles of street sewers."
+      ]
+    },
+    {
+      "text": [
+        "He built them big enough for about 4 million people.",
+        "London still uses much of that system today."
+      ]
+    }
+  ]
+}

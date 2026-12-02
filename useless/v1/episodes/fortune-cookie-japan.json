@@ -1,0 +1,81 @@
+{
+  "id": "fortune-cookie-japan",
+  "contentNotice": null,
+  "day": 84,
+  "category": "음식",
+  "title": "포춘쿠키는 1878년 일본 책 삽화에 먼저 나온다",
+  "hook": "중국집 후식 포춘쿠키와 닮은 과자가 1878년 일본 책 삽화에 그려져 있다",
+  "open": {
+    "title": "1878년 일본 책 속 수상한 과자",
+    "cover": "fortune-cookie-japan",
+    "line": "1878년 일본 책 삽화 속 한 젊은 견습생이 쇠틀로 과자를 굽고 있다."
+  },
+  "summary": "미국 중국집에서 주는 포춘쿠키는 일본의 츠지우라 센베이와 닮았고, 1878년 일본 책 삽화에 이 과자를 굽는 가게가 그려져 있으며, 미국에 처음 퍼뜨린 것도 일본계 이민자로 보인다.",
+  "cover": "fortune-cookie-japan",
+  "sources": [
+    {
+      "title": "Jennifer 8. Lee: Fortune cookies are really from Japan",
+      "url": "http://www.fortunecookiechronicles.com/blog/2008/01/16/fortune-cookies-are-really-from-japan/"
+    },
+    {
+      "title": "Wikipedia: Fortune cookie",
+      "url": "https://en.wikipedia.org/wiki/Fortune_cookie"
+    },
+    {
+      "title": "History.com: Were fortune cookies invented in Japan?",
+      "url": "https://www.history.com/articles/fortune-cookies-invented-chinese-japanese"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "fortune-cookie-japan",
+      "text": [
+        "1878년 일본 책 삽화 속 한 젊은 견습생이 쇠틀로 과자를 굽고 있다.",
+        "간판에는 츠지우라 센베이라고 적혀 있다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "쪽지를 넣은 센베이다.",
+        "미국 중국집에서 후식으로 주는 그 포춘쿠키와 닮았다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "포춘쿠키는 중국 과자 아니었어?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "중국에는 원래 없던 과자다.",
+        "일본 연구자 나카마치 야스코가 6년 동안 뿌리를 쫓았다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "fortune-cookie-japan-senbei",
+      "text": [
+        "지금도 교토 후시미 이나리 신사 근처 가게에서 손으로 굽는다.",
+        "일본 것은 좀 더 크고 색이 짙고, 반죽에 참깨와 된장이 들어간다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "쪽지도 속이 아니라 접힌 바깥 틈에 끼운다.",
+        "캘리포니아에서 발명했다는 주장들은 대부분 1907년에서 1914년 사이다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "fortune-cookie-japan-press",
+      "text": [
+        "미국에서 처음 내놓은 사람으로 꼽히는 건 샌프란시스코 일본 정원의 하기와라 마코토다.",
+        "2차 대전 때 일본계 가게들이 문을 닫자 중국계가 이어받았다는 설이 유력하다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

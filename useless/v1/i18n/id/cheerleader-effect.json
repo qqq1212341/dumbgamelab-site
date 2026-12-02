@@ -1,0 +1,57 @@
+{
+  "category": "Psikologi",
+  "title": "Wajah yang sama terlihat sedikit lebih menarik di foto grup",
+  "hook": "Dalam eksperimen, wajah yang sama dinilai sedikit lebih menarik saat dilihat di kelompok daripada sendirian",
+  "open": {
+    "title": "Rahasia wajahmu di foto grup",
+    "line": "Satu wajah dipotong dari foto grup, lalu juga ditunjukkan terpisah sebagai foto sendirian."
+  },
+  "summary": "Studi UC San Diego yang terbit tahun 2013 menemukan orang menilai wajah yang sama sedikit lebih menarik di foto grup daripada sendirian. Efek ini disebut efek cheerleader, dari dialog sebuah serial TV.",
+  "panels": [
+    {
+      "text": [
+        "Satu wajah dipotong dari foto grup, lalu juga ditunjukkan terpisah sebagai foto sendirian.",
+        "Wajahnya sama, tapi nilainya berubah."
+      ]
+    },
+    {
+      "text": [
+        "Ini eksperimen peneliti UC San Diego dengan 100 foto grup.",
+        "Wajah yang sama dinilai sekali di grup, sekali sendirian."
+      ]
+    },
+    {
+      "text": [
+        "Hasilnya, wajah di foto grup dinilai lebih menarik.",
+        "Berlaku untuk wajah perempuan maupun laki-laki."
+      ]
+    },
+    {
+      "text": "Berarti harus foto bareng terus dong?"
+    },
+    {
+      "text": [
+        "Sebenarnya bedanya kecil sekali.",
+        "Kalau 100 orang dibariskan, kira-kira urutan ke-49 dari bawah naik jadi ke-51."
+      ]
+    },
+    {
+      "text": [
+        "Wajah yang difoto terpisah, 4, 9, atau 16 lembar dijajarkan, efeknya tetap ada.",
+        "Mau 4 orang atau 16 orang, tak ada bedanya."
+      ]
+    },
+    {
+      "text": [
+        "Nama fenomena ini efek cheerleader.",
+        "Diambil dari dialog serial TV Amerika."
+      ]
+    },
+    {
+      "text": [
+        "Eksperimen ulang tim lain tahun 2018 juga menemukan efeknya.",
+        "Tapi eksperimen ulang di Jepang tahun 2015 tak menemukan efek yang jelas."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "category": "Food",
+  "title": "Fortune cookies first show up in an 1878 Japanese book illustration",
+  "hook": "A cookie like the Chinese restaurant fortune cookie is drawn in an 1878 Japanese book",
+  "open": {
+    "title": "A suspicious snack in an 1878 Japanese book",
+    "line": "In an 1878 Japanese book illustration, a young apprentice bakes crackers in an iron mold."
+  },
+  "summary": "US Chinese restaurant fortune cookies resemble Japan's tsujiura senbei. An 1878 Japanese book shows a shop baking them, and Japanese immigrants seem to have first spread them in the US.",
+  "panels": [
+    {
+      "text": [
+        "In an 1878 Japanese book illustration, a young apprentice bakes crackers in an iron mold.",
+        "The sign says tsujiura senbei."
+      ]
+    },
+    {
+      "text": [
+        "Senbei with a paper slip tucked in.",
+        "They look like the fortune cookies US Chinese restaurants serve for dessert."
+      ]
+    },
+    {
+      "text": "Wait, aren't fortune cookies Chinese?"
+    },
+    {
+      "text": [
+        "China never had them originally.",
+        "Japanese researcher Yasuko Nakamachi spent 6 years tracing them."
+      ]
+    },
+    {
+      "text": [
+        "Shops near Kyoto's Fushimi Inari shrine still hand-bake them.",
+        "Japan's are bigger and darker, with sesame and miso in the batter."
+      ]
+    },
+    {
+      "text": [
+        "The slip goes in the outer fold's gap, not inside.",
+        "Most claims of a California invention date to 1907 to 1914."
+      ]
+    },
+    {
+      "text": [
+        "Often credited as first in the US: Makoto Hagiwara, San Francisco's Japanese Tea Garden.",
+        "A leading theory: Chinese Americans took over when Japanese American shops closed in WWII."
+      ]
+    }
+  ]
+}

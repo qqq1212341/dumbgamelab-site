@@ -1,0 +1,57 @@
+{
+  "category": "Geografi",
+  "title": "Di desa berpenduduk satu orang, kamu memberi izin bar untuk dirimu sendiri",
+  "hook": "Sensus 2010 mencatat Monowi di Nebraska, AS, cuma punya satu penduduk",
+  "open": {
+    "title": "Wali kota merangkap bartender di desa berpenduduk 1",
+    "line": "Papan jumlah penduduk berdiri di pintu masuk sebuah desa di pedesaan Nebraska, AS."
+  },
+  "summary": "Sensus 2010 mencatat Monowi di Nebraska, AS, cuma punya satu penduduk, Elsie Eiler. Sebagai wali kota, juru tulis, pemilik bar, dan kepala perpustakaan, ia menerbitkan sendiri izin minuman keras untuk barnya tiap tahun.",
+  "panels": [
+    {
+      "text": [
+        "Papan jumlah penduduk berdiri di pintu masuk sebuah desa di pedesaan Nebraska, AS.",
+        "Di sensus 2010, desa bernama Monowi ini cuma punya satu penduduk."
+      ]
+    },
+    {
+      "text": [
+        "Tahun 1930, ada 123 orang tinggal di sini.",
+        "Orang-orang pergi satu per satu, dan tahun 2000 tinggal sepasang suami istri."
+      ]
+    },
+    {
+      "text": [
+        "Suaminya, Rudy, meninggal tahun 2004.",
+        "Yang tersisa cuma satu orang: Elsie Eiler."
+      ]
+    },
+    {
+      "text": [
+        "Jadi Elsie adalah wali kotanya.",
+        "Juru tulis, bendahara, pemilik bar, dan kepala perpustakaan juga Elsie."
+      ]
+    },
+    {
+      "text": "Terus izin barnya siapa yang ngasih?"
+    },
+    {
+      "text": [
+        "Elsie si juru tulis menandatanganinya, lalu memberikannya ke Elsie si pemilik bar.",
+        "Tiap tahun ia menerbitkan dan menandatangani izin minuman kerasnya sendiri."
+      ]
+    },
+    {
+      "text": [
+        "Setelah suaminya meninggal, ia membuka perpustakaan dari sekitar 5.000 buku peninggalannya.",
+        "Namanya Perpustakaan Rudy."
+      ]
+    },
+    {
+      "text": [
+        "Tapi sensus 2020 mencatat penduduknya dua orang.",
+        "Ternyata itu derau yang sengaja dicampurkan ke angka demi melindungi privasi."
+      ]
+    }
+  ]
+}

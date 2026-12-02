@@ -1,0 +1,57 @@
+{
+  "category": "Psychology",
+  "title": "The same face looks a little better in a group photo",
+  "hook": "In experiments, people rated the same face a bit more attractive in a group than alone",
+  "open": {
+    "title": "What group photos secretly do to your face",
+    "line": "A face cut from a group photo was also shown separately, on its own."
+  },
+  "summary": "In a UC San Diego study published in 2013, people rated the same face a little more attractive in a group photo than alone. It's called the cheerleader effect, after a line from a TV show.",
+  "panels": [
+    {
+      "text": [
+        "A face cut from a group photo was also shown separately, on its own.",
+        "Same face, different score."
+      ]
+    },
+    {
+      "text": [
+        "UC San Diego researchers ran this with 100 group photos.",
+        "People rated each face once in the group, once alone."
+      ]
+    },
+    {
+      "text": [
+        "The result: faces in group photos came out more attractive.",
+        "For women's faces and men's faces alike."
+      ]
+    },
+    {
+      "text": "So I should only take group photos?"
+    },
+    {
+      "text": [
+        "Actually, the difference is tiny.",
+        "Line up 100 people, and it's like moving from 49th from the bottom to 51st."
+      ]
+    },
+    {
+      "text": [
+        "It even worked with 4, 9 or 16 separately taken faces put side by side.",
+        "4 people or 16, it made no difference."
+      ]
+    },
+    {
+      "text": [
+        "This is called the cheerleader effect.",
+        "The name comes from a line in an American TV show."
+      ]
+    },
+    {
+      "text": [
+        "Other researchers' 2018 replication found the effect too.",
+        "But a 2015 replication in Japan found no clear effect."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "monowi-population-one",
+  "contentNotice": null,
+  "day": 85,
+  "category": "지리",
+  "title": "주민이 한 명인 마을에서는 자기가 자기한테 술집 면허를 내준다",
+  "hook": "미국 네브래스카 모노위는 2010년 인구조사 때 주민이 한 명이었다",
+  "open": {
+    "title": "인구 1명 마을의 시장 겸 바텐더",
+    "cover": "monowi-population-one",
+    "line": "미국 네브래스카 시골 마을 입구에 인구 표지판이 서 있다."
+  },
+  "summary": "미국 네브래스카 모노위는 2010년 인구조사 때 주민이 엘시 아일러 한 명이었고, 그는 시장이자 서기이자 주점 주인이자 도서관장으로 매년 자기 주점의 주류 면허를 스스로 발급했다.",
+  "cover": "monowi-population-one",
+  "sources": [
+    {
+      "title": "Guinness World Records: Inside the town with the lowest population",
+      "url": "https://www.guinnessworldrecords.com/news/2025/5/inside-the-town-with-lowest-population-where-one-woman-is-mayor-librarian-and-bartender"
+    },
+    {
+      "title": "Wikipedia: Monowi, Nebraska",
+      "url": "https://en.wikipedia.org/wiki/Monowi,_Nebraska"
+    },
+    {
+      "title": "Omaha World-Herald: Monowi is still a one-person town",
+      "url": "https://omaha.com/news/state-and-regional/monowi-nebraska-is-still-a-one-person-town-despite-what-2020-census-says/article_06850f37-9c28-543b-8240-fc9274f363e7.html"
+    },
+    {
+      "title": "BBC Travel: Welcome to Monowi, Nebraska, population 1",
+      "url": "https://www.bbc.com/travel/article/20180129-welcome-to-monowi-nebraska-population-1"
+    },
+    {
+      "title": "Chicago Tribune: Spirit of 5,000-book library enlivens ghostly hamlet of 1",
+      "url": "https://www.chicagotribune.com/2005/02/27/spirit-of-5000-book-library-enlivens-ghostly-hamlet-of-1/"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "monowi-population-one",
+      "text": [
+        "미국 네브래스카 시골 마을 입구에 인구 표지판이 서 있다.",
+        "2010년 인구조사 때 이 마을 모노위의 주민은 한 명이었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "monowi-population-one-1908",
+      "text": [
+        "1930년에는 123명이 살았다.",
+        "사람들이 하나둘 떠났고 2000년에는 부부 두 명만 남았다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "남편 루디가 2004년에 세상을 떠났다.",
+        "남은 사람은 엘시 아일러 한 명이었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그래서 엘시가 시장이다.",
+        "서기도, 재무도, 주점 주인도, 도서관장도 엘시다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "그럼 술집 면허는 누가 내줘?"
+    },
+    {
+      "type": "image",
+      "img": "monowi-population-one-tavern",
+      "text": [
+        "서기인 엘시가 서명해서 주점 주인인 엘시에게 준다.",
+        "해마다 주류 면허를 스스로 발급하고 서명한다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "monowi-population-one-library",
+      "text": [
+        "남편이 떠난 뒤에는 그가 남긴 책 약 5,000권으로 도서관을 열었다.",
+        "이름은 루디 도서관이다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그런데 2020년 인구조사에는 주민이 두 명으로 나왔다.",
+        "사실은 개인정보를 지키려고 숫자에 일부러 섞은 잡음이었다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

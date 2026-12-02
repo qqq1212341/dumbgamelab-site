@@ -1,0 +1,92 @@
+{
+  "id": "godwit-nonstop",
+  "contentNotice": null,
+  "day": 81,
+  "category": "동물",
+  "title": "태어난 지 몇 달 된 새가 11일 동안 한 번도 안 내리고 날았다",
+  "hook": "큰뒷부리도요 한 마리가 알래스카에서 태즈메이니아까지 약 13,560km를 쉬지 않고 날았다",
+  "open": {
+    "title": "번호로 불리는 새의 11일",
+    "cover": "godwit-nonstop",
+    "line": "2022년 10월 13일, 알래스카에서 어린 새 한 마리가 날아올랐다."
+  },
+  "summary": "2022년 위성 발신기를 단 어린 큰뒷부리도요가 알래스카에서 태즈메이니아까지 약 13,560km를 11일 1시간 동안 한 번도 내리지 않고 날아 새의 무착륙 이동 최장 기록을 세웠다.",
+  "cover": "godwit-nonstop",
+  "sources": [
+    {
+      "title": "Guinness World Records: Longest non-stop migration by a bird",
+      "url": "https://www.guinnessworldrecords.com/world-records/86385-longest-non-stop-migration-by-a-bird"
+    },
+    {
+      "title": "USGS: Juvenile bar-tailed godwit B6 sets world record",
+      "url": "https://www.usgs.gov/centers/alaska-science-center/news/juvenile-bar-tailed-godwit-b6-sets-world-record"
+    },
+    {
+      "title": "Piersma & Gill 1998, The Auk (USGS)",
+      "url": "https://pubs.usgs.gov/publication/70020664"
+    },
+    {
+      "title": "The Guardian: Bar-tailed godwit sets world record",
+      "url": "https://www.theguardian.com/environment/2022/oct/27/bar-tailed-godwit-sets-world-record-with-13560km-continuous-flight-from-alaska-to-southern-australia"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "godwit-nonstop",
+      "text": [
+        "2022년 10월 13일, 알래스카에서 어린 새 한 마리가 날아올랐다.",
+        "이름 대신 위성 발신기 번호 234684로 불린다. 연구팀은 다리 깃발 B6로 부른다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "큰뒷부리도요라는 물새다.",
+        "엉덩이에 5g짜리 태양광 발신기를 달고 있었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "이 새는 그 뒤로 땅에 한 번도 내리지 않았다.",
+        "바다 위를 날고 또 날았다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "밥은? 잠은?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "밥은 미리 먹어 뒀다.",
+        "이 종은 떠나기 전 몸무게의 약 55%가 지방이 될 만큼 살을 찌운다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "사실은 몸속도 바꾼다.",
+        "갓 떠난 새는 모래주머니, 간, 창자가 아주 작았다. 도착하면 다시 키우는 것으로 보인다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "godwit-nonstop-landing",
+      "text": [
+        "11일 1시간 뒤, 새는 호주 태즈메이니아 북동쪽에 내렸다.",
+        "날아온 거리는 약 13,560km였다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "godwit-nonstop-ringing",
+      "text": [
+        "새의 쉬지 않은 이동으로는 세계 기록이다.",
+        "그리고 이 새는 이번이 생애 첫 이동인 어린 새였다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

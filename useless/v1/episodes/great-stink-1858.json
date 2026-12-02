@@ -1,0 +1,93 @@
+{
+  "id": "great-stink-1858",
+  "contentNotice": null,
+  "day": 80,
+  "category": "역사",
+  "title": "냄새가 너무 심해서 국회가 커튼을 약품에 적셨다",
+  "hook": "1858년 런던 국회는 강 냄새를 막으려고 커튼을 염화석회에 적셨다",
+  "open": {
+    "title": "1858년 런던 국회가 커튼을 적신 이유",
+    "cover": "great-stink-1858",
+    "line": "1858년 여름, 영국 국회의사당 창문 커튼이 약품에 흠뻑 젖어 있었다."
+  },
+  "summary": "1858년 여름 템스강 악취가 너무 심해 영국 의회는 커튼을 염화석회에 적시고 이전까지 검토했고, 그 뒤 법이 18일 만에 통과돼 지금도 쓰는 런던 하수도가 지어졌다.",
+  "cover": "great-stink-1858",
+  "sources": [
+    {
+      "title": "UK Parliament: Estimate for Thames purification",
+      "url": "https://www.parliament.uk/about/living-heritage/building/palace/estatehistory/from-the-parliamentary-collections/thames/estimatethamespurification/"
+    },
+    {
+      "title": "Thames Water: History of London's sewer system",
+      "url": "https://www.thameswater.co.uk/about-us/community/days-out/riverside-spaces/history-of-london-sewer-system"
+    },
+    {
+      "title": "BBC History: Victorian urban planning",
+      "url": "https://www.bbc.co.uk/history/trail/victorian_britain/social_conditions/victorian_urban_planning_04.shtml"
+    },
+    {
+      "title": "Wikipedia: Great Stink",
+      "url": "https://en.wikipedia.org/wiki/Great_Stink"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "great-stink-1858",
+      "text": [
+        "1858년 여름, 영국 국회의사당 창문 커튼이 약품에 흠뻑 젖어 있었다.",
+        "강 쪽 창문 커튼을 염화석회에 적신 것이다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "바로 옆 템스강에서 올라오는 냄새 때문이었다.",
+        "공장 폐수와 수세식 변기 오물이 그대로 강으로 흘렀다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "great-stink-1858-thames",
+      "text": [
+        "그해 여름은 덥기까지 해서 강이 통째로 썩는 냄새를 풍겼다.",
+        "이 일은 대악취라는 이름으로 남았다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "커튼 적신다고 냄새가 빠져?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "안 빠졌다.",
+        "국회는 아예 옥스퍼드나 세인트올번스로 옮겨 가는 것까지 검토했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그런데 사실 이 냄새가 런던을 바꿨다.",
+        "하수도 법안이 18일 만에 법이 됐다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "great-stink-1858-bazalgette",
+      "text": [
+        "기술자 조지프 바잘게트가 1859년부터 1875년까지 하수도를 지었다.",
+        "큰 벽돌 터널 약 82마일에 거리 하수관이 1,100마일 넘게 이어졌다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "great-stink-1858-tunnel",
+      "text": [
+        "그는 약 400만 명이 쓸 만큼 넉넉하게 설계했다.",
+        "그 하수도 상당 부분을 런던은 지금도 쓰고 있다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

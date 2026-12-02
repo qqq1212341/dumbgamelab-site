@@ -1,0 +1,91 @@
+{
+  "id": "cheerleader-effect",
+  "contentNotice": null,
+  "day": 83,
+  "category": "심리",
+  "title": "같은 얼굴도 단체 사진에 있으면 조금 더 낫게 보인다",
+  "hook": "실험에서 같은 얼굴을 혼자 볼 때보다 무리 속에서 볼 때 조금 더 매력적이라고 평가했다",
+  "open": {
+    "title": "단체 사진 속 내 얼굴의 비밀",
+    "cover": "cheerleader-effect",
+    "line": "단체 사진에서 잘라 낸 얼굴 하나를 혼자 놓은 사진으로도 따로 보여 줬다."
+  },
+  "summary": "2013년 발표된 UC 샌디에이고 연구에서 사람들은 같은 얼굴을 혼자 볼 때보다 단체 사진 속에서 볼 때 조금 더 매력적으로 평가했고, 이 효과는 드라마 대사에서 따온 치어리더 효과라는 이름으로 불린다.",
+  "cover": "cheerleader-effect",
+  "sources": [
+    {
+      "title": "Walker & Vul 2014, Psychological Science (PDF)",
+      "url": "https://www.evullab.org/pdf/WalkerVul-PS-2013.pdf"
+    },
+    {
+      "title": "APS: People seem more attractive in a group than they do apart",
+      "url": "https://www.psychologicalscience.org/news/releases/people-seem-more-attractive-in-a-group-than-they-do-apart.html"
+    },
+    {
+      "title": "Carragher et al. 2018, Scientific Reports",
+      "url": "https://www.nature.com/articles/s41598-018-20784-5"
+    },
+    {
+      "title": "Wikipedia: Cheerleader effect",
+      "url": "https://en.wikipedia.org/wiki/Cheerleader_effect"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "cheerleader-effect-friends",
+      "text": [
+        "단체 사진에서 잘라 낸 얼굴 하나를 혼자 놓은 사진으로도 따로 보여 줬다.",
+        "같은 얼굴인데 점수가 달라졌다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "UC 샌디에이고 연구진이 단체 사진 100장으로 한 실험이다.",
+        "같은 얼굴을 단체로 한 번, 혼자 한 번 평가하게 했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "결과는 단체 사진 속 얼굴이 더 매력적이라는 쪽이었다.",
+        "여자 얼굴도 남자 얼굴도 그랬다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "그럼 무조건 단체로 찍어야겠네?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "사실 차이는 아주 작다.",
+        "100명을 줄 세우면 아래에서 49번째가 51번째로 올라가는 정도다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "사진을 따로 찍은 얼굴 4장, 9장, 16장을 붙여 놔도 효과가 있었다.",
+        "4명이든 16명이든 차이는 없었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "cheerleader-effect",
+      "text": [
+        "이 현상의 이름은 치어리더 효과다.",
+        "미국 드라마 대사에서 따왔다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "2018년 다른 연구진의 반복 실험에서도 효과가 나왔다.",
+        "다만 일본에서 한 2015년 반복 실험에서는 뚜렷한 효과가 나오지 않았다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

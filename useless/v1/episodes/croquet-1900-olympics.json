@@ -1,0 +1,85 @@
+{
+  "id": "croquet-1900-olympics",
+  "contentNotice": null,
+  "day": 82,
+  "category": "스포츠",
+  "title": "올림픽 경기인데 표를 산 관중이 한 명이었다",
+  "hook": "1900년 파리 올림픽 크로케는 공식 보고서가 유료 관중이 아마 한 명뿐이었다고 적었다",
+  "open": {
+    "title": "1900년 파리, 관중석의 영국인 한 명",
+    "cover": "croquet-1900-olympics",
+    "line": "1900년 6월 파리 불로뉴 숲의 한 클럽에서 올림픽 경기가 열렸다."
+  },
+  "summary": "크로케는 1900년 파리 올림픽에서 딱 한 번 정식 종목이었고, 선수 10명이 모두 프랑스인이었으며 공식 보고서는 니스에서 온 영국인 한 명이 아마 유일한 유료 관중이었다고 적었다.",
+  "cover": "croquet-1900-olympics",
+  "sources": [
+    {
+      "title": "Olympedia: Croquet at the 1900 Summer Olympics",
+      "url": "https://www.olympedia.org/editions/2/sports/CQT"
+    },
+    {
+      "title": "Wikipedia: Croquet at the 1900 Summer Olympics",
+      "url": "https://en.wikipedia.org/wiki/Croquet_at_the_1900_Summer_Olympics"
+    },
+    {
+      "title": "Croquet World: Croquet and the Olympics",
+      "url": "https://www.croquetworld.com/News/Olympics.asp"
+    },
+    {
+      "title": "IOC: Paris 1900 (archived)",
+      "url": "https://web.archive.org/web/20160602113114/https:/www.olympic.org/paris-1900"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "croquet-1900-olympics",
+      "text": [
+        "1900년 6월 파리 불로뉴 숲의 한 클럽에서 올림픽 경기가 열렸다.",
+        "종목은 나무망치로 공을 쳐서 작은 문을 통과시키는 크로케."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "크로케가 올림픽 정식 종목이었던 건 이때 한 번뿐이다.",
+        "선수는 10명이었고 전원 프랑스인이었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "croquet-1900-olympics-ioc",
+      "text": [
+        "메달 7개도 전부 프랑스가 가져갔다.",
+        "공식 보고서는 이 종목에 운동이라 할 만한 게 거의 없다고 적었다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "관중은 많았어?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "공식 보고서에 따르면 니스에서 온 영국인 크로케 팬이 첫 경기를 보러 왔다.",
+        "니스에서 파리까지 먼 길을 온 것이다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그런데 보고서는 이렇게 덧붙였다.",
+        "내가 크게 틀리지 않았다면, 이 신사가 유일한 유료 관중이었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "croquet-1900-olympics-park",
+      "text": [
+        "그리고 이 대회에는 여자 선수 3명이 남자와 같은 경기에 나왔다.",
+        "올림픽에 처음으로 여자가 나온 종목 가운데 하나다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

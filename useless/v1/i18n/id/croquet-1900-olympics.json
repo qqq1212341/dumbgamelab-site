@@ -1,0 +1,51 @@
+{
+  "category": "Olahraga",
+  "title": "Pertandingan Olimpiade, tapi penonton yang beli tiket cuma satu",
+  "hook": "Laporan resmi Olimpiade Paris 1900 menulis kroket mungkin cuma punya satu penonton berbayar",
+  "open": {
+    "title": "Paris 1900, satu orang Inggris di tribun",
+    "line": "Juni 1900, pertandingan Olimpiade digelar di sebuah klub di Bois de Boulogne, Paris."
+  },
+  "summary": "Kroket cuma sekali jadi cabang resmi Olimpiade, di Paris 1900. Kesepuluh pemainnya orang Prancis, dan laporan resmi menulis seorang Inggris dari Nice mungkin satu-satunya penonton berbayar.",
+  "panels": [
+    {
+      "text": [
+        "Juni 1900, pertandingan Olimpiade digelar di sebuah klub di Bois de Boulogne, Paris.",
+        "Cabangnya kroket: memukul bola dengan palu kayu supaya lewat gawang kecil."
+      ]
+    },
+    {
+      "text": [
+        "Cuma kali itu kroket jadi cabang resmi Olimpiade.",
+        "Pemainnya 10 orang, semuanya orang Prancis."
+      ]
+    },
+    {
+      "text": [
+        "Ketujuh medalinya juga diborong Prancis.",
+        "Laporan resmi menulis cabang ini nyaris tak ada unsur olahraganya."
+      ]
+    },
+    {
+      "text": "Penontonnya rame nggak?"
+    },
+    {
+      "text": [
+        "Menurut laporan resmi, seorang penggemar kroket asal Inggris dari Nice datang menonton laga pertama.",
+        "Ia jauh-jauh datang dari Nice ke Paris."
+      ]
+    },
+    {
+      "text": [
+        "Tapi laporan itu menambahkan:",
+        "Kalau saya tidak salah besar, pria ini satu-satunya penonton berbayar."
+      ]
+    },
+    {
+      "text": [
+        "Lalu di ajang ini, 3 pemain perempuan turun di pertandingan yang sama dengan laki-laki.",
+        "Ini salah satu cabang pertama di Olimpiade yang diikuti perempuan."
+      ]
+    }
+  ]
+}

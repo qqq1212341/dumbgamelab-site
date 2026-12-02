@@ -1,0 +1,51 @@
+{
+  "category": "Makanan",
+  "title": "Fortune cookie lebih dulu muncul di ilustrasi buku Jepang tahun 1878",
+  "hook": "Kue mirip fortune cookie restoran Tionghoa tergambar di ilustrasi buku Jepang tahun 1878",
+  "open": {
+    "title": "Kue mencurigakan di buku Jepang tahun 1878",
+    "line": "Di ilustrasi buku Jepang tahun 1878, seorang murid magang muda memanggang kue dengan cetakan besi."
+  },
+  "summary": "Fortune cookie di restoran Tionghoa Amerika mirip tsujiura senbei dari Jepang. Ilustrasi buku Jepang tahun 1878 menggambarkan toko yang memanggang kue ini, dan yang pertama menyebarkannya di Amerika pun tampaknya imigran Jepang.",
+  "panels": [
+    {
+      "text": [
+        "Di ilustrasi buku Jepang tahun 1878, seorang murid magang muda memanggang kue dengan cetakan besi.",
+        "Papan tokonya bertuliskan tsujiura senbei."
+      ]
+    },
+    {
+      "text": [
+        "Senbei yang diselipi kertas pesan.",
+        "Mirip fortune cookie yang disajikan restoran Tionghoa di Amerika sebagai pencuci mulut."
+      ]
+    },
+    {
+      "text": "Lho, fortune cookie bukan kue Cina?"
+    },
+    {
+      "text": [
+        "Aslinya kue ini tak ada di Cina.",
+        "Peneliti Jepang Yasuko Nakamachi menelusuri asal-usulnya selama 6 tahun."
+      ]
+    },
+    {
+      "text": [
+        "Sampai sekarang masih dipanggang manual di toko dekat kuil Fushimi Inari, Kyoto.",
+        "Versi Jepang lebih besar dan lebih gelap, adonannya pakai wijen dan miso."
+      ]
+    },
+    {
+      "text": [
+        "Kertasnya diselipkan di celah lipatan luar, bukan di dalam.",
+        "Klaim penemuan di California kebanyakan dari tahun 1907 sampai 1914."
+      ]
+    },
+    {
+      "text": [
+        "Yang disebut pertama menyajikannya di Amerika adalah Makoto Hagiwara dari Taman Jepang di San Francisco.",
+        "Teori kuatnya, saat toko keturunan Jepang tutup di Perang Dunia II, keturunan Tionghoa yang meneruskan."
+      ]
+    }
+  ]
+}

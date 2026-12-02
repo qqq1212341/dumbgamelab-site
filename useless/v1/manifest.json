@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "79-2c81da0db5",
+ "version": "86-0c35678f6e",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -951,6 +951,90 @@
     "ja": "i18n/ja/moon-trees-lost-and-found.json",
     "id": "i18n/id/moon-trees-lost-and-found.json",
     "zh": "i18n/zh/moon-trees-lost-and-found.json"
+   }
+  },
+  {
+   "id": "great-stink-1858",
+   "day": 80,
+   "hash": "25396e6d3547eb94",
+   "ep": "episodes/great-stink-1858.json",
+   "i18n": {
+    "en": "i18n/en/great-stink-1858.json",
+    "ja": "i18n/ja/great-stink-1858.json",
+    "id": "i18n/id/great-stink-1858.json",
+    "zh": "i18n/zh/great-stink-1858.json"
+   }
+  },
+  {
+   "id": "godwit-nonstop",
+   "day": 81,
+   "hash": "f66cde064e4733df",
+   "ep": "episodes/godwit-nonstop.json",
+   "i18n": {
+    "en": "i18n/en/godwit-nonstop.json",
+    "ja": "i18n/ja/godwit-nonstop.json",
+    "id": "i18n/id/godwit-nonstop.json",
+    "zh": "i18n/zh/godwit-nonstop.json"
+   }
+  },
+  {
+   "id": "croquet-1900-olympics",
+   "day": 82,
+   "hash": "4c23eabefa4a9ea2",
+   "ep": "episodes/croquet-1900-olympics.json",
+   "i18n": {
+    "en": "i18n/en/croquet-1900-olympics.json",
+    "ja": "i18n/ja/croquet-1900-olympics.json",
+    "id": "i18n/id/croquet-1900-olympics.json",
+    "zh": "i18n/zh/croquet-1900-olympics.json"
+   }
+  },
+  {
+   "id": "cheerleader-effect",
+   "day": 83,
+   "hash": "58d09b6df7870001",
+   "ep": "episodes/cheerleader-effect.json",
+   "i18n": {
+    "en": "i18n/en/cheerleader-effect.json",
+    "ja": "i18n/ja/cheerleader-effect.json",
+    "id": "i18n/id/cheerleader-effect.json",
+    "zh": "i18n/zh/cheerleader-effect.json"
+   }
+  },
+  {
+   "id": "fortune-cookie-japan",
+   "day": 84,
+   "hash": "0141253c93c72d38",
+   "ep": "episodes/fortune-cookie-japan.json",
+   "i18n": {
+    "en": "i18n/en/fortune-cookie-japan.json",
+    "ja": "i18n/ja/fortune-cookie-japan.json",
+    "id": "i18n/id/fortune-cookie-japan.json",
+    "zh": "i18n/zh/fortune-cookie-japan.json"
+   }
+  },
+  {
+   "id": "monowi-population-one",
+   "day": 85,
+   "hash": "9893b1bc84485e9c",
+   "ep": "episodes/monowi-population-one.json",
+   "i18n": {
+    "en": "i18n/en/monowi-population-one.json",
+    "ja": "i18n/ja/monowi-population-one.json",
+    "id": "i18n/id/monowi-population-one.json",
+    "zh": "i18n/zh/monowi-population-one.json"
+   }
+  },
+  {
+   "id": "pringles-inventor-urn",
+   "day": 86,
+   "hash": "c269e0f28fef5f65",
+   "ep": "episodes/pringles-inventor-urn.json",
+   "i18n": {
+    "en": "i18n/en/pringles-inventor-urn.json",
+    "ja": "i18n/ja/pringles-inventor-urn.json",
+    "id": "i18n/id/pringles-inventor-urn.json",
+    "zh": "i18n/zh/pringles-inventor-urn.json"
    }
   }
  ]

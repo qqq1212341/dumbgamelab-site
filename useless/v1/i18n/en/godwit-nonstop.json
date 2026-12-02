@@ -1,0 +1,57 @@
+{
+  "category": "Animals",
+  "title": "A bird just months old flew 11 days without landing once",
+  "hook": "One bar-tailed godwit flew about 13,560 km nonstop from Alaska to Tasmania",
+  "open": {
+    "title": "The 11 days of a bird called by a number",
+    "line": "On October 13, 2022, a young bird took off from Alaska."
+  },
+  "summary": "In 2022, a young satellite-tagged bar-tailed godwit flew about 13,560 km from Alaska to Tasmania in 11 days and 1 hour without landing, the longest nonstop bird migration on record.",
+  "panels": [
+    {
+      "text": [
+        "On October 13, 2022, a young bird took off from Alaska.",
+        "No name, just satellite tag number 234684. Researchers call it B6, after its leg flag."
+      ]
+    },
+    {
+      "text": [
+        "It's a waterbird called the bar-tailed godwit.",
+        "It carried a 5 g solar-powered tag on its rump."
+      ]
+    },
+    {
+      "text": [
+        "After that, the bird never once touched land.",
+        "It just flew and flew over the ocean."
+      ]
+    },
+    {
+      "text": "What about food? Sleep?"
+    },
+    {
+      "text": [
+        "It ate ahead of time.",
+        "This species fattens up until about 55% of its body weight is fat before leaving."
+      ]
+    },
+    {
+      "text": [
+        "Actually, it reshapes its insides too.",
+        "Freshly departed birds had tiny gizzards, livers and guts. They seem to regrow them on arrival."
+      ]
+    },
+    {
+      "text": [
+        "11 days and 1 hour later, it landed in northeastern Tasmania, Australia.",
+        "It had flown about 13,560 km."
+      ]
+    },
+    {
+      "text": [
+        "It's the world record for a bird's nonstop migration.",
+        "And this was a young bird on its very first migration."
+      ]
+    }
+  ]
+}

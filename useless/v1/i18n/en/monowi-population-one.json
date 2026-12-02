@@ -1,0 +1,57 @@
+{
+  "category": "Geography",
+  "title": "In a town of one, you grant your own bar license",
+  "hook": "In the 2010 census, Monowi, Nebraska, had one resident",
+  "open": {
+    "title": "The mayor and bartender of a town of 1",
+    "line": "A population sign stands at the edge of a rural town in Nebraska."
+  },
+  "summary": "In the 2010 census, Monowi, Nebraska, had one resident, Elsie Eiler. As mayor, clerk, tavern owner and librarian, she issued her own tavern's liquor license every year.",
+  "panels": [
+    {
+      "text": [
+        "A population sign stands at the edge of a rural town in Nebraska.",
+        "In the 2010 census, this town, Monowi, had one resident."
+      ]
+    },
+    {
+      "text": [
+        "In 1930, 123 people lived here.",
+        "People left one by one, and by 2000 only a married couple remained."
+      ]
+    },
+    {
+      "text": [
+        "Her husband Rudy died in 2004.",
+        "That left one person: Elsie Eiler."
+      ]
+    },
+    {
+      "text": [
+        "So Elsie is the mayor.",
+        "She's also the clerk, the treasurer, the tavern owner and the librarian."
+      ]
+    },
+    {
+      "text": "So who gives the bar its license?"
+    },
+    {
+      "text": [
+        "Elsie the clerk signs it and hands it to Elsie the tavern owner.",
+        "Every year she issues and signs her own liquor license."
+      ]
+    },
+    {
+      "text": [
+        "After her husband died, she opened a library with about 5,000 books he left.",
+        "It's called the Rudy Library."
+      ]
+    },
+    {
+      "text": [
+        "But the 2020 census showed two residents.",
+        "Actually, that was noise deliberately added to protect privacy."
+      ]
+    }
+  ]
+}
