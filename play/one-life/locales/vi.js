@@ -3585,5 +3585,7 @@ window.__DGL_STRINGS = {
 "태어날 나라":"Quốc gia nơi sinh",
 "평생 이용권":"Thẻ trọn đời",
 "프리미엄 + 출생 고르기":"Premium + Chọn xuất thân",
-"나라, 성별, 집안 형편, 타고난 것을 직접 골라 태어나요. 오늘의 출생에선 못 써요":"Tự chọn quốc gia, giới tính, gia cảnh và thiên phú (không áp dụng cho Lượt sinh hôm nay)"
+"나라, 성별, 집안 형편, 타고난 것을 직접 골라 태어나요. 오늘의 출생에선 못 써요":"Tự chọn quốc gia, giới tính, gia cảnh và thiên phú (không áp dụng cho Lượt sinh hôm nay)",
+"광고 보고 계속":"Xem quảng cáo, chơi tiếp",
+"광고 제거 {0}":"Xóa quảng cáo {0}"
 };

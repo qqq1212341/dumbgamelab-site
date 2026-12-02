@@ -3585,5 +3585,7 @@ window.__DGL_STRINGS = {
 "태어날 나라":"Negara kelahiran",
 "평생 이용권":"Pass Seumur Hidup",
 "프리미엄 + 출생 고르기":"Premium + Pilih Kelahiran",
-"나라, 성별, 집안 형편, 타고난 것을 직접 골라 태어나요. 오늘의 출생에선 못 써요":"Pilih sendiri negara, jenis kelamin, kondisi keluarga, dan bakat (kecuali Kelahiran hari ini)"
+"나라, 성별, 집안 형편, 타고난 것을 직접 골라 태어나요. 오늘의 출생에선 못 써요":"Pilih sendiri negara, jenis kelamin, kondisi keluarga, dan bakat (kecuali Kelahiran hari ini)",
+"광고 보고 계속":"Tonton iklan & lanjut",
+"광고 제거 {0}":"Hapus iklan {0}"
 };

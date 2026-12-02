@@ -3908,5 +3908,7 @@ window.__DGL_STRINGS = {
 "태어날 나라":"Country of birth",
 "평생 이용권":"Lifetime Pass",
 "프리미엄 + 출생 고르기":"Premium + Choose Your Birth",
-"나라, 성별, 집안 형편, 타고난 것을 직접 골라 태어나요. 오늘의 출생에선 못 써요":"Pick your country, sex, family wealth and talent yourself. Unavailable in Today's birth"
+"나라, 성별, 집안 형편, 타고난 것을 직접 골라 태어나요. 오늘의 출생에선 못 써요":"Pick your country, sex, family wealth and talent yourself. Unavailable in Today's birth",
+"광고 보고 계속":"Watch ad & continue",
+"광고 제거 {0}":"Remove ads {0}"
 };
