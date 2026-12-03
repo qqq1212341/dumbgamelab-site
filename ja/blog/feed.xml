@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>ユニコーンの角の玉座は、実はイッカクの牙で作られていた</title>
+    <link>https://dumbgamelab.com/ja/blog/narwhal-throne/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/narwhal-throne/</guid>
+    <pubDate>Thu, 03 Dec 2026 15:00:00 GMT</pubDate>
+    <description>デンマーク王フレデリク3世は、ユニコーンの角と呼ばれたイッカクの牙で椅子を作らせた。その牙は上あごから長く伸びた歯で、王もそれを知っていた。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/narwhal-throne.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>そぼろパンはなぜ「そぼろ」なのか、メロンパンとは何が違うのか</title>
     <link>https://dumbgamelab.com/ja/blog/soboro-bread-explained/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/soboro-bread-explained/</guid>
@@ -223,13 +231,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/diary-cache-rewarm-25pct/</guid>
     <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
     <description>AIエージェントでゲームを作る個人開発者の1日のトークン台帳です。90.6Mのうち22.7M(25%)が無駄になり、最大の項目はキャッシュの温め直し13.0M(14.4%)でした。原因とプロンプトキャッシュの料金の仕組み、そのあと変えたやり方をまとめました。</description>
-  </item>
-  <item>
-    <title>ゲーム効果音の候補12個がすべて負けたハチミツの足音、耳で聴いたら太鼓だった</title>
-    <link>https://dumbgamelab.com/ja/blog/twelve-sounds-old-honey-won/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/twelve-sounds-old-honey-won/</guid>
-    <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
-    <description>ASMR 系の登りゲームで、ハチミツを踏む効果音を替えようと YouTube の動画から抜いた候補を12個試しました。採点表の1位は元の音でしたが、耳で聴き直すと太鼓の音でした。著作権を気にしなくていい Freesound の CC0 音源ひとつを、加工せずに10個に切り分けて差し替えた記録です。</description>
   </item>
 </channel>
 </rss>
