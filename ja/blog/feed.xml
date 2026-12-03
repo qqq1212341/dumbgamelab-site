@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>そぼろパンはなぜ「そぼろ」なのか、メロンパンとは何が違うのか</title>
+    <link>https://dumbgamelab.com/ja/blog/soboro-bread-explained/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/soboro-bread-explained/</guid>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+    <description>韓国のそぼろパン（소보로빵）の名前は、ぽろぽろした様子を表す日本語「そぼろ」から来ていて、国立国語院はコンボッパン（곰보빵）と言い換えました。表面のそぼろの材料、メロンパンや香港のパイナップルパンとの違い、そぼろを分け合うパンまで、ゲーム画面と一緒に見ていきます。</description>
+  </item>
+  <item>
     <title>ほとんどのカエルは、飲み込むとき目玉を口の中へ引っ込める</title>
     <link>https://dumbgamelab.com/ja/blog/frog-eyes/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/frog-eyes/</guid>
@@ -223,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/twelve-sounds-old-honey-won/</guid>
     <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
     <description>ASMR 系の登りゲームで、ハチミツを踏む効果音を替えようと YouTube の動画から抜いた候補を12個試しました。採点表の1位は元の音でしたが、耳で聴き直すと太鼓の音でした。著作権を気にしなくていい Freesound の CC0 音源ひとつを、加工せずに10個に切り分けて差し替えた記録です。</description>
-  </item>
-  <item>
-    <title>このカニは片方の手袋を一組にする</title>
-    <link>https://dumbgamelab.com/ja/blog/boxer-crab-gloves/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/boxer-crab-gloves/</guid>
-    <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
-    <description>あるキンチャクガニの仲間を使った実験で、片方のイソギンチャクを失ったカニは残りを分割した。ふたつの破片は数日かけてそれぞれ再生した。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/boxer-crab-anemones.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
