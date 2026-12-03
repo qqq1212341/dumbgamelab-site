@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "86-0c35678f6e",
+ "version": "86-877a967539",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -668,7 +668,7 @@
   {
    "id": "moon-golf",
    "day": 56,
-   "hash": "7e4dc7cd2495402e",
+   "hash": "7fec4402e69329ec",
    "ep": "episodes/moon-golf.json",
    "i18n": {
     "en": "i18n/en/moon-golf.json",
