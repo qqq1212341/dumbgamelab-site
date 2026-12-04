@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "86-877a967539",
+ "version": "86-8a5354a659",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -680,7 +680,7 @@
   {
    "id": "ikea-effect",
    "day": 57,
-   "hash": "8889fa3cbfc72298",
+   "hash": "df5d55b25f921f96",
    "ep": "episodes/ikea-effect.json",
    "i18n": {
     "en": "i18n/en/ikea-effect.json",
