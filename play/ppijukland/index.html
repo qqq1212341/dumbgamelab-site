@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="UTF-8">
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"ppijukland","build":"961ed5193d","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"ppijukland","build":"1fa62e421c","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -162,7 +162,6 @@
   /* 아이폰 앱이 «다시 읽기»로 뜬 판 = 앱은 살아 있고 웹 콘텐츠 프로세스만 죽어 Capacitor 가 reload 한 판(엔진 새로고침은 leaving 이 fg 를 0 으로 둔다).
    * 그 죽음은 네이티브 가드가 이미 k:"webview" 로 보냈다 — 또 보내면 한 번 죽은 걸 두 지문이 센다(안드로이드 prevEnd("gone") 과 같은 판정 · t-261027-zke9) */
   function navType() { try { var n = performance.getEntriesByType("navigation")[0]; if (n) return n.type; return performance.navigation.type === 1 ? "reload" : ""; } catch (e) { return ""; } }
-  var iosGone = native && plat === "ios" && navType() === "reload";
   /* 웹(앱 아님) — 브라우저엔 앞/뒤를 파일로 적어 줄 가드가 없다. 모바일 사파리는 앱 전환기로 올릴 때 visibilitychange 를 안 쏘고,
    * 크롬은 «뒤로 감»(localStorage)을 디스크에 몇 초 늦게 커밋한다 → 브라우저를 밀어 끈 판이 다음 방문에 «앞 화면에서 꺼짐»으로 섰다
    * (PC방 웹 사이트 fcaf5841d 판의 8% · 직전 행동 «누름» 한 칸 · t-261027-2nr7 — 안드로이드 앱 t-261026-u4zq 와 같은 구멍).
@@ -170,6 +169,10 @@
    * 사파리 «문제가 발생하여 다시 읽음»). 같은 탭인지는 탭마다 따로인 sessionStorage 의 sid 로 본다 — 그 판은 탭 두 개 걱정이 없으니 hb 를 안 본다 */
   var tabPrev = "";
   try { tabPrev = sessionStorage.getItem(KEY) || ""; sessionStorage.setItem(KEY, sid); } catch (e) { /* 못 읽으면 웹 비정상 종료만 못 본다 */ }
+  /* 아이폰 앱 — navigation 종류만으론 모자란다: 새 판이 뜨자마자(1초) 죽어 Capacitor 가 다시 띄운 판은 «reload» 가 아닐 수 있고, 첫 살아 있음 표시(hb 5초)도 없어
+   * 같은 죽음이 webview 와 «비정상 종료» 두 지문으로 섰다(PC방 2.0.69 iPhone18,1 · 0.2초 간격 · t-261027-2nr7). sessionStorage 는 앱을 새로 켜면 비므로
+   * 지난 판의 sid 가 남아 있으면 앱 프로세스는 안 죽었다 = 웹 콘텐츠 프로세스 죽음이고, 가드가 이미 보냈다 */
+  var iosGone = native && plat === "ios" && (navType() === "reload" || !!(prev && prev.sid && tabPrev === prev.sid));
   /* 다시 읽힌 판이라도 브라우저가 «뒤에서» 버린 탭(크롬 탭 버림 · 안드로이드가 뒤로 간 렌더러를 죽임)을 돌아와 다시 읽은 것이면 앞 화면 죽음이 아니다 —
    * 크롬은 «뒤로 감»(fg:0) 쓰기를 늦게 커밋하므로 뒤로 가자마자 죽은 탭은 fg:1 로 남는다. 마지막 손 50:48 → 다음 판 보고 …50:01(59분 넘게 뒤)
    * 같은 탭 다시 읽기가 «앞 화면에서 꺼짐»으로 섰다(PC방 웹 3f9b5d33f · t-261114-o1cn). 브라우저가 버렸다고 말하거나(document.wasDiscarded),
@@ -394,8 +397,18 @@
   try { ready = boot(); } catch (e) { ready = false; }
 
   if (!ready) { window.DGL_PH.capture = function () {}; window.DGL_PH.register = function () {}; q = []; return; }
+  /* 무료 한도(월 100만 건 · 2026-12-03 넘어서 멈춤) — 한 번 켤 때 같은 이벤트는 한 번만. 횟수는 GA 가 센다, 여기선 «닿았나»(퍼널·녹화)만 본다.
+     일차·튜토리얼은 단계마다 한 번 · 결제(iap_*·premium)는 전부. 같은 규칙 = crash/native/crash_reporter.gd ph_once */
+  var seen = {};
+  function once(n, p) {
+    if (/^(iap_|premium)/.test(n)) return true;
+    var k = /^(business_start|day_complete|tutorial_step)$/.test(n) ? n + '|' + (p || {}).step + '|' + (p || {}).day : n;
+    if (seen['$' + k]) return false;
+    return (seen['$' + k] = true);
+  }
   function cap(n, p) {
     try {
+      if (!once(String(n), p)) return;
       var o = {}; for (var k in (p || {})) o[k] = p[k];
       window.posthog.capture(String(n), o);
     } catch (e) { /* 계측이 판을 끊으면 안 된다 */ }
@@ -406,7 +419,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"ppijukland","build":"961ed5193d","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.ppijukland","ios":"https://apps.apple.com/app/id6829152435","web":"https://dumbgamelab.com/play/ppijukland/"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"ppijukland","build":"1fa62e421c","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.ppijukland","ios":"https://apps.apple.com/app/id6829152435","web":"https://dumbgamelab.com/play/ppijukland/"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -958,7 +971,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"961ed5193d","game":"ppijukland"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"1fa62e421c","game":"ppijukland"};</script>
 <meta name="description" content="작고 소란스러운 우리 동네 놀이공원. 표를 끊고, 레버를 당기고, 맛있는 하루를 만들어 봐.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="삐죽랜드 · Critter Park">
@@ -971,8 +984,8 @@ window.DGLInvite = {
 <link rel="canonical" href="https://dumbgamelab.com/play/ppijukland/"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4ecd8"><title>삐죽랜드</title>
 <link rel="stylesheet" href="css/i18n-fonts.css">
 <!-- 공장 기본값 3종(순서가 계약): 소리 환경 -> 스튜디오 스플래시 -> 계측(GA4) -> 다국어. 게임 모듈(type=module)은 defer 라 항상 이 뒤에 돈다 -->
-<script src="js/audio-env.js"></script><script src="js/splash.js"></script><script src="js/analytics.js"></script><script src="js/i18n.js"></script>  <script type="module" crossorigin src="./assets/index-koDZM6u5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BqAbk8mU.css">
+<script src="js/audio-env.js"></script><script src="js/splash.js"></script><script src="js/analytics.js"></script><script src="js/i18n.js"></script>  <script type="module" crossorigin src="./assets/index-DTwubm_4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CcGSfesC.css">
 </head>
 <body><div id="app"></div><script>"use strict";
 /* 피드백 버튼 — 모든 게임의 모든 빌드에 심는다(2026-10-20 사장님 «1점 리뷰 전에 파악»). SOT = core/tools/feedback/README.md
@@ -984,7 +997,7 @@ window.DGLInvite = {
  * 자동 첨부 = 마지막 JS 오류 한 줄(`msg`) · 화면(`screen`) · 빌드. 기기·OS·앱 버전은 GA 가 붙인다. 오류가 나면 버튼이 진해진다(«오류 뒤 창구 안내» — 리뷰 요청을 거르는 게 아니다).
  * 로컬(개발) 트래픽은 analytics.js 가 GA 로 보내지 않는다 → 콘솔 로그만(?dglSend=1 로 강제).
  * «보냈다» 신호(2026-11-03 사장님 «돈 안 쓰고 제보·테스터 늘리기 = 인게임 보상») — 보내고 나면 window 이벤트 `dgl:feedback-sent`
- *   (detail = {len, reward, where}) 와 `DGL_FEEDBACK.onSent(cb)` 를 낸다. reward = 공백 뺀 8자 이상이고 로봇이 아닐 때만 true.
+ *   (detail = {len, reward, where}) 와 `DGL_FEEDBACK.onSent(cb)` 를 낸다. reward = 알맹이 10자·서로 다른 글자 5개 이상·반복/직전 글 아님·로봇 아님일 때만 true.
  *   보상은 «의견 보내기» 에만 붙는다 — 별점·리뷰와 엮지 않는다(review gating 금지). 얼마를 얼마나 주는지는 게임(엔진)이 정한다.
  */
 (function () {
@@ -1098,11 +1111,22 @@ window.DGLInvite = {
   };
   /* 설정 줄 문구 — 키는 언어 접두(중국어만 간·번체를 나눈다). 없으면 영어 */
   var MENU_LABEL = { ko: "의견 보내기", en: "Send feedback", ja: "ご意見を送る", "zh-hans": "发送反馈", "zh-hant": "傳送意見", id: "Kirim masukan", th: "ส่งความคิดเห็น", vi: "Gửi góp ý", es: "Enviar comentarios", pt: "Enviar sugestão", tr: "Geri bildirim gönder" };
-  var MIN_REWARD_LEN = 8; /* 공백 뺀 글자 수 — 한두 글자 눌러 보상만 받는 걸 거른다 */
+  var MIN_REWARD_LEN = 10; /* 알맹이 글자 수 — 공백·자음모음(ㅋㅎㅠ)·기호를 뺀 뒤 센다 */
+  var MIN_REWARD_KINDS = 5; /* 서로 다른 글자 수 — «아아아아아아아아아아» 같은 반복을 거른다 */
+  /* 보상 판정 — 알맹이 10자 이상 · 서로 다른 글자 5개 이상 · 한 글자가 절반을 넘지 않음 · 직전 보상 글과 다름 */
+  function rewardable(text) {
+    var core = String(text).replace(/[\s\u3131-\u318E!-\/:-@\[-`{-~\u2026\u00B7\u3000-\u303F\uFF01-\uFF0F]/g, "");
+    if (core.length < MIN_REWARD_LEN) return false;
+    var seen = {}, kinds = 0, top = 0;
+    for (var i = 0; i < core.length; i++) { var c = core[i]; seen[c] = (seen[c] || 0) + 1; if (seen[c] === 1) kinds++; if (seen[c] > top) top = seen[c]; }
+    if (kinds < MIN_REWARD_KINDS || top * 2 > core.length) return false;
+    try { if (localStorage.getItem("dgl_fb_last") === core) return false; localStorage.setItem("dgl_fb_last", core); } catch (e) {}
+    return true;
+  }
   var sentCbs = [];
   function noteSent(text, where) {
     var len = String(text).replace(/\s+/g, "").length;
-    var detail = { len: len, reward: !robot && len >= MIN_REWARD_LEN, where: where };
+    var detail = { len: len, reward: !robot && rewardable(text), where: where };
     sentCbs.forEach(function (cb) { try { cb(detail); } catch (e) {} });
     try { window.dispatchEvent(new CustomEvent("dgl:feedback-sent", { detail: detail })); } catch (e) {}
   }
