@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichicamp","build":"02e435f8cc","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichicamp","build":"78784b4ffd","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -398,8 +398,18 @@
   try { ready = boot(); } catch (e) { ready = false; }
 
   if (!ready) { window.DGL_PH.capture = function () {}; window.DGL_PH.register = function () {}; q = []; return; }
+  /* 무료 한도(월 100만 건 · 2026-12-03 넘어서 멈춤) — 한 번 켤 때 같은 이벤트는 한 번만. 횟수는 GA 가 센다, 여기선 «닿았나»(퍼널·녹화)만 본다.
+     일차·튜토리얼은 단계마다 한 번 · 결제(iap_*·premium)는 전부. 같은 규칙 = crash/native/crash_reporter.gd ph_once */
+  var seen = {};
+  function once(n, p) {
+    if (/^(iap_|premium)/.test(n)) return true;
+    var k = /^(business_start|day_complete|tutorial_step)$/.test(n) ? n + '|' + (p || {}).step + '|' + (p || {}).day : n;
+    if (seen['$' + k]) return false;
+    return (seen['$' + k] = true);
+  }
   function cap(n, p) {
     try {
+      if (!once(String(n), p)) return;
       var o = {}; for (var k in (p || {})) o[k] = p[k];
       window.posthog.capture(String(n), o);
     } catch (e) { /* 계측이 판을 끊으면 안 된다 */ }
@@ -410,7 +420,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"02e435f8cc","game":"chichicamp"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"78784b4ffd","game":"chichicamp"};</script>
 <meta name="description" content="숲속 캠핑 게임. 재료를 모아 가구를 만들고, 찾아오는 동물 친구와 캠프를 꾸며요. · A cozy camping game: craft furniture and befriend the animals who visit your forest camp.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="치치의 숲속 캠프 · Chichi Camp: Cozy Camping Game">
