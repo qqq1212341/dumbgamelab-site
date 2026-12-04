@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"gasstation","build":"0fb68383ee","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"gasstation","build":"a280b38d38","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -163,7 +163,6 @@
   /* 아이폰 앱이 «다시 읽기»로 뜬 판 = 앱은 살아 있고 웹 콘텐츠 프로세스만 죽어 Capacitor 가 reload 한 판(엔진 새로고침은 leaving 이 fg 를 0 으로 둔다).
    * 그 죽음은 네이티브 가드가 이미 k:"webview" 로 보냈다 — 또 보내면 한 번 죽은 걸 두 지문이 센다(안드로이드 prevEnd("gone") 과 같은 판정 · t-261027-zke9) */
   function navType() { try { var n = performance.getEntriesByType("navigation")[0]; if (n) return n.type; return performance.navigation.type === 1 ? "reload" : ""; } catch (e) { return ""; } }
-  var iosGone = native && plat === "ios" && navType() === "reload";
   /* 웹(앱 아님) — 브라우저엔 앞/뒤를 파일로 적어 줄 가드가 없다. 모바일 사파리는 앱 전환기로 올릴 때 visibilitychange 를 안 쏘고,
    * 크롬은 «뒤로 감»(localStorage)을 디스크에 몇 초 늦게 커밋한다 → 브라우저를 밀어 끈 판이 다음 방문에 «앞 화면에서 꺼짐»으로 섰다
    * (PC방 웹 사이트 fcaf5841d 판의 8% · 직전 행동 «누름» 한 칸 · t-261027-2nr7 — 안드로이드 앱 t-261026-u4zq 와 같은 구멍).
@@ -171,6 +170,10 @@
    * 사파리 «문제가 발생하여 다시 읽음»). 같은 탭인지는 탭마다 따로인 sessionStorage 의 sid 로 본다 — 그 판은 탭 두 개 걱정이 없으니 hb 를 안 본다 */
   var tabPrev = "";
   try { tabPrev = sessionStorage.getItem(KEY) || ""; sessionStorage.setItem(KEY, sid); } catch (e) { /* 못 읽으면 웹 비정상 종료만 못 본다 */ }
+  /* 아이폰 앱 — navigation 종류만으론 모자란다: 새 판이 뜨자마자(1초) 죽어 Capacitor 가 다시 띄운 판은 «reload» 가 아닐 수 있고, 첫 살아 있음 표시(hb 5초)도 없어
+   * 같은 죽음이 webview 와 «비정상 종료» 두 지문으로 섰다(PC방 2.0.69 iPhone18,1 · 0.2초 간격 · t-261027-2nr7). sessionStorage 는 앱을 새로 켜면 비므로
+   * 지난 판의 sid 가 남아 있으면 앱 프로세스는 안 죽었다 = 웹 콘텐츠 프로세스 죽음이고, 가드가 이미 보냈다 */
+  var iosGone = native && plat === "ios" && (navType() === "reload" || !!(prev && prev.sid && tabPrev === prev.sid));
   /* 다시 읽힌 판이라도 브라우저가 «뒤에서» 버린 탭(크롬 탭 버림 · 안드로이드가 뒤로 간 렌더러를 죽임)을 돌아와 다시 읽은 것이면 앞 화면 죽음이 아니다 —
    * 크롬은 «뒤로 감»(fg:0) 쓰기를 늦게 커밋하므로 뒤로 가자마자 죽은 탭은 fg:1 로 남는다. 마지막 손 50:48 → 다음 판 보고 …50:01(59분 넘게 뒤)
    * 같은 탭 다시 읽기가 «앞 화면에서 꺼짐»으로 섰다(PC방 웹 3f9b5d33f · t-261114-o1cn). 브라우저가 버렸다고 말하거나(document.wasDiscarded),
@@ -395,8 +398,18 @@
   try { ready = boot(); } catch (e) { ready = false; }
 
   if (!ready) { window.DGL_PH.capture = function () {}; window.DGL_PH.register = function () {}; q = []; return; }
+  /* 무료 한도(월 100만 건 · 2026-12-03 넘어서 멈춤) — 한 번 켤 때 같은 이벤트는 한 번만. 횟수는 GA 가 센다, 여기선 «닿았나»(퍼널·녹화)만 본다.
+     일차·튜토리얼은 단계마다 한 번 · 결제(iap_*·premium)는 전부. 같은 규칙 = crash/native/crash_reporter.gd ph_once */
+  var seen = {};
+  function once(n, p) {
+    if (/^(iap_|premium)/.test(n)) return true;
+    var k = /^(business_start|day_complete|tutorial_step)$/.test(n) ? n + '|' + (p || {}).step + '|' + (p || {}).day : n;
+    if (seen['$' + k]) return false;
+    return (seen['$' + k] = true);
+  }
   function cap(n, p) {
     try {
+      if (!once(String(n), p)) return;
       var o = {}; for (var k in (p || {})) o[k] = p[k];
       window.posthog.capture(String(n), o);
     } catch (e) { /* 계측이 판을 끊으면 안 된다 */ }
@@ -407,7 +420,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"0fb68383ee","game":"gasstation"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"a280b38d38","game":"gasstation"};</script>
 <meta name="description" content="문 닫은 시골 국도 주유소를 물려받아 7단계로 키워요. 주유기·세차장·편의점을 놓고 차 10종을 받아요. · Idle gas station tycoon. Place pumps, car washes and a store, and serve ten car types that each stop in their own order.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="주유소 키우기 · Gas Station Tycoon">
@@ -516,7 +529,7 @@
     #dgl-boot-static i::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 4px; background: #e8a83c; animation: dgl-boot-static 1.1s ease-in-out infinite; }
     @keyframes dgl-boot-static { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-SiTVJl7x.js"></script>
+  <script type="module" crossorigin src="./assets/index-0TRW-vfY.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
