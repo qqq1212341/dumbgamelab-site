@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>You Can&#39;t Tickle Yourself, but a Robot Delayed by 0.2 Seconds Can</title>
+    <link>https://dumbgamelab.com/en/blog/tickle-self/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/tickle-self/</guid>
+    <pubDate>Fri, 04 Dec 2026 15:00:00 GMT</pubDate>
+    <description>A touch you make yourself is predicted by the brain, so it feels weaker. Add a robot and a 0.2 second delay, and it felt just like someone else&#39;s tickle.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/tickle-self.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Bakery tycoon games compared: 10 idle bakery games measured on one phone</title>
     <link>https://dumbgamelab.com/en/blog/idle-bakery-tycoon-games-compared/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/idle-bakery-tycoon-games-compared/</guid>
@@ -222,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/pc-bang-ticket-sniping-korea/</guid>
     <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
     <description>Why Koreans pack PC bangs (Korean internet cafes) on concert ticketing day, and what the sources actually back up. Queue numbers, the NOL (Interpark) captcha on a Korean keyboard, prepaid kiosks and Korean phone verification for foreign fans.</description>
-  </item>
-  <item>
-    <title>This airport waits for the tide to go out</title>
-    <link>https://dumbgamelab.com/en/blog/beach-runway/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/beach-runway/</guid>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-    <description>Barra Airport in Scotland uses a beach as its runway. Scheduled flights follow the tides. Once the airport closes and the windsock is down, people can walk on the beach.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/barra-beach-airport.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>自分の手ではくすぐれないのに、ロボットで0.2秒遅らせるとくすぐったい</title>
+    <link>https://dumbgamelab.com/ja/blog/tickle-self/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/tickle-self/</guid>
+    <pubDate>Fri, 04 Dec 2026 15:00:00 GMT</pubDate>
+    <description>自分で作ったくすぐったさは、脳があらかじめ予測するため弱く感じる。ロボットをはさんで0.2秒だけ遅らせると、他人にくすぐられたのと区別がつかなくなった。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/tickle-self.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>ユニコーンの角の玉座は、実はイッカクの牙で作られていた</title>
     <link>https://dumbgamelab.com/ja/blog/narwhal-throne/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/narwhal-throne/</guid>
@@ -224,13 +232,6 @@
     <pubDate>Wed, 18 Nov 2026 15:00:00 GMT</pubDate>
     <description>昔のアイスクリームの型には、アスパラガスや魚の形もあった。野菜味という話ではなく、デザートの形の話だ。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/fancy-ices.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>1日のトークンの25%が無駄になり、そのうち14.4%はキャッシュの温め直しだった</title>
-    <link>https://dumbgamelab.com/ja/blog/diary-cache-rewarm-25pct/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/diary-cache-rewarm-25pct/</guid>
-    <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
-    <description>AIエージェントでゲームを作る個人開発者の1日のトークン台帳です。90.6Mのうち22.7M(25%)が無駄になり、最大の項目はキャッシュの温め直し13.0M(14.4%)でした。原因とプロンプトキャッシュの料金の仕組み、そのあと変えたやり方をまとめました。</description>
   </item>
 </channel>
 </rss>

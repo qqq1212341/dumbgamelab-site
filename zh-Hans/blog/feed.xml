@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>自己挠不痒自己，机器人慢0.2秒就痒了</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/tickle-self/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/tickle-self/</guid>
+    <pubDate>Fri, 04 Dec 2026 15:00:00 GMT</pubDate>
+    <description>自己引起的痒，大脑会提前预测，所以感觉更弱。在中间加一个机器人，只延迟0.2秒，就和别人挠的分辨不出来了。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/tickle-self.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>独角兽角做的宝座，其实是用一角鲸长牙做成的</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/narwhal-throne/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/narwhal-throne/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Thu, 05 Nov 2026 15:00:00 GMT</pubDate>
     <description>在真空中，同种金属的干净表面一接触，不用加热也会粘在一起。这是航天器设计师必须小心的现象。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/galileo-orbiter.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>BBC曾经播出“意大利面长在树上”</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/spaghetti-tree/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/spaghetti-tree/</guid>
-    <pubDate>Wed, 04 Nov 2026 15:00:00 GMT</pubDate>
-    <description>1957年愚人节，BBC播出瑞士一家人从树上收获意大利面的片子，数百名观众来问种植方法。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/spaghetti-plate.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
