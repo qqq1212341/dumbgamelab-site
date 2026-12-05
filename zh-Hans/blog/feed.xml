@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>月球上打的高尔夫球，飞出的不是几英里，而是40码</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/moon-golf/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/moon-golf/</guid>
+    <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
+    <description>阿波罗14号的谢泼德在月球上打了两颗高尔夫球，说球飞出了好几英里。2021年的分析显示，实际约为24码和40码。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/moon-golf-lm.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>自己挠不痒自己，机器人慢0.2秒就痒了</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/tickle-self/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/tickle-self/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Fri, 06 Nov 2026 15:00:00 GMT</pubDate>
     <description>在失重环境里待一个月左右，身高会增加约2.5厘米，哭的时候眼泪也不会流下来，而是聚成一团。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/iss-drink.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>在太空里，金属碰一下就会粘在一起</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/space-cold-weld/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/space-cold-weld/</guid>
-    <pubDate>Thu, 05 Nov 2026 15:00:00 GMT</pubDate>
-    <description>在真空中，同种金属的干净表面一接触，不用加热也会粘在一起。这是航天器设计师必须小心的现象。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/galileo-orbiter.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

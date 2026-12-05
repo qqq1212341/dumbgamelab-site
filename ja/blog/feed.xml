@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>月で打ったゴルフボールは、数マイルではなく40ヤード飛んだ</title>
+    <link>https://dumbgamelab.com/ja/blog/moon-golf/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/moon-golf/</guid>
+    <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
+    <description>アポロ14号のシェパードは月でボールを二つ打ち、何マイルも飛ぶと言った。2021年の分析では約24ヤードと40ヤードだった。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/moon-golf-lm.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>仁川空港のチムジルバンは閉店していません。名前が変わりました</title>
     <link>https://dumbgamelab.com/ja/blog/incheon-airport-jjimjilbang/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/incheon-airport-jjimjilbang/</guid>
@@ -224,13 +232,6 @@
     <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
     <description>スコットランドのバラ空港は砂浜を滑走路に使う。定期便は潮に合わせて運航し、空港が閉まり吹き流しが下がったあとは浜辺を歩ける。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/barra-beach-airport.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>韓国の街のパン屋には、どんなパンが並んでいるのか</title>
-    <link>https://dumbgamelab.com/ja/blog/what-is-a-korean-neighborhood-bakery/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-is-a-korean-neighborhood-bakery/</guid>
-    <pubDate>Wed, 18 Nov 2026 15:00:00 GMT</pubDate>
-    <description>韓国の街のパン屋でいつも棚に並ぶパンを、あんパン、そぼろパン、クリームパン、塩パン、クァベギ（ねじりドーナツ）の順に紹介します。見た目と中身、名前の意味、パン屋が大きくなる段階まで、ゲーム画面と一緒に見ていきます。</description>
   </item>
 </channel>
 </rss>

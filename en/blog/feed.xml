@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>A Golf Ball Hit on the Moon Flew 40 Yards, Not Miles</title>
+    <link>https://dumbgamelab.com/en/blog/moon-golf/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/moon-golf/</guid>
+    <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Apollo 14&#39;s Shepard hit two golf balls on the Moon and said they flew for miles. A 2021 analysis put them at about 24 yards and 40 yards.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/moon-golf-lm.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Spa on Air at Incheon Airport didn&#39;t close, it was renamed Spa at Home</title>
     <link>https://dumbgamelab.com/en/blog/incheon-airport-jjimjilbang/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/incheon-airport-jjimjilbang/</guid>
@@ -223,13 +231,6 @@
     <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
     <description>One leaf-sheltering caterpillar flings its poop away. The smell can guide hunting wasps to it, so removing the clue can reduce the risk of discovery.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/skipper-caterpillar.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>We ran 9 Android ASMR games on a real phone</title>
-    <link>https://dumbgamelab.com/en/blog/best-asmr-games-android-offline/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/best-asmr-games-android-offline/</guid>
-    <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
-    <description>We installed nine ASMR games on a Samsung Galaxy Z Flip5 and relaunched each in airplane mode. Install size, first screen and whether an ad blocks the game, checked on 20 November 2026.</description>
   </item>
 </channel>
 </rss>
