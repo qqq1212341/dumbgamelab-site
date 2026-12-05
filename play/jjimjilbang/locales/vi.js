@@ -1610,5 +1610,8 @@ window.__DGL_STRINGS={
 "광고 보고 계속":"Xem quảng cáo, chơi tiếp",
 "광고 제거 {0}":"Xóa quảng cáo {0}",
 "DAY‖날짜":"NGÀY",
-"DAY {0}‖날짜":"Ngày {0}"
+"DAY {0}‖날짜":"Ngày {0}",
+"내가 가르칠 건 여기까지다. 이제 네 찜질방이야.":"Bà chỉ dạy đến đây thôi. Giờ tiệm xông hơi này là của cháu.",
+"메뉴에 연구랑 신메뉴 개발도 있다. 해 두면 더 번다.":"Trong Menu còn có Nghiên cứu và Phát triển món. Làm xong sẽ kiếm được nhiều hơn.",
+"혼자 하려니 벅차지? 메뉴에서 직원을 뽑아라.":"Làm một mình vất vả lắm phải không? Vào Menu thuê nhân viên đi."
 };

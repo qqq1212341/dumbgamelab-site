@@ -1612,5 +1612,8 @@ window.__DGL_STRINGS={
 "광고 보고 계속":"Watch ad & continue",
 "광고 제거 {0}":"Remove ads {0}",
 "DAY‖날짜":"DAY",
-"DAY {0}‖날짜":"DAY {0}"
+"DAY {0}‖날짜":"DAY {0}",
+"내가 가르칠 건 여기까지다. 이제 네 찜질방이야.":"That's all I have to teach you. The spa's yours now.",
+"메뉴에 연구랑 신메뉴 개발도 있다. 해 두면 더 번다.":"Research and Menu Development are in the Menu too. Invest in them and you'll earn more.",
+"혼자 하려니 벅차지? 메뉴에서 직원을 뽑아라.":"Too much work on your own? Hire staff from the Menu."
 };

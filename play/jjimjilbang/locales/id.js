@@ -1611,5 +1611,8 @@ window.__DGL_STRINGS={
 "광고 보고 계속":"Tonton iklan & lanjut",
 "광고 제거 {0}":"Hapus iklan {0}",
 "DAY‖날짜":"HARI",
-"DAY {0}‖날짜":"Hari {0}"
+"DAY {0}‖날짜":"Hari {0}",
+"내가 가르칠 건 여기까지다. 이제 네 찜질방이야.":"Cuma ini yang bisa kuajarkan. Sekarang spa ini milikmu.",
+"메뉴에 연구랑 신메뉴 개발도 있다. 해 두면 더 번다.":"Di Menu juga ada Riset dan Pengembangan menu. Coba lakukan, nanti kamu dapat lebih banyak uang.",
+"혼자 하려니 벅차지? 메뉴에서 직원을 뽑아라.":"Repot kerja sendirian? Rekrut karyawan lewat Menu."
 };
