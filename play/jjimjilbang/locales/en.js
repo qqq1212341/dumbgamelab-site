@@ -1615,5 +1615,13 @@ window.__DGL_STRINGS={
 "DAY {0}‖날짜":"DAY {0}",
 "내가 가르칠 건 여기까지다. 이제 네 찜질방이야.":"That's all I have to teach you. The spa's yours now.",
 "메뉴에 연구랑 신메뉴 개발도 있다. 해 두면 더 번다.":"Research and Menu Development are in the Menu too. Invest in them and you'll earn more.",
-"혼자 하려니 벅차지? 메뉴에서 직원을 뽑아라.":"Too much work on your own? Hire staff from the Menu."
+"혼자 하려니 벅차지? 메뉴에서 직원을 뽑아라.":"Too much work on your own? Hire staff from the Menu.",
+"무료 +{0}":"Free +{0}",
+"오늘 남은 {0}/{1}":"{0}/{1} left today",
+"젬":"Gems",
+"젬 {0}개":"{0} Gems",
+"젬으로 바로 끝내기":"Finish now with gems",
+"젬으로 사기":"Buy with Gems",
+"젬이 모자라요":"Not enough gems",
+"첫 구매 2배":"First purchase ×2"
 };

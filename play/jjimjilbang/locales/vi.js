@@ -1613,5 +1613,13 @@ window.__DGL_STRINGS={
 "DAY {0}‖날짜":"Ngày {0}",
 "내가 가르칠 건 여기까지다. 이제 네 찜질방이야.":"Bà chỉ dạy đến đây thôi. Giờ tiệm xông hơi này là của cháu.",
 "메뉴에 연구랑 신메뉴 개발도 있다. 해 두면 더 번다.":"Trong Menu còn có Nghiên cứu và Phát triển món. Làm xong sẽ kiếm được nhiều hơn.",
-"혼자 하려니 벅차지? 메뉴에서 직원을 뽑아라.":"Làm một mình vất vả lắm phải không? Vào Menu thuê nhân viên đi."
+"혼자 하려니 벅차지? 메뉴에서 직원을 뽑아라.":"Làm một mình vất vả lắm phải không? Vào Menu thuê nhân viên đi.",
+"무료 +{0}":"Miễn phí +{0}",
+"오늘 남은 {0}/{1}":"Còn lại hôm nay {0}/{1}",
+"젬":"Ngọc",
+"젬 {0}개":"{0} Ngọc",
+"젬으로 바로 끝내기":"Hoàn tất ngay bằng Ngọc",
+"젬으로 사기":"Mua bằng Ngọc",
+"젬이 모자라요":"Không đủ Ngọc",
+"첫 구매 2배":"Mua lần đầu x2"
 };
