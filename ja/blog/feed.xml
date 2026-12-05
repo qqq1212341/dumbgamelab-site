@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>仁川空港のチムジルバンは閉店していません。名前が変わりました</title>
+    <link>https://dumbgamelab.com/ja/blog/incheon-airport-jjimjilbang/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/incheon-airport-jjimjilbang/</guid>
+    <pubDate>Fri, 04 Dec 2026 15:00:00 GMT</pubDate>
+    <description>仁川空港のチムジルバンを調べると、スパ・オン・エア閉店という言葉が先に出てきます。いまはT1とT2の地下1階にあるスパアットホームが24時間営業で、場所、荷物のルール、満室のときの代わりの場所まで、2026-12-05時点の公式ページをもとに書きました。</description>
+  </item>
+  <item>
     <title>自分の手ではくすぐれないのに、ロボットで0.2秒遅らせるとくすぐったい</title>
     <link>https://dumbgamelab.com/ja/blog/tickle-self/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/tickle-self/</guid>
@@ -224,14 +231,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-is-a-korean-neighborhood-bakery/</guid>
     <pubDate>Wed, 18 Nov 2026 15:00:00 GMT</pubDate>
     <description>韓国の街のパン屋でいつも棚に並ぶパンを、あんパン、そぼろパン、クリームパン、塩パン、クァベギ（ねじりドーナツ）の順に紹介します。見た目と中身、名前の意味、パン屋が大きくなる段階まで、ゲーム画面と一緒に見ていきます。</description>
-  </item>
-  <item>
-    <title>デザートがアスパラガスに化けた</title>
-    <link>https://dumbgamelab.com/ja/blog/ice-cream-disguise/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/ice-cream-disguise/</guid>
-    <pubDate>Wed, 18 Nov 2026 15:00:00 GMT</pubDate>
-    <description>昔のアイスクリームの型には、アスパラガスや魚の形もあった。野菜味という話ではなく、デザートの形の話だ。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/fancy-ices.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
