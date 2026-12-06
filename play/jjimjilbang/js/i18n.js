@@ -38,7 +38,7 @@
 
 (function () {
   /* 출시 로케일. 새 언어를 추가하면 여기 + locales/<코드>.js + i18n-fonts.css 3곳. */
-  var SUPPORTED = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "id", "th", "vi"];
+  var SUPPORTED = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "id", "th", "vi"]; var KO_DICT = true;
   var KO_DICT; /* 다듬은 한국어 덮어쓰기 사전(locales/ko.js) — 게임 사본의 SUPPORTED 줄 끝 «var KO_DICT = true;» 가 켠다(gemini-localize) */
   /* 지원하지 않는 언어의 기기(포르투갈어·터키어 …)가 보는 언어 = 영어.
    * ★ 전에는 "ko" 였다 — 브라질·튀르키예 사람이 게임을 열면 **한국어**가 떴다(2026-10-11, 그 나라 스토어

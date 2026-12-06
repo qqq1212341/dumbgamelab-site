@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"jjimjilbang","build":"d547279629","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"jjimjilbang","build":"20f7ffcaeb","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -344,7 +344,7 @@
  * 실패해도 게임은 안 깨진다(모든 길이 try). 게이트 = core/tools/check-posthog-wiring.mjs */
 (function () {
   if (window.DGL_PH) return;
-  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"jjimjilbang","target":"site"};
+  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"jjimjilbang","target":"site","events":{"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","first_open","cutscene_done","first_purchase","first_income"],"prefixes":["first_","iap_","premium","invite_"]}};
   var q = [], props = {}, ready = false;
   window.DGL_PH = {
     capture: function (n, p) { q.push(['c', n, p]); if (q.length > 200) q.shift(); },
@@ -400,8 +400,18 @@
   if (!ready) { window.DGL_PH.capture = function () {}; window.DGL_PH.register = function () {}; q = []; return; }
   /* 무료 한도(월 100만 건 · 2026-12-03 넘어서 멈춤) — 한 번 켤 때 같은 이벤트는 한 번만. 횟수는 GA 가 센다, 여기선 «닿았나»(퍼널·녹화)만 본다.
      일차·튜토리얼은 단계마다 한 번 · 결제(iap_*·premium)는 전부. 같은 규칙 = crash/native/crash_reporter.gd ph_once */
+  /* 허용 목록(2026-12-06 · 12-02 한도 바닥 재발 막기) — 퍼널·돈·광고만 PostHog 로. 나머지(판 안 잡음)는 GA 로만.
+     목록 = config.json events.always + 그 게임 metrics.funnel · 앞말 = events.prefixes. 목록이 없으면(옛 굽기) 예전처럼 다 보낸다 */
+  var EV = CFG.events || null, allow = {};
+  if (EV) for (var a = 0; a < (EV.always || []).length; a++) allow['$' + EV.always[a]] = true;
+  function allowed(n) {
+    if (!EV || allow['$' + n]) return true;
+    for (var j = 0; j < (EV.prefixes || []).length; j++) if (n.indexOf(EV.prefixes[j]) === 0) return true;
+    return false;
+  }
   var seen = {};
   function once(n, p) {
+    if (!allowed(n)) return false;
     if (/^(iap_|premium)/.test(n)) return true;
     var k = /^(business_start|day_complete|tutorial_step)$/.test(n) ? n + '|' + (p || {}).step + '|' + (p || {}).day : n;
     if (seen['$' + k]) return false;
@@ -420,7 +430,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"d547279629","game":"jjimjilbang","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"20f7ffcaeb","game":"jjimjilbang","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
 <meta name="description" content="손님이 걷는 길을 짜는 찜질방 경영 게임. 신발장부터 탕·불가마·식혜·수면실까지 동선을 놓아요. · Plan the path guests walk through a Korean bathhouse: lockers, tubs, kiln sauna, sikhye and the sleep room.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="찜질방 키우기">
