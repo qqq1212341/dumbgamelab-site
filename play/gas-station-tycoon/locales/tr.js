@@ -1123,5 +1123,18 @@ window.__DGL_STRINGS = {
 "광고 보고 계속":"Reklam izle, devam et",
 "광고 제거 {0}":"Reklamları kaldır {0}",
 "DAY‖날짜":"GÜN",
-"DAY {0}‖날짜":"{0}. gün"
+"DAY {0}‖날짜":"{0}. gün",
+"광고 제거는 별도":"Reklam kaldırma seçeneği ayrı satılır",
+"바로 {0}":"Hemen {0}",
+"스타터 팩":"Başlangıç Paketi",
+"시간치":"saatlik gelir",
+"평생 1번만":"Oyuncu başına 1 kez",
+"무료 +{0}":"Ücretsiz +{0}",
+"오늘 남은 {0}/{1}":"Bugün kalan {0}/{1}",
+"젬":"Mücevher",
+"젬 {0}개":"{0} Mücevher",
+"젬으로 바로 끝내기":"Mücevherle hemen bitir",
+"젬으로 사기":"Mücevherle al",
+"젬이 모자라요":"Yeterli mücevher yok",
+"첫 구매 2배":"İlk alımda ×2"
 };

@@ -1124,5 +1124,18 @@ window.__DGL_STRINGS = {
 "광고 보고 계속":"Xem quảng cáo, chơi tiếp",
 "광고 제거 {0}":"Xóa quảng cáo {0}",
 "DAY {0}‖날짜":"Ngày {0}",
-"DAY‖날짜":"NGÀY"
+"DAY‖날짜":"NGÀY",
+"광고 제거는 별도":"Xóa quảng cáo (mua riêng)",
+"바로 {0}":"Nhận ngay {0}",
+"스타터 팩":"Gói Khởi Đầu",
+"시간치":"giờ thu nhập",
+"평생 1번만":"Mỗi người chỉ được mua 1 lần",
+"무료 +{0}":"Miễn phí +{0}",
+"오늘 남은 {0}/{1}":"Còn lại hôm nay {0}/{1}",
+"젬":"Ngọc",
+"젬 {0}개":"{0} Ngọc",
+"젬으로 바로 끝내기":"Hoàn tất ngay bằng Ngọc",
+"젬으로 사기":"Mua bằng Ngọc",
+"젬이 모자라요":"Không đủ Ngọc",
+"첫 구매 2배":"Mua lần đầu x2"
 };
