@@ -67,7 +67,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
 
-  if (configured && SEND) {
+  // ★ 앱(Capacitor) 안에선 gtag 를 켜지 않는다(2026-12-06) — 켜면 page_view 가 «웹» 스트림으로 한 번 더 가서
+  //   앱 사용자가 Firebase 앱 스트림 + 웹 스트림에 두 번 잡혔다(7일 웹 활성 ~930 중 ~790 이 hostName localhost·127.0.0.1 = 앱).
+  if (configured && SEND && PLATFORM === 'web') {
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
