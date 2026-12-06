@@ -427,5 +427,16 @@ window.__DGL_STRINGS = {
 "슝 자이로드롭":"Wusch-Freifallturm",
 "훨훨 회전 그네":"Kettenflieger",
 "광고 보고 계속":"Werbung ansehen & weiter",
-"광고 제거 {0}":"Werbung entfernen {0}"
+"광고 제거 {0}":"Werbung entfernen {0}",
+"무료 +{0}":"Gratis +{0}",
+"오늘 남은 {0}/{1}":"Heute übrig: {0}/{1}",
+"젬":"Juwelen",
+"젬 {0}개":"{0} Juwelen",
+"젬으로 사기":"Mit Juwelen kaufen",
+"젬이 모자라요":"Nicht genug Juwelen",
+"첫 구매 2배":"Erstkauf ×2",
+"광고 제거는 별도":"Werbefrei separat erhältlich",
+"바로 {0}":"{0} sofort",
+"스타터 팩":"Starterpaket",
+"평생 1번만":"Einmal pro Spieler"
 };

@@ -427,5 +427,16 @@ window.__DGL_STRINGS = {
 "슝 자이로드롭":"Menara Terjun Wush",
 "훨훨 회전 그네":"Ayunan Putar Melayang",
 "광고 보고 계속":"Tonton iklan & lanjut",
-"광고 제거 {0}":"Hapus iklan {0}"
+"광고 제거 {0}":"Hapus iklan {0}",
+"무료 +{0}":"Gratis +{0}",
+"오늘 남은 {0}/{1}":"Sisa hari ini {0}/{1}",
+"젬":"Permata",
+"젬 {0}개":"{0} Permata",
+"젬으로 사기":"Beli dengan Permata",
+"젬이 모자라요":"Permata tidak cukup",
+"첫 구매 2배":"Pembelian pertama ×2",
+"광고 제거는 별도":"Fitur hapus iklan dijual terpisah",
+"바로 {0}":"Langsung {0}",
+"스타터 팩":"Paket Pemula",
+"평생 1번만":"Sekali per pemain"
 };

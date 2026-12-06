@@ -427,5 +427,16 @@ window.__DGL_STRINGS = {
 "슝 자이로드롭":"Whoosh Drop Tower",
 "훨훨 회전 그네":"Whirly Flying Swings",
 "광고 보고 계속":"Watch ad & continue",
-"광고 제거 {0}":"Remove ads {0}"
+"광고 제거 {0}":"Remove ads {0}",
+"무료 +{0}":"Free +{0}",
+"오늘 남은 {0}/{1}":"{0}/{1} left today",
+"젬":"Gems",
+"젬 {0}개":"{0} Gems",
+"젬으로 사기":"Buy with Gems",
+"젬이 모자라요":"Not enough gems",
+"첫 구매 2배":"First purchase ×2",
+"광고 제거는 별도":"Ad removal sold separately",
+"바로 {0}":"{0} right now",
+"스타터 팩":"Starter Pack",
+"평생 1번만":"One per player"
 };

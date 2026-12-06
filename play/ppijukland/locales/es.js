@@ -427,5 +427,16 @@ window.__DGL_STRINGS = {
 "슝 자이로드롭":"Torre de caída libre",
 "훨훨 회전 그네":"Sillas voladoras",
 "광고 보고 계속":"Ver anuncio y seguir",
-"광고 제거 {0}":"Quitar anuncios {0}"
+"광고 제거 {0}":"Quitar anuncios {0}",
+"무료 +{0}":"Gratis +{0}",
+"오늘 남은 {0}/{1}":"Quedan hoy {0}/{1}",
+"젬":"Gemas",
+"젬 {0}개":"{0} gemas",
+"젬으로 사기":"Comprar con gemas",
+"젬이 모자라요":"No tienes suficientes gemas",
+"첫 구매 2배":"Primera compra ×2",
+"광고 제거는 별도":"Quitar anuncios va por separado",
+"바로 {0}":"{0} al instante",
+"스타터 팩":"Paquete inicial",
+"평생 1번만":"Una vez por jugador"
 };
