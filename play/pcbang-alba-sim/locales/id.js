@@ -2332,5 +2332,14 @@ window.__DGL_STRINGS={
 "광고 보고 계속":"Tonton iklan & lanjut",
 "광고 제거 {0}":"Hapus iklan {0}",
 "DAY {0}‖날짜":"Hari {0}",
-"DAY‖날짜":"HARI"
+"DAY‖날짜":"HARI",
+"무료 +{0}":"Gratis +{0}",
+"오늘 {0}/{1}":"Hari ini {0}/{1}",
+"젬":"Permata",
+"젬 {0}개":"{0} Permata",
+"젬으로 바로 끝내기":"Langsung selesaikan pakai Permata",
+"젬으로 사기":"Beli dengan Permata",
+"젬이 모자라요":"Permata tidak cukup",
+"첫 구매 2배":"Pembelian pertama ×2",
+"오늘 남은 {0}/{1}":"Sisa hari ini {0}/{1}"
 };

@@ -2332,5 +2332,14 @@ window.__DGL_STRINGS={
 "광고 보고 계속":"Watch ad & continue",
 "광고 제거 {0}":"Remove ads {0}",
 "DAY {0}‖날짜":"DAY {0}",
-"DAY‖날짜":"DAY"
+"DAY‖날짜":"DAY",
+"무료 +{0}":"Free +{0}",
+"오늘 {0}/{1}":"Today {0}/{1}",
+"젬":"Gems",
+"젬 {0}개":"{0} Gems",
+"젬으로 바로 끝내기":"Finish now with gems",
+"젬으로 사기":"Buy with Gems",
+"젬이 모자라요":"Not enough gems",
+"첫 구매 2배":"First purchase ×2",
+"오늘 남은 {0}/{1}":"{0}/{1} left today"
 };

@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"pcbangalba","build":"774404d804","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"pcbangalba","build":"7e9fb4e3ea","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -398,8 +398,18 @@
   try { ready = boot(); } catch (e) { ready = false; }
 
   if (!ready) { window.DGL_PH.capture = function () {}; window.DGL_PH.register = function () {}; q = []; return; }
+  /* 무료 한도(월 100만 건 · 2026-12-03 넘어서 멈춤) — 한 번 켤 때 같은 이벤트는 한 번만. 횟수는 GA 가 센다, 여기선 «닿았나»(퍼널·녹화)만 본다.
+     일차·튜토리얼은 단계마다 한 번 · 결제(iap_*·premium)는 전부. 같은 규칙 = crash/native/crash_reporter.gd ph_once */
+  var seen = {};
+  function once(n, p) {
+    if (/^(iap_|premium)/.test(n)) return true;
+    var k = /^(business_start|day_complete|tutorial_step)$/.test(n) ? n + '|' + (p || {}).step + '|' + (p || {}).day : n;
+    if (seen['$' + k]) return false;
+    return (seen['$' + k] = true);
+  }
   function cap(n, p) {
     try {
+      if (!once(String(n), p)) return;
       var o = {}; for (var k in (p || {})) o[k] = p[k];
       window.posthog.capture(String(n), o);
     } catch (e) { /* 계측이 판을 끊으면 안 된다 */ }
@@ -410,7 +420,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"774404d804","game":"pcbangalba","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}],"install":{"game":"pcbangalba","ios":"https://apps.apple.com/app/id6779939467","play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.pcbangalba","pt":"128957953","qr":"install-qr.svg","qrFile":"marketing/web/install-qr.svg"}};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"7e9fb4e3ea","game":"pcbangalba","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}],"install":{"game":"pcbangalba","ios":"https://apps.apple.com/app/id6779939467","play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.pcbangalba","pt":"128957953","qr":"install-qr.svg","qrFile":"marketing/web/install-qr.svg"}};</script>
 <meta name="description" content="망해가던 삼촌네 골목 PC방, 이젠 당신 것입니다. 기물을 놓고 알바를 뽑아 전국 1등 PC방으로. · Your uncle's failing back-alley internet cafe is yours now. Place gear, hire staff, play free in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PC방 키우기 · Internet Cafe: Idle Tycoon">
@@ -556,7 +566,7 @@
          라이브(prototype/css/style.css)는 2026-07-23 에 이걸 넣었는데 **재제작본에는 안 왔고**,
          그래서 새 빌드는 문장의 대시가 통째로 사라진 채 돌고 있었다("일이 2건 밀렸어요
          직원이 필요해요" — 사장님 2026-08-21 스크린샷). 폰트 파일은 손대지 않는다(라이선스). */
-      unicode-range: U+0-2012, U+2015-2021, U+2023-2715, U+2717-10FFFF;
+      unicode-range: U+0-2012, U+2015-2021, U+2023-2715, U+2717-33FF, U+4DC0-4DFF, U+A000-F8FF, U+FB00-10FFFF;
     }
     @font-face {
       font-family: 'NEXON Lv1 Gothic';
@@ -571,7 +581,7 @@
       font-display: block;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-Ck_eE6N7.js"></script>
+  <script type="module" crossorigin src="./assets/index-n8_dvtpE.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
