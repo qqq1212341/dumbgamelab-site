@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>自分で組み立てた箱には、お金を多く払う</title>
+    <link>https://dumbgamelab.com/ja/blog/ikea-effect/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/ikea-effect/</guid>
+    <pubDate>Sun, 06 Dec 2026 15:00:00 GMT</pubDate>
+    <description>自分で組み立てたイケアの箱に、人々は多く払った。ただし、組み立てたあとで分解したり、最後まで終えなかったりすると、効果は消えた。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/ikea-effect.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>チムジルバンで羊巻き（ヤンモリ）をするのはなぜ？</title>
     <link>https://dumbgamelab.com/ja/blog/why-jjimjilbang-sheep-head-towel/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/why-jjimjilbang-sheep-head-towel/</guid>
@@ -224,13 +232,6 @@
     <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
     <description>葉を家にするある幼虫は、フンを遠くへ飛ばす。そのにおいが狩りをするハチの手がかりになるため、取り除くと見つかる危険を減らせる。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/skipper-caterpillar.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>韓国の人はなぜチケッティングのためにPCバンへ行くのか</title>
-    <link>https://dumbgamelab.com/ja/blog/pc-bang-ticket-sniping-korea/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/pc-bang-ticket-sniping-korea/</guid>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-    <description>韓国でコンサートのチケッティング日にPCバン(ネットカフェ)が混む理由と、その通説の限界を出典つきでまとめました。PCバンで待機列は早くなるのか、セキュリティ文字・ハングルキーボード・前払いの端末・韓国の携帯番号認証で外国人ファンがどこでつまずくかを整理します。</description>
   </item>
 </channel>
 </rss>

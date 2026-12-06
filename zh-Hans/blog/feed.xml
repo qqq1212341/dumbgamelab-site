@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>自己组装的盒子，人愿意多付钱</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/ikea-effect/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/ikea-effect/</guid>
+    <pubDate>Sun, 06 Dec 2026 15:00:00 GMT</pubDate>
+    <description>人们愿意为自己组装的宜家盒子多付钱。可组装完又被拆掉，或者没能做完，这种效应就消失了。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/ikea-effect.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>月球上打的高尔夫球，飞出的不是几英里，而是40码</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/moon-golf/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/moon-golf/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Sat, 07 Nov 2026 15:00:00 GMT</pubDate>
     <description>1912年到1948年奥运会设有艺术比赛，顾拜旦用化名参赛的诗在1912年拿到文学金牌。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/coubertin.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>在太空待一个月，个子能长高2.5厘米</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/space-taller/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/space-taller/</guid>
-    <pubDate>Fri, 06 Nov 2026 15:00:00 GMT</pubDate>
-    <description>在失重环境里待一个月左右，身高会增加约2.5厘米，哭的时候眼泪也不会流下来，而是聚成一团。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/iss-drink.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
