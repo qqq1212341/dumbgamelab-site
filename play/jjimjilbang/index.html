@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"jjimjilbang","build":"dc07f40d86","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"jjimjilbang","build":"310d6fc64a","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -132,7 +132,8 @@
     o.b = o.b.concat(["네이티브 " + end + " " + (why ? String(why).slice(0, 90) : timedOut ? "답 없음(20초) — 가드 없는 옛 판·늦은 페이지" : "exit reason 모름 — 가드가 사유를 안 줌(옛 가드)")]);
     if (dev) o.b.push("기기 " + String(dev).slice(0, 90));
     /* 지난 판 마지막 메모리(안드로이드 가드 — 앞 화면 3초마다) · 10 이하는 OS 사유가 없어 이 줄이 메모리 회수와 크래시를 가른다(삐죽랜드 1.0.17 API 25 · t-261125-fj1i) */
-    if (mem) o.b.push("지난 판 메모리 " + String(mem).slice(0, 100));
+    /* 꼬리 «· 페이지 T+Ns | 페이지 안 뜸 · 끝 <마지막 네이티브 사건>» = 부팅 중에 죽었나 — 100자에서 자르면 꼬리가 잘린다(주유소 1.0.21 T+6s · t-261207-uvys) */
+    if (mem) o.b.push("지난 판 메모리 " + String(mem).slice(0, 180));
     /* ANR(사유 6) = 앞 화면에서 메인 스레드가 5초 넘게 막혀 OS 가 «앱 응답 없음»으로 끈 판 — 메모리 부족·웹뷰 죽음과 다른 병이다.
      * 가드가 OS ANR 기록에서 읽은 main 스레드 스택을 주면 그 스택으로 따로 묶는다(맨 위 우리·SDK 프레임이 지문 · 한 번뿐인 인생 1.0.6 · t-261026-u4zq) */
     if (/exit reason 6 /.test(why || "")) {
@@ -434,7 +435,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"dc07f40d86","game":"jjimjilbang","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"310d6fc64a","game":"jjimjilbang","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
 <meta name="description" content="손님이 걷는 길을 짜는 찜질방 경영 게임. 신발장부터 탕·불가마·식혜·수면실까지 동선을 놓아요. · Plan the path guests walk through a Korean bathhouse: lockers, tubs, kiln sauna, sikhye and the sleep room.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="찜질방 키우기">
