@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>埃菲尔铁塔塔顶为躲阳光，每天画一个小圆</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/eiffel-sun/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/eiffel-sun/</guid>
+    <pubDate>Mon, 07 Dec 2026 15:00:00 GMT</pubDate>
+    <description>埃菲尔铁塔只有被太阳晒到的一面会膨胀，所以塔顶朝背离太阳的方向倾斜。晴天塔顶会画出直径约15厘米的圆。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/eiffel-sun.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>自己组装的盒子，人愿意多付钱</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/ikea-effect/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/ikea-effect/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Sun, 08 Nov 2026 15:00:00 GMT</pubDate>
     <description>俄罗斯的大迪奥米德岛和美国的小迪奥米德岛只隔3.8公里，但日界线从中间穿过，两边时间相差21小时。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/diomede-space.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>奥运会曾经有诗歌和绘画的金牌</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/olympic-art/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/olympic-art/</guid>
-    <pubDate>Sat, 07 Nov 2026 15:00:00 GMT</pubDate>
-    <description>1912年到1948年奥运会设有艺术比赛，顾拜旦用化名参赛的诗在1912年拿到文学金牌。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/coubertin.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

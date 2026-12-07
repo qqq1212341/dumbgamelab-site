@@ -7,6 +7,14 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>에펠탑 꼭대기는 햇볕을 피해 하루에 작은 원을 그린다</title>
+    <link>https://dumbgamelab.com/ko/blog/eiffel-sun/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/eiffel-sun/</guid>
+    <pubDate>Mon, 07 Dec 2026 15:00:00 GMT</pubDate>
+    <description>에펠탑은 햇볕 받는 면만 늘어나 꼭대기가 해 반대쪽으로 기운다. 맑은 날엔 꼭대기가 지름 약 15cm 원을 그린다.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/eiffel-sun.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>아이들 마이너 타이쿤 같은 게임 11개, 소재별로 폰에서 첫 화면까지 열어 봤습니다</title>
     <link>https://dumbgamelab.com/ko/blog/games-like-idle-miner-tycoon/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/games-like-idle-miner-tycoon/</guid>
@@ -222,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/guess-the-korean-bread-from-description/</guid>
     <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
     <description>«겉은 울퉁불퉁한데 속은 비어 있는 그거요» 이 설명이 어느 빵인지 아시나요? 한국 동네 빵집 빵 9종을 설명 퀴즈로 풀고, 정답표와 영어로 쓰는 이름까지 한 번에 붙였습니다.</description>
-  </item>
-  <item>
-    <title>유리를 펴 주는 바닥이 액체 금속이다</title>
-    <link>https://dumbgamelab.com/ko/blog/float-glass-tin/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/float-glass-tin/</guid>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-    <description>대표적인 판유리 제조법에서는 녹인 유리를 녹은 주석 위에 띄운다. 유리가 길고 평평하게 퍼진 뒤, 두께를 조절하고 천천히 식혀 잘라 낸다.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/float-glass-factory.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

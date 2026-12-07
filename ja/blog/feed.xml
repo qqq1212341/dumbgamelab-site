@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>エッフェル塔のてっぺんは、日ざしを避けて一日に小さな円を描く</title>
+    <link>https://dumbgamelab.com/ja/blog/eiffel-sun/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/eiffel-sun/</guid>
+    <pubDate>Mon, 07 Dec 2026 15:00:00 GMT</pubDate>
+    <description>エッフェル塔は、日が当たる面だけが伸びて、てっぺんが太陽と反対側へ傾く。晴れた日には、てっぺんが直径約15cmの円を描く。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/eiffel-sun.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>アイドルマイナータイクーンに似たゲーム11本を、テーマ別に最初の画面まで開いてみました</title>
     <link>https://dumbgamelab.com/ja/blog/games-like-idle-miner-tycoon/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/games-like-idle-miner-tycoon/</guid>
@@ -224,13 +232,6 @@
     <pubDate>Sat, 21 Nov 2026 15:00:00 GMT</pubDate>
     <description>カーリングの氷の小さな突起は、試合準備の一部だ。適切に作れば摩擦を減らすが、多すぎるとストーンが遅くなることもある。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/curling-ice-prep.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>スクイーズ・スライムのアプリ9本、触る前に何で止まるか起動してみました</title>
-    <link>https://dumbgamelab.com/ja/blog/mallangi-slime-apps-korea/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/mallangi-slime-apps-korea/</guid>
-    <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
-    <description>スクイーズ系とスライム系のゲームアプリ9本をGalaxy Z Flip5で起動しました。生まれ年の入力ウィンドウ、全画面広告、5分単位の触れる時間など、指が届く前に引っかかる点を2026年11月21日時点でまとめています。</description>
   </item>
 </channel>
 </rss>

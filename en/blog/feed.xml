@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>The Top of the Eiffel Tower Draws a Small Circle Each Day to Dodge the Sun</title>
+    <link>https://dumbgamelab.com/en/blog/eiffel-sun/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/eiffel-sun/</guid>
+    <pubDate>Mon, 07 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Only the side of the Eiffel Tower facing the sun expands, so the top leans away from the sun. On a clear day the top traces a circle about 15 cm across.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/eiffel-sun.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Games like Idle Miner Tycoon: 11 idle games, sorted by theme and opened to the first screen</title>
     <link>https://dumbgamelab.com/en/blog/games-like-idle-miner-tycoon/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/games-like-idle-miner-tycoon/</guid>
@@ -223,13 +231,6 @@
     <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
     <description>A common flat-glass process floats molten glass on molten tin. The glass spreads into a flat ribbon, then its thickness is controlled before slow cooling and cutting.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/float-glass-factory.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Liked Papa&#39;s Bakeria? Cooking games worth playing on your phone</title>
-    <link>https://dumbgamelab.com/en/blog/cooking-games-like-papas-bakeria/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/cooking-games-like-papas-bakeria/</guid>
-    <pubDate>Sat, 21 Nov 2026 15:00:00 GMT</pubDate>
-    <description>Papa&#39;s Bakeria is a desktop browser game, and the phone version is To Go!. Here are five mobile cooking games where you take an order and build it yourself, with prices, plus a look at our own bakery game, where customers start describing their bread instead of naming it.</description>
   </item>
 </channel>
 </rss>
