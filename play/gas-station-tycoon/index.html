@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"gasstation","build":"9179cec49f","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"gasstation","build":"dc07f40d86","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -340,11 +340,13 @@
  *   녹화(rrweb)는 WebGL 판을 2fps 로 통째 떠서(그리기 버퍼 보존 + 판 크기 비트맵 + 인코딩 + 전송 대기 버퍼) 웹 콘텐츠 프로세스 메모리를 키운다.
  *   iOS 는 그 프로세스가 상한을 넘으면 말없이 죽인다 — 녹화가 실린 첫 판 PC방 2.0.61 iOS 웹뷰 종료 8.7%(26/299판 · 11-26) ← 바로 앞 판 2.0.58 1.8%(4/221 · 같은 날).
  *   4GB 아이폰(iPhone14,5)이 다시 뜰 때마다 20~30초 만에 또 죽었다 — 엔진 해상도 사다리 바닥(1.5배·저메모리 층)에서도. 안드로이드·웹은 그대로 녹화.
+ * 옛 브라우저(크롬 85·사파리 13.1 아래)는 캔버스 녹화 끔 — posthog 캔버스 인코딩 워커(blob:)가 `??` 문법이라 거기선 못 읽고
+ *   «Uncaught SyntaxError: Unexpected token ?» 로 오류 수집기에 뜬다(t-261207-avrk). 문법 지원은 eval 없이(CSP) 같은 판에 든 replaceAll 로 잰다.
  * 헤드리스(UA «HeadlessChrome»)는 posthog-js 의 봇 거르기가 버린다 — 우리 QA 촬영이 지표에 안 섞인다(검증 = ?dglSend=1 이면 거르기를 끈다).
  * 실패해도 게임은 안 깨진다(모든 길이 try). 게이트 = core/tools/check-posthog-wiring.mjs */
 (function () {
   if (window.DGL_PH) return;
-  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"gasstation","target":"site"};
+  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"gasstation","target":"site","events":{"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","first_open","cutscene_done","first_income","first_purchase","first_staff","first_expand"],"prefixes":["first_","iap_","premium","invite_"]}};
   var q = [], props = {}, ready = false;
   window.DGL_PH = {
     capture: function (n, p) { q.push(['c', n, p]); if (q.length > 200) q.shift(); },
@@ -363,6 +365,8 @@
     var ios = native && plat === 'ios';
     var eea = /^Europe\//.test(tz) || tz === 'Atlantic/Reykjavik' || tz === 'Atlantic/Canary' || tz === 'Atlantic/Madeira' || tz === 'Atlantic/Azores';
     var debug = /[?&]dglDebug=1/.test(s);
+    /* `??` 를 읽는 판(크롬 80·사파리 13.1·파폭 72↑) — 같은 판에 든 String#replaceAll(85·13.1·77)로 보수적으로 잰다. new Function 은 CSP 에 막힐 수 있어 안 쓴다 */
+    var modern = typeof String.prototype.replaceAll === 'function';
 
     /* posthog-js 공식 스니펫(비동기 array.js) — 스크립트가 오기 전 부른 것은 stub 이 쌓아 둔다 */
     !function (t, e) {
@@ -388,7 +392,7 @@
       opt_out_useragent_filter: force,   /* ?dglSend=1(검증)일 때만 헤드리스도 보낸다 */
       persistence: eea ? 'memory' : 'localStorage+cookie',
       disable_session_recording: eea || ios,
-      session_recording: ios ? {} : { captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' } },
+      session_recording: (ios || !modern) ? {} : { captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' } },
     });
     props = { dgl_slug: CFG.game || '', platform: plat, target: CFG.target || '' };
     if (debug) props.debug_mode = true;
@@ -400,8 +404,18 @@
   if (!ready) { window.DGL_PH.capture = function () {}; window.DGL_PH.register = function () {}; q = []; return; }
   /* 무료 한도(월 100만 건 · 2026-12-03 넘어서 멈춤) — 한 번 켤 때 같은 이벤트는 한 번만. 횟수는 GA 가 센다, 여기선 «닿았나»(퍼널·녹화)만 본다.
      일차·튜토리얼은 단계마다 한 번 · 결제(iap_*·premium)는 전부. 같은 규칙 = crash/native/crash_reporter.gd ph_once */
+  /* 허용 목록(2026-12-06 · 12-02 한도 바닥 재발 막기) — 퍼널·돈·광고만 PostHog 로. 나머지(판 안 잡음)는 GA 로만.
+     목록 = config.json events.always + 그 게임 metrics.funnel · 앞말 = events.prefixes. 목록이 없으면(옛 굽기) 예전처럼 다 보낸다 */
+  var EV = CFG.events || null, allow = {};
+  if (EV) for (var a = 0; a < (EV.always || []).length; a++) allow['$' + EV.always[a]] = true;
+  function allowed(n) {
+    if (!EV || allow['$' + n]) return true;
+    for (var j = 0; j < (EV.prefixes || []).length; j++) if (n.indexOf(EV.prefixes[j]) === 0) return true;
+    return false;
+  }
   var seen = {};
   function once(n, p) {
+    if (!allowed(n)) return false;
     if (/^(iap_|premium)/.test(n)) return true;
     var k = /^(business_start|day_complete|tutorial_step)$/.test(n) ? n + '|' + (p || {}).step + '|' + (p || {}).day : n;
     if (seen['$' + k]) return false;
@@ -420,7 +434,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"9179cec49f","game":"gasstation"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"dc07f40d86","game":"gasstation"};</script>
 <meta name="description" content="문 닫은 시골 국도 주유소를 물려받아 7단계로 키워요. 주유기·세차장·편의점을 놓고 차 10종을 받아요. · Idle gas station tycoon. Place pumps, car washes and a store, and serve ten car types that each stop in their own order.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="주유소 키우기 · Gas Station Tycoon">
@@ -529,7 +543,7 @@
     #dgl-boot-static i::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 4px; background: #e8a83c; animation: dgl-boot-static 1.1s ease-in-out infinite; }
     @keyframes dgl-boot-static { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-hoQ-jTqv.js"></script>
+  <script type="module" crossorigin src="./assets/index-jvc0BKFF.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
