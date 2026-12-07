@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>類似 Idle Miner Tycoon 的遊戲 11 款，依題材在手機上開到第一個畫面</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/games-like-idle-miner-tycoon/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/games-like-idle-miner-tycoon/</guid>
+    <pubDate>Sun, 06 Dec 2026 15:00:00 GMT</pubDate>
+    <description>玩完 Idle Miner Tycoon 之後可以接著玩的 11 款放置遊戲，全部裝進 Galaxy Z Flip5，用同一標準記錄安裝大小、開啟時間與飛航模式重開的結果。</description>
+  </item>
+  <item>
     <title>韓國汗蒸幕為什麼要戴羊角頭巾？</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/why-jjimjilbang-sheep-head-towel/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/why-jjimjilbang-sheep-head-towel/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/what-is-a-tycoon-game/</guid>
     <pubDate>Fri, 06 Nov 2026 15:00:00 GMT</pubDate>
     <description>大亨遊戲（Tycoon）是自己經營店鋪或事業來賺錢的經營模擬遊戲。從 tycoon 源自日文「大君」、1990 年的 Railroad Tycoon，到和 Roblox 大亨遊戲的差別，用實際遊戲畫面一次講清楚。</description>
-  </item>
-  <item>
-    <title>修完要驗證卻等了 40 分鐘，5 秒的路一開始就在那裡</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/build-40-min-vs-5-sec/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/build-40-min-vs-5-sec/</guid>
-    <pubDate>Thu, 05 Nov 2026 15:00:00 GMT</pubDate>
-    <description>修一個 bug、驗證一次，完整建置要 40 分鐘，但只改程式碼的版本只編譯腳本 DLL，5 秒就結束了。這篇記錄測試迴圈先從快速版做起的順序，以及開發模式開關。</description>
   </item>
 </channel>
 </rss>
