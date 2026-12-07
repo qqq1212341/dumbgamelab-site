@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="UTF-8">
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"ppijukland","build":"3919f3da83","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"ppijukland","build":"dc33fc2e0e","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -131,7 +131,8 @@
     o.b = o.b.concat(["네이티브 " + end + " " + (why ? String(why).slice(0, 90) : timedOut ? "답 없음(20초) — 가드 없는 옛 판·늦은 페이지" : "exit reason 모름 — 가드가 사유를 안 줌(옛 가드)")]);
     if (dev) o.b.push("기기 " + String(dev).slice(0, 90));
     /* 지난 판 마지막 메모리(안드로이드 가드 — 앞 화면 3초마다) · 10 이하는 OS 사유가 없어 이 줄이 메모리 회수와 크래시를 가른다(삐죽랜드 1.0.17 API 25 · t-261125-fj1i) */
-    if (mem) o.b.push("지난 판 메모리 " + String(mem).slice(0, 100));
+    /* 꼬리 «· 페이지 T+Ns | 페이지 안 뜸 · 끝 <마지막 네이티브 사건>» = 부팅 중에 죽었나 — 100자에서 자르면 꼬리가 잘린다(주유소 1.0.21 T+6s · t-261207-uvys) */
+    if (mem) o.b.push("지난 판 메모리 " + String(mem).slice(0, 180));
     /* ANR(사유 6) = 앞 화면에서 메인 스레드가 5초 넘게 막혀 OS 가 «앱 응답 없음»으로 끈 판 — 메모리 부족·웹뷰 죽음과 다른 병이다.
      * 가드가 OS ANR 기록에서 읽은 main 스레드 스택을 주면 그 스택으로 따로 묶는다(맨 위 우리·SDK 프레임이 지문 · 한 번뿐인 인생 1.0.6 · t-261026-u4zq) */
     if (/exit reason 6 /.test(why || "")) {
@@ -339,11 +340,13 @@
  *   녹화(rrweb)는 WebGL 판을 2fps 로 통째 떠서(그리기 버퍼 보존 + 판 크기 비트맵 + 인코딩 + 전송 대기 버퍼) 웹 콘텐츠 프로세스 메모리를 키운다.
  *   iOS 는 그 프로세스가 상한을 넘으면 말없이 죽인다 — 녹화가 실린 첫 판 PC방 2.0.61 iOS 웹뷰 종료 8.7%(26/299판 · 11-26) ← 바로 앞 판 2.0.58 1.8%(4/221 · 같은 날).
  *   4GB 아이폰(iPhone14,5)이 다시 뜰 때마다 20~30초 만에 또 죽었다 — 엔진 해상도 사다리 바닥(1.5배·저메모리 층)에서도. 안드로이드·웹은 그대로 녹화.
+ * 옛 브라우저(크롬 85·사파리 13.1 아래)는 캔버스 녹화 끔 — posthog 캔버스 인코딩 워커(blob:)가 `??` 문법이라 거기선 못 읽고
+ *   «Uncaught SyntaxError: Unexpected token ?» 로 오류 수집기에 뜬다(t-261207-avrk). 문법 지원은 eval 없이(CSP) 같은 판에 든 replaceAll 로 잰다.
  * 헤드리스(UA «HeadlessChrome»)는 posthog-js 의 봇 거르기가 버린다 — 우리 QA 촬영이 지표에 안 섞인다(검증 = ?dglSend=1 이면 거르기를 끈다).
  * 실패해도 게임은 안 깨진다(모든 길이 try). 게이트 = core/tools/check-posthog-wiring.mjs */
 (function () {
   if (window.DGL_PH) return;
-  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"ppijukland","target":"site"};
+  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"ppijukland","target":"site","events":{"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","game_start","ftue_ticket","ftue_ride","ftue_snack","ftue_half","star_up","fever_ad_start","invite_reward_granted"],"prefixes":["first_","iap_","premium","invite_"]}};
   var q = [], props = {}, ready = false;
   window.DGL_PH = {
     capture: function (n, p) { q.push(['c', n, p]); if (q.length > 200) q.shift(); },
@@ -362,6 +365,8 @@
     var ios = native && plat === 'ios';
     var eea = /^Europe\//.test(tz) || tz === 'Atlantic/Reykjavik' || tz === 'Atlantic/Canary' || tz === 'Atlantic/Madeira' || tz === 'Atlantic/Azores';
     var debug = /[?&]dglDebug=1/.test(s);
+    /* `??` 를 읽는 판(크롬 80·사파리 13.1·파폭 72↑) — 같은 판에 든 String#replaceAll(85·13.1·77)로 보수적으로 잰다. new Function 은 CSP 에 막힐 수 있어 안 쓴다 */
+    var modern = typeof String.prototype.replaceAll === 'function';
 
     /* posthog-js 공식 스니펫(비동기 array.js) — 스크립트가 오기 전 부른 것은 stub 이 쌓아 둔다 */
     !function (t, e) {
@@ -387,7 +392,7 @@
       opt_out_useragent_filter: force,   /* ?dglSend=1(검증)일 때만 헤드리스도 보낸다 */
       persistence: eea ? 'memory' : 'localStorage+cookie',
       disable_session_recording: eea || ios,
-      session_recording: ios ? {} : { captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' } },
+      session_recording: (ios || !modern) ? {} : { captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' } },
     });
     props = { dgl_slug: CFG.game || '', platform: plat, target: CFG.target || '' };
     if (debug) props.debug_mode = true;
@@ -399,8 +404,18 @@
   if (!ready) { window.DGL_PH.capture = function () {}; window.DGL_PH.register = function () {}; q = []; return; }
   /* 무료 한도(월 100만 건 · 2026-12-03 넘어서 멈춤) — 한 번 켤 때 같은 이벤트는 한 번만. 횟수는 GA 가 센다, 여기선 «닿았나»(퍼널·녹화)만 본다.
      일차·튜토리얼은 단계마다 한 번 · 결제(iap_*·premium)는 전부. 같은 규칙 = crash/native/crash_reporter.gd ph_once */
+  /* 허용 목록(2026-12-06 · 12-02 한도 바닥 재발 막기) — 퍼널·돈·광고만 PostHog 로. 나머지(판 안 잡음)는 GA 로만.
+     목록 = config.json events.always + 그 게임 metrics.funnel · 앞말 = events.prefixes. 목록이 없으면(옛 굽기) 예전처럼 다 보낸다 */
+  var EV = CFG.events || null, allow = {};
+  if (EV) for (var a = 0; a < (EV.always || []).length; a++) allow['$' + EV.always[a]] = true;
+  function allowed(n) {
+    if (!EV || allow['$' + n]) return true;
+    for (var j = 0; j < (EV.prefixes || []).length; j++) if (n.indexOf(EV.prefixes[j]) === 0) return true;
+    return false;
+  }
   var seen = {};
   function once(n, p) {
+    if (!allowed(n)) return false;
     if (/^(iap_|premium)/.test(n)) return true;
     var k = /^(business_start|day_complete|tutorial_step)$/.test(n) ? n + '|' + (p || {}).step + '|' + (p || {}).day : n;
     if (seen['$' + k]) return false;
@@ -419,7 +434,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"ppijukland","build":"3919f3da83","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.ppijukland","ios":"https://apps.apple.com/app/id6829152435","web":"https://dumbgamelab.com/play/ppijukland/"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"ppijukland","build":"dc33fc2e0e","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.ppijukland","ios":"https://apps.apple.com/app/id6829152435","web":"https://dumbgamelab.com/play/ppijukland/"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -971,7 +986,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"3919f3da83","game":"ppijukland"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"dc33fc2e0e","game":"ppijukland"};</script>
 <meta name="description" content="작고 소란스러운 우리 동네 놀이공원. 표를 끊고, 레버를 당기고, 맛있는 하루를 만들어 봐.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="삐죽랜드 · Critter Park">
