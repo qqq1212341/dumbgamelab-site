@@ -32,7 +32,7 @@
 
 (function () {
   /* 출시 로케일. 새 언어를 추가하면 여기 + locales/<코드>.js + i18n-fonts.css 3곳. */
-  var SUPPORTED = ["ko", "ja", "en", "zh-Hant", "zh-Hans", "id", "th", "vi"];
+  var SUPPORTED = ["ko", "ja", "en", "zh-Hant", "zh-Hans", "id", "th", "vi"]; var KO_DICT = true;
   /* 지원하지 않는 언어의 기기(포르투갈어·터키어 …)가 보는 언어 = 영어.
    * ★ 전에는 "ko" 였다 — 브라질·튀르키예 사람이 게임을 열면 **한국어**가 떴다(2026-10-11, 그 나라 스토어
    *   등록정보를 현지어로 만들다 발견). 한국어 기기는 SUPPORTED 에서 먼저 잡히므로 여기까지 오지 않는다. */
@@ -85,7 +85,7 @@
   var locale = detect();
 
   /* ── 사전 로드 (한국어는 키가 곧 값이라 사전이 필요 없다 = 다운로드 0) */
-  if (locale !== "ko" && typeof document.write === "function") {
+  if ((locale !== "ko" || KO_DICT) && typeof document.write === "function") {
     document.write(
       '<script src="locales/' +
         locale +
@@ -199,7 +199,7 @@
     }
   }
 
-  if (locale !== "ko") {
+  if (locale !== "ko" || KO_DICT) {
     var boot = function () { applyDom(); applyLogo(); };
     if (document.readyState === "loading")
       document.addEventListener("DOMContentLoaded", boot);
