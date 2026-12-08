@@ -1376,7 +1376,6 @@ window.__DGL_STRINGS={
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Chỗ ngồi chẳng có mấy, nhưng được cái vị trí đẹp.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"Khách xếp hàng ra tận ngoài rồi. Thế này mới là buôn bán chứ.\"",
 "{0} — 돈이 모자라요":"{0} — Không đủ tiền",
-"{0} · {1}단":"{0} · Bậc {1}",
 "{0} · {1}단이 됐어요":"{0} · Đã đạt bậc {1}",
 "{0} · 한 단 올리기":"{0} · Nâng một bậc",
 "{0} {1}/{2}대":"{0} {1}/{2}",
@@ -1486,7 +1485,6 @@ window.__DGL_STRINGS={
 "오늘의 추천":"Gợi ý hôm nay",
 "월급날":"Ngày phát lương",
 "음료가 가깝다":"Gần đồ uống",
-"이동":"Di chuyển",
 "이동 불가: ":"Không thể di chuyển: ",
 "이른 개점":"Mở sớm",
 "이미 함께 일하고 있어요":"Đã làm việc cùng nhau rồi",
@@ -2340,5 +2338,6 @@ window.__DGL_STRINGS={
 "젬으로 사기":"Mua bằng Đá quý",
 "젬이 모자라요":"Không đủ Đá quý",
 "첫 구매 2배":"Mua lần đầu x2",
-"오늘 남은 {0}/{1}":"Hôm nay còn {0}/{1}"
+"오늘 남은 {0}/{1}":"Hôm nay còn {0}/{1}",
+"위치 변경":"Đổi vị trí"
 };

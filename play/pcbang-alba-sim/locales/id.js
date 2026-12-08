@@ -1377,7 +1377,6 @@ window.__DGL_STRINGS={
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Kursinya cuma sedikit, tapi tempatnya strategis.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"Antreannya sampai keluar. Ini baru namanya dagang.\"",
 "{0} — 돈이 모자라요":"{0} — Uang tidak cukup",
-"{0} · {1}단":"{0} · Tingkat {1}",
 "{0} · {1}단이 됐어요":"{0} · Mencapai Tingkat {1}",
 "{0} · 한 단 올리기":"{0} · Naik 1 Tingkat",
 "{0} {1}/{2}대":"{0} {1}/{2}",
@@ -1487,7 +1486,6 @@ window.__DGL_STRINGS={
 "오늘의 추천":"Rekomendasi Hari Ini",
 "월급날":"Hari Gajian",
 "음료가 가깝다":"Dekat minuman",
-"이동":"Pindah",
 "이동 불가: ":"Tidak bisa dipindah: ",
 "이른 개점":"Buka Lebih Awal",
 "이미 함께 일하고 있어요":"Sudah bekerja bersama",
@@ -2341,5 +2339,6 @@ window.__DGL_STRINGS={
 "젬으로 사기":"Beli dengan Permata",
 "젬이 모자라요":"Permata tidak cukup",
 "첫 구매 2배":"Pembelian Pertama 2x",
-"오늘 남은 {0}/{1}":"Tersisa {0}/{1} hari ini"
+"오늘 남은 {0}/{1}":"Tersisa {0}/{1} hari ini",
+"위치 변경":"Ubah Posisi"
 };

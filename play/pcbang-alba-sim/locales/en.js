@@ -1377,7 +1377,6 @@ window.__DGL_STRINGS={
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Not many seats, but the spot is great.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"The line goes out the door. Now this is real business.\"",
 "{0} — 돈이 모자라요":"{0} — Not enough money",
-"{0} · {1}단":"{0} · Tier {1}",
 "{0} · {1}단이 됐어요":"{0} · Reached Tier {1}",
 "{0} · 한 단 올리기":"{0} · Tier Up",
 "{0} {1}/{2}대":"{0} {1}/{2}",
@@ -1487,7 +1486,6 @@ window.__DGL_STRINGS={
 "오늘의 추천":"Today's Pick",
 "월급날":"Payday",
 "음료가 가깝다":"Drinks nearby",
-"이동":"Move",
 "이동 불가: ":"Cannot move: ",
 "이른 개점":"Early Open",
 "이미 함께 일하고 있어요":"Already working together",
@@ -2341,5 +2339,6 @@ window.__DGL_STRINGS={
 "젬으로 사기":"Buy with Gems",
 "젬이 모자라요":"Not enough Gems",
 "첫 구매 2배":"First Purchase 2x",
-"오늘 남은 {0}/{1}":"{0}/{1} left today"
+"오늘 남은 {0}/{1}":"{0}/{1} left today",
+"위치 변경":"Change Position"
 };
