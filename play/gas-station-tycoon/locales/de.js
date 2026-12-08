@@ -15,7 +15,6 @@ window.__DGL_STRINGS = {
 "(트럭이 타이어를 갈러 왔다. 정비도 해 볼까.)":"(Ein Lkw kam zum Reifenwechsel. Vielleicht auch Werkstatt-Service anbieten?)",
 "{0}\n한 번 고르면 못 바꿔요.":"{0}\nEinmal gewählt, nicht mehr änderbar.",
 "{0} — 돈이 모자라요":"{0} – Nicht genug Geld",
-"{0} · {1}단":"{0} · St. {1}",
 "{0} · {1}단 · 보너스 ×{2}":"{0} · Stufe {1} · Bonus ×{2}",
 "{0} · {1}단이 됐어요":"{0} · Jetzt St. {1}",
 "{0} · 한 단 올리기":"{0} · +1 Stufe",
@@ -627,7 +626,6 @@ window.__DGL_STRINGS = {
 "읍내에 전기차가 부쩍 늘었다.":"In der Stadt gibt es plötzlich viel mehr E-Autos.",
 "이 국도에서만 10년입니다.":"Seit 10 Jahren nur auf dieser Landstraße.",
 "이걸로":"Damit",
-"이동":"Bewegen",
 "이동 불가: ":"Bewegen nicht möglich: ",
 "이른 개점":"Frühe Öffnung",
 "이미 초대코드를 넣었어요":"Einladungscode bereits eingegeben",
@@ -1136,5 +1134,7 @@ window.__DGL_STRINGS = {
 "젬으로 바로 끝내기":"Mit Juwelen sofort abschließen",
 "젬으로 사기":"Mit Juwelen kaufen",
 "젬이 모자라요":"Nicht genug Juwelen",
-"첫 구매 2배":"1. Kauf 2x"
+"첫 구매 2배":"1. Kauf 2x",
+"완료":"Fertig",
+"위치 변경":"Position ändern"
 };

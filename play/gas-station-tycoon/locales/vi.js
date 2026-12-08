@@ -15,7 +15,6 @@ window.__DGL_STRINGS = {
 "(트럭이 타이어를 갈러 왔다. 정비도 해 볼까.)":"(Xe tải tới thay lốp. Thử làm thêm bảo dưỡng xem sao.)",
 "{0}\n한 번 고르면 못 바꿔요.":"{0}\nĐã chọn là không đổi được đâu.",
 "{0} — 돈이 모자라요":"{0} — Không đủ tiền",
-"{0} · {1}단":"{0} · Bậc {1}",
 "{0} · {1}단 · 보너스 ×{2}":"{0} · Cấp {1} · Thưởng ×{2}",
 "{0} · {1}단이 됐어요":"{0} · Đã đạt bậc {1}",
 "{0} · 한 단 올리기":"{0} · Nâng một bậc",
@@ -626,7 +625,6 @@ window.__DGL_STRINGS = {
 "읍내에 전기차가 부쩍 늘었다.":"Xe điện trong thị trấn tăng lên hẳn.",
 "이 국도에서만 10년입니다.":"Tôi gắn bó với quốc lộ này 10 năm rồi đấy.",
 "이걸로":"Chọn cái này",
-"이동":"Di chuyển",
 "이동 불가: ":"Không thể di chuyển: ",
 "이른 개점":"Mở sớm",
 "이름이 «누적 매출 » + money(need) 다 — ko 는 40만원 식, en 이면 ₩400k":"Tên là «Tổng doanh thu » + money(need) — bản ko viết kiểu 40 man won, bản en viết kiểu ₩400k",
@@ -1137,5 +1135,7 @@ window.__DGL_STRINGS = {
 "젬으로 바로 끝내기":"Hoàn thành ngay bằng Đá quý",
 "젬으로 사기":"Mua bằng Đá quý",
 "젬이 모자라요":"Không đủ Đá quý",
-"첫 구매 2배":"x2 Mua lần đầu"
+"첫 구매 2배":"x2 Mua lần đầu",
+"완료":"Hoàn tất",
+"위치 변경":"Đổi vị trí"
 };

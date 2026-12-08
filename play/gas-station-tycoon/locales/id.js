@@ -15,7 +15,6 @@ window.__DGL_STRINGS = {
 "(트럭이 타이어를 갈러 왔다. 정비도 해 볼까.)":"(Truk datang untuk ganti ban. Bagaimana kalau coba servis juga?)",
 "{0}\n한 번 고르면 못 바꿔요.":"{0}\nSekali pilih tidak bisa diubah.",
 "{0} — 돈이 모자라요":"{0} — Uang tidak cukup",
-"{0} · {1}단":"{0} · Tingkat {1}",
 "{0} · {1}단 · 보너스 ×{2}":"{0} · Lv {1} · bonus ×{2}",
 "{0} · {1}단이 됐어요":"{0} · Mencapai Tingkat {1}",
 "{0} · 한 단 올리기":"{0} · Naik 1 Tingkat",
@@ -626,7 +625,6 @@ window.__DGL_STRINGS = {
 "읍내에 전기차가 부쩍 늘었다.":"Mobil listrik di kota makin banyak saja.",
 "이 국도에서만 10년입니다.":"Sudah 10 tahun di jalan raya ini.",
 "이걸로":"Pakai ini",
-"이동":"Pindah",
 "이동 불가: ":"Tidak bisa dipindah: ",
 "이른 개점":"Buka Lebih Awal",
 "이름이 «누적 매출 » + money(need) 다 — ko 는 40만원 식, en 이면 ₩400k":"Namanya «Total pendapatan » + money(need) — ko berbentuk 40 man won, en berbentuk ₩400k",
@@ -1137,5 +1135,7 @@ window.__DGL_STRINGS = {
 "젬으로 바로 끝내기":"Selesaikan Instan dengan Permata",
 "젬으로 사기":"Beli dengan Permata",
 "젬이 모자라요":"Permata tidak cukup",
-"첫 구매 2배":"2x Pembelian Pertama"
+"첫 구매 2배":"2x Pembelian Pertama",
+"완료":"Selesai",
+"위치 변경":"Ubah Posisi"
 };

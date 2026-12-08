@@ -15,7 +15,6 @@ window.__DGL_STRINGS = {
 "(트럭이 타이어를 갈러 왔다. 정비도 해 볼까.)":"(A truck came in for a tire change. Should we try repairs too?)",
 "{0}\n한 번 고르면 못 바꿔요.":"{0}\nOnce chosen, you can't change it.",
 "{0} — 돈이 모자라요":"{0} — Not enough money",
-"{0} · {1}단":"{0} · Tier {1}",
 "{0} · {1}단 · 보너스 ×{2}":"{0} · Lv {1} · ×{2} bonus",
 "{0} · {1}단이 됐어요":"{0} · Reached Tier {1}",
 "{0} · 한 단 올리기":"{0} · Tier Up",
@@ -627,7 +626,6 @@ window.__DGL_STRINGS = {
 "읍내에 전기차가 부쩍 늘었다.":"EVs have really multiplied in town.",
 "이 국도에서만 10년입니다.":"10 years on this very highway.",
 "이걸로":"This one",
-"이동":"Move",
 "이동 불가: ":"Cannot move: ",
 "이른 개점":"Early Open",
 "이미 초대코드를 넣었어요":"Invite code already entered",
@@ -1136,5 +1134,7 @@ window.__DGL_STRINGS = {
 "젬으로 바로 끝내기":"Finish Now with Gems",
 "젬으로 사기":"Buy with Gems",
 "젬이 모자라요":"Not enough Gems",
-"첫 구매 2배":"2x First Purchase"
+"첫 구매 2배":"2x First Purchase",
+"완료":"Done",
+"위치 변경":"Change Position"
 };

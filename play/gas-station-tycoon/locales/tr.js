@@ -15,7 +15,6 @@ window.__DGL_STRINGS = {
 "(트럭이 타이어를 갈러 왔다. 정비도 해 볼까.)":"(Bir kamyon lastik değiştirmeye geldi. Tamir işine de mi girsek?)",
 "{0}\n한 번 고르면 못 바꿔요.":"{0}\nBir kez seçilince değiştirilemez.",
 "{0} — 돈이 모자라요":"{0} — Para yetersiz",
-"{0} · {1}단":"{0} · {1}. Kd.",
 "{0} · {1}단 · 보너스 ×{2}":"{0} · {1}. seviye · bonus ×{2}",
 "{0} · {1}단이 됐어요":"{0} · {1}. kademeye ulaştı",
 "{0} · 한 단 올리기":"{0} · 1 kademe yükselt",
@@ -627,7 +626,6 @@ window.__DGL_STRINGS = {
 "읍내에 전기차가 부쩍 늘었다.":"Kasabada elektrikli araçlar epey arttı.",
 "이 국도에서만 10년입니다.":"10 yıldır sadece bu yoldayım.",
 "이걸로":"Bununla",
-"이동":"Taşı",
 "이동 불가: ":"Taşınamaz: ",
 "이른 개점":"Erken Açılış",
 "이미 초대코드를 넣었어요":"Davet kodu zaten girildi",
@@ -1136,5 +1134,7 @@ window.__DGL_STRINGS = {
 "젬으로 바로 끝내기":"Elmasla Hemen Bitir",
 "젬으로 사기":"Elmasla Satın Al",
 "젬이 모자라요":"Yeterli Elmas yok",
-"첫 구매 2배":"İlk alışveriş 2x"
+"첫 구매 2배":"İlk alışveriş 2x",
+"완료":"Tamamlandı",
+"위치 변경":"Konum değiştir"
 };
