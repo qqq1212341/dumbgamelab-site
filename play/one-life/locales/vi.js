@@ -3600,5 +3600,11 @@ window.__DGL_STRINGS = {
 "젬이 모자라요":"Không đủ gem",
 "첫 구매 2배":"Mua đầu x2",
 "명절에 할머니 집에 가면 사촌들이 서로 나를 업어 주겠다고 다퉜다":"Mỗi dịp lễ về nhà bà, mấy anh chị em họ lại tranh nhau đòi cõng tôi",
-"생일 저녁, 불을 끄자 {0}이/가 내 나이만큼 초를 꽂은 케이크를 내오고 온 식구가 노래를 불러 주었다":"Tối sinh nhật, vừa tắt đèn thì {0} bưng chiếc bánh cắm số nến bằng tuổi tôi ra, cả nhà cùng hát mừng"
+"생일 저녁, 불을 끄자 {0}이/가 내 나이만큼 초를 꽂은 케이크를 내오고 온 식구가 노래를 불러 주었다":"Tối sinh nhật, vừa tắt đèn thì {0} bưng chiếc bánh cắm số nến bằng tuổi tôi ra, cả nhà cùng hát mừng",
+"{0}, {1}세. 살던 인생이 그 자리에서 기다리고 있어요.":"{0}, {1} tuổi. Cuộc đời bạn đang sống vẫn chờ sẵn ở đó.",
+"아직 못 가 본 나라가 많아요. 다음 인생은 어디서 시작될까요?":"Vẫn còn nhiều quốc gia bạn chưa từng đến. Cuộc đời tiếp theo sẽ bắt đầu ở đâu?",
+"오늘의 출생이 새로 열렸어요. 오늘은 어느 나라에서 태어날까요?":"Lượt Sinh Hôm Nay đã mở. Hôm nay bạn sẽ sinh ra ở quốc gia nào?",
+"인생 소식":"Tin Cuộc Đời",
+"지금까지 {0}개 나라에서 {1}번 태어났어요. 아직 못 가 본 나라가 많아요.":"Đến nay bạn đã sinh ra {1} lần tại {0} quốc gia. Vẫn còn nhiều quốc gia bạn chưa từng đến.",
+"오늘의 출생이 새로 열렸어요. 가장 오래 산 인생은 {0}세였어요.":"Lượt sinh hôm nay vừa mở. Cuộc đời sống thọ nhất là đến {0} tuổi."
 };

@@ -3923,5 +3923,11 @@ window.__DGL_STRINGS = {
 "젬이 모자라요":"Not enough gems",
 "첫 구매 2배":"2x First Purchase",
 "명절에 할머니 집에 가면 사촌들이 서로 나를 업어 주겠다고 다퉜다":"Whenever we visited Grandma's for the holidays, my cousins fought over who got to give me a piggyback ride",
-"생일 저녁, 불을 끄자 {0}이/가 내 나이만큼 초를 꽂은 케이크를 내오고 온 식구가 노래를 불러 주었다":"On my birthday evening, the lights went out, {0} brought out a cake with candles for my age, and the whole family sang"
+"생일 저녁, 불을 끄자 {0}이/가 내 나이만큼 초를 꽂은 케이크를 내오고 온 식구가 노래를 불러 주었다":"On my birthday evening, the lights went out, {0} brought out a cake with candles for my age, and the whole family sang",
+"{0}, {1}세. 살던 인생이 그 자리에서 기다리고 있어요.":"{0}, age {1}. Your life is waiting right where you left off.",
+"아직 못 가 본 나라가 많아요. 다음 인생은 어디서 시작될까요?":"There are still many countries you haven't visited. Where will your next life begin?",
+"오늘의 출생이 새로 열렸어요. 오늘은 어느 나라에서 태어날까요?":"Today's Birth is now open. Which country will you be born in today?",
+"인생 소식":"Life News",
+"지금까지 {0}개 나라에서 {1}번 태어났어요. 아직 못 가 본 나라가 많아요.":"You've been born {1} times in {0} countries so far. There are still many countries you haven't visited.",
+"오늘의 출생이 새로 열렸어요. 가장 오래 산 인생은 {0}세였어요.":"Today's birth is now open. The longest life reached age {0}."
 };
