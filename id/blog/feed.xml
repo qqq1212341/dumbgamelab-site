@@ -7,6 +7,14 @@
   <description>Tempat sehari-hari di Korea, game idle tycoon santai, dan catatan dari studio game kecil di Seoul.</description>
   <language>id</language>
   <item>
+    <title>Di peta ada pulau palsu tempat titik-titik nyasar berkumpul</title>
+    <link>https://dumbgamelab.com/id/blog/null-island/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/id/blog/null-island/</guid>
+    <pubDate>Tue, 08 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Lintang 0 derajat dan bujur 0 derajat adalah laut tanpa pulau, tapi data tanpa koordinat menumpuk di sana sampai dijuluki Null Island. Di titik itu juga ditambatkan sebuah pelampung pengamat bernama Soul.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/null-island-map.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Puncak Menara Eiffel Menjauhi Sinar Matahari dan Menggambar Lingkaran Kecil Setiap Hari</title>
     <link>https://dumbgamelab.com/id/blog/eiffel-sun/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/id/blog/eiffel-sun/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Mon, 09 Nov 2026 15:00:00 GMT</pubDate>
     <description>Meski bernama catgut, tidak ada catatan senar dibuat dari usus kucing. Bahannya terutama usus domba atau kambing, dan sebagian pemain masih memakainya.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/violin-strings.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Pulau Kemarin dan Pulau Besok Jaraknya Kurang dari 4 km</title>
-    <link>https://dumbgamelab.com/id/blog/diomede-islands/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/id/blog/diomede-islands/</guid>
-    <pubDate>Sun, 08 Nov 2026 15:00:00 GMT</pubDate>
-    <description>Big Diomede milik Rusia dan Little Diomede milik AS hanya berjarak 3.8 km, tetapi garis tanggal melintas di antaranya sehingga jamnya beda 21 jam.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/diomede-space.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

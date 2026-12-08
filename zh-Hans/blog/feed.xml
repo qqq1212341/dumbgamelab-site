@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>地图上有个收留迷路数据点的假岛</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/null-island/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/null-island/</guid>
+    <pubDate>Tue, 08 Dec 2026 15:00:00 GMT</pubDate>
+    <description>纬度0度、经度0度是一片没有任何岛的海，但缺了坐标的数据都堆在这里，于是得名空岛（Null Island）。那里还系着一个叫“灵魂”的观测浮标。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/null-island-map.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>埃菲尔铁塔塔顶为躲阳光，每天画一个小圆</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/eiffel-sun/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/eiffel-sun/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Mon, 09 Nov 2026 15:00:00 GMT</pubDate>
     <description>猫肠弦名字虽然叫这个，却从没有用猫肠制成的记录。它主要用羊或山羊的肠子做，现在仍有演奏者在用。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/violin-strings.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>昨天岛和明天岛相隔还不到4公里</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/diomede-islands/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/diomede-islands/</guid>
-    <pubDate>Sun, 08 Nov 2026 15:00:00 GMT</pubDate>
-    <description>俄罗斯的大迪奥米德岛和美国的小迪奥米德岛只隔3.8公里，但日界线从中间穿过，两边时间相差21小时。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/diomede-space.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

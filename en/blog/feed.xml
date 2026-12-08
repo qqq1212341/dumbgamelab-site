@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>There&#39;s a Fake Island on the Map Where Lost Data Points Pile Up</title>
+    <link>https://dumbgamelab.com/en/blog/null-island/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/null-island/</guid>
+    <pubDate>Tue, 08 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Latitude 0, longitude 0 is open ocean with no island, but data with missing coordinates piles up there, so it got the name Null Island. A weather buoy named Soul was moored at that spot too.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/null-island-map.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Games like Animal Crossing: Pocket Camp: what to look for in a free one</title>
     <link>https://dumbgamelab.com/en/blog/games-like-pocket-camp-free-mobile/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/games-like-pocket-camp-free-mobile/</guid>
@@ -223,13 +231,6 @@
     <pubDate>Mon, 23 Nov 2026 15:00:00 GMT</pubDate>
     <description>A late-16th-century mechanical ship ornament contained a clock, figures, music and an automatic cannon. A later working model recreated the bang with gunpowder.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/table-galleon-full.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Guess the Korean bread from a description: 9 questions</title>
-    <link>https://dumbgamelab.com/en/blog/guess-the-korean-bread-from-description/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/guess-the-korean-bread-from-description/</guid>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-    <description>&quot;Bumpy outside and empty inside.&quot; Can you name that Korean bread? Nine classic Korean bakery items as a quiz, from soboro bread to kkwabaegi, with an answer key, Korean names and romanization.</description>
   </item>
 </channel>
 </rss>
