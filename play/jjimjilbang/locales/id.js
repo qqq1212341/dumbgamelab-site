@@ -223,7 +223,6 @@ window.__DGL_STRINGS={
 "이 등급에서 열리는 것":"Terbuka di peringkat ini",
 "이 중 배치 보너스":"Termasuk bonus tata letak",
 "이걸 팔까?":"Jual ini?",
-"이동":"Pindah",
 "이모 (전 주인)":"Bibi (pemilik lama)",
 "이모가 30년 지킨 낡은 목욕탕. 여기서 시작한다.":"Pemandian tua yang Bibi jaga selama 30 tahun. Mulailah dari sini.",
 "이모의 동네 목욕탕은 30년을 버텼다.":"Pemandian kampung milik Bibi bertahan 30 tahun.",
@@ -662,7 +661,6 @@ window.__DGL_STRINGS={
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Kursinya cuma sedikit, tapi tempatnya strategis.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"Antreannya sampai keluar. Ini baru namanya dagang.\"",
 "{0} — 돈이 모자라요":"{0} — Uang tidak cukup",
-"{0} · {1}단":"{0} · Tingkat {1}",
 "{0} · {1}단이 됐어요":"{0} · Mencapai Tingkat {1}",
 "{0} · 한 단 올리기":"{0} · Naik 1 Tingkat",
 "{0} {1}등급":"{0} Grade {1}",
@@ -1622,5 +1620,7 @@ window.__DGL_STRINGS={
 "젬으로 바로 끝내기":"Selesaikan Langsung pakai Permata",
 "젬으로 사기":"Beli pakai Permata",
 "젬이 모자라요":"Permata tidak cukup",
-"첫 구매 2배":"2x Pembelian Pertama"
+"첫 구매 2배":"2x Pembelian Pertama",
+"완료":"Selesai",
+"위치 변경":"Ubah Posisi"
 };

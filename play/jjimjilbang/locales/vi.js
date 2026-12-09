@@ -222,7 +222,6 @@ window.__DGL_STRINGS={
 "이 등급에서 열리는 것":"Mở ra ở hạng này",
 "이 중 배치 보너스":"Trong đó thưởng bố trí",
 "이걸 팔까?":"Bán cái này chứ?",
-"이동":"Di chuyển",
 "이모 (전 주인)":"Dì (chủ cũ)",
 "이모가 30년 지킨 낡은 목욕탕. 여기서 시작한다.":"Nhà tắm cũ dì đã giữ suốt 30 năm. Bắt đầu từ đây.",
 "이모의 동네 목욕탕은 30년을 버텼다.":"Nhà tắm khu phố của dì đã trụ suốt 30 năm.",
@@ -661,7 +660,6 @@ window.__DGL_STRINGS={
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Chỗ ngồi chẳng có mấy, nhưng được cái vị trí đẹp.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"Khách xếp hàng ra tận ngoài rồi. Thế này mới là buôn bán chứ.\"",
 "{0} — 돈이 모자라요":"{0} — Không đủ tiền",
-"{0} · {1}단":"{0} · Bậc {1}",
 "{0} · {1}단이 됐어요":"{0} · Đã đạt bậc {1}",
 "{0} · 한 단 올리기":"{0} · Nâng một bậc",
 "{0} {1}등급":"{0} Hạng {1}",
@@ -1621,5 +1619,7 @@ window.__DGL_STRINGS={
 "젬으로 바로 끝내기":"Hoàn Thành Ngay bằng Đá Quý",
 "젬으로 사기":"Mua bằng Đá Quý",
 "젬이 모자라요":"Không đủ Đá Quý",
-"첫 구매 2배":"Nhân 2 Lần Mua Đầu"
+"첫 구매 2배":"Nhân 2 Lần Mua Đầu",
+"완료":"Hoàn tất",
+"위치 변경":"Đổi vị trí"
 };

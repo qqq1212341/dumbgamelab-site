@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"jjimjilbang","build":"310d6fc64a","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"jjimjilbang","build":"93fdb11f7e","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -343,11 +343,13 @@
  *   4GB 아이폰(iPhone14,5)이 다시 뜰 때마다 20~30초 만에 또 죽었다 — 엔진 해상도 사다리 바닥(1.5배·저메모리 층)에서도. 안드로이드·웹은 그대로 녹화.
  * 옛 브라우저(크롬 85·사파리 13.1 아래)는 캔버스 녹화 끔 — posthog 캔버스 인코딩 워커(blob:)가 `??` 문법이라 거기선 못 읽고
  *   «Uncaught SyntaxError: Unexpected token ?» 로 오류 수집기에 뜬다(t-261207-avrk). 문법 지원은 eval 없이(CSP) 같은 판에 든 replaceAll 로 잰다.
+ * 오류 추적($exception)도 소음은 버린다 — «ResizeObserver loop …» 같은 브라우저 경고는 앱이 멀쩡한데 주간 오류 수를 부풀렸다
+ *   (삐약랜드 12-01~06 328건 = 그 주 전체의 78% · t-261207-5q5x). 줄 = crash/severity.mjs NOISE(굽는 도구가 CFG.noise 로 채운다).
  * 헤드리스(UA «HeadlessChrome»)는 posthog-js 의 봇 거르기가 버린다 — 우리 QA 촬영이 지표에 안 섞인다(검증 = ?dglSend=1 이면 거르기를 끈다).
  * 실패해도 게임은 안 깨진다(모든 길이 try). 게이트 = core/tools/check-posthog-wiring.mjs */
 (function () {
   if (window.DGL_PH) return;
-  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"jjimjilbang","target":"site","events":{"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","first_open","cutscene_done","first_purchase","first_income"],"prefixes":["first_","iap_","premium","invite_"]}};
+  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"jjimjilbang","target":"site","events":{"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","first_open","cutscene_done","first_purchase","first_income"],"prefixes":["first_","iap_","premium","invite_"]},"noise":{"re":"^(Uncaught )?(Script error\\.?$|ResizeObserver loop|(Error: )?Object Not Found Matching Id:\\d+, MethodName:)|\\bwindow\\.ethereum\\b|\\(setting 'selectedAddress'\\)|^(Uncaught )?(\\(in promise\\) )?(NotAllowedError: )?(The play method is not allowed by the user agent|play\\(\\) failed because the user didn't interact with the document first)","flags":"i"}};
   var q = [], props = {}, ready = false;
   window.DGL_PH = {
     capture: function (n, p) { q.push(['c', n, p]); if (q.length > 200) q.shift(); },
@@ -368,6 +370,7 @@
     var debug = /[?&]dglDebug=1/.test(s);
     /* `??` 를 읽는 판(크롬 80·사파리 13.1·파폭 72↑) — 같은 판에 든 String#replaceAll(85·13.1·77)로 보수적으로 잰다. new Function 은 CSP 에 막힐 수 있어 안 쓴다 */
     var modern = typeof String.prototype.replaceAll === 'function';
+    var noise = null; try { if (CFG.noise) noise = new RegExp(CFG.noise.re, CFG.noise.flags); } catch (e) {}
 
     /* posthog-js 공식 스니펫(비동기 array.js) — 스크립트가 오기 전 부른 것은 stub 이 쌓아 둔다 */
     !function (t, e) {
@@ -394,6 +397,16 @@
       persistence: eea ? 'memory' : 'localStorage+cookie',
       disable_session_recording: eea || ios,
       session_recording: (ios || !modern) ? {} : { captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' } },
+      before_send: function (ev) {
+        try {
+          if (noise && ev && ev.event === '$exception') {
+            var pr = ev.properties || {}, vals = pr.$exception_values || [], list = pr.$exception_list || [];
+            var m = String(vals[0] || (list[0] && list[0].value) || pr.$exception_message || '');
+            if (m && noise.test(m)) return null;
+          }
+        } catch (e) {}
+        return ev;
+      },
     });
     props = { dgl_slug: CFG.game || '', platform: plat, target: CFG.target || '' };
     if (debug) props.debug_mode = true;
@@ -435,7 +448,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"310d6fc64a","game":"jjimjilbang","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"93fdb11f7e","game":"jjimjilbang","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
 <meta name="description" content="손님이 걷는 길을 짜는 찜질방 경영 게임. 신발장부터 탕·불가마·식혜·수면실까지 동선을 놓아요. · Plan the path guests walk through a Korean bathhouse: lockers, tubs, kiln sauna, sikhye and the sleep room.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="찜질방 키우기">
@@ -588,7 +601,7 @@
       font-display: block;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DYq3B0Ol.js"></script>
+  <script type="module" crossorigin src="./assets/index-DUIf_g6T.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
@@ -995,5 +1008,214 @@
   }
   window.addEventListener('resize', later);
   window.__DGL_KB_FIT = fit; // 시험용 — 가짜 키보드 값을 바꾼 뒤 바로 맞춘다
+})();</script><!-- dgl-modal-dismiss --><script>(function () {
+  if (window.__DGL_MODAL_DISMISS) return;
+  window.__DGL_MODAL_DISMISS = true;
+  var NO = 'data-modal-no-outside-close';
+  var CLOSE_WORD = /^(×|✕|✖|╳|ⓧ|x|닫기|close|cancel|취소|돌아가기|back|나중에|다음에|later|not now|閉じる|とじる|キャンセル|关闭|關閉|取消|đóng|hủy|cerrar|fermer|schließen|fechar|chiudi|tutup|ปิด)$/i;
+  var CLOSE_LABEL = /(^|\b)(close|dismiss|cancel)(\b|$)|닫기|취소|閉じる|关闭|關閉|đóng/i;
+  var CLOSE_NAME = /(^|[\s_-])(close|closer|dismiss|cancel|btn-?x|x-?btn)([\s_-]|btn|button|$)|(close|cancel|dismiss)(btn|button)|^x$/i;
+
+  function alphaOf(c) {
+    if (!c || c === 'transparent') return 0;
+    var m = /rgba?\(([^)]+)\)/.exec(c);
+    if (!m) return 1;
+    var p = m[1].split(/[\s,\/]+/).filter(Boolean);
+    if (p.length < 4) return 1;
+    var a = p[3];
+    return a.slice(-1) === '%' ? parseFloat(a) / 100 : parseFloat(a);
+  }
+
+  function shown(el) {
+    if (!el || !el.isConnected) return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.pointerEvents === 'none' || parseFloat(cs.opacity) < 0.05) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
+  function exempt(el) {
+    return !!(el.closest && el.closest('[' + NO + ']'));
+  }
+
+  /** 이 요소가 창의 딤인가(누를 수 있는 배경) */
+  function isBackdrop(el) {
+    if (!el || el.nodeType !== 1 || el === document.body || el === document.documentElement) return false;
+    if (el.hasAttribute('data-modal-backdrop')) return shown(el);
+    var cs = getComputedStyle(el);
+    if (cs.position !== 'fixed' && cs.position !== 'absolute') return false;
+    if (!shown(el)) return false;
+    var r = el.getBoundingClientRect();
+    if (r.width < innerWidth * 0.85 || r.height < innerHeight * 0.85) return false;
+    if (el.tagName === 'CANVAS' || el.querySelector('canvas')) return false; // 게임 판 틀은 딤이 아니다
+    var a = alphaOf(cs.backgroundColor);
+    var blur = (cs.backdropFilter && cs.backdropFilter !== 'none') || (cs.webkitBackdropFilter && cs.webkitBackdropFilter !== 'none');
+    var shade = (a > 0.04 && a < 0.985) || blur;
+    if (!shade && a === 0 && cs.backgroundImage && cs.backgroundImage !== 'none' && /gradient/.test(cs.backgroundImage)) shade = /rgba?\([^)]*,\s*0?\.\d+\)/.test(cs.backgroundImage);
+    return !!shade;
+  }
+
+  /** 딤이 품은(빈 딤이면 형제와 같은 부모가 품은) 창 범위 */
+  function scopeOf(dim) {
+    if (dim.children.length) return dim;
+    var p = dim.parentElement;
+    return p && p !== document.body && p !== document.documentElement ? p : null;
+  }
+
+  function textOf(el) {
+    return (el.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /** 창의 닫기 단추 — 같은 경로로 닫는다 */
+  function findClose(scope) {
+    if (!scope) return null;
+    var explicit = scope.querySelector('[data-modal-close]');
+    if (explicit && shown(explicit)) return explicit;
+    var all = scope.querySelectorAll('button,[role="button"],a,input[type="button"],div,span,img,i,svg');
+    var best = null, rank = 9;
+    for (var i = 0; i < all.length && i < 3000; i++) {
+      var el = all[i];
+      if (!shown(el)) continue;
+      // 안쪽 다른 창의 단추는 그 창 몫이다
+      var inner = el.parentElement, nested = false;
+      while (inner && inner !== scope) { if (inner !== el && isBackdrop(inner)) { nested = true; break; } inner = inner.parentElement; }
+      if (nested) continue;
+      var label = (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '') + ' ' + (el.getAttribute('alt') || '');
+      var t = el.children.length === 0 || /^(BUTTON|A)$/.test(el.tagName) || el.getAttribute('role') === 'button' ? textOf(el) : '';
+      var name = (typeof el.className === 'string' ? el.className : (el.getAttribute('class') || '')) + ' ' + (el.id || '');
+      var r = 9;
+      if (CLOSE_LABEL.test(label)) r = 1;
+      else if (t && t.length <= 12 && CLOSE_WORD.test(t)) r = 2;
+      else if (CLOSE_NAME.test(name)) r = 3;
+      if (r < rank || (r === rank && r < 9 && best && best.contains(el))) { best = el; rank = r; if (r === 1) break; } // 같은 급이면 안쪽(실제 단추)
+    }
+    // 글자 단추 안쪽 span 을 골랐으면 누를 수 있는 바깥 단추로 올린다
+    if (best) {
+      var btn = best.closest('button,[role="button"],a');
+      if (btn && scope.contains(btn)) best = btn;
+    }
+    return best;
+  }
+
+  /** 창이 바뀌는지(닫힘·숨김) 지켜본다 */
+  function watch(dim) {
+    var scope = scopeOf(dim) || dim;
+    var seen = { changed: false };
+    var mo = new MutationObserver(function () { seen.changed = true; });
+    mo.observe(scope, { attributes: true, childList: true, subtree: true });
+    if (scope.parentNode) mo.observe(scope.parentNode, { childList: true });
+    seen.stop = function () { mo.disconnect(); };
+    seen.gone = function () { return seen.changed || !dim.isConnected || !shown(dim); };
+    return seen;
+  }
+
+  function press(btn) {
+    try { btn.click(); } catch (e) { /* 아래로 */ }
+  }
+  function pressPointer(btn) {
+    var r = btn.getBoundingClientRect();
+    var o = { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerId: 1, pointerType: 'touch', isPrimary: true };
+    try {
+      btn.dispatchEvent(new PointerEvent('pointerdown', o));
+      btn.dispatchEvent(new PointerEvent('pointerup', o));
+    } catch (e) { /* PointerEvent 없는 옛 웹뷰 */ }
+  }
+
+  /** 닫기 단추로 닫는다 — click 이 안 먹으면(창이 그대로면) 누름·뗌으로 한 번 더 */
+  function closeVia(dim, done) {
+    if (exempt(dim) || dim.getAttribute('data-modal-outside') === 'own') return done && done(false);
+    var btn = findClose(scopeOf(dim));
+    if (!btn) return done && done(false);
+    var w = watch(dim);
+    press(btn);
+    setTimeout(function () {
+      if (!w.gone()) pressPointer(btn);
+      w.stop();
+      if (done) done(true);
+    }, 60);
+  }
+
+  /** 맨 위에 떠 있는 창의 딤 */
+  function topBackdrop() {
+    var els = document.body ? document.body.querySelectorAll('*') : [];
+    var top = null, topZ = -Infinity;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.children.length === 0 && !el.hasAttribute('data-modal-backdrop')) {
+        // 빈 딤(형제 패널 문법)도 받는다 — 단 부모가 창 범위여야
+        if (!el.parentElement || el.parentElement === document.body) continue;
+      }
+      if (!isBackdrop(el)) continue;
+      var z = 0;
+      for (var p = el; p && p !== document.body; p = p.parentElement) {
+        var zi = parseInt(getComputedStyle(p).zIndex, 10);
+        if (!isNaN(zi)) { z = zi; break; }
+      }
+      if (z >= topZ) { top = el; topZ = z; }
+    }
+    return top;
+  }
+
+  /* ── 1. 바깥 탭 ── */
+  var down = null;
+  document.addEventListener('pointerdown', function (e) {
+    down = null;
+    var t = e.target;
+    if (!isBackdrop(t) || exempt(t) || t.getAttribute('data-modal-outside') === 'own') return;
+    down = { el: t, w: watch(t) };
+  }, true);
+  window.addEventListener('click', function (e) {
+    var d = down;
+    down = null;
+    if (!d) return;
+    var gameHandled = d.w.changed || e.defaultPrevented;
+    d.w.stop();
+    if (e.target !== d.el || gameHandled) return;
+    // 게임 자신의 click 처리(프레임워크 다시 그리기 포함)가 끝난 뒤에 본다
+    var w2 = watch(d.el);
+    setTimeout(function () {
+      var handled = w2.gone();
+      w2.stop();
+      if (!handled) closeVia(d.el);
+    }, 0);
+  });
+
+  /* ── 2. ESC · 뒤로 = 맨 위 창 ── */
+  function closeTopSoon() {
+    var dim = topBackdrop();
+    if (!dim || exempt(dim)) return false;
+    if (!findClose(scopeOf(dim))) return false;
+    var w = watch(dim);
+    setTimeout(function () { // 게임이 같은 키로 먼저 닫았으면 그대로 둔다
+      var handled = w.gone();
+      w.stop();
+      if (!handled) closeVia(dim);
+    }, 0);
+    return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') closeTopSoon();
+  }, true);
+
+  var capBack = false;
+  document.addEventListener('backbutton', function () {
+    if (!capBack) closeTopSoon();
+  });
+  function wireCapacitor() {
+    var C = window.Capacitor;
+    if (window.__DGL_BACK_OWNED || !C || !C.isNativePlatform || !C.isNativePlatform()) return;
+    if (C.isPluginAvailable && !C.isPluginAvailable('App')) return;
+    var App = (C.Plugins && C.Plugins.App) || null;
+    if (!App || !App.addListener) return;
+    capBack = true;
+    App.addListener('backButton', function (ev) {
+      if (closeTopSoon()) return;
+      if (ev && ev.canGoBack) history.back(); // 귀가 없을 때 Capacitor 가 하던 그대로
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(wireCapacitor, 0);
+  else window.addEventListener('load', function () { setTimeout(wireCapacitor, 0); });
+
+  window.__DGL_MODAL_DISMISS_API = { isBackdrop: isBackdrop, findClose: findClose, topBackdrop: topBackdrop, closeTop: closeTopSoon };
 })();</script></body>
 </html>

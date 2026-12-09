@@ -224,7 +224,6 @@ window.__DGL_STRINGS={
 "이 등급에서 열리는 것":"Unlocked at this rank",
 "이 중 배치 보너스":"Of which layout bonus",
 "이걸 팔까?":"Sell this?",
-"이동":"Move",
 "이모 (전 주인)":"Auntie (former owner)",
 "이모가 30년 지킨 낡은 목욕탕. 여기서 시작한다.":"The old bathhouse Auntie kept for 30 years. This is where you start.",
 "이모의 동네 목욕탕은 30년을 버텼다.":"Auntie's corner bathhouse held on for 30 years.",
@@ -663,7 +662,6 @@ window.__DGL_STRINGS={
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Not many seats, but the spot is great.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"The line goes out the door. Now this is real business.\"",
 "{0} — 돈이 모자라요":"{0} — Not enough money",
-"{0} · {1}단":"{0} · Tier {1}",
 "{0} · {1}단이 됐어요":"{0} · Reached Tier {1}",
 "{0} · 한 단 올리기":"{0} · Tier Up",
 "{0} {1}등급":"{0} Grade {1}",
@@ -1623,5 +1621,7 @@ window.__DGL_STRINGS={
 "젬으로 바로 끝내기":"Finish Now with Gems",
 "젬으로 사기":"Buy with Gems",
 "젬이 모자라요":"Not enough Gems",
-"첫 구매 2배":"2x First Purchase"
+"첫 구매 2배":"2x First Purchase",
+"완료":"Done",
+"위치 변경":"Change Position"
 };
