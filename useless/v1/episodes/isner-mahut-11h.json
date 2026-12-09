@@ -1,0 +1,70 @@
+{
+  "id": "isner-mahut-11h",
+  "contentNotice": null,
+  "day": 90,
+  "category": "스포츠",
+  "title": "윔블던 1회전 한 경기가 사흘 동안 11시간 5분이나 걸렸다",
+  "hook": "2010년 윔블던 1회전은 사흘 동안 이어졌고 전광판은 도중에 멈췄다",
+  "open": {
+    "title": "전광판이 멈춘 테니스 경기",
+    "cover": "isner-mahut-11h",
+    "line": "2010년 윔블던에서 전광판이 47대 47에서 멈췄다."
+  },
+  "summary": "2010년 윔블던 1회전 이스너와 마위의 경기는 사흘에 걸쳐 총 11시간 5분 동안 열렸고 마지막 5세트가 70대 68이었다. 가장 긴 프로 테니스 경기 기록이다.",
+  "cover": "isner-mahut-11h",
+  "sources": [
+    {
+      "title": "Guinness World Records: Longest professional tennis match",
+      "url": "https://www.guinnessworldrecords.com/world-records/longest-professional-tennis-match"
+    },
+    {
+      "title": "Wikipedia: Isner-Mahut match at the 2010 Wimbledon Championships",
+      "url": "https://en.wikipedia.org/wiki/Isner%E2%80%93Mahut_match_at_the_2010_Wimbledon_Championships"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "isner-mahut-11h",
+      "text": [
+        "2010년 윔블던 1회전 존 이스너와 니콜라 마위의 경기는 6월 22일 오후 6시에 시작됐다.",
+        "2시간 52분 뒤 날이 어두워져 중단됐다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "isner-mahut-11h-board",
+      "text": [
+        "이튿날 전광판이 47대 47에서 멈췄다.",
+        "IBM 프로그래머는 47대 47까지만 프로그램돼 있었다고 말했다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "게임 점수가 47이라고?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "경기는 6월 24일에야 끝났다. 총 11시간 5분이 걸렸다.",
+        "마지막 5세트 점수는 70대 68이었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "isner-mahut-11h-court",
+      "text": [
+        "5세트만 8시간 11분이었다.",
+        "앞의 네 세트를 합친 시간보다 길다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "총 183게임이 열렸고 두 선수 모두 서브 에이스를 100개 넘게 쳤다.",
+        "지금도 가장 긴 프로 테니스 경기로 기록돼 있다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

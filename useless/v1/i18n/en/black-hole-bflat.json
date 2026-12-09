@@ -1,0 +1,45 @@
+{
+  "category": "Space",
+  "title": "Turn the ripples around a black hole into a note and it is B flat, 57 octaves below middle C",
+  "hook": "The sound ripples around a black hole seen by an X-ray telescope, turned into a note, are 57 octaves below middle C",
+  "open": {
+    "title": "A black hole 250 million light years away is humming one single note",
+    "line": "A pattern that looks like sound ripples was photographed around a black hole 250 million light years away."
+  },
+  "summary": "The Chandra X-ray Observatory imaged pressure ripples around the black hole at the center of the Perseus galaxy cluster. Turned into a note, it is a B flat 57 octaves below middle C, over a quadrillion times lower than humans can hear.",
+  "panels": [
+    {
+      "text": [
+        "In 2002, the Chandra X-ray Observatory watched the center of the Perseus galaxy cluster for 53 hours.",
+        "It is about 250 million light years away."
+      ]
+    },
+    {
+      "text": [
+        "Sound ripples that appear to have been made by explosions around the central supermassive black hole showed up in the photo.",
+        "They are pressure waves passing through hot gas."
+      ]
+    },
+    {
+      "text": "What does it sound like?"
+    },
+    {
+      "text": [
+        "Turn the pitch of these ripples into a note and it's B flat.",
+        "That's a whopping 57 octaves below middle C."
+      ]
+    },
+    {
+      "text": [
+        "Its frequency is over a quadrillion times lower than the limit of human hearing.",
+        "So your ears can never hear it."
+      ]
+    },
+    {
+      "text": [
+        "The photo also showed bubble shaped spaces formed where the black hole pushed hot gas away.",
+        "One bubble is about 50,000 light years wide."
+      ]
+    }
+  ]
+}

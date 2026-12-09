@@ -1,0 +1,49 @@
+{
+  "category": "Sejarah",
+  "title": "Gumpalan perunggu dari kapal karam itu mesin yang menunjukkan gerak matahari, bulan, dan planet",
+  "hook": "Di dalam gumpalan perunggu berkarat yang ditemukan tahun 1901 ada perangkat roda gigi yang menunjukkan gerak langit",
+  "open": {
+    "title": "Benda perunggu dari dasar laut itu ternyata mesin",
+    "line": "Gumpalan perunggu yang ditemukan tahun 1901 itu sudah berkarat parah karena air laut."
+  },
+  "summary": "Alat perunggu dari kapal karam Antikythera tersisa dalam 82 pecahan dan di dalamnya ada 30 roda gigi. Para peneliti menilai alat ini mesin yang menghitung gerak matahari, bulan, dan lima planet.",
+  "panels": [
+    {
+      "text": [
+        "Gumpalan perunggu yang ditemukan tahun 1901 itu berkarat parah karena air laut.",
+        "Sekarang terpecah jadi 82 bagian."
+      ]
+    },
+    {
+      "text": [
+        "Bagian yang tersisa sekitar sepertiga dari ukuran aslinya.",
+        "Di dalamnya ada tiga puluh roda gigi perunggu."
+      ]
+    },
+    {
+      "text": "Di dalamnya ada apa?"
+    },
+    {
+      "text": [
+        "Tahun 2005, bagian dalamnya diperiksa dengan CT sinar-X.",
+        "Tulisan yang terukir menjelaskan gerak matahari, bulan, dan lima planet yang dikenal di zaman kuno."
+      ]
+    },
+    {
+      "text": [
+        "Tahun 2021, peneliti UCL di Inggris merilis model rekonstruksi struktur bagian depan.",
+        "Rodanya seluruhnya 69, 34 di depan dan 35 di belakang."
+      ]
+    },
+    {
+      "text": [
+        "Siklus astronomi Babilonia, matematika dari Akademi Plato, dan teori astronomi Yunani menyatu dalam satu mesin."
+      ]
+    },
+    {
+      "text": [
+        "Gumpalan perunggu dari dasar laut itu, menurut para peneliti, adalah mesin yang menghitung gerak langit."
+      ]
+    }
+  ]
+}

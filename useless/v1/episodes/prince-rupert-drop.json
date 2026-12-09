@@ -1,0 +1,63 @@
+{
+  "id": "prince-rupert-drop",
+  "contentNotice": null,
+  "day": 92,
+  "category": "과학",
+  "title": "망치로 쳐도 안 깨지는 유리방울이 꼬리를 누르면 가루가 된다",
+  "hook": "머리는 망치로 때려도 멀쩡한 유리방울이 꼬리를 손가락으로 누르면 통째로 부서진다",
+  "open": {
+    "title": "꼬리가 약점인 유리방울",
+    "cover": "prince-rupert-drop",
+    "line": "올챙이처럼 생긴 유리방울의 머리는 망치로 쳐도 안 깨진다."
+  },
+  "summary": "프린스 루퍼트의 방울은 머리를 망치로 반복해 쳐도 깨지지 않지만 꼬리를 살짝 누르면 가루가 된다. 1994년 초고속 촬영으로 균열이 시속 3,000마일 넘게 번지는 것을 확인했다.",
+  "cover": "prince-rupert-drop",
+  "sources": [
+    {
+      "title": "Purdue Engineering: Chandrasekar, Prince Rupert’s drops",
+      "url": "https://engineering.purdue.edu/IE/news/2022/chandrasekar-coe-blog"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "prince-rupert-drop",
+      "text": [
+        "녹은 유리를 물에 떨어뜨리면 올챙이처럼 생긴 방울이 굳는다.",
+        "프린스 루퍼트의 방울이라고 부른다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "올챙이의 머리를 망치로 반복해서 쳐도 깨지지 않는다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "그럼 엄청 튼튼한 거네?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "그런데 꼬리를 손가락으로 살짝 누르면 방울 전체가 팡 소리를 내며 곱게 가루가 된다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "prince-rupert-drop-old",
+      "text": [
+        "1994년 두 연구자가 초당 약 100만 장의 속도로 이 순간을 찍었다.",
+        "꼬리에서 시작된 균열이 시속 3,000마일, 약 4,800km가 넘는 속도로 머리를 향해 달렸다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "2016년에는 머리가 버티는 이유도 밝혀졌다.",
+        "안쪽에 1제곱인치당 약 50톤의 압축 응력이 걸려 있어서 여러 강철만큼 강하다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

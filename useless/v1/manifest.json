@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "86-8a5354a659",
+ "version": "93-ec70668d30",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -1035,6 +1035,90 @@
     "ja": "i18n/ja/pringles-inventor-urn.json",
     "id": "i18n/id/pringles-inventor-urn.json",
     "zh": "i18n/zh/pringles-inventor-urn.json"
+   }
+  },
+  {
+   "id": "body-temp-wunderlich",
+   "day": 87,
+   "hash": "fd0dd6e217c78e93",
+   "ep": "episodes/body-temp-wunderlich.json",
+   "i18n": {
+    "en": "i18n/en/body-temp-wunderlich.json",
+    "ja": "i18n/ja/body-temp-wunderlich.json",
+    "id": "i18n/id/body-temp-wunderlich.json",
+    "zh": "i18n/zh/body-temp-wunderlich.json"
+   }
+  },
+  {
+   "id": "blind-violin-test",
+   "day": 88,
+   "hash": "9990eebf35ea6a09",
+   "ep": "episodes/blind-violin-test.json",
+   "i18n": {
+    "en": "i18n/en/blind-violin-test.json",
+    "ja": "i18n/ja/blind-violin-test.json",
+    "id": "i18n/id/blind-violin-test.json",
+    "zh": "i18n/zh/blind-violin-test.json"
+   }
+  },
+  {
+   "id": "antikythera-planets",
+   "day": 89,
+   "hash": "06ca6bc5c0f69382",
+   "ep": "episodes/antikythera-planets.json",
+   "i18n": {
+    "en": "i18n/en/antikythera-planets.json",
+    "ja": "i18n/ja/antikythera-planets.json",
+    "id": "i18n/id/antikythera-planets.json",
+    "zh": "i18n/zh/antikythera-planets.json"
+   }
+  },
+  {
+   "id": "isner-mahut-11h",
+   "day": 90,
+   "hash": "6e33d8d2b74ab1ea",
+   "ep": "episodes/isner-mahut-11h.json",
+   "i18n": {
+    "en": "i18n/en/isner-mahut-11h.json",
+    "ja": "i18n/ja/isner-mahut-11h.json",
+    "id": "i18n/id/isner-mahut-11h.json",
+    "zh": "i18n/zh/isner-mahut-11h.json"
+   }
+  },
+  {
+   "id": "mars-face-2m",
+   "day": 91,
+   "hash": "b5e78fb981ecbcf1",
+   "ep": "episodes/mars-face-2m.json",
+   "i18n": {
+    "en": "i18n/en/mars-face-2m.json",
+    "ja": "i18n/ja/mars-face-2m.json",
+    "id": "i18n/id/mars-face-2m.json",
+    "zh": "i18n/zh/mars-face-2m.json"
+   }
+  },
+  {
+   "id": "prince-rupert-drop",
+   "day": 92,
+   "hash": "120f58addf3e2d26",
+   "ep": "episodes/prince-rupert-drop.json",
+   "i18n": {
+    "en": "i18n/en/prince-rupert-drop.json",
+    "ja": "i18n/ja/prince-rupert-drop.json",
+    "id": "i18n/id/prince-rupert-drop.json",
+    "zh": "i18n/zh/prince-rupert-drop.json"
+   }
+  },
+  {
+   "id": "black-hole-bflat",
+   "day": 93,
+   "hash": "2fdf264862765530",
+   "ep": "episodes/black-hole-bflat.json",
+   "i18n": {
+    "en": "i18n/en/black-hole-bflat.json",
+    "ja": "i18n/ja/black-hole-bflat.json",
+    "id": "i18n/id/black-hole-bflat.json",
+    "zh": "i18n/zh/black-hole-bflat.json"
    }
   }
  ]

@@ -1,0 +1,79 @@
+{
+  "id": "antikythera-planets",
+  "contentNotice": null,
+  "day": 89,
+  "category": "역사",
+  "title": "난파선에서 나온 청동 덩어리는 해와 달과 행성의 움직임을 보여 주는 기계였다",
+  "hook": "1901년에 발견된 부식된 청동 덩어리 안에는 하늘의 움직임을 나타내는 톱니바퀴 장치가 들어 있었다",
+  "open": {
+    "title": "바다에서 나온 청동 덩어리의 정체",
+    "cover": "antikythera-planets",
+    "line": "1901년에 발견된 청동 덩어리는 바닷물에 심하게 부식돼 있었다."
+  },
+  "summary": "안티키테라 난파선에서 나온 청동 장치는 82조각으로 남았고 안에 톱니바퀴 30개가 있다. 해와 달과 다섯 행성의 움직임을 계산하는 기계였다고 연구진은 본다.",
+  "cover": "antikythera-planets",
+  "sources": [
+    {
+      "title": "Scientific Reports 2021: A model of the cosmos in the ancient Greek Antikythera Mechanism",
+      "url": "https://nature.com/articles/s41598-021-84310-w"
+    },
+    {
+      "title": "PubMed: Freeth et al. 2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33712674/"
+    },
+    {
+      "title": "UCL News 2021",
+      "url": "https://ucl.ac.uk/news/2021/mar/experts-recreate-mechanical-cosmos-worlds-first-computer"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "antikythera-planets",
+      "text": [
+        "1901년에 발견된 청동 덩어리는 바닷물에 심하게 부식돼 있었다.",
+        "지금은 82조각으로 갈라져 있다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "남은 부분은 원래 크기의 3분의 1쯤이다.",
+        "그 안에 청동 톱니바퀴가 서른 개 들어 있었다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "안에 뭐가 들어 있는데?"
+    },
+    {
+      "type": "image",
+      "img": "antikythera-planets-back",
+      "text": [
+        "2005년에 X선 CT로 안쪽을 들여다봤다.",
+        "새겨진 글을 읽어 보니 해와 달과 고대에 알려진 다섯 행성의 움직임을 설명하고 있었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "antikythera-planets-model",
+      "text": [
+        "2021년 영국 UCL 연구진이 앞면 구조를 복원한 모델을 내놓았다.",
+        "톱니바퀴는 모두 69개, 앞면 34개와 뒷면 35개다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "바빌로니아의 천문 주기와 플라톤 학원의 수학, 그리스의 천문 이론이 한 기계에 합쳐져 있었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "바다 밑에서 나온 청동 덩어리는 하늘의 움직임을 계산하는 기계였다고 연구진은 본다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

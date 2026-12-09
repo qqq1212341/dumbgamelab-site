@@ -1,0 +1,45 @@
+{
+  "category": "Olahraga",
+  "title": "Satu pertandingan putaran pertama Wimbledon memakan 11 jam 5 menit selama tiga hari",
+  "hook": "Putaran pertama Wimbledon 2010 berlangsung tiga hari dan papan skor sempat berhenti di tengah jalan",
+  "open": {
+    "title": "Papan skor tenis yang berhenti di angka 47",
+    "line": "Di Wimbledon 2010, papan skor berhenti di 47 sama."
+  },
+  "summary": "Pertandingan putaran pertama Wimbledon 2010 antara Isner dan Mahut berlangsung tiga hari dengan total 11 jam 5 menit, dan set kelima berakhir 70-68. Ini rekor pertandingan tenis profesional terlama.",
+  "panels": [
+    {
+      "text": [
+        "Pertandingan putaran pertama Wimbledon 2010 antara John Isner dan Nicolas Mahut dimulai pukul 6 sore tanggal 22 Juni.",
+        "Setelah 2 jam 52 menit, hari gelap dan pertandingan dihentikan."
+      ]
+    },
+    {
+      "text": [
+        "Keesokan harinya papan skor berhenti di 47 sama.",
+        "Programmer IBM bilang programnya hanya dibuat sampai 47 sama."
+      ]
+    },
+    {
+      "text": "Skor gim sampai 47?"
+    },
+    {
+      "text": [
+        "Pertandingan baru selesai pada 24 Juni, total 11 jam 5 menit.",
+        "Skor set kelima 70-68."
+      ]
+    },
+    {
+      "text": [
+        "Set kelima saja 8 jam 11 menit.",
+        "Lebih lama dari empat set sebelumnya digabung."
+      ]
+    },
+    {
+      "text": [
+        "Total ada 183 gim, dan kedua pemain sama-sama mencetak lebih dari 100 ace.",
+        "Sampai sekarang tetap tercatat sebagai pertandingan tenis profesional terlama."
+      ]
+    }
+  ]
+}

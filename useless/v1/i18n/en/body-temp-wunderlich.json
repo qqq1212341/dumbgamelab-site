@@ -1,0 +1,56 @@
+{
+  "category": "Body",
+  "title": "The normal body temperature of 37 degrees was set by one doctor who measured 25,000 patients",
+  "hook": "Normal body temperature, 37 degrees, was set by one doctor in 1851",
+  "open": {
+    "title": "A doctor stuck thermometers in 25,000 armpits and told the world what normal is",
+    "line": "The number 37 was set by a single German doctor in 1851."
+  },
+  "summary": "In 1851, German doctor Carl Wunderlich set 37 degrees as normal from 25,000 patients' armpit temperatures. Newer data averages lower, and researchers think temperatures really dropped.",
+  "panels": [
+    {
+      "text": [
+        "37 degrees is the normal body temperature we all know.",
+        "One German doctor made it the standard in 1851."
+      ]
+    },
+    {
+      "text": [
+        "Carl Wunderlich measured 25,000 patients' armpit temperatures in Leipzig.",
+        "That was millions of readings."
+      ]
+    },
+    {
+      "text": [
+        "He took the average, 37 degrees, as normal.",
+        "He put the normal range at 36.2 to 37.5."
+      ]
+    },
+    {
+      "text": "So are people today the same?"
+    },
+    {
+      "text": [
+        "A 2017 UK study analyzed about 250,000 readings from 35,000+ patients.",
+        "Average mouth temperature was 36.6 degrees."
+      ]
+    },
+    {
+      "text": [
+        "US researchers compared Civil War veterans to 2010s Stanford patients, three groups in all.",
+        "Each decade later someone was born, temperature ran about 0.03 degrees lower."
+      ]
+    },
+    {
+      "text": [
+        "A man born in 1800 and one born in 1997 differed by 0.59 degrees."
+      ]
+    },
+    {
+      "text": [
+        "Thermometers and methods differ between then and now.",
+        "Some blame the measuring, but researchers think it really dropped."
+      ]
+    }
+  ]
+}

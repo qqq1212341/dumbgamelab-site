@@ -1,0 +1,45 @@
+{
+  "category": "Sports",
+  "title": "One Wimbledon first round match took 11 hours 5 minutes over three days",
+  "hook": "The 2010 Wimbledon first round match ran for three days and the scoreboard stopped partway",
+  "open": {
+    "title": "The scoreboard froze at 47 all and the match was nowhere near over",
+    "line": "At Wimbledon in 2010, the scoreboard stopped at 47 all."
+  },
+  "summary": "The 2010 Wimbledon first round match between Isner and Mahut ran 11 hours 5 minutes over three days, with the fifth set ending 70 to 68. It is the longest professional tennis match on record.",
+  "panels": [
+    {
+      "text": [
+        "The 2010 Wimbledon first round match between John Isner and Nicolas Mahut began at 6 p.m. on June 22.",
+        "After 2 hours 52 minutes it was suspended because it got dark."
+      ]
+    },
+    {
+      "text": [
+        "The next day the scoreboard stopped at 47 all.",
+        "An IBM programmer said it had only been programmed up to 47 all."
+      ]
+    },
+    {
+      "text": "A game score of 47?"
+    },
+    {
+      "text": [
+        "The match finally ended on June 24. It took 11 hours 5 minutes in total.",
+        "The final fifth set score was 70 to 68."
+      ]
+    },
+    {
+      "text": [
+        "The fifth set alone took 8 hours 11 minutes.",
+        "That's longer than the first four sets combined."
+      ]
+    },
+    {
+      "text": [
+        "There were 183 games in total, and both players hit more than 100 aces.",
+        "It is still recorded as the longest professional tennis match."
+      ]
+    }
+  ]
+}

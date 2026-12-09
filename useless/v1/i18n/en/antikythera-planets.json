@@ -1,0 +1,49 @@
+{
+  "category": "History",
+  "title": "A bronze lump from a shipwreck was a machine that showed the motion of the sun, moon and planets",
+  "hook": "The corroded bronze lump found in 1901 had gear works inside that showed the motion of the sky",
+  "open": {
+    "title": "The bronze lump pulled from the sea had thirty gears hiding inside",
+    "line": "The bronze lump found in 1901 was badly corroded by seawater."
+  },
+  "summary": "The bronze device from the Antikythera shipwreck survives in 82 pieces and holds 30 gears. Researchers think it was a machine that calculated the motion of the sun, the moon and five planets.",
+  "panels": [
+    {
+      "text": [
+        "The bronze lump found in 1901 was badly corroded by seawater.",
+        "Now it is split into 82 pieces."
+      ]
+    },
+    {
+      "text": [
+        "What's left is about a third of the original size.",
+        "Inside were thirty bronze gears."
+      ]
+    },
+    {
+      "text": "What's inside?"
+    },
+    {
+      "text": [
+        "In 2005, they looked inside with X-ray CT.",
+        "The engraved text described the motion of the sun, the moon and the five planets known in ancient times."
+      ]
+    },
+    {
+      "text": [
+        "In 2021, a team at UCL in the UK released a model restoring the front structure.",
+        "There are 69 gears in all, 34 at the front and 35 at the back."
+      ]
+    },
+    {
+      "text": [
+        "Babylonian astronomical cycles, math from Plato's school and Greek astronomical theory were all combined in one machine."
+      ]
+    },
+    {
+      "text": [
+        "Researchers think the lump from the seabed was a machine that calculated the motion of the sky."
+      ]
+    }
+  ]
+}

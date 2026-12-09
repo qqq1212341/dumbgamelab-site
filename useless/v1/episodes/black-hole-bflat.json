@@ -1,0 +1,70 @@
+{
+  "id": "black-hole-bflat",
+  "contentNotice": null,
+  "day": 93,
+  "category": "우주",
+  "title": "블랙홀 주변 물결을 음으로 바꾸면 가온 도보다 57옥타브 낮은 시플랫이다",
+  "hook": "엑스선 망원경이 찍은 블랙홀 주변의 소리 물결은 음으로 바꾸면 가온 도보다 57옥타브 낮다",
+  "open": {
+    "title": "블랙홀이 내는 음",
+    "cover": "black-hole-bflat",
+    "line": "2억 5천만 광년 밖 블랙홀 주변에서 소리 물결로 보이는 무늬가 찍혔다."
+  },
+  "summary": "찬드라 엑스선 망원경이 페르세우스 은하단 중심 블랙홀 주변의 압력 물결을 찍었다. 음높이로 바꾸면 가온 도보다 57옥타브 낮은 시플랫으로 사람이 듣는 한계보다 천조 배 넘게 낮다.",
+  "cover": "black-hole-bflat",
+  "sources": [
+    {
+      "title": "Chandra: Perseus Cluster, Chandra Hears a Supermassive Black Hole",
+      "url": "https://chandra.harvard.edu/photo/2003/perseus/"
+    },
+    {
+      "title": "Fabian et al. 2003: A deep Chandra observation of the Perseus cluster",
+      "url": "https://arxiv.org/abs/astro-ph/0306036"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "black-hole-bflat",
+      "text": [
+        "2002년에 찬드라 엑스선 망원경이 페르세우스 은하단의 중심을 53시간 동안 관측했다.",
+        "약 2억 5천만 광년 떨어진 곳이다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "중심의 초대질량 블랙홀 주변에서 일어난 폭발이 만든 것으로 보이는 소리 물결이 사진에서 드러났다.",
+        "뜨거운 가스를 지나가는 압력의 파도다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "그 소리는 어떤 소리야?"
+    },
+    {
+      "type": "image",
+      "img": "black-hole-bflat-core",
+      "text": [
+        "이 물결의 음높이를 음으로 바꾸면 시플랫이다.",
+        "가온 도보다 무려 57옥타브 낮다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "사람이 들을 수 있는 한계보다 천조 배 넘게 낮은 진동수다.",
+        "그래서 귀로는 절대 들을 수 없다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "black-hole-bflat-scale",
+      "text": [
+        "블랙홀이 뜨거운 가스를 밀어내 생긴 거품 모양 공간도 보였다.",
+        "거품 하나의 폭이 약 5만 광년이다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

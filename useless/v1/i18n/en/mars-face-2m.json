@@ -1,0 +1,45 @@
+{
+  "category": "Psychology",
+  "title": "We re-shot the human face on Mars at 2 meter resolution",
+  "hook": "The human face in a 1976 photo of Mars was photographed again 25 years later in a sharper picture",
+  "open": {
+    "title": "A face on Mars stared back at us for 25 years until a sharper photo came",
+    "line": "In a 1976 photo of Mars, one hill looked like a human face."
+  },
+  "summary": "In 1976 Viking orbiter photos, a hill on Mars looked like a human face. In 2001, Mars Global Surveyor photographed it again at about 2 meters resolution.",
+  "panels": [
+    {
+      "text": [
+        "In a photo of Mars taken by the Viking orbiter in 1976, one hill looked like a human face.",
+        "It was one of thousands of hills and mounds."
+      ]
+    },
+    {
+      "text": [
+        "The landform became famous in books and on TV as a possible trace of aliens.",
+        "It even appeared in a movie."
+      ]
+    },
+    {
+      "text": "What if it's a real face?"
+    },
+    {
+      "text": [
+        "On April 8, 2001, Mars Global Surveyor rolled 24.8 degrees to the side and shot it again from about 450 km away.",
+        "Each pixel was about 2 meters."
+      ]
+    },
+    {
+      "text": [
+        "NASA explained that at this resolution even an object the size of an airliner can be told apart.",
+        "One frame covers a width of 3.6 km."
+      ]
+    },
+    {
+      "text": [
+        "Our eyes find faces even in potatoes.",
+        "The Mars face was just one of thousands of hills that happened to look like one."
+      ]
+    }
+  ]
+}

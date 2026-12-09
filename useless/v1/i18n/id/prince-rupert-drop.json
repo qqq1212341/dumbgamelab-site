@@ -1,0 +1,43 @@
+{
+  "category": "Sains",
+  "title": "Tetesan kaca yang kebal palu langsung jadi bubuk kalau ekornya ditekan",
+  "hook": "Tetesan kaca yang kepalanya aman dipukul palu hancur total hanya dengan menekan ekornya pakai jari",
+  "open": {
+    "title": "Tetesan kaca dengan titik lemah di ekornya",
+    "line": "Kepala tetesan kaca berbentuk kecebong ini tidak pecah walau dipukul palu."
+  },
+  "summary": "Prince Rupert's drop tidak pecah walau kepalanya dipukul palu berulang kali, tapi jadi bubuk kalau ekornya ditekan sedikit. Rekaman kecepatan tinggi tahun 1994 menunjukkan retakan menjalar lebih dari 3.000 mil per jam.",
+  "panels": [
+    {
+      "text": [
+        "Kalau kaca cair diteteskan ke air, terbentuk tetesan berbentuk kecebong yang mengeras.",
+        "Namanya Prince Rupert's drop."
+      ]
+    },
+    {
+      "text": [
+        "Kepala kecebong itu tidak pecah walau dipukul palu berulang kali."
+      ]
+    },
+    {
+      "text": "Berarti kuat banget dong?"
+    },
+    {
+      "text": [
+        "Tapi kalau ekornya ditekan pelan pakai jari, seluruh tetesan meletup dan jadi bubuk halus."
+      ]
+    },
+    {
+      "text": [
+        "Tahun 1994, dua peneliti merekam momen ini dengan kecepatan sekitar 1 juta gambar per detik.",
+        "Retakan dari ekor menjalar ke kepala dengan kecepatan lebih dari 3.000 mil per jam, sekitar 4.800 km per jam."
+      ]
+    },
+    {
+      "text": [
+        "Tahun 2016, alasan kepalanya kuat akhirnya terungkap.",
+        "Di dalamnya ada tegangan tekan sekitar 50 ton per inci persegi, jadi sekuat banyak jenis baja."
+      ]
+    }
+  ]
+}

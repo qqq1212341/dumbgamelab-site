@@ -1,0 +1,70 @@
+{
+  "id": "mars-face-2m",
+  "contentNotice": null,
+  "day": 91,
+  "category": "심리",
+  "title": "화성의 사람 얼굴을 2미터 해상도로 다시 찍어 봤다",
+  "hook": "1976년 화성 사진 속 사람 얼굴은 25년 뒤 더 선명한 사진으로 다시 찍혔다",
+  "open": {
+    "title": "화성에서 찾은 사람 얼굴",
+    "cover": "mars-face-2m",
+    "line": "1976년 화성 사진 속 언덕 하나가 사람 얼굴처럼 보였다."
+  },
+  "summary": "1976년 바이킹 궤도선 사진에서 화성의 언덕 하나가 사람 얼굴처럼 보였다. 2001년 화성 글로벌 서베이어가 해상도 약 2미터로 다시 찍었다.",
+  "cover": "mars-face-2m",
+  "sources": [
+    {
+      "title": "NASA Photojournal: Highest Resolution View of the Face on Mars",
+      "url": "https://science.nasa.gov/photojournal/highest-resolution-view-of-face-on-mars"
+    },
+    {
+      "title": "NASA: Face on Mars",
+      "url": "https://science.nasa.gov/resource/face-on-mars"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "mars-face-2m-viking",
+      "text": [
+        "1976년 바이킹 궤도선이 찍은 화성 사진에서 언덕 하나가 사람 얼굴처럼 보였다.",
+        "수천 개의 언덕과 둔덕 가운데 하나였다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "이 지형은 책과 방송에서 외계인의 흔적일지 모른다며 유명해졌다.",
+        "영화에도 나왔다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "진짜 얼굴이면 어떡해?"
+    },
+    {
+      "type": "image",
+      "img": "mars-face-2m",
+      "text": [
+        "2001년 4월 8일 화성 글로벌 서베이어가 옆으로 24.8도 돌아 약 450km 거리에서 다시 찍었다.",
+        "해상도는 한 픽셀이 약 2미터였다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "NASA는 이 해상도면 여객기 크기의 물체도 구별된다고 설명했다.",
+        "한 장이 담은 범위는 폭 3.6km다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "mars-face-2m-potato",
+      "text": [
+        "우리 눈은 감자에서도 얼굴을 찾아낸다.",
+        "화성 얼굴도 수천 개의 언덕 중에 얼굴처럼 보이는 하나였다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

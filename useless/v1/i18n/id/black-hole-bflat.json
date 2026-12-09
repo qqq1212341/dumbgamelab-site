@@ -1,0 +1,45 @@
+{
+  "category": "Luar Angkasa",
+  "title": "Riak di sekitar lubang hitam kalau diubah jadi nada adalah Si bemol, 57 oktaf di bawah C tengah",
+  "hook": "Riak suara di sekitar lubang hitam yang dipotret teleskop sinar-X, kalau diubah jadi nada, 57 oktaf di bawah C tengah",
+  "open": {
+    "title": "Nada yang dikeluarkan lubang hitam",
+    "line": "Di sekitar lubang hitam sejauh 250 juta tahun cahaya, terpotret pola yang tampak seperti riak suara."
+  },
+  "summary": "Teleskop sinar-X Chandra memotret riak tekanan di sekitar lubang hitam pusat gugus galaksi Perseus. Kalau diubah jadi nada, itu Si bemol 57 oktaf di bawah C tengah, lebih dari satu kuadriliun kali lebih rendah dari batas pendengaran manusia.",
+  "panels": [
+    {
+      "text": [
+        "Tahun 2002, teleskop sinar-X Chandra mengamati pusat gugus galaksi Perseus selama 53 jam.",
+        "Jaraknya sekitar 250 juta tahun cahaya."
+      ]
+    },
+    {
+      "text": [
+        "Riak suara yang tampaknya dibuat oleh ledakan di sekitar lubang hitam supermasif di pusatnya terlihat di foto.",
+        "Itu gelombang tekanan yang melewati gas panas."
+      ]
+    },
+    {
+      "text": "Suaranya kayak gimana?"
+    },
+    {
+      "text": [
+        "Kalau tinggi riak ini diubah jadi nada, hasilnya Si bemol.",
+        "Tepatnya 57 oktaf di bawah C tengah."
+      ]
+    },
+    {
+      "text": [
+        "Frekuensinya lebih dari satu kuadriliun kali lebih rendah dari batas yang bisa didengar manusia.",
+        "Jadi tidak mungkin didengar telinga."
+      ]
+    },
+    {
+      "text": [
+        "Ruang berbentuk gelembung yang terbentuk karena lubang hitam mendorong gas panas juga terlihat.",
+        "Lebar satu gelembung sekitar 50.000 tahun cahaya."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "category": "Psikologi",
+  "title": "Wajah manusia di Mars difoto ulang dengan resolusi 2 meter",
+  "hook": "Wajah manusia di foto Mars tahun 1976 difoto ulang 25 tahun kemudian dengan gambar yang jauh lebih jelas",
+  "open": {
+    "title": "Wajah manusia yang ditemukan di Mars",
+    "line": "Di foto Mars tahun 1976, satu bukit tampak seperti wajah manusia."
+  },
+  "summary": "Di foto pengorbit Viking tahun 1976, satu bukit di Mars tampak seperti wajah manusia. Tahun 2001, Mars Global Surveyor memotretnya lagi dengan resolusi sekitar 2 meter.",
+  "panels": [
+    {
+      "text": [
+        "Di foto Mars yang diambil pengorbit Viking tahun 1976, satu bukit tampak seperti wajah manusia.",
+        "Satu di antara ribuan bukit dan gundukan."
+      ]
+    },
+    {
+      "text": [
+        "Bentuk tanah ini terkenal lewat buku dan siaran, katanya mungkin jejak alien.",
+        "Bahkan muncul di film."
+      ]
+    },
+    {
+      "text": "Gimana kalau itu wajah asli?"
+    },
+    {
+      "text": [
+        "Pada 8 April 2001, Mars Global Surveyor miring 24,8 derajat dan memotretnya lagi dari jarak sekitar 450 km.",
+        "Resolusinya satu piksel sekitar 2 meter."
+      ]
+    },
+    {
+      "text": [
+        "NASA menjelaskan dengan resolusi ini, benda seukuran pesawat penumpang pun bisa dibedakan.",
+        "Lebar area yang tercakup satu foto adalah 3,6 km."
+      ]
+    },
+    {
+      "text": [
+        "Mata kita bisa menemukan wajah bahkan di kentang.",
+        "Wajah di Mars juga hanya satu dari ribuan bukit yang kebetulan mirip wajah."
+      ]
+    }
+  ]
+}

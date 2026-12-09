@@ -1,0 +1,56 @@
+{
+  "category": "Tubuh",
+  "title": "Suhu tubuh normal 37 derajat ditetapkan oleh satu dokter di tahun 1851",
+  "hook": "Suhu tubuh normal 37 derajat yang semua orang tahu adalah standar buatan satu dokter Jerman tahun 1851",
+  "open": {
+    "title": "Angka 37 yang kita percayai sejak 1851",
+    "line": "Angka 37 derajat ditetapkan oleh satu dokter Jerman pada tahun 1851."
+  },
+  "summary": "Tahun 1851, dokter Jerman Carl Wunderlich menetapkan 37 derajat sebagai standar dari suhu ketiak 25.000 pasien. Data zaman sekarang menunjukkan rata-rata yang lebih rendah, dan para peneliti menilai suhu tubuh memang benar-benar turun.",
+  "panels": [
+    {
+      "text": [
+        "37 derajat adalah suhu tubuh normal yang semua orang tahu.",
+        "Yang menjadikannya standar adalah seorang dokter Jerman tahun 1851."
+      ]
+    },
+    {
+      "text": [
+        "Carl Wunderlich mengukur suhu ketiak 25.000 pasien di Leipzig.",
+        "Catatannya mencapai jutaan kali."
+      ]
+    },
+    {
+      "text": [
+        "Rata-rata 37 derajat ia jadikan suhu normal.",
+        "Kisaran normalnya 36,2 sampai 37,5 derajat."
+      ]
+    },
+    {
+      "text": "Terus, orang sekarang sama saja?"
+    },
+    {
+      "text": [
+        "Tahun 2017, lebih dari 35.000 pasien Inggris dianalisis, sekitar 250.000 pengukuran.",
+        "Rata-rata suhu mulut 36,6 derajat."
+      ]
+    },
+    {
+      "text": [
+        "Di Amerika, tiga kelompok dibandingkan, dari tentara Perang Saudara sampai pasien Stanford 2010-an.",
+        "Tiap kelahiran mundur 10 tahun, suhu turun sekitar 0,03 derajat."
+      ]
+    },
+    {
+      "text": [
+        "Pria kelahiran 1800 dan 1997 berbeda 0,59 derajat."
+      ]
+    },
+    {
+      "text": [
+        "Tapi termometer dan cara mengukur dulu dan kini berbeda.",
+        "Ada yang menyalahkan pengukuran, tapi para peneliti menilai suhu memang turun."
+      ]
+    }
+  ]
+}

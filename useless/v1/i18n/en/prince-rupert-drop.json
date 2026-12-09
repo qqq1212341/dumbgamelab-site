@@ -1,0 +1,43 @@
+{
+  "category": "Science",
+  "title": "A glass drop that survives hammer blows turns to powder when you press its tail",
+  "hook": "A glass drop whose head shrugs off a hammer shatters completely when a finger presses its tail",
+  "open": {
+    "title": "A glass tadpole shrugs off a hammer, then one finger on its tail blows it to powder",
+    "line": "The head of this tadpole shaped glass drop won't break even when you hit it with a hammer."
+  },
+  "summary": "Prince Rupert's drops do not break when the head is hit repeatedly with a hammer, but a light press on the tail turns them to powder. High speed filming in 1994 showed the crack spreading faster than 3,000 miles per hour.",
+  "panels": [
+    {
+      "text": [
+        "Drop molten glass into water and a tadpole shaped drop hardens.",
+        "It is called a Prince Rupert's drop."
+      ]
+    },
+    {
+      "text": [
+        "You can hit the tadpole's head with a hammer again and again and it won't break."
+      ]
+    },
+    {
+      "text": "So it's super tough?"
+    },
+    {
+      "text": [
+        "But press the tail lightly with a finger and the whole drop goes pop and turns into fine powder."
+      ]
+    },
+    {
+      "text": [
+        "In 1994, two researchers filmed this moment at about 1 million frames per second.",
+        "The crack that started at the tail raced toward the head faster than 3,000 miles per hour, about 4,800 km/h."
+      ]
+    },
+    {
+      "text": [
+        "In 2016, they also figured out why the head holds up.",
+        "Inside, compressive stress of about 50 tons per square inch makes it as strong as many steels."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "body-temp-wunderlich",
+  "contentNotice": null,
+  "day": 87,
+  "category": "몸",
+  "title": "정상 체온 37도는 한 의사가 환자 2만 5천 명을 재서 정했다",
+  "hook": "모두가 아는 정상 체온 37도는 1851년 독일 의사 한 명이 정한 기준이었다",
+  "open": {
+    "title": "정상 체온을 정한 사람",
+    "cover": "body-temp-wunderlich",
+    "line": "37도라는 숫자는 1851년 독일 의사 한 명이 정했다."
+  },
+  "summary": "1851년 독일 의사 카를 분더리히가 환자 2만 5천 명의 겨드랑이 체온으로 37도를 표준으로 삼았다. 요즘 자료에서는 평균이 더 낮게 나오고 연구진은 실제로 체온이 낮아졌다고 본다.",
+  "cover": "body-temp-wunderlich",
+  "sources": [
+    {
+      "title": "eLife 2020: Decreasing human body temperature in the United States since the Industrial Revolution",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6946399/"
+    },
+    {
+      "title": "Wikipedia: Carl Reinhold August Wunderlich",
+      "url": "https://en.wikipedia.org/wiki/Carl_Reinhold_August_Wunderlich"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "body-temp-wunderlich",
+      "text": [
+        "37도는 누구나 아는 정상 체온이다.",
+        "이 숫자를 표준으로 삼은 사람은 1851년 독일 의사 한 명이었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "카를 분더리히는 라이프치히에서 환자 2만 5천 명의 겨드랑이 체온을 쟀다.",
+        "측정 기록은 수백만 건이었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "body-temp-wunderlich-thermo",
+      "text": [
+        "그는 평균값 37도를 정상 체온으로 삼았다.",
+        "정상 범위는 36.2도에서 37.5도라고 했다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "그럼 지금 사람도 똑같아?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "2017년에 영국 환자 3만 5천 명 이상의 측정 약 25만 건을 분석했다.",
+        "입안 체온 평균은 36.6도였다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "body-temp-wunderlich-ir",
+      "text": [
+        "미국에서는 남북전쟁 참전 군인부터 2010년대 스탠퍼드 환자까지 세 집단을 비교했다.",
+        "태어난 해가 10년 늦을수록 체온이 약 0.03도씩 낮았다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "1800년에 태어난 남자와 1997년에 태어난 남자는 체온이 0.59도 차이 났다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "다만 옛날과 지금은 체온계와 재는 방법이 다르다.",
+        "측정 탓으로 보는 시각도 있지만 연구진은 실제로 체온이 낮아졌다고 본다."
+      ]
+    }
+  ],
+  "status": "approved"
+}
