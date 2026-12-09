@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>枫糖浆仓库里，3千吨糖浆不见了</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/maple-heist/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/maple-heist/</guid>
+    <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
+    <description>2011年到2012年，魁北克枫糖浆储备仓库里有将近3千吨糖浆被人偷偷运走。有的桶里装的不是糖浆，而是水。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/maple-heist.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>地图上有个收留迷路数据点的假岛</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/null-island/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/null-island/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Tue, 10 Nov 2026 15:00:00 GMT</pubDate>
     <description>1696年英国开始按窗户数量征税，1851年废除。为避税而封上窗户的房子至今还留着。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/window-tax.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>“猫肠弦”里并没有猫</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/catgut-strings/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/catgut-strings/</guid>
-    <pubDate>Mon, 09 Nov 2026 15:00:00 GMT</pubDate>
-    <description>猫肠弦名字虽然叫这个，却从没有用猫肠制成的记录。它主要用羊或山羊的肠子做，现在仍有演奏者在用。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/violin-strings.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

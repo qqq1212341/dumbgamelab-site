@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Three Thousand Tons of Syrup Vanished From a Maple Syrup Warehouse</title>
+    <link>https://dumbgamelab.com/en/blog/maple-heist/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/maple-heist/</guid>
+    <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
+    <description>From 2011 to 2012, nearly three thousand tons of syrup were secretly drained from a maple syrup reserve warehouse in Quebec. Some barrels held water instead of syrup.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/maple-heist.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Slime touch online: which of 7 sites let you squish right away</title>
     <link>https://dumbgamelab.com/en/blog/slime-touch-sites-and-free-games/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/slime-touch-sites-and-free-games/</guid>
@@ -223,13 +231,6 @@
     <pubDate>Tue, 24 Nov 2026 15:00:00 GMT</pubDate>
     <description>One estimate puts the cost of growing a single pineapple in 18th-century England at about the price of a new coach. They were for showing off at parties more than for eating.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/pineapple-status-dunmore.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Hotteok, bungeoppang and yakgwa: how many of them are actually bread?</title>
-    <link>https://dumbgamelab.com/en/blog/korean-street-bakes-hotteok-bungeoppang-yakgwa/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/korean-street-bakes-hotteok-bungeoppang-yakgwa/</guid>
-    <pubDate>Mon, 23 Nov 2026 15:00:00 GMT</pubDate>
-    <description>Hotteok uses a yeast dough, bungeoppang is an unleavened fish bread from the same line as taiyaki, and yakgwa is a fried honey cookie. Here is how the Korean dictionary definition of bread sorts these three Korean street snacks, plus what to call them in English.</description>
   </item>
 </channel>
 </rss>

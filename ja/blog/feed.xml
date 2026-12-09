@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>メープルシロップの倉庫から、シロップ3千トンが消えた</title>
+    <link>https://dumbgamelab.com/ja/blog/maple-heist/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/maple-heist/</guid>
+    <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
+    <description>2011年から2012年にかけて、ケベックのメープルシロップ備蓄倉庫から3千トン近いシロップがひそかに抜かれた。樽の中には、シロップの代わりに水が入っているものもあった。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/maple-heist.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>スライムを触るサイト7つ、ダウンロードなしですぐ触れるかスマホで確認しました</title>
     <link>https://dumbgamelab.com/ja/blog/slime-touch-sites-and-free-games/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/slime-touch-sites-and-free-games/</guid>
@@ -224,14 +232,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/guess-the-korean-bread-from-description/</guid>
     <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
     <description>「外はでこぼこで、中は何も入っていないあれです」。この説明、韓国のどのパンかわかりますか？韓国の街のパン屋の定番9種を説明クイズにして、正解表と韓国語の名前、日本で通じる呼び方をまとめました。</description>
-  </item>
-  <item>
-    <title>ガラスを平らにする床は液体金属</title>
-    <link>https://dumbgamelab.com/ja/blog/float-glass-tin/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/float-glass-tin/</guid>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-    <description>代表的な板ガラスの製法では、溶けたガラスを溶けたスズに浮かべる。平たい帯状に広がったガラスの厚さを調整し、ゆっくり冷まして切り出す。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/float-glass-factory.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
