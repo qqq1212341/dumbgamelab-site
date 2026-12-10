@@ -122,6 +122,11 @@
             this.muted = true;
             this.volume = 0;
           } catch (e) {}
+          /* 소리 없는 그림 영상(<video>)은 소리를 못 낸다 — 막으면 장면이 첫 프레임에 멎는다(더빙 파티 움직이는 컷 · 2026-12-10).
+             muted 를 걸었으니 원래 play 로 돌린다. 오디오(<audio>)는 그대로 삼킨다 */
+          if (this.tagName === 'VIDEO') {
+            try { return play.apply(this, arguments); } catch (e) { return Promise.resolve(); }
+          }
           return Promise.resolve();
         };
         M.play.__dgl = play;
