@@ -7,6 +7,13 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Jjimjilbang price in 2026: what each region charges</title>
+    <link>https://dumbgamelab.com/en/blog/jjimjilbang-price-by-area-2026/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/jjimjilbang-price-by-area-2026/</guid>
+    <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Jjimjilbang price and Sparex price for 2026, compared across Seoul, Incheon Airport, Gyeonggi, Busan, Daegu and Jeju using official fee tables. Includes night rates, uniforms sold separately and overtime charges, as read on 2026-12-10.</description>
+  </item>
+  <item>
     <title>Three Thousand Tons of Syrup Vanished From a Maple Syrup Warehouse</title>
     <link>https://dumbgamelab.com/en/blog/maple-heist/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/maple-heist/</guid>
@@ -78,7 +85,7 @@
     <title>Spa on Air at Incheon Airport didn&#39;t close, it was renamed Spa at Home</title>
     <link>https://dumbgamelab.com/en/blog/incheon-airport-jjimjilbang/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/incheon-airport-jjimjilbang/</guid>
-    <pubDate>Fri, 04 Dec 2026 15:00:00 GMT</pubDate>
+    <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
     <description>Search for a jjimjilbang at Incheon Airport and &quot;Spa on Air closed&quot; comes up first. It is not closed: Spa at Home now runs 24 hours on B1 of both T1 and T2. Location, luggage rules and what to do when it is full, as of 2026-12-05 from the official pages.</description>
   </item>
   <item>
@@ -223,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/hide-white-text-score-1-0/</guid>
     <pubDate>Tue, 24 Nov 2026 15:00:00 GMT</pubDate>
     <description>I scored the same 10 screenshots more than ten times and the number sat near 0.9 no matter how I changed the layout. Hiding the whole HUD gave 1.000, and only splitting the screen into zones showed the culprit. All the numbers are here.</description>
-  </item>
-  <item>
-    <title>Pineapples Weren&#39;t Bought to Be Eaten</title>
-    <link>https://dumbgamelab.com/en/blog/pineapple-status/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/pineapple-status/</guid>
-    <pubDate>Tue, 24 Nov 2026 15:00:00 GMT</pubDate>
-    <description>One estimate puts the cost of growing a single pineapple in 18th-century England at about the price of a new coach. They were for showing off at parties more than for eating.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/pineapple-status-dunmore.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
