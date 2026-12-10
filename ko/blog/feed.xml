@@ -7,6 +7,14 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>알코올은 원래 눈화장 가루 이름이었다</title>
+    <link>https://dumbgamelab.com/ko/blog/alcohol-kohl/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/alcohol-kohl/</guid>
+    <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
+    <description>알코올은 눈화장 가루를 뜻하는 아랍어 알 쿠흘에서 왔다. 고운 가루를 가리키던 말이 증류한 물질로 넓어졌다가 술의 성분 에탄올을 가리키는 말로 좁아졌다.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/alcohol-kohl.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>2026 찜질방 요금, 지역마다 얼마일까</title>
     <link>https://dumbgamelab.com/ko/blog/jjimjilbang-price-by-area-2026/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/jjimjilbang-price-by-area-2026/</guid>
@@ -222,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/what-is-a-roguelike-shooter-mobile/</guid>
     <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
     <description>로그라이크 슈팅게임이 무엇인지 모바일 게임 한 판의 흐름으로 풀었습니다. 3택1 증강, 목숨 하나, 판이 끝나도 남는 영구 강화를 실제 게임 데이터 숫자로 설명합니다.</description>
-  </item>
-  <item>
-    <title>남극 얼음에서 피처럼 붉은 물이 흐른다</title>
-    <link>https://dumbgamelab.com/ko/blog/blood-falls/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/blood-falls/</guid>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-    <description>남극 빙하에서 흘러나오는 붉은 물은 나올 때 투명하다. 그 밑에는 적어도 150만 년을 살아온 것으로 보이는 미생물이 있다.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/blood-falls.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

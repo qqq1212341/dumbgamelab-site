@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Alcohol Was Originally the Name of an Eye Makeup Powder</title>
+    <link>https://dumbgamelab.com/en/blog/alcohol-kohl/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/alcohol-kohl/</guid>
+    <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Alcohol comes from al-kuhl, Arabic for eye makeup powder. The word for fine powder widened to distilled substances, then narrowed to ethanol, the ingredient in drinks.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/alcohol-kohl.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Jjimjilbang price in 2026: what each region charges</title>
     <link>https://dumbgamelab.com/en/blog/jjimjilbang-price-by-area-2026/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/jjimjilbang-price-by-area-2026/</guid>
@@ -223,13 +231,6 @@
     <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
     <description>The red water flowing from an Antarctic glacier is clear when it comes out. Beneath it live microbes thought to have survived for at least 1.5 million years.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/blood-falls.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>I hid the HUD and the score went to 1.0</title>
-    <link>https://dumbgamelab.com/en/blog/hide-white-text-score-1-0/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/hide-white-text-score-1-0/</guid>
-    <pubDate>Tue, 24 Nov 2026 15:00:00 GMT</pubDate>
-    <description>I scored the same 10 screenshots more than ten times and the number sat near 0.9 no matter how I changed the layout. Hiding the whole HUD gave 1.000, and only splitting the screen into zones showed the culprit. All the numbers are here.</description>
   </item>
 </channel>
 </rss>
