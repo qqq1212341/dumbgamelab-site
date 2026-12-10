@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichibrawl","build":"8930b182e","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichibrawl","build":"fe750f474a","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -47,8 +47,9 @@
     try { if (navigator.sendBeacon && navigator.sendBeacon(URL_ + path, body)) return; } catch (e) { /* 아래로 */ }
     try { origFetch(URL_ + path, { method: "POST", body: body, mode: "no-cors", keepalive: true }); } catch (e) { /* 못 보내면 그만 — 게임을 막지 않는다 */ }
   }
-  /* DGL.ctx 는 함수다(타이쿤 엔진 setTrackContext · analytics.js 규약) — 객체로만 읽어 타이쿤 판의 «화면» 빵부스러기가 늘 비었다(주유소 1.0.0 «화면 -» 0칸 · t-261103-xdg6) */
-  function where() { try { var x = window.DGL && window.DGL.ctx; if (typeof x === "function") x = x(); if (!x) return ""; var w = String(x.where || ""), st = x.stage; return w ? w + (st != null && st !== "" ? " " + st : "") : String(st == null ? "" : st); } catch (e) { return ""; } }
+  /* DGL.ctx 는 함수다(타이쿤 엔진 setTrackContext · analytics.js 규약) — 객체로만 읽어 타이쿤 판의 «화면» 빵부스러기가 늘 비었다(주유소 1.0.0 «화면 -» 0칸 · t-261103-xdg6).
+   * 타이쿤 부팅 ctx 는 where 없이 screen 만 준다(gameTrack trackBootContext) — screen 으로 받는다(t-261126-tga4) */
+  function where() { try { var x = window.DGL && window.DGL.ctx; if (typeof x === "function") x = x(); if (!x) return ""; var w = String(x.where || x.screen || ""), st = x.stage; return w ? w + (st != null && st !== "" ? " " + st : "") : String(st == null ? "" : st); } catch (e) { return ""; } }
   function report(k, msg, stack, src, line, col, extra) {
     msg = String(msg || "").slice(0, 300);
     var key = k + "|" + msg + "|" + src + ":" + line;
@@ -110,40 +111,93 @@
    * 그래서 앞/뒤는 네이티브 가드(DglCrashGuard)가 파일로 적고 페이지가 뜨면 prevEnd(끝, 사유)로 알려 준다 — 그때까지 보내지 않고 기다린다.
    * bg(뒤로 간 뒤 죽음)·gone(렌더러 죽음 — 가드가 이미 보냈다)은 버린다. 가드 없는 옛 판은 답이 없으니 기다린 뒤 예전처럼 보낸다. */
   var held = null, heldT = 0;
-  function prevEnd(end, why, dev, st, timedOut) {
+  function prevEnd(end, why, dev, st, timedOut, mem) {
     if (!held) return;
     var o = held; held = null; clearTimeout(heldT);
     /* same = 같은 프로세스에서 액티비티만 다시 만들어진 판 — 앞 페이지는 프로세스와 함께 죽지 않았다(t-261103-xdg6) */
-    if (end === "bg" || end === "gone" || end === "same") return;
+    /* off = 가드가 꺼진 판(Play 사전 출시 로봇·디버그) — 로봇이 강제로 끈 판을 «앞 화면 꺼짐»으로 세지 않는다(주유소 1.0.1 업로드 당일 · t-261103-xdg6) */
+    /* handoff = Play 게임즈 앱 바로가기 액티비티가 Play 게임즈로 넘기고 System.exit(0) 한 판 — SDK 가 일부러 끝냈다(삐죽랜드 1.0.4 · t-261111-3qjo) */
+    if (end === "bg" || end === "gone" || end === "same" || end === "off" || end === "handoff") return;
     /* 끝이 fg·?(가드가 처음 깔린 판이라 파일이 없다)여도 OS 가 «사용자가 끔·멈춤·패키지 바뀜·업데이트(10·11·15·16)»이라 했거나
-     * 죽을 때 이미 캐시 상태(중요도 400↑)였으면 앞 화면에서 죽은 게 아니다 — 크래시로 세지 않는다(Unity CrashReporter.NotCrash 와 같은 판정).
-     * 업데이트 설치 첫 실행(한 번뿐인 인생 1.0.3→1.0.4 · t-261026-u4zq) · 홈 직후 «백그라운드 모두 정리»가 onStop 보다 먼저 와 파일이 fg 로 남음(알고있여우 1.0.4 · t-261030-5zdn) */
-    if (/exit reason (10|11|15|16) /.test(why || "") || /importance ([4-9]\d\d|\d{4,}) /.test(why || "")) return;
+     * 죽을 때 이미 화면에 없었으면(중요도 200 초과) 앞 화면에서 죽은 게 아니다 — 크래시로 세지 않는다(Unity CrashReporter.NotCrash 와 같은 판정).
+     * 업데이트 설치 첫 실행(한 번뿐인 인생 1.0.3→1.0.4 · t-261026-u4zq) · 홈 직후 «백그라운드 모두 정리»가 onStop 보다 먼저 와 파일이 fg 로 남음(알고있여우 1.0.4 · t-261030-5zdn)
+     * 중요도 200 초과(지각 230·서비스 300·화면 꺼짐 325·캐시 400…) = 그 순간 보이는 액티비티가 없었다(보이면 100·200). 액티비티가 멈춘 직후
+     * 몇 초는 «지각 230»으로 남는데 그 틈에 최근 앱에서 밀어 끄거나 제조사 정리가 시그널(사유 2)로 끄면 파일은 아직 fg 다(방구석뽑기왕 1.0.6 · t-261031-joyz) */
+    var imp = /importance (\d+)/.exec(why || "");
+    if (/exit reason (10|11|15|16) /.test(why || "") || (imp && +imp[1] > 200)) return;
+    /* OS 기록이 없는 판인데 그 뒤 기기가 다시 켜졌거나 앱이 깔렸다 — 앱이 죽은 게 아니다(가드가 «지난 판 뒤»를 붙인다 · t-261026-bqri) */
+    if (/지난 판 뒤 (기기 재부팅|앱 설치·업데이트)/.test(why || "")) return;
     /* 사유 줄 없이 보내지 않는다 — 빈 기록 한 장은 메모리 부족·강제 종료·진짜 크래시를 못 가른다(주유소 1.0.0 빵부스러기 0칸 · t-261103-xdg6).
      * 답 없음(20초) = 가드가 없는 옛 판이거나 페이지가 늦게 떴다 · 기기 한 줄은 가드가 준다(Unity·Godot 와 같은 규약) */
     o.b = o.b.concat(["네이티브 " + end + " " + (why ? String(why).slice(0, 90) : timedOut ? "답 없음(20초) — 가드 없는 옛 판·늦은 페이지" : "exit reason 모름 — 가드가 사유를 안 줌(옛 가드)")]);
     if (dev) o.b.push("기기 " + String(dev).slice(0, 90));
+    /* 지난 판 마지막 메모리(안드로이드 가드 — 앞 화면 3초마다) · 10 이하는 OS 사유가 없어 이 줄이 메모리 회수와 크래시를 가른다(삐죽랜드 1.0.17 API 25 · t-261125-fj1i) */
+    /* 꼬리 «· 페이지 T+Ns | 페이지 안 뜸 · 끝 <마지막 네이티브 사건>» = 부팅 중에 죽었나 — 100자에서 자르면 꼬리가 잘린다(주유소 1.0.21 T+6s · t-261207-uvys) */
+    if (mem) o.b.push("지난 판 메모리 " + String(mem).slice(0, 180));
     /* ANR(사유 6) = 앞 화면에서 메인 스레드가 5초 넘게 막혀 OS 가 «앱 응답 없음»으로 끈 판 — 메모리 부족·웹뷰 죽음과 다른 병이다.
      * 가드가 OS ANR 기록에서 읽은 main 스레드 스택을 주면 그 스택으로 따로 묶는다(맨 위 우리·SDK 프레임이 지문 · 한 번뿐인 인생 1.0.6 · t-261026-u4zq) */
     if (/exit reason 6 /.test(why || "")) {
       o.m = "ANR — 앞 화면에서 앱이 응답 없음(메인 스레드 5초 넘게 막힘)";
       if (st) { o.s = String(st).slice(0, 4000); o.f = String(st).split("\n")[0].replace(/^at /, "").slice(0, 120); }
     }
+    /* 사유 1(EXIT_SELF) = 앞 화면에서 앱 프로세스가 스스로 exit() 한 판 — OS 가 죽인 것도, 크래시·ANR(Play vitals 0)도 아니다.
+     * 2.0.3 앱 dex 엔 우리·플러그인의 System.exit 호출부가 없다 → 네이티브 라이브러리(웹뷰 등)의 exit 다. 메모리 부족과 섞지 않고
+     * 종료 코드(status)로 따로 묶는다(머지 스탬피드 2.0.3 «exit reason 1 importance 100» 빵부스러기 0칸 · 한 번뿐인 인생 1.0.6 · t-261105-g4tm) */
+    if (/exit reason 1 /.test(why || "")) {
+      var es = /status (-?\d+)/.exec(why || "");
+      o.m = "스스로 끝남 — 앞 화면에서 앱 프로세스가 exit(크래시·ANR·OS 회수 아님)";
+      o.f = es ? "exit status " + es[1] : "exit status ?";
+    }
+    /* 사유 13(OTHER) = OS(system_server)가 제 판단으로 앱 프로세스를 죽인 판 — 설명이 누가 왜인지 말한다. «Died when creating service» =
+     * 우리 프로세스에 서비스를 띄우는 바인더 거래가 DeadObject(바인더 버퍼 참·프로세스 이미 죽어 감)로 실패해 AMS 가 죽였다 — 메모리 부족(3)·
+     * 웹뷰 죽음과 다른 병이니 설명으로 따로 묶는다(PC방 2.0.42 Pixel 6 Pro «RAM 2955MB» · 한 지문에 iOS·웹 오탐과 섞여 재발로 다시 열렸다 · t-261027-2nr7) */
+    if (/exit reason 13 /.test(why || "")) {
+      var od = /MB rss -?\d+MB (.*)$/.exec(why || "");
+      o.m = "시스템이 끔 — 앞 화면에서 OS 가 앱 프로세스를 죽임(사유 13 · 메모리 부족·크래시 아님)";
+      o.f = "os: " + ((od && od[1].trim()) || "?").slice(0, 60);
+    }
     post("/e", o);
   }
-  window.__DGL_CRASH = { report: function (msg, stack) { report("error", msg, stack, "manual", 0, 0); }, crumb: crumb, prevEnd: prevEnd, leaving: leaving };
+  /* crumbs()·sid·t0 = 피드백 위젯이 제보에 «직전 행동»을 붙인다(feedback-widget.js profile · 2026-11-29 사장님 «원인 파악이 쉽도록») */
+  window.__DGL_CRASH = { report: function (msg, stack) { report("error", msg, stack, "manual", 0, 0); }, crumb: crumb, prevEnd: prevEnd, leaving: leaving, crumbs: function () { return crumbs.slice(); }, sid: sid, t0: t0 };
   post("/s", { g: CFG.game, v: ver, p: plat, t: CFG.target || "store", sid: sid });
   /* 아이폰 앱이 «다시 읽기»로 뜬 판 = 앱은 살아 있고 웹 콘텐츠 프로세스만 죽어 Capacitor 가 reload 한 판(엔진 새로고침은 leaving 이 fg 를 0 으로 둔다).
    * 그 죽음은 네이티브 가드가 이미 k:"webview" 로 보냈다 — 또 보내면 한 번 죽은 걸 두 지문이 센다(안드로이드 prevEnd("gone") 과 같은 판정 · t-261027-zke9) */
   function navType() { try { var n = performance.getEntriesByType("navigation")[0]; if (n) return n.type; return performance.navigation.type === 1 ? "reload" : ""; } catch (e) { return ""; } }
-  var iosGone = native && plat === "ios" && navType() === "reload";
-  if (prev && prev.fg === 1 && prev.sid && !iosGone && !prev.ia && !inApp && !(prev.hb && Date.now() - prev.hb < 12000)) {
+  /* 웹(앱 아님) — 브라우저엔 앞/뒤를 파일로 적어 줄 가드가 없다. 모바일 사파리는 앱 전환기로 올릴 때 visibilitychange 를 안 쏘고,
+   * 크롬은 «뒤로 감»(localStorage)을 디스크에 몇 초 늦게 커밋한다 → 브라우저를 밀어 끈 판이 다음 방문에 «앞 화면에서 꺼짐»으로 섰다
+   * (PC방 웹 사이트 fcaf5841d 판의 8% · 직전 행동 «누름» 한 칸 · t-261027-2nr7 — 안드로이드 앱 t-261026-u4zq 와 같은 구멍).
+   * 웹에서 «죽음»이라 말할 수 있는 건 같은 탭이 지난 페이지를 pagehide 없이 잃고 다시 읽힌 판뿐이다(크롬 «앗, 이런!» 다시 읽기 ·
+   * 사파리 «문제가 발생하여 다시 읽음»). 같은 탭인지는 탭마다 따로인 sessionStorage 의 sid 로 본다 — 그 판은 탭 두 개 걱정이 없으니 hb 를 안 본다 */
+  var tabPrev = "";
+  try { tabPrev = sessionStorage.getItem(KEY) || ""; sessionStorage.setItem(KEY, sid); } catch (e) { /* 못 읽으면 웹 비정상 종료만 못 본다 */ }
+  /* 아이폰 앱 — navigation 종류만으론 모자란다: 새 판이 뜨자마자(1초) 죽어 Capacitor 가 다시 띄운 판은 «reload» 가 아닐 수 있고, 첫 살아 있음 표시(hb 5초)도 없어
+   * 같은 죽음이 webview 와 «비정상 종료» 두 지문으로 섰다(PC방 2.0.69 iPhone18,1 · 0.2초 간격 · t-261027-2nr7). sessionStorage 는 앱을 새로 켜면 비므로
+   * 지난 판의 sid 가 남아 있으면 앱 프로세스는 안 죽었다 = 웹 콘텐츠 프로세스 죽음이고, 가드가 이미 보냈다 */
+  var iosGone = native && plat === "ios" && (navType() === "reload" || !!(prev && prev.sid && tabPrev === prev.sid));
+  /* 다시 읽힌 판이라도 브라우저가 «뒤에서» 버린 탭(크롬 탭 버림 · 안드로이드가 뒤로 간 렌더러를 죽임)을 돌아와 다시 읽은 것이면 앞 화면 죽음이 아니다 —
+   * 크롬은 «뒤로 감»(fg:0) 쓰기를 늦게 커밋하므로 뒤로 가자마자 죽은 탭은 fg:1 로 남는다. 마지막 손 50:48 → 다음 판 보고 …50:01(59분 넘게 뒤)
+   * 같은 탭 다시 읽기가 «앞 화면에서 꺼짐»으로 섰다(PC방 웹 3f9b5d33f · t-261114-o1cn). 브라우저가 버렸다고 말하거나(document.wasDiscarded),
+   * 마지막으로 살아 있던 때(hb·없으면 시작)에서 3분 넘게 지나 다시 읽혔으면 세지 않는다 — 앞 화면 죽음은 곧바로 다시 읽힌다(사파리 자동·크롬 «앗, 이런!» 다시 읽기) */
+  var prevAlive = prev ? Math.max(+prev.hb || 0, +prev.at || 0) : 0;
+  var webDied = !native && !!prev && navType() === "reload" && tabPrev === prev.sid && !document.wasDiscarded && !!prevAlive && Date.now() - prevAlive < 180000;
+  if (prev && prev.fg === 1 && prev.sid && !iosGone && !prev.ia && !inApp && (native ? !(prev.hb && Date.now() - prev.hb < 12000) : webDied)) {
     /* 지난 판 기록으로 보낸다(그 판의 버전·행동) — 지문이 «비정상 종료 + 마지막 화면» 으로 묶인다 */
     var last = (prev.crumbs || []).filter(function (c) { return / 화면 /.test(c); }).pop() || "";
     var ab = { g: prev.g || CFG.game, v: prev.ver || ver, p: plat, t: CFG.target || "store", k: "abnormal", m: "비정상 종료 — 앞 화면에서 신호 없이 꺼짐(메모리 부족·웹뷰 죽음·강제 종료)", s: "", f: last.replace(/^.*화면 /, "").slice(0, 60), l: 0, c: 0, w: last.replace(/^.*화면 /, "").slice(0, 60), sid: prev.sid, b: prev.crumbs || [] };
     /* 아이폰 앱도 같다 — 앱 전환기로 올린 뒤(resign active) 밀어서 끈 판은 «뒤로 감» 쓰기가 커밋되기 전에 SIGKILL 을 맞는다.
      * 가드(DglCrashGuard.swift)가 active/resign 을 파일로 적고 페이지가 뜨면 prevEnd 로 알려 준다(PC방 2.0.24 iOS 1.7% · t-261027-2nr7) */
-    if (native && (plat === "android" || plat === "ios")) { held = ab; heldT = setTimeout(function () { prevEnd("?", "", "", "", true); }, 20000); }
+    /* 가드는 페이지가 다 떠야(onPageFinished) 답한다 — 20초는 load 뒤부터 잰다. 머리 스크립트부터 재면 로드가 20초 넘는 폰에선 답보다 먼저 터져
+     * 사유(사용자가 끔 10·11 포함)를 못 받고 «앞 화면에서 꺼짐»으로 샜다(주유소 1.0.1 «답 없음» · t-261103-xdg6). load 가 안 오는 판은 90초 상한 */
+    if (native && (plat === "android" || plat === "ios")) {
+      held = ab;
+      /* 가드에게 직접 묻는다(DglCrashAsk) — onPageFinished 밀어 주기만 믿으면 UI 스레드가 늦은 판은 20초 뒤 사유 없이 나갔다(빵 합치기 1.0.7 · t-261113-3rvz) */
+      var askGuard = function () { try { var A = window.DglCrashAsk, j = A && A.prevEnd && A.prevEnd(); if (j) { var a = JSON.parse(j); prevEnd(a[0], a[1], a[2], a[3], false, a[4]); } } catch (e) { /* 밀어 주기를 기다린다 */ } };
+      askGuard();
+      var noAnswer = function () { askGuard(); prevEnd("?", "", "", "", true); };
+      heldT = setTimeout(noAnswer, 90000);
+      window.addEventListener("load", function () { if (held) { clearTimeout(heldT); heldT = setTimeout(noAnswer, 20000); } });
+    }
     else post("/e", ab);
   }
   if (!run.fg) crumb("뒤에서 켜짐");
@@ -151,7 +205,7 @@
 })();
 </script>
 <script>/* compat — 옛 안드로이드 웹뷰(Chrome 90 안팎)·옛 iOS 에 없는 함수를 게임 스크립트보다 먼저 채운다. SOT = core/tools/crash/README.md «호환 심»
- * 오류 수집기와 같은 자리(<head> 맨 앞)에 crash/inject.mjs 가 심는다 → 스토어 앱·사이트 번들 전부.
+ * 오류 수집기와 같은 자리(<head> 맨 앞)에 crash/inject.mjs 가 심는다 → 스토어 앱·사이트·포털 번들 전부(수집기가 빠지는 포털·crash.none 도 심은 들어간다).
  * ★ 왜: 2026-10-26 수집기 첫날에 잡힌 부팅 오류 — roundRect(0913sample)·Array.at·structuredClone(찜질방·PC방).
  *   게임마다 고치면 다음 게임이 또 밟는다(엔진 shareCard 도 roundRect). 새로 잡히면 여기 한 줄 더한다. */
 (function () {
@@ -163,6 +217,25 @@
   if (typeof Int8Array !== 'undefined') def(Object.getPrototypeOf(Int8Array.prototype), 'at', at);
   def(Array.prototype, 'findLast', function (f, t) { for (var i = this.length - 1; i >= 0; i--) if (f.call(t, this[i], i, this)) return this[i]; return undefined; });
   def(Array.prototype, 'findLastIndex', function (f, t) { for (var i = this.length - 1; i >= 0; i--) if (f.call(t, this[i], i, this)) return i; return -1; });
+  /* flat·flatMap·Object.fromEntries(es2019 · Chrome 69/73) — 옛 웹뷰는 «Object.entries(...).flatMap is not a function»(DotClan weapon.ts 무기 그림 읽기 · t-261111-v922).
+   * build.target es2018 은 문법만 내리고 함수는 안 채운다 */
+  function flat(d) { d = d === undefined ? 1 : Math.trunc(d) || 0; var out = []; (function go(a, k) { for (var i = 0; i < a.length; i++) { if (!(i in a)) continue; var v = a[i]; if (k > 0 && Array.isArray(v)) go(v, k - 1); else out.push(v); } })(this, d); return out; }
+  def(Array.prototype, 'flat', flat);
+  def(Array.prototype, 'flatMap', function (f, t) { var out = []; for (var i = 0; i < this.length; i++) { if (!(i in this)) continue; var v = f.call(t, this[i], i, this); if (Array.isArray(v)) for (var j = 0; j < v.length; j++) { if (j in v) out.push(v[j]); } else out.push(v); } return out; });
+  def(Object, 'fromEntries', function (it) { var o = {}; Array.from(it, function (e) { o[e[0]] = e[1]; }); return o; });
+  /* trimStart·trimEnd(Chrome 66) · queueMicrotask(Chrome 71) — 옛 웹뷰는 «n.trimEnd is not a function»(DotClan data/chatter.ts 말머리 · 1.0.3 판의 75% · 수집기 b5ed4d311fd142b2).
+   * 옛 이름 trimLeft·trimRight 는 그때도 있다 */
+  def(String.prototype, 'trimStart', String.prototype.trimLeft || function () { return String(this).replace(/^\s+/, ''); });
+  def(String.prototype, 'trimEnd', String.prototype.trimRight || function () { return String(this).replace(/\s+$/, ''); });
+  if (typeof window.queueMicrotask !== 'function') window.queueMicrotask = function (f) { Promise.resolve().then(f).catch(function (e) { setTimeout(function () { throw e; }); }); };
+  /* Promise.allSettled(Chrome 76·iOS 13) — vite 5 의 동적 import 도우미(__vitePreload)가 부른다 → 옛 웹뷰는 entry.ts 의 import('./main') 에서
+   * «Promise.allSettled is not a function» 으로 부팅째 죽는다(뿌주크랜드 1.0.16 판의 10% · t-261126-7z8r). 모든 vite 게임이 같은 도우미를 쓴다 */
+  if (typeof Promise !== 'undefined') def(Promise, 'allSettled', function (it) {
+    var P = this || Promise;
+    return P.all(Array.from(it, function (x) {
+      return P.resolve(x).then(function (v) { return { status: 'fulfilled', value: v }; }, function (e) { return { status: 'rejected', reason: e }; });
+    }));
+  });
   def(Object, 'hasOwn', function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); });
   /* replaceChildren(Chrome 86·iOS 14) — 옛 웹뷰는 첫 화면 mount 에서 «replaceChildren is not a function»(wordchain t-261028-fecr · 엔진 대화창·여러 게임이 쓴다) */
   function replaceChildren() {
@@ -181,6 +254,13 @@
     for (i = 0; i < 16; i++) h.push((b[i] + 256).toString(16).slice(1));
     return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' + h.slice(6, 8).join('') + '-' + h.slice(8, 10).join('') + '-' + h.slice(10).join('');
   });
+  /* __t 대체(원문 그대로 · {0} 치환) — 사이트에서 고전 스크립트(i18n.js 등)가 망 끊김으로 한꺼번에 못 불려도 번들은 실린다.
+   * 그러면 모듈 최상위 __t('음료 자판기')(엔진 facilities.ts)가 «__t is not defined» 로 부팅째 죽는다(PC방 사이트 t-261118-7lxl).
+   * 이 심은 html 안에 박혀 있어 못 불릴 일이 없다 · 진짜 i18n.js 가 실리면 window.__t 를 덮어쓴다 */
+  if (typeof window.__t !== 'function') window.__t = function (ko) {
+    var a = Array.prototype.slice.call(arguments, 1), s = String(ko);
+    return a.length ? s.replace(/\{(\d+)\}/g, function (w, i) { var v = a[+i]; return v === undefined || v === null ? w : String(v); }) : s;
+  };
   if (typeof structuredClone === 'undefined') window.structuredClone = function (v) { return v === undefined ? v : JSON.parse(JSON.stringify(v)); };
   /* roundRect(x, y, w, h, radii) — radii 는 숫자 하나 또는 배열(1~4개) */
   function roundRect(x, y, w, h, r) {
@@ -194,11 +274,51 @@
     this.lineTo(x, y + tl); this.arcTo(x, y, x + tl, y, tl); this.closePath();
   }
   ['CanvasRenderingContext2D', 'OffscreenCanvasRenderingContext2D', 'Path2D'].forEach(function (n) { if (window[n]) def(window[n].prototype, 'roundRect', roundRect); });
+  /* getTransform(Chrome 68) — 옛 웹뷰는 첫 프레임에서 «ctx.getTransform is not a function»(머지 스탬피드 2.0.8 render.js layer · t-261126-0l83).
+   * 없는 판만 변환 함수를 감싸 행렬을 직접 센다 · 캔버스 크기가 바뀌면(브라우저가 변환을 초기화한다) 단위 행렬로 돌아간다.
+   * setTransform(행렬 객체) 꼴도 옛 판은 못 받으니 여섯 숫자로 풀어 넘긴다 */
+  ['CanvasRenderingContext2D', 'OffscreenCanvasRenderingContext2D'].forEach(function (n) {
+    var P = window[n] && window[n].prototype;
+    if (!P || P.getTransform || !P.setTransform) return;
+    var o = { setTransform: P.setTransform, transform: P.transform, translate: P.translate, scale: P.scale, rotate: P.rotate, save: P.save, restore: P.restore, resetTransform: P.resetTransform };
+    function st(c) {
+      var cv = c.canvas, w = cv ? cv.width : 0, h = cv ? cv.height : 0, s = c.__dglTf;
+      if (!s || s.w !== w || s.h !== h) s = c.__dglTf = { w: w, h: h, m: [1, 0, 0, 1, 0, 0], k: [] };
+      return s;
+    }
+    function mul(s, a, b, c2, d, e, f) {
+      var m = s.m;
+      s.m = [m[0] * a + m[2] * b, m[1] * a + m[3] * b, m[0] * c2 + m[2] * d, m[1] * c2 + m[3] * d, m[0] * e + m[2] * f + m[4], m[1] * e + m[3] * f + m[5]];
+    }
+    var wrap = function (k, f) { if (o[k]) P[k] = f; };
+    wrap('setTransform', function (a, b, c2, d, e, f) {
+      if (arguments.length <= 1) { var q = a || {}; a = q.a == null ? 1 : q.a; b = q.b || 0; c2 = q.c || 0; d = q.d == null ? 1 : q.d; e = q.e || 0; f = q.f || 0; }
+      st(this).m = [+a, +b, +c2, +d, +e, +f];
+      return o.setTransform.call(this, a, b, c2, d, e, f);
+    });
+    wrap('resetTransform', function () { st(this).m = [1, 0, 0, 1, 0, 0]; return o.resetTransform.call(this); });
+    wrap('transform', function (a, b, c2, d, e, f) { mul(st(this), +a, +b, +c2, +d, +e, +f); return o.transform.apply(this, arguments); });
+    wrap('translate', function (x, y) { mul(st(this), 1, 0, 0, 1, +x, +y); return o.translate.apply(this, arguments); });
+    wrap('scale', function (x, y) { mul(st(this), +x, 0, 0, +y, 0, 0); return o.scale.apply(this, arguments); });
+    wrap('rotate', function (t) { var cs = Math.cos(t), sn = Math.sin(t); mul(st(this), cs, sn, -sn, cs, 0, 0); return o.rotate.apply(this, arguments); });
+    wrap('save', function () { var s = st(this); s.k.push(s.m.slice()); return o.save.apply(this, arguments); });
+    wrap('restore', function () { var s = st(this); if (s.k.length) s.m = s.k.pop(); return o.restore.apply(this, arguments); });
+    def(P, 'getTransform', function () {
+      var m = st(this).m;
+      if (typeof window.DOMMatrix === 'function') { try { return new window.DOMMatrix(m); } catch (e) { /* 아래 평범한 객체 */ } }
+      return { a: m[0], b: m[1], c: m[2], d: m[3], e: m[4], f: m[5], m11: m[0], m12: m[1], m21: m[2], m22: m[3], m41: m[4], m42: m[5], is2D: true };
+    });
+  });
   /* Animation.finished(Chrome 84+) — 옛 웹뷰는 el.animate() 는 되는데 .finished 가 undefined 라 «.then of undefined»(0913sample t-261028-wg0m).
-   * ★ 프로토타입의 게터를 읽으면 진짜 브라우저는 Illegal invocation 이라 `in` 으로만 본다. 끝나면 풀고 취소되면 AbortError 로 거른다(표준과 같다). */
-  var A = window.Animation;
-  if (A && A.prototype && !('finished' in A.prototype)) {
-    Object.defineProperty(A.prototype, 'finished', { configurable: true, get: function () {
+   * ★ 프로토타입의 게터를 읽으면 진짜 브라우저는 Illegal invocation 이라 `in` 으로만 본다. 끝나면 풀고 취소되면 AbortError 로 거른다(표준과 같다).
+   * ★ 2026-11-26 같은 지문이 1.0.7(심 들어간 판)에서 또 났다 — Chrome 84 미만은 전역 window.Animation 을 안 내놓고 el.animate() 가 돌려준
+   *   객체만 있다. 그래서 전역이 없으면 실물 한 번(빈 div.animate)의 프로토타입을 메운다. */
+  var AP = window.Animation && window.Animation.prototype;
+  if (!AP && window.Element && window.Element.prototype.animate && window.document && document.createElement) {
+    try { var probe = document.createElement('div').animate([], 0); AP = Object.getPrototypeOf(probe); if (probe.cancel) probe.cancel(); } catch (e) { AP = null; }
+  }
+  if (AP && !('finished' in AP)) {
+    Object.defineProperty(AP, 'finished', { configurable: true, get: function () {
       var a = this;
       if (!a.__dglFinished) a.__dglFinished = new Promise(function (ok, no) {
         if (a.playState === 'finished') return ok(a);
@@ -211,7 +331,124 @@
   }
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"chichibrawl","build":"8930b182e","target":"site","links":{}};</script>
+<script id="dgl-posthog-cfg">/* DGL PostHog 층(GA 옆 두 번째 싱크) — 굽는 도구가 index.html <head> 앞쪽(오류 수집기 바로 뒤)에 심는다. SOT = core/docs/tracking-playbook.md «PostHog»
+ * 게임 래퍼(analytics.js `_send` · core/platform/tracker.ts · 0913Sample)가 GA 로 보낼 때 window.DGL_PH.capture(name, params) 도 부른다.
+ * 심이 없으면(로컬 개발·포털·시험) DGL_PH 가 없어 아무 일도 안 한다. 상수 = core/tools/posthog/config.json(굽는 도구가 __PH_CFG__ 를 채운다).
+ *   전송 규칙 = GA 와 같다: 로컬 웹(localhost·127.0.0.1…)은 안 보낸다 · `?dglSend=1` 이면 강제 · 앱(Capacitor)은 localhost 라도 보낸다.
+ *   autocapture·pageview 끔(DGL.track 이벤트만) · 사람 프로필은 identify 한 사람만(identify 안 한다 = 익명) · 세션 녹화는 캔버스 포함(2fps·화질 0.4).
+ *   유럽·영국·스위스(시간대 Europe/*·Atlantic/Reykjavik)는 쿠키 없이(메모리) · 녹화 끔 — GA 동의 기본 거부(check-ga-consent)와 같은 선.
+ * ★★ iOS 앱(WKWebView)은 세션 녹화 끔 — 이벤트만 보낸다 (2026-11-27 t-261028-9cvc).
+ *   녹화(rrweb)는 WebGL 판을 2fps 로 통째 떠서(그리기 버퍼 보존 + 판 크기 비트맵 + 인코딩 + 전송 대기 버퍼) 웹 콘텐츠 프로세스 메모리를 키운다.
+ *   iOS 는 그 프로세스가 상한을 넘으면 말없이 죽인다 — 녹화가 실린 첫 판 PC방 2.0.61 iOS 웹뷰 종료 8.7%(26/299판 · 11-26) ← 바로 앞 판 2.0.58 1.8%(4/221 · 같은 날).
+ *   4GB 아이폰(iPhone14,5)이 다시 뜰 때마다 20~30초 만에 또 죽었다 — 엔진 해상도 사다리 바닥(1.5배·저메모리 층)에서도. 안드로이드·웹은 그대로 녹화.
+ * 옛 브라우저(크롬 85·사파리 13.1 아래)는 캔버스 녹화 끔 — posthog 캔버스 인코딩 워커(blob:)가 `??` 문법이라 거기선 못 읽고
+ *   «Uncaught SyntaxError: Unexpected token ?» 로 오류 수집기에 뜬다(t-261207-avrk). 문법 지원은 eval 없이(CSP) 같은 판에 든 replaceAll 로 잰다.
+ * 오류 추적($exception)도 소음은 버린다 — «ResizeObserver loop …» 같은 브라우저 경고는 앱이 멀쩡한데 주간 오류 수를 부풀렸다
+ *   (삐약랜드 12-01~06 328건 = 그 주 전체의 78% · t-261207-5q5x). 줄 = crash/severity.mjs NOISE(굽는 도구가 CFG.noise 로 채운다).
+ * 헤드리스(UA «HeadlessChrome»)는 posthog-js 의 봇 거르기가 버린다 — 우리 QA 촬영이 지표에 안 섞인다(검증 = ?dglSend=1 이면 거르기를 끈다).
+ * 실패해도 게임은 안 깨진다(모든 길이 try). 게이트 = core/tools/check-posthog-wiring.mjs */
+(function () {
+  if (window.DGL_PH) return;
+  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"chichibrawl","target":"site","events":{"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","first_open","battle_start","tutorial_end","battle_end","battle_win"],"prefixes":["first_","iap_","premium","invite_"]},"noise":{"re":"^(Uncaught )?(Script error\\.?$|ResizeObserver loop|(Error: )?Object Not Found Matching Id:\\d+, MethodName:)|\\bwindow\\.ethereum\\b|\\(setting 'selectedAddress'\\)|^(Uncaught )?(\\(in promise\\) )?(NotAllowedError: )?(The play method is not allowed by the user agent|play\\(\\) failed because the user didn't interact with the document first)","flags":"i"}};
+  var q = [], props = {}, ready = false;
+  window.DGL_PH = {
+    capture: function (n, p) { q.push(['c', n, p]); if (q.length > 200) q.shift(); },
+    register: function (o) { q.push(['r', o]); },
+    sending: false,
+  };
+  function boot() {
+    var C = window.Capacitor;
+    var native = !!(C && C.isNativePlatform && C.isNativePlatform());
+    var plat = native ? ((C.getPlatform && C.getPlatform()) || 'app') : 'web';
+    var s = String(location.search || '');
+    var force = /[?&]dglSend=1/.test(s);
+    var localWeb = !native && ['localhost', '127.0.0.1', '[::1]', '0.0.0.0', ''].indexOf(location.hostname) >= 0;
+    if (!CFG.token || (localWeb && !force)) return false;
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var ios = native && plat === 'ios';
+    var eea = /^Europe\//.test(tz) || tz === 'Atlantic/Reykjavik' || tz === 'Atlantic/Canary' || tz === 'Atlantic/Madeira' || tz === 'Atlantic/Azores';
+    var debug = /[?&]dglDebug=1/.test(s);
+    /* `??` 를 읽는 판(크롬 80·사파리 13.1·파폭 72↑) — 같은 판에 든 String#replaceAll(85·13.1·77)로 보수적으로 잰다. new Function 은 CSP 에 막힐 수 있어 안 쓴다 */
+    var modern = typeof String.prototype.replaceAll === 'function';
+    var noise = null; try { if (CFG.noise) noise = new RegExp(CFG.noise.re, CFG.noise.flags); } catch (e) {}
+
+    /* posthog-js 공식 스니펫(비동기 array.js) — 스크립트가 오기 전 부른 것은 stub 이 쌓아 둔다 */
+    !function (t, e) {
+      var o, n, p, r; if (e.__SV) return; window.posthog = e; e._i = [];
+      e.init = function (i, s, a) {
+        function g(t, e) { var o = e.split('.'); 2 == o.length && (t = t[o[0]], e = o[1]); t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; }
+        (p = t.createElement('script')).type = 'text/javascript'; p.crossOrigin = 'anonymous'; p.async = !0;
+        p.src = CFG.assets + '/static/array.js';
+        (r = t.getElementsByTagName('script')[0]) ? r.parentNode.insertBefore(p, r) : (t.head || t.documentElement).appendChild(p);
+        var u = e; for (void 0 !== a ? u = e[a] = [] : a = 'posthog', u.people = u.people || [], u.toString = function (t) { var e = 'posthog'; return 'posthog' !== a && (e += '.' + a), t || (e += ' (stub)'), e; }, u.people.toString = function () { return u.toString(1) + '.people (stub)'; }, o = 'capture register register_once unregister opt_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags getDistinctId startSessionRecording stopSessionRecording'.split(' '), n = 0; n < o.length; n++) g(u, o[n]);
+        e._i.push([i, s, a]);
+      };
+      e.__SV = 1;
+    }(document, window.posthog || []);
+
+    window.posthog.init(CFG.token, {
+      api_host: CFG.host,
+      person_profiles: 'identified_only',
+      autocapture: false,
+      capture_pageview: false,
+      capture_pageleave: false,
+      disable_surveys: true,
+      opt_out_useragent_filter: force,   /* ?dglSend=1(검증)일 때만 헤드리스도 보낸다 */
+      persistence: eea ? 'memory' : 'localStorage+cookie',
+      disable_session_recording: eea || ios,
+      session_recording: (ios || !modern) ? {} : { captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' } },
+      before_send: function (ev) {
+        try {
+          if (noise && ev && ev.event === '$exception') {
+            var pr = ev.properties || {}, vals = pr.$exception_values || [], list = pr.$exception_list || [];
+            var m = String(vals[0] || (list[0] && list[0].value) || pr.$exception_message || '');
+            if (m && noise.test(m)) return null;
+          }
+        } catch (e) {}
+        return ev;
+      },
+    });
+    props = { dgl_slug: CFG.game || '', platform: plat, target: CFG.target || '' };
+    if (debug) props.debug_mode = true;
+    window.posthog.register(props);
+    return true;
+  }
+  try { ready = boot(); } catch (e) { ready = false; }
+
+  if (!ready) { window.DGL_PH.capture = function () {}; window.DGL_PH.register = function () {}; q = []; return; }
+  /* 무료 한도(월 100만 건 · 2026-12-03 넘어서 멈춤) — 한 번 켤 때 같은 이벤트는 한 번만. 횟수는 GA 가 센다, 여기선 «닿았나»(퍼널·녹화)만 본다.
+     일차·튜토리얼은 단계마다 한 번 · 결제(iap_*·premium)는 전부. 같은 규칙 = crash/native/crash_reporter.gd ph_once */
+  /* 허용 목록(2026-12-06 · 12-02 한도 바닥 재발 막기) — 퍼널·돈·광고만 PostHog 로. 나머지(판 안 잡음)는 GA 로만.
+     목록 = config.json events.always + 그 게임 metrics.funnel · 앞말 = events.prefixes. 목록이 없으면(옛 굽기) 예전처럼 다 보낸다 */
+  var EV = CFG.events || null, allow = {};
+  if (EV) for (var a = 0; a < (EV.always || []).length; a++) allow['$' + EV.always[a]] = true;
+  function allowed(n) {
+    if (!EV || allow['$' + n]) return true;
+    for (var j = 0; j < (EV.prefixes || []).length; j++) if (n.indexOf(EV.prefixes[j]) === 0) return true;
+    return false;
+  }
+  var seen = {};
+  function once(n, p) {
+    if (!allowed(n)) return false;
+    if (/^(iap_|premium)/.test(n)) return true;
+    var k = /^(business_start|day_complete|tutorial_step)$/.test(n) ? n + '|' + (p || {}).step + '|' + (p || {}).day : n;
+    if (seen['$' + k]) return false;
+    return (seen['$' + k] = true);
+  }
+  function cap(n, p) {
+    try {
+      if (!once(String(n), p)) return;
+      var o = {}; for (var k in (p || {})) o[k] = p[k];
+      window.posthog.capture(String(n), o);
+    } catch (e) { /* 계측이 판을 끊으면 안 된다 */ }
+  }
+  function reg(o) { try { window.posthog.register(o || {}); } catch (e) {} }
+  window.DGL_PH = { capture: cap, register: reg, sending: true };
+  for (var i = 0; i < q.length; i++) q[i][0] === 'c' ? cap(q[i][1], q[i][2]) : reg(q[i][1]);
+  q = [];
+})();
+</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"chichibrawl","build":"fe750f474a","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl","ios":"https://apps.apple.com/app/id6831485386"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -238,6 +475,12 @@ const INVITE_REDEEM_DAYS = 7;
 /** 이 번째 친구는 보상을 몇 배로 — 단계형(1·3·5명) 이 히트작 공통이다 */
 const INVITE_LADDER = { 1: 2, 3: 3, 5: 5, 10: 10 };
 const INVITE_LINK_SOURCE = 'invite';
+/** 크리에이터 링크(`/go/creator/…?p=<코드>` → Play 리퍼러·웹 쿼리)의 utm_source */
+const CREATOR_LINK_SOURCE = 'creator';
+/** 방송인이 스스로 코드를 받는 페이지(«내 방송인에게 추천하기» 공유 글에 실린다) */
+const CREATOR_JOIN_URL = 'https://dumbgamelab.com/go/creator/join/';
+/** 코드 하나의 공개 성과 페이지 */
+function creatorStatsUrl(code) { return 'https://dumbgamelab.com/go/creator/stats/?c=' + encodeURIComponent(code); }
 
 function inviteMult(index) {
   return INVITE_LADDER[index] || 1;
@@ -266,6 +509,16 @@ function makeInviteCode(random) {
   return s;
 }
 
+/** 크리에이터 코드 꼴 — 4~16자 영숫자, 친구 코드 꼴이 아닌 것. 등록돼 있는지는 서버가 본다(README «크리에이터 코드») */
+function isCreatorCode(code) {
+  return typeof code === 'string' && /^[0-9A-Z]{4,16}$/.test(code) && !isValidInviteCode(code);
+}
+
+/** 넣을 수 있는 꼴인가 — 친구 코드 또는 크리에이터 코드 */
+function isRedeemableCode(code) {
+  return isValidInviteCode(code) || isCreatorCode(code);
+}
+
 /** 기기 비밀값 — 서버는 해시만 둔다. 광고 ID·기기 ID 를 쓰지 않는다 */
 function makeSecret(random) {
   const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -275,13 +528,15 @@ function makeSecret(random) {
   return s;
 }
 
-/** 주소 쿼리(또는 Play 설치 리퍼러 문자열)에서 친구 코드 — `utm_source=invite&utm_content=<코드>` 가 아니면 '' */
+/** 주소 쿼리(또는 Play 설치 리퍼러 문자열)에서 코드 — 친구 `utm_source=invite&utm_content=<6자>` · 크리에이터 `utm_source=creator&utm_content=<코드>`. 아니면 '' */
 function parseInviteLink(search) {
   let q;
   try { q = new URLSearchParams(String(search == null ? '' : search).replace(/^[?#]/, '')); } catch (e) { return ''; }
-  if (q.get('utm_source') !== INVITE_LINK_SOURCE) return '';
+  const src = q.get('utm_source');
   const code = normalizeInviteCode(q.get('utm_content') || '');
-  return isValidInviteCode(code) ? code : '';
+  if (src === INVITE_LINK_SOURCE) return isValidInviteCode(code) ? code : '';
+  if (src === CREATOR_LINK_SOURCE) return isCreatorCode(code) ? code : '';
+  return '';
 }
 
 /**
@@ -300,7 +555,8 @@ function createInvite(o) {
   const key = o.key || 'dgl-invite:' + game;
   const now = o.now || function () { return Date.now(); };
   const server = o.server || INVITE_SERVER;
-  const doFetch = o.fetch || (typeof fetch === 'function' ? fetch.bind(globalThis) : null);
+  /* 전역 fetch 는 부를 때 찾는다 — 만들 때 묶어 두면 촬영·시험이 나중에 갈아 끼운 가짜 서버를 못 탄다(촬영이 진짜 서버를 두드렸다) */
+  const doFetch = o.fetch || (typeof fetch === 'function' ? function (u, i) { return globalThis.fetch(u, i); } : null);
   const store = o.storage || {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 못 쓰면 다음에 다시 */ } },
@@ -344,7 +600,8 @@ function createInvite(o) {
   }
 
   function give(ev) {
-    track('invite_reward', { why: ev.kind, index: ev.index, mult: ev.mult });
+    /* place = 친구냐 크리에이터냐(GA 에 이미 있는 맞춤 측정기준 칸 — 새 칸을 만들지 않는다) */
+    track('invite_reward', { why: ev.kind, index: ev.index, mult: ev.mult, place: ev.creator ? 'creator' : 'friend' });
     if (onReward) onReward(ev); else queued.push(ev);
   }
 
@@ -372,8 +629,53 @@ function createInvite(o) {
       });
     },
 
-    /** 내가 넣은 친구 코드 — 아직이면 '' */
+    /** 내가 넣은 코드(친구·크리에이터) — 아직이면 '' */
     redeemedCode: function () { return load().redeemed; },
+
+    /** 넣은 코드가 «진짜 플레이» 문턱을 넘어 성사됐나(환영 보상을 받았나) */
+    qualified: function () { return !!load().qualified; },
+
+    /**
+     * 팬 공동 목표 — 내가 넣은 크리에이터 코드의 공개 성과를 읽는다 → Promise<{name, confirmed, steps, reached, next, left} | null>.
+     * 내가 성사된 뒤에만, 새로 닿은 단계마다 보상 한 번({kind:'goal', index:단계}) — 단계는 서버의 성사 수로만 정해진다.
+     */
+    creatorGoal: function () {
+      const r = load();
+      if (!r.cr || !r.redeemed || !doFetch) return Promise.resolve(null);
+      return doFetch(server + '/v1/creator/' + r.redeemed, { method: 'GET' })
+        .then(function (res) { return res.json(); })
+        .then(function (g) {
+          if (!g || !g.ok) return null;
+          const cur = load();
+          if (cur.qualified) {
+            const got = Array.isArray(cur.goals) ? cur.goals : [];
+            const fresh = (g.reached || []).filter(function (s) { return got.indexOf(s) < 0; });
+            if (fresh.length) {
+              cur.goals = got.concat(fresh);
+              save(cur);
+              for (let i = 0; i < fresh.length; i++) give({ kind: 'goal', index: fresh[i], mult: 1, creator: cur.crName || '' });
+            }
+          }
+          return g;
+        })
+        .catch(function () { return null; });
+    },
+
+    /** «내 방송인에게 추천하기» — 한 기기 한 번(도배 방지). 이미 했으면 false */
+    canAskCreator: function () { return !load().asked; },
+
+    /** 추천 공유를 실제로 띄운 뒤 부른다 — 표시하고 계측(invite_share place=creator_ask). 보상 없음 */
+    noteAskCreator: function (how) {
+      const r = load();
+      if (r.asked) return false;
+      r.asked = 1;
+      save(r);
+      track('invite_share', { how: how, place: 'creator_ask' });
+      return true;
+    },
+
+    /** 넣은 코드가 크리에이터 코드면 그 크리에이터 이름(서버가 준 것) — 아니면 '' */
+    creatorName: function () { const r = load(); return r.cr ? r.crName || '' : ''; },
 
     /** 코드를 넣을 수 있나 — 이미 넣었거나 설치 뒤 너무 지났으면 false(화면이 입력칸을 숨긴다) */
     canRedeem: function () {
@@ -395,19 +697,20 @@ function createInvite(o) {
 
     pendingCode: function () {
       const r = load();
-      return !r.redeemed && r.pending && r.pending !== r.code && isValidInviteCode(r.pending) ? r.pending : '';
+      return !r.redeemed && r.pending && r.pending !== r.code && isRedeemableCode(r.pending) ? r.pending : '';
     },
 
     /**
-     * 친구 코드 넣기 → Promise<{ok:true} | {ok:false, reason}>.
+     * 코드 넣기(친구·크리에이터 같은 칸) → Promise<{ok:true, creator?:{name}} | {ok:false, reason}>.
      * reason = format · own · already · late · unknown(없는 코드) · limit · network
-     * ★ 여기선 보상을 안 준다 — 환영 보상은 qualify(진짜 플레이) 뒤다.
+     * ★ 여기선 보상을 안 준다 — 환영 보상은 qualify(진짜 플레이) 뒤다. 크리에이터 코드도 같다.
+     * ★ 한 기기 한 번 — 친구 코드와 크리에이터 코드 중 먼저 넣은 것 하나만(서버도 같은 칸으로 막는다).
      */
     redeem: function (raw) {
       const r = load();
       const code = normalizeInviteCode(raw);
       if (r.redeemed) return Promise.resolve({ ok: false, reason: 'already' });
-      if (!isValidInviteCode(code)) return Promise.resolve({ ok: false, reason: 'format' });
+      if (!isRedeemableCode(code)) return Promise.resolve({ ok: false, reason: 'format' });
       if (code === r.code) return Promise.resolve({ ok: false, reason: 'own' });
       if (!api.canRedeem()) return Promise.resolve({ ok: false, reason: 'late' });
       return post('redeem', { code: code, inv: secret(r) }).then(function (res) {
@@ -415,9 +718,11 @@ function createInvite(o) {
         const cur = load();
         cur.redeemed = code;
         cur.pending = '';
+        const cr = res.creator && typeof res.creator.name === 'string' ? res.creator : null;
+        if (cr) { cur.cr = 1; cur.crName = cr.name.slice(0, 40); }
         save(cur);
-        track('invite_entered', {});
-        return { ok: true };
+        track('invite_entered', cr ? { place: 'creator', code: code } : { place: 'friend' });
+        return cr ? { ok: true, creator: { name: cur.crName } } : { ok: true };
       });
     },
 
@@ -433,9 +738,10 @@ function createInvite(o) {
         const cur = load();
         if (cur.qualified) return false;
         cur.qualified = 1;
+        if (res.creator && typeof res.creator.name === 'string') { cur.cr = 1; cur.crName = res.creator.name.slice(0, 40); }
         save(cur);
-        track('invite_qualified', {});
-        give({ kind: 'welcome', index: 0, mult: 1 });
+        track('invite_qualified', cur.cr ? { place: 'creator', code: cur.redeemed } : { place: 'friend' });
+        give(cur.cr ? { kind: 'welcome', index: 0, mult: 1, creator: cur.crName || '' } : { kind: 'welcome', index: 0, mult: 1 });
         return true;
       });
     },
@@ -627,7 +933,7 @@ function open() {
   if (inv.canRedeem()) {
     card.appendChild(el('div', 'k', t.enter));
     var box = el('div', 'in');
-    var input = el('input'); input.setAttribute('maxlength', '8'); input.setAttribute('placeholder', t.ph);
+    var input = el('input'); input.setAttribute('maxlength', '16'); input.setAttribute('placeholder', t.ph);
     input.setAttribute('autocapitalize', 'characters'); input.setAttribute('autocomplete', 'off');
     input.value = inv.pendingCode();
     var put = el('button', 'g', t.put);
@@ -694,7 +1000,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"8930b182e","game":"chichibrawl"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"fe750f474a","game":"chichibrawl"};</script>
 <meta name="description" content="A 2-minute 3v3 gem grab against bots. Pick a fighter, grab gems, hold ten. · 2분 3v3 보석 모으기 체험판.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trigger Trio — 3v3 gem grab prototype">
@@ -708,7 +1014,7 @@ window.DGLInvite = {
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <title>트리거 트리오</title>
 <style>
-@font-face { font-family: 'ONE Mobile POP'; src: url('./fonts/ONEMobilePOP.otf') format('opentype'); font-display: block; unicode-range: U+0-2012, U+2015-2021, U+2023-2715, U+2717-10FFFF; }
+@font-face { font-family: 'ONE Mobile POP'; src: url('./fonts/ONEMobilePOP.otf') format('opentype'); font-display: block; unicode-range: U+0-2012, U+2015-2021, U+2023-2715, U+2717-33FF, U+4DC0-4DFF, U+A000-F8FF, U+FB00-10FFFF; }
 :root { --font-game: 'ONE Mobile POP', -apple-system, "Apple SD Gothic Neo", sans-serif; --blue: #38a3ff; --red: #ff4a4a; --gold: #ffd23a; --ink: #1d1530; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; font-family: var(--font-game); color: #fff; touch-action: none; }
@@ -719,12 +1025,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
 .top, .league, .banner { z-index: 2; }
 .hud.on { display: block; }
 .top { position: absolute; top: max(8px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; }
-.score { display: flex; align-items: center; gap: 6px; min-width: 74px; height: 40px; padding: 0 12px; border-radius: 12px; border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink); font-size: 24px; justify-content: center; }
+.score { display: flex; align-items: center; gap: 6px; min-width: 74px; height: 40px; padding: 0 12px; border-radius: 12px; border: 3px solid var(--ink); box-shadow: 0 2px 0 var(--ink); font-size: 24px; justify-content: center; }
 .score.blue { background: linear-gradient(#5ab8ff, #2a86e0); } .score.red { background: linear-gradient(#ff6d6d, #d93434); }
 .bar .nm { -webkit-text-stroke: 3px #14101e; paint-order: stroke fill; text-shadow: none; }
 .score b, .timer, .banner, .num, .respawn, .bar .hp span, .bar .gems b { text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); }
 .timer { font-size: 26px; min-width: 76px; text-align: center; }
-.gem { display: inline-block; width: 16px; height: 16px; background: linear-gradient(135deg, #e6b8ff, #a24bf0 55%, #6a20b0); transform: rotate(45deg); border: 2px solid var(--ink); border-radius: 3px; }
+.gem { display: inline-block; width: 16px; height: 16px; background: url(art/ui/gem_icon.png) center/contain no-repeat; }
 .cup { display: inline-block; width: 20px; height: 18px; background: linear-gradient(#ffe46a, #f0a820); border: 2px solid var(--ink); border-radius: 3px 3px 9px 9px; }
 .league { display: none; position: absolute; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); font-size: 13px; opacity: 0.9; background: rgba(29,21,48,0.55); padding: 6px 10px; border-radius: 10px; transition: opacity 0.6s; }
 .banner { position: absolute; top: 62px; left: 50%; transform: translateX(-50%) scale(0.8); opacity: 0; transition: all 0.2s; text-align: center; }
@@ -750,40 +1056,40 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
 @keyframes up { 0% { transform: translate(-50%, -50%) scale(1.4); } 20% { transform: translate(-50%, -80%) scale(1); } 100% { transform: translate(-50%, -160%); opacity: 0; } }
 
 /* 조작 — 정답 앱 문법: 왼쪽 아래 이동 스틱(쉴 땐 제자리에 흐리게 · 누르면 그 자리로) · 오른쪽 아래 큰 빨강 조준 스틱(과녁) · 그 왼쪽 위 궁(해골 · 차면 노랑) */
-.stick { position: absolute; left: calc(max(24px, env(safe-area-inset-left)) + 74px); top: calc(100% - max(24px, env(safe-area-inset-bottom)) - 74px); width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%; background: rgba(20,40,80,0.28); border: 3px solid rgba(140,200,255,0.45); opacity: 0.45; transition: opacity 0.15s; }
+.stick { /* shape-ok: 조이스틱 바탕 판(터치 영역 표시) */ position: absolute; left: calc(max(24px, env(safe-area-inset-left)) + 74px); top: calc(100% - max(24px, env(safe-area-inset-bottom)) - 74px); width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%; background: rgba(20,40,80,0.28); border: 3px solid rgba(140,200,255,0.45); opacity: 0.45; transition: opacity 0.15s; }
 .stick.on { opacity: 1; transition: none; }
-.stick .knob { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: radial-gradient(circle at 50% 36%, #9fdcff, #2f8be6 72%); border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.stick .knob { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: radial-gradient(circle at 50% 36%, #9fdcff, #2f8be6 72%); border: 3px solid var(--ink); box-shadow: 0 2px 0 var(--ink); }
 /* 명령 단추 — 엄지가 닿는 오른쪽 가운데 줄(공격 단추 위) · 터치 44px 이상 */
 .orders { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: calc(max(20px, env(safe-area-inset-bottom)) + 156px); display: flex; flex-direction: column; gap: 8px; z-index: 3; pointer-events: none; }
-.orders button { pointer-events: auto; touch-action: none; width: 62px; min-height: 46px; padding: 0; font-family: var(--font-game); font-size: 16px; color: #fff; background: rgba(29,21,48,0.5); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 3px 0 var(--ink); text-shadow: 0 2px 0 var(--ink); }
+.orders button { pointer-events: auto; touch-action: none; width: 62px; min-height: 46px; padding: 0; font-family: var(--font-game); font-size: 16px; color: #fff; background: rgba(29,21,48,0.5); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 2px 0 var(--ink); text-shadow: 0 2px 0 var(--ink); }
 .orders button.on { background: linear-gradient(#ffcf4a, #f09a1a); color: var(--ink); text-shadow: none; }
 .streak { position: absolute; top: calc(max(14px, env(safe-area-inset-top)) + 36px); left: max(14px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 6px; font-size: 13px; background: rgba(29,21,48,0.55); padding: 6px 10px; border-radius: 10px; }
 .streak b { color: var(--gold); font-size: 18px; } .streak em { font-style: normal; color: #ff8a72; }
-.btn { position: absolute; border-radius: 50%; background: rgba(0,0,0,0.2); border: 3px solid rgba(255,255,255,0.28); }
-.btn .knob { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink); display: grid; place-items: center; }
-.btn .knob svg { width: 58%; height: 58%; display: block; }
+.btn { /* shape-ok: 단추 터치 영역 바탕 */ position: absolute; border-radius: 50%; background: rgba(0,0,0,0.2); border: 3px solid rgba(255,255,255,0.28); }
+.btn .knob { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 0 2px 0 var(--ink); display: grid; place-items: center; }
+.btn .knob img { width: 100%; height: 100%; display: block; }
 .btn.held { background: rgba(0,0,0,0.32); border-color: rgba(255,255,255,0.55); }
 .btn.atk { width: 140px; height: 140px; right: max(24px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); }
-.btn.atk .knob { width: 80px; height: 80px; margin: -40px 0 0 -40px; background: radial-gradient(circle at 50% 34%, #ff8a72, #e5332a 70%); }
+.btn.atk .knob { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: none; border: 0; box-shadow: none; }
 .btn.sup { width: 104px; height: 104px; right: calc(max(24px, env(safe-area-inset-right)) + 150px); bottom: calc(max(20px, env(safe-area-inset-bottom)) + 62px); }
 .btn.sup .fill { position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(var(--gold) var(--p, 0%), rgba(255,255,255,0.08) 0); -webkit-mask: radial-gradient(circle, transparent 60%, #000 61%); mask: radial-gradient(circle, transparent 60%, #000 61%); }
-.btn.sup .knob { width: 62px; height: 62px; margin: -31px 0 0 -31px; background: radial-gradient(circle at 50% 36%, #6c6488, #3e3756 72%); }
-.btn.sup .knob svg { opacity: 0.45; }
-.btn.sup.ready .knob { background: radial-gradient(circle at 50% 34%, #fff2a0, #ffc21a 70%); }
-.btn.sup.ready .knob svg { opacity: 1; }
+.btn.sup .knob { width: 66px; height: 66px; margin: -33px 0 0 -33px; background: none; border: 0; box-shadow: none; }
+.btn.sup .knob img { grid-area: 1/1; } .btn.sup .knob .s1, .btn.sup.ready .knob .s0 { display: none; } .btn.sup.ready .knob .s1 { display: block; }
+
+
 .btn.sup.ready { animation: glow 0.6s ease-in-out infinite alternate; }
 @keyframes glow { from { box-shadow: 0 0 0 0 rgba(255,210,58,0.6); } to { box-shadow: 0 0 18px 8px rgba(255,210,58,0.75); } }
 
 .select, .result { position: fixed; inset: 0; display: none; }
 .select.on, .result.on { display: block; }
 .select .tro, .result .tro { display: flex; align-items: center; gap: 8px; font-size: 22px; background: rgba(29,21,48,0.6); padding: 6px 14px; border-radius: 12px; }
-.card { width: 150px; padding: 10px 12px; border-radius: 14px; border: 3px solid var(--ink); background: linear-gradient(#4b3d6a, #33284b); color: #fff; font-family: var(--font-game); text-align: left; box-shadow: 0 4px 0 var(--ink); }
+.card { width: 150px; padding: 10px 12px; border-radius: 14px; border: 3px solid var(--ink); background: linear-gradient(#4b3d6a, #33284b); color: #fff; font-family: var(--font-game); text-align: left; box-shadow: 0 2px 0 var(--ink); }
 .card.on { background: linear-gradient(#ffcf4a, #f09a1a); color: var(--ink); transform: translateY(-6px); }
 .card .nm { font-size: 20px; } .card .role { font-size: 12px; opacity: 0.85; margin-bottom: 6px; }
 .card .st { display: flex; align-items: center; gap: 6px; font-size: 11px; margin-top: 3px; } .card .st span { width: 36px; }
 .card .g { flex: 1; height: 7px; border-radius: 4px; background: rgba(0,0,0,0.35); overflow: hidden; } .card .g i { display: block; height: 100%; background: #8fe06a; }
-.result button { font-family: var(--font-game); font-size: 24px; color: var(--ink); border: 4px solid var(--ink); border-radius: 16px; background: linear-gradient(#ffe46a, #f5b51d); box-shadow: 0 5px 0 var(--ink); padding: 12px 34px; }
-.seg { display: flex; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 0 var(--ink); background: linear-gradient(#4b3d6a, #33284b); }
+.result button { font-family: var(--font-game); font-size: 24px; color: var(--ink); border: 4px solid var(--ink); border-radius: 16px; background: linear-gradient(#ffe46a, #f5b51d); box-shadow: 0 2px 0 var(--ink); padding: 12px 34px; }
+.seg { display: flex; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 0 var(--ink); background: linear-gradient(#4b3d6a, #33284b); }
 .seg button { font-family: var(--font-game); font-size: 17px; color: #fff; background: none; border: 0; padding: 8px 16px; min-height: 44px; }
 .seg button + button { border-left: 2px solid var(--ink); }
 .seg button.on { background: linear-gradient(#ffcf4a, #f09a1a); color: var(--ink); }
@@ -795,7 +1101,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
 .result .stats { display: flex; }
 .hlview { position: fixed; inset: 0; display: none; background: rgba(20,12,36,0.85); z-index: 30; align-items: center; justify-content: center; } .hlview.on { display: flex; }
 .hlbox { display: flex; flex-direction: column; align-items: center; gap: 10px; max-height: 96vh; } .hlbox video { max-height: 70vh; max-width: 92vw; border: 4px solid var(--ink); border-radius: 14px; background: #000; }
-.hlwhy { font-family: var(--font-game); font-size: 22px; color: #ffd23a; } .hlrow { display: flex; gap: 14px; } .hlview button { font-family: var(--font-game); font-size: 22px; color: var(--ink); border: 4px solid var(--ink); border-radius: 16px; background: linear-gradient(#ffe46a, #f5b51d); box-shadow: 0 5px 0 var(--ink); padding: 10px 30px; } .hlview .hlclose { background: linear-gradient(#cfc6ff, #9c8de8); }
+.hlwhy { font-family: var(--font-game); font-size: 22px; color: #ffd23a; } .hlrow { display: flex; gap: 14px; } .hlview button { font-family: var(--font-game); font-size: 22px; color: var(--ink); border: 4px solid var(--ink); border-radius: 16px; background: linear-gradient(#ffe46a, #f5b51d); box-shadow: 0 2px 0 var(--ink); padding: 10px 30px; } .hlview .hlclose { background: linear-gradient(#cfc6ff, #9c8de8); }
 .result .row { display: flex; justify-content: center; gap: 14px; } .result .change { background: linear-gradient(#cfc6ff, #9c8de8); }
 /* 판 밖 메타(src/lobby.js) — 코인·트로피 길·하루 선물·카드 잠금·판 끝 코인 */
 .coin { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff3a0, #ffc928 55%, #d98a0c); border: 2px solid var(--ink); box-sizing: border-box; }
@@ -812,7 +1118,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
 .card.locked .lock { display: flex; } .card.locked .st { visibility: hidden; }
 .card .lock .at { display: flex; align-items: center; gap: 5px; font-size: 17px; color: #fff; }
 .card .lock .acts { display: flex; gap: 6px; }
-.card .lock .acts span { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 60px; min-height: 44px; padding: 0 6px; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink); font-size: 16px; color: var(--ink); box-sizing: border-box; }
+.card .lock .acts span { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 60px; min-height: 44px; padding: 0 6px; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 2px 0 var(--ink); font-size: 16px; color: var(--ink); box-sizing: border-box; }
 .card .lock .buy { background: linear-gradient(#ffe46a, #f5b51d); } .card .lock .buy.poor { background: linear-gradient(#8a7f9e, #635878); } .card .lock .buy.poor b { color: #ffd0d0; }
 .card .lock .rent { flex-direction: column; gap: 0; background: linear-gradient(#a8f07a, #4fbf3a); line-height: 1; } .card .lock .rent small { font-size: 11px; }
 .card .lock .no { animation: shake 0.3s; } @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
@@ -820,45 +1126,49 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
 .select .go.off { filter: saturate(0) brightness(0.7); }
 /* 로비 — 영웅 하나 + 무대(3D) · 위 띠(트로피·트로피 길·코인·설정) · 왼쪽 입구(영웅·선물) · 오른쪽 아래 큰 «플레이» + 모드 칸. 영웅 화면(.heroes) = 셋 + 카드 */
 .select .head { position: absolute; top: max(10px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right)); display: flex; align-items: center; gap: 8px; }
-.select .head .tro { padding: 4px 12px 4px 10px; font-size: 22px; min-height: 44px; border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.select .head .tro { padding: 4px 12px 4px 10px; font-size: 22px; min-height: 44px; border: 3px solid var(--ink); box-shadow: 0 2px 0 var(--ink); }
 .select .head .lg { display: none; }
 .select .head .roadbar { position: static; margin-right: auto; }
-.select .head .coins { display: flex; align-items: center; gap: 6px; font-size: 20px; min-height: 44px; background: rgba(29,21,48,0.6); padding: 4px 14px 4px 10px; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink); }
-.select .gear { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: rgba(29,21,48,0.6); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink); } .select .gear svg { width: 26px; height: 26px; }
-.roadbar { position: absolute; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px; font-family: var(--font-game); color: #fff; background: rgba(29,21,48,0.6); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink); }
-.select .heroes, .select .gift { position: absolute; left: max(14px, env(safe-area-inset-left)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 70px; min-height: 66px; padding: 6px 0; font-family: var(--font-game); font-size: 16px; color: #fff; background: linear-gradient(#4b3d6a, #33284b); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); }
-.select .heroes { top: 74px; } .select .gift { top: 152px; }
+/* 좁은 폰(360)에선 띠 칸이 다 못 들어간다 — 길 막대만 줄어든다(트로피·코인·설정은 그대로 · 설정이 화면 밖으로 18px 나가던 것) */
+.select .head > * { flex-shrink: 0; } .select .head .roadbar { flex-shrink: 1; min-width: 0; } .select .head .roadbar .g { flex: 0 1 92px; min-width: 24px; }
+.select .head .coins { display: flex; align-items: center; gap: 6px; font-size: 20px; min-height: 44px; background: rgba(29,21,48,0.6); padding: 4px 14px 4px 10px; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 2px 0 var(--ink); }
+.select .gear { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: rgba(29,21,48,0.6); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 2px 0 var(--ink); } .select .gear img { width: 26px; height: 26px; }
+.roadbar { position: absolute; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px; font-family: var(--font-game); color: #fff; background: rgba(29,21,48,0.6); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 2px 0 var(--ink); }
+.select .heroes, .select .gift { position: absolute; left: max(14px, env(safe-area-inset-left)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 70px; min-height: 66px; padding: 6px 0; font-family: var(--font-game); font-size: 16px; color: #fff; background: linear-gradient(#4b3d6a, #33284b); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 2px 0 var(--ink); }
+/* 입구 줄은 위 띠(.head) 바로 밑에서 시작한다 — 노치 기기에선 띠가 안전 영역만큼 내려오므로 같은 값에서 잰다(고정 74px 였을 때 390×844 노치에서 띠 글자와 16×8px 겹쳤다 · t-261105-js01) */
+.select { --hd: max(10px, env(safe-area-inset-top)); }
+.select .heroes { top: calc(var(--hd) + 64px); } .select .gift { top: calc(var(--hd) + 142px); }
 .select .heroes .hic { display: flex; gap: 2px; align-items: flex-end; height: 26px; } .select .heroes .hic i { width: 11px; border-radius: 5px 5px 2px 2px; background: #ffd23a; border: 2px solid var(--ink); box-sizing: border-box; height: 18px; } .select .heroes .hic i:nth-child(2) { height: 25px; background: #ff8a72; } .select .heroes .hic i:nth-child(3) { background: #8fd2ff; }
 .select .plate { position: absolute; left: max(18px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; }
 .select .plate .pn { font-size: 34px; text-shadow: 0 3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -3px 0 var(--ink); font-style: italic; }
 .select .plate .pr { font-size: 15px; padding: 3px 10px; border-radius: 10px; background: rgba(29,21,48,0.7); border: 2px solid var(--ink); }
-.select .go { position: absolute; right: max(22px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); width: 206px; min-height: 76px; font-family: var(--font-game); color: var(--ink); border: 4px solid var(--ink); border-radius: 18px; background: linear-gradient(#ffe46a, #f5b51d 70%, #f09a1a); box-shadow: 0 6px 0 var(--ink); padding: 0; transition: transform 0.08s, box-shadow 0.08s; }
+.select .go { position: absolute; right: max(22px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); width: 206px; min-height: 76px; font-family: var(--font-game); color: var(--ink); border: 4px solid var(--ink); border-radius: 18px; background: linear-gradient(#ffe46a, #f5b51d 70%, #f09a1a); box-shadow: 0 2px 0 var(--ink); padding: 0; transition: transform 0.08s, box-shadow 0.08s; }
 .select .go b { font-size: 36px; font-style: italic; letter-spacing: 1px; text-shadow: 0 2px 0 rgba(255,255,255,0.5); }
-.select .go:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
-.select .modechip { position: absolute; right: max(22px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 92px); width: 206px; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; font-family: var(--font-game); color: #fff; background: linear-gradient(#6b5a96, #4b3d6a); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); }
+.select .go:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.select .modechip { position: absolute; right: max(22px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 92px); width: 206px; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; font-family: var(--font-game); color: #fff; background: linear-gradient(#6b5a96, #4b3d6a); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 2px 0 var(--ink); }
 .select .modechip small { font-size: 11px; opacity: 0.8; } .select .modechip b { font-size: 21px; } .select .modechip.resume small { color: #ffe46a; opacity: 1; }
 .select.heroes .go, .select.heroes .modechip, .select.heroes .plate, .select.heroes .gift, .select.heroes .heroes, .select.heroes .roadbar { display: none; }
 .select .herobar, .select .modepick, .select .setpop { display: none; }
 .select.heroes .herobar { display: block; }
 .select .herobar .cards { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; gap: 12px; }
-.select .heroback { position: absolute; right: max(22px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: 112px; min-height: 60px; font-family: var(--font-game); font-size: 24px; color: var(--ink); border: 4px solid var(--ink); border-radius: 16px; background: linear-gradient(#ffe46a, #f5b51d); box-shadow: 0 5px 0 var(--ink); }
+.select .heroback { position: absolute; right: max(22px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: 112px; min-height: 60px; font-family: var(--font-game); font-size: 24px; color: var(--ink); border: 4px solid var(--ink); border-radius: 16px; background: linear-gradient(#ffe46a, #f5b51d); box-shadow: 0 2px 0 var(--ink); }
 .select .herobar .cards { bottom: max(14px, env(safe-area-inset-bottom)); left: max(14px, env(safe-area-inset-left)); transform: none; gap: 10px; }
 .select.modeopen .modepick, .select.setopen .setpop { display: flex; }
 .select .modepick { position: absolute; inset: 0; align-items: center; justify-content: center; background: rgba(20,12,36,0.62); z-index: 6; }
 .select .mp { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 30px; }
 .select .modes { display: flex; gap: 10px; border: 0; background: none; box-shadow: none; overflow: visible; }
-.select .modes button { width: 124px; min-height: 116px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 20px; color: #fff; background: linear-gradient(#4b3d6a, #33284b); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink); }
+.select .modes button { width: 124px; min-height: 116px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 20px; color: #fff; background: linear-gradient(#4b3d6a, #33284b); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 2px 0 var(--ink); }
 .select .modes button + button { border-left: 3px solid var(--ink); }
 .select .modes button.on { background: linear-gradient(#ffcf4a, #f09a1a); color: var(--ink); transform: translateY(-6px); }
 .select .modes button small { font-size: 12px; padding: 1px 8px; border-radius: 8px; background: var(--ink); color: #ffd23a; }
 .select .mi { width: 42px; height: 42px; display: block; background-color: #fff; border: 0; } .select .modes button.on .mi.m-run, .select .modes button.on .mi.m-quick { background-color: var(--ink); } .mi.m-3v3, .mi.m-1v1, .mi.m-friend { background-color: transparent !important; }
-.mi.m-run { clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+.mi.m-run { background: url(art/ui/mode_ic_run.png) center/contain no-repeat !important; }
 .mi.m-3v3 { background: radial-gradient(circle at 10% 22%, #8fd2ff 0 9%, transparent 10%), radial-gradient(circle at 10% 78%, #8fd2ff 0 9%, transparent 10%), radial-gradient(circle at 26% 50%, #8fd2ff 0 9%, transparent 10%), radial-gradient(circle at 90% 22%, #ff9a9a 0 9%, transparent 10%), radial-gradient(circle at 90% 78%, #ff9a9a 0 9%, transparent 10%), radial-gradient(circle at 74% 50%, #ff9a9a 0 9%, transparent 10%); width: 56px; }
 .mi.m-1v1 { background: radial-gradient(circle at 20% 50%, #8fd2ff 0 17%, transparent 18%), radial-gradient(circle at 80% 50%, #ff9a9a 0 17%, transparent 18%); width: 56px; }
-.mi.m-quick { clip-path: polygon(55% 0,15% 55%,45% 55%,30% 100%,85% 40%,55% 40%); }
+.mi.m-quick { background: url(art/ui/mode_ic_ko.png) center/contain no-repeat !important; }
 .mi.m-friend { clip-path: circle(50%); background: radial-gradient(circle at 30% 50%, #8fd2ff 0 38%, transparent 40%), radial-gradient(circle at 70% 50%, #ffd23a 0 38%, transparent 40%); }
 .select .modes button.on .mi.m-3v3, .select .modes button.on .mi.m-1v1, .select .modes button.on .mi.m-friend { filter: brightness(0.75); }
-.select .tiers { display: none; } .select.duel .tiers { display: flex; } .select .mpclose, .select .spclose { min-height: 48px; padding: 0 28px; font-family: var(--font-game); font-size: 20px; color: var(--ink); background: linear-gradient(#cfc6ff, #9c8de8); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink); }
+.select .tiers { display: none; } .select.duel .tiers { display: flex; } .select .mpclose, .select .spclose { min-height: 48px; padding: 0 28px; font-family: var(--font-game); font-size: 20px; color: var(--ink); background: linear-gradient(#cfc6ff, #9c8de8); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 2px 0 var(--ink); }
 .select .setpop { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 52px); right: max(14px, env(safe-area-inset-right)); flex-direction: column; gap: 8px; padding: 10px; background: rgba(29,21,48,0.92); border: 3px solid var(--ink); border-radius: 14px; z-index: 7; }
 .select .setpop .snd { min-height: 48px; padding: 0 20px; font-family: var(--font-game); font-size: 20px; color: var(--ink); background: linear-gradient(#a8f07a, #4fbf3a); border: 3px solid var(--ink); border-radius: 12px; } .select .setpop .snd.off { background: linear-gradient(#8a7f9e, #635878); color: #fff; }
 .select .setpop .spclose { min-height: 44px; font-size: 17px; }
@@ -886,18 +1196,18 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
 .road.on { display: flex; }
 .road .rhead { display: flex; align-items: center; gap: 8px; font-size: 26px; }
 .road .track { display: flex; gap: 10px; max-width: 94vw; overflow-x: auto; padding: 10px 14px 14px; scrollbar-width: none; }
-.road .node { flex: none; width: 96px; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 6px; border-radius: 14px; border: 3px solid var(--ink); background: linear-gradient(#4b3d6a, #33284b); box-shadow: 0 4px 0 var(--ink); box-sizing: border-box; }
+.road .node { flex: none; width: 96px; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 6px; border-radius: 14px; border: 3px solid var(--ink); background: linear-gradient(#4b3d6a, #33284b); box-shadow: 0 2px 0 var(--ink); box-sizing: border-box; }
 .road .node .at { display: flex; align-items: center; gap: 4px; font-size: 16px; } .road .node .rw { display: flex; align-items: center; gap: 4px; font-size: 18px; }
 .road .node.done { opacity: 0.4; } .road .node.ready { background: linear-gradient(#ffcf4a, #f09a1a); color: var(--ink); }
-.road .node .take { font-family: var(--font-game); font-size: 16px; min-height: 40px; padding: 0 14px; color: #fff; background: linear-gradient(#5fd04a, #2f9a2a); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink); }
-.road .close { font-family: var(--font-game); font-size: 20px; min-height: 48px; padding: 0 30px; color: var(--ink); background: linear-gradient(#cfc6ff, #9c8de8); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink); }
+.road .node .take { font-family: var(--font-game); font-size: 16px; min-height: 40px; padding: 0 14px; color: #fff; background: linear-gradient(#5fd04a, #2f9a2a); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 2px 0 var(--ink); }
+.road .close { font-family: var(--font-game); font-size: 20px; min-height: 48px; padding: 0 30px; color: var(--ink); background: linear-gradient(#cfc6ff, #9c8de8); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 2px 0 var(--ink); }
 .result .mcoins { display: flex; justify-content: center; align-items: center; gap: 14px; margin: -8px 0 16px; }
 .result .mcoins .got { display: flex; align-items: center; gap: 6px; font-size: 26px; } .result .mcoins .got .coin { width: 24px; height: 24px; }
 .result .mcoins .dbl { display: flex; flex-direction: column; align-items: center; line-height: 1; padding: 6px 18px; min-height: 48px; font-size: 22px; background: linear-gradient(#a8f07a, #4fbf3a); } .result .mcoins .dbl small { font-size: 12px; }
 .fake-ad { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; background: #000; color: #fff; font-size: 40px; }
 .loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
 </style>
-  <script type="module" crossorigin src="./assets/index-BWO6cvLf.js"></script>
+  <script type="module" crossorigin src="./assets/index-B0PL2PgZ.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-CmsKOCeN.js">
 </head>
 <body>
@@ -914,7 +1224,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
  * 자동 첨부 = 마지막 JS 오류 한 줄(`msg`) · 화면(`screen`) · 빌드. 기기·OS·앱 버전은 GA 가 붙인다. 오류가 나면 버튼이 진해진다(«오류 뒤 창구 안내» — 리뷰 요청을 거르는 게 아니다).
  * 로컬(개발) 트래픽은 analytics.js 가 GA 로 보내지 않는다 → 콘솔 로그만(?dglSend=1 로 강제).
  * «보냈다» 신호(2026-11-03 사장님 «돈 안 쓰고 제보·테스터 늘리기 = 인게임 보상») — 보내고 나면 window 이벤트 `dgl:feedback-sent`
- *   (detail = {len, reward, where}) 와 `DGL_FEEDBACK.onSent(cb)` 를 낸다. reward = 공백 뺀 8자 이상이고 로봇이 아닐 때만 true.
+ *   (detail = {len, reward, where}) 와 `DGL_FEEDBACK.onSent(cb)` 를 낸다. reward = 알맹이 10자·서로 다른 글자 5개 이상·반복/직전 글 아님·로봇 아님일 때만 true.
  *   보상은 «의견 보내기» 에만 붙는다 — 별점·리뷰와 엮지 않는다(review gating 금지). 얼마를 얼마나 주는지는 게임(엔진)이 정한다.
  */
 (function () {
@@ -922,10 +1232,83 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
   var BETA = CFG.target === "beta";
   if (window.__DGL_FEEDBACK_ON) return; /* 두 번 심어도 버튼은 하나 */
   window.__DGL_FEEDBACK_ON = 1;
-  var lastErr = "";
-  function noteErr(m) { lastErr = String(m || "").replace(/\s+/g, " ").slice(0, 100); var b = document.getElementById("dgl-feedback-btn"); if (b) b.style.opacity = ".95"; }
+  var lastErr = "", errs = [], T0 = Date.now();
+  function noteErr(m) { lastErr = String(m || "").replace(/\s+/g, " ").slice(0, 100); errs.push(Math.round((Date.now() - T0) / 1000) + "s " + lastErr); if (errs.length > 5) errs.shift(); var b = document.getElementById("dgl-feedback-btn"); if (b) b.style.opacity = ".95"; }
   window.addEventListener("error", function (e) { noteErr((e && (e.message || (e.error && e.error.message))) || "error"); });
   window.addEventListener("unhandledrejection", function (e) { var r = e && e.reason; noteErr("promise: " + ((r && r.message) || r || "")); });
+  /* ── 제보 프로필(2026-11-29 사장님 «어떤 화면·어떤 유저·히스토리가 넘어와야 픽스할 때 원인 파악이 쉽다») ──
+   * GA 한 칸은 100자라 글·오류 한 줄밖에 못 싣는다 → 같은 제보를 오류 수집기(e.dumbgamelab.com POST /f)에도 통째로 보낸다.
+   * 수집기(feedback/run.mjs)가 글로 이어 붙여 티켓 note 에 «제보 프로필» 로 싣는다(feedback/profile.mjs).
+   * 싣는 것 = 화면(DGL.ctx·주소 #) · 게임 상태(DGL.ctx 값 + 게임이 주면 DGL.profile() + 저장값 맨 윗단 숫자) ·
+   *   이 사람(설치 며칠째·몇 번째 실행·전에 낸 제보 수·무작위 익명 번호) · 이번 판(몇 분째·이번 판 오류 5개·직전 행동 30칸) · 기기(OS 판·화면·언어·시간대·램·망) · PostHog 녹화 주소.
+   * ★ 안 싣는 것 = IP·광고 ID·UA 원문·기기 ID(수집기 원칙 그대로). 익명 번호는 이 기기 저장소의 무작위 값이다 */
+  var PK = "dgl.fb.player", player = {};
+  try {
+    player = JSON.parse(localStorage.getItem(PK) || "{}") || {};
+    if (!player.id) player.id = Math.random().toString(36).slice(2, 10);
+    if (!player.first) player.first = Date.now();
+    player.runs = (player.runs || 0) + 1;
+    localStorage.setItem(PK, JSON.stringify(player));
+  } catch (e) {}
+  function short(v, n) { return String(v == null ? "" : v).replace(/\s+/g, " ").slice(0, n || 60); }
+  /* 값 몇 개만 — 객체·배열은 건너뛰고 숫자·참거짓·짧은 글만 */
+  function flat(o, out, max, pre) {
+    if (!o || typeof o !== "object") return out;
+    for (var k in o) {
+      if (Object.keys(out).length >= max) break;
+      var v = o[k], t = typeof v;
+      if (t === "number" || t === "boolean" || (t === "string" && v.length <= 40)) out[(pre || "") + short(k, 24)] = t === "string" ? short(v, 40) : v;
+    }
+    return out;
+  }
+  /* 게임 저장값 맨 윗단 — 게임마다 코드 없이 «얼마나 했나»(돈·단계·날짜·광고 제거 여부)를 본다. 우리 계측·광고 SDK 칸은 뺀다 */
+  function saveSnap() {
+    var out = {}, keys = 0, bytes = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i), raw = localStorage.getItem(k) || "";
+        keys++; bytes += raw.length;
+        if (/^(dgl\.|_ga|ph_|posthog|firebase|CapacitorStorage\.dgl|__)/i.test(k) || raw.charAt(0) !== "{" || raw.length > 200000) continue;
+        if (Object.keys(out).length >= 24) continue;
+        try { flat(JSON.parse(raw), out, 24, short(k, 16) + "."); } catch (e) {}
+      }
+    } catch (e) {}
+    return { keys: keys, kb: Math.round(bytes / 1024), top: out };
+  }
+  function osName() {
+    var ua = String(navigator.userAgent || ""), m;
+    if ((m = ua.match(/Android [\d.]+/))) return m[0];
+    if ((m = ua.match(/(iPhone|iPad|CPU) OS ([\d_]+)/))) return "iOS " + m[2].replace(/_/g, ".");
+    if ((m = ua.match(/Mac OS X [\d_]+/))) return m[0].replace(/_/g, ".");
+    if (/Windows/.test(ua)) return "Windows";
+    return "";
+  }
+  function profile(text, fid, ctx) {
+    var CR = window.__DGL_CRASH || {}, ph = window.posthog, n = window.navigator || {};
+    var gs = {};
+    try { var P = window.DGL && window.DGL.profile; flat(typeof P === "function" ? P() : P, gs, 30); } catch (e) {}
+    var rep = "", did = "";
+    try { if (ph && ph.get_session_replay_url) rep = ph.get_session_replay_url({ withTimestamp: true, timestampLookBack: 30 }); if (ph && ph.get_distinct_id) did = ph.get_distinct_id(); } catch (e) {}
+    var C = window.Capacitor;
+    return {
+      fid: fid, g: CFG.game || "", v: String(CFG.build || "").replace(/^[a-z]+:/, ""), p: (C && C.getPlatform && C.getPlatform()) || "web", t: robot ? "robot" : BETA ? "beta" : CFG.target || "web", txt: short(text, 300),
+      scr: short(ctx.where || ctx.screen || "", 40) + (ctx.stage != null && ctx.stage !== "" ? " " + short(ctx.stage, 20) : ""), url: short(location.hash || location.pathname, 80),
+      ctx: flat(ctx, {}, 20), gs: gs, save: saveSnap(),
+      pl: { id: player.id || "", days: player.first ? Math.floor((Date.now() - player.first) / 864e5) + 1 : 0, runs: player.runs || 0, fbn: player.fbn || 0 },
+      se: { sec: Math.round((Date.now() - (CR.t0 || T0)) / 1000), sid: CR.sid || "" },
+      err: errs.slice(), b: typeof CR.crumbs === "function" ? CR.crumbs().slice(-30) : [],
+      dev: { os: osName(), w: screen.width || 0, h: screen.height || 0, dpr: Math.round((window.devicePixelRatio || 1) * 10) / 10, lang: short(n.language, 12), tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })(), mem: n.deviceMemory || 0, cpu: n.hardwareConcurrency || 0, net: short(n.connection && n.connection.effectiveType, 8), on: n.onLine === false ? 0 : 1, orient: innerWidth > innerHeight ? "가로" : "세로" },
+      ph: { did: short(did, 64), rep: short(rep, 300) },
+    };
+  }
+  /* 수집기로 — 로컬 미리보기는 안 보낸다(오류 수집기와 같은 선 · ?dglSend=1 이면 강제) */
+  function postProfile(o) {
+    var C = window.Capacitor, native = !!(C && C.isNativePlatform && C.isNativePlatform());
+    if (!native && /^(localhost|127\.|192\.168\.)/.test(location.hostname) && !/[?&]dglSend=1/.test(location.search)) { try { console.log("[feedback] profile " + JSON.stringify(o)); } catch (e) {} return; }
+    var body = JSON.stringify(o);
+    try { if (navigator.sendBeacon && navigator.sendBeacon("https://e.dumbgamelab.com/f", body)) return; } catch (e) {}
+    try { fetch("https://e.dumbgamelab.com/f", { method: "POST", body: body, mode: "no-cors", keepalive: true }); } catch (e) {}
+  }
   /* 보내는 길 — 앱(Capacitor)이면 Firebase 플러그인으로 곧장(게임의 계측이 앱 안에서 꺼져 있어도 제보는 간다), 아니면 게임의 DGL.track */
   function send(name, params) {
     var C = window.Capacitor, FA = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAnalytics;
@@ -955,11 +1338,22 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
   };
   /* 설정 줄 문구 — 키는 언어 접두(중국어만 간·번체를 나눈다). 없으면 영어 */
   var MENU_LABEL = { ko: "의견 보내기", en: "Send feedback", ja: "ご意見を送る", "zh-hans": "发送反馈", "zh-hant": "傳送意見", id: "Kirim masukan", th: "ส่งความคิดเห็น", vi: "Gửi góp ý", es: "Enviar comentarios", pt: "Enviar sugestão", tr: "Geri bildirim gönder" };
-  var MIN_REWARD_LEN = 8; /* 공백 뺀 글자 수 — 한두 글자 눌러 보상만 받는 걸 거른다 */
+  var MIN_REWARD_LEN = 10; /* 알맹이 글자 수 — 공백·자음모음(ㅋㅎㅠ)·기호를 뺀 뒤 센다 */
+  var MIN_REWARD_KINDS = 5; /* 서로 다른 글자 수 — «아아아아아아아아아아» 같은 반복을 거른다 */
+  /* 보상 판정 — 알맹이 10자 이상 · 서로 다른 글자 5개 이상 · 한 글자가 절반을 넘지 않음 · 직전 보상 글과 다름 */
+  function rewardable(text) {
+    var core = String(text).replace(/[\s\u3131-\u318E!-\/:-@\[-`{-~\u2026\u00B7\u3000-\u303F\uFF01-\uFF0F]/g, "");
+    if (core.length < MIN_REWARD_LEN) return false;
+    var seen = {}, kinds = 0, top = 0;
+    for (var i = 0; i < core.length; i++) { var c = core[i]; seen[c] = (seen[c] || 0) + 1; if (seen[c] === 1) kinds++; if (seen[c] > top) top = seen[c]; }
+    if (kinds < MIN_REWARD_KINDS || top * 2 > core.length) return false;
+    try { if (localStorage.getItem("dgl_fb_last") === core) return false; localStorage.setItem("dgl_fb_last", core); } catch (e) {}
+    return true;
+  }
   var sentCbs = [];
   function noteSent(text, where) {
     var len = String(text).replace(/\s+/g, "").length;
-    var detail = { len: len, reward: !robot && len >= MIN_REWARD_LEN, where: where };
+    var detail = { len: len, reward: !robot && rewardable(text), where: where };
     sentCbs.forEach(function (cb) { try { cb(detail); } catch (e) {} });
     try { window.dispatchEvent(new CustomEvent("dgl:feedback-sent", { detail: detail })); } catch (e) {}
   }
@@ -980,7 +1374,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
     var top = document.documentElement.getAttribute("data-feedback-top") || "42%";
     /* 메뉴형 — 게임이 <html data-feedback="menu"> 로 선언하면 떠 있는 탭을 안 그리고 window.DGL_FEEDBACK.open() 만 내준다.
      * 앱은 설정·프로필 화면에 «의견 보내기» 줄을 두고 그걸 부른다(2026-10-23 사장님 «항상 떠 있으면 거슬린다 — 프로필 같은 데 있어야지»). */
-    var MENU = document.documentElement.getAttribute("data-feedback") === "menu";
+    /* ★ 가장자리 탭은 폐기(2026-11-18 사장님 «왼쪽 고정 사이드 탭은 폐기한 건데 살아 있음»). 늘 메뉴형 —
+     * 게임이 설정·메뉴에 data-dgl-feedback 요소를 두거나 DGL_FEEDBACK.open() 을 부른다. 자리 없는 게임 = check-feedback-slot 이 막는다. */
+    var MENU = true;
     root.setAttribute("style", MENU
       ? "position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;font:600 12px/1 system-ui,sans-serif;-webkit-user-select:none;user-select:none"
       : "position:fixed;left:0;top:" + top + ";z-index:2147483000;font:600 12px/1 system-ui,sans-serif;-webkit-user-select:none;user-select:none");
@@ -1018,7 +1414,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
       var where = {};
       try { var cx = window.DGL && window.DGL.ctx; where = (typeof cx === "function" ? cx() : cx) || {}; } catch (er) {}
       var wh = robot ? "robot" : BETA ? "beta" : CFG.target || "web";
-      send("feedback", { feedback_text: text.slice(0, 100), len: text.length, lang: lang(), build: CFG.build || "", where: wh, screen: String(where.where || ""), day: where.day || 0, msg: lastErr });
+      var fid = Math.random().toString(36).slice(2, 10);
+      /* 화면 = 타이쿤 엔진은 `screen`, 옛 analytics.js 게임은 `where` — 하나만 읽어 타이쿤 제보의 화면이 늘 비어 있었다 */
+      send("feedback", { feedback_text: text.slice(0, 100), len: text.length, lang: lang(), build: CFG.build || "", where: wh, screen: String(where.where || where.screen || ""), day: where.day || 0, msg: lastErr, fid: fid });
+      try { postProfile(profile(text, fid, where)); player.fbn = (player.fbn || 0) + 1; localStorage.setItem(PK, JSON.stringify(player)); } catch (er) { /* 프로필이 실패해도 제보는 이미 갔다 */ }
       noteSent(text, wh);
       return true;
     }
@@ -1084,5 +1483,316 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
   if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
 })();
 </script>
-</body>
+<!-- dgl-keyboard-guard --><script>(function () {
+  if (window.__DGL_KB_GUARD) return;
+  window.__DGL_KB_GUARD = true;
+  var TEXTY = /^(text|search|email|number|tel|url|password|)$/;
+  var lifted = null;
+  var fakeView = null;
+  var root = document.documentElement;
+
+  function isField(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.isContentEditable) return true;
+    var tag = el.tagName;
+    if (tag === 'TEXTAREA') return !el.readOnly && !el.disabled;
+    if (tag === 'INPUT') return TEXTY.test((el.getAttribute('type') || '').toLowerCase()) && !el.readOnly && !el.disabled;
+    return false;
+  }
+
+  function fakeRatio() {
+    var f = Number(window.__DGL_KB_FAKE);
+    return f > 0 && f < 0.95 ? f : 0;
+  }
+
+  /* 키보드 높이(CSS px) — 레이아웃 창 아래쪽 중 보이는 창이 못 덮는 부분 */
+  function kbHeight() {
+    var f = fakeRatio();
+    if (f) return Math.round(window.innerHeight * f);
+    var vv = window.visualViewport;
+    if (!vv) return 0;
+    var h = window.innerHeight - vv.height - vv.offsetTop;
+    return h > 40 ? Math.round(h) : 0; // 주소창 접힘 같은 작은 차이는 키보드가 아니다
+  }
+
+  function liftTarget(el) {
+    for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      var pos = getComputedStyle(p).position;
+      if (pos === 'fixed' || pos === 'sticky') return p;
+    }
+    var top = el;
+    while (top.parentElement && top.parentElement !== document.body) top = top.parentElement;
+    return top === el ? null : top;
+  }
+
+  function drop() {
+    if (!lifted) return;
+    lifted.el.style.transform = lifted.prev;
+    lifted.el.style.transition = lifted.prevT;
+    lifted = null;
+  }
+
+  function paintFake(kb) {
+    if (!fakeRatio()) { if (fakeView) fakeView.style.display = 'none'; return; }
+    if (!fakeView) {
+      fakeView = document.createElement('div');
+      fakeView.id = 'dgl-kb-fake';
+      fakeView.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483646;background:#292b30;pointer-events:none';
+      document.body.appendChild(fakeView);
+    }
+    fakeView.style.height = kb + 'px';
+    fakeView.style.display = kb > 0 && isField(document.activeElement) ? 'block' : 'none';
+  }
+
+  function fit() {
+    var kb = kbHeight();
+    root.style.setProperty('--dgl-kb-height', kb + 'px');
+    root.classList.toggle('dgl-kb-open', kb > 0);
+    paintFake(kb);
+    var el = document.activeElement;
+    if (!isField(el)) { drop(); return; }
+    var vv = window.visualViewport;
+    var visibleBottom = fakeRatio() || !vv ? window.innerHeight - kb : vv.offsetTop + vv.height;
+    var gap = 12;
+    var t = liftTarget(el);
+    if (lifted && lifted.el !== t) drop();
+    /* 올리기 전 자리(지금 올린 만큼 되돌려 잰다) — 키보드가 줄면 덜 올린다 */
+    var raw = el.getBoundingClientRect().bottom + (lifted ? lifted.dy : 0);
+    if (!lifted && raw + gap > visibleBottom) {
+      try { el.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e) { /* 옛 웹뷰 */ }
+      raw = el.getBoundingClientRect().bottom;
+    }
+    var dy = Math.min(Math.max(0, raw + gap - visibleBottom), Math.max(0, raw - 40));
+    if (!dy || !t) { drop(); return; }
+    if (!lifted) lifted = { el: t, prev: t.style.transform, prevT: t.style.transition, dy: 0 };
+    if (Math.abs(lifted.dy - dy) < 1) return;
+    lifted.dy = dy;
+    t.style.transition = 'transform .18s ease-out';
+    t.style.transform = 'translateY(' + (-dy) + 'px)' + (lifted.prev ? ' ' + lifted.prev : '');
+  }
+
+  var queued = 0;
+  function later() {
+    if (queued) return;
+    queued = setTimeout(function () { queued = 0; fit(); }, 60);
+  }
+
+  document.addEventListener('focusin', function (e) { if (isField(e.target)) { later(); setTimeout(fit, 350); } }, true);
+  document.addEventListener('focusout', function () { setTimeout(function () { if (!isField(document.activeElement)) { drop(); fit(); } }, 0); }, true);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', later);
+    window.visualViewport.addEventListener('scroll', later);
+  }
+  window.addEventListener('resize', later);
+  window.__DGL_KB_FIT = fit; // 시험용 — 가짜 키보드 값을 바꾼 뒤 바로 맞춘다
+})();</script><!-- dgl-modal-dismiss --><script>(function () {
+  if (window.__DGL_MODAL_DISMISS) return;
+  window.__DGL_MODAL_DISMISS = true;
+  var NO = 'data-modal-no-outside-close';
+  var CLOSE_WORD = /^(×|✕|✖|╳|ⓧ|x|닫기|close|cancel|취소|돌아가기|back|나중에|다음에|later|not now|閉じる|とじる|キャンセル|关闭|關閉|取消|đóng|hủy|cerrar|fermer|schließen|fechar|chiudi|tutup|ปิด)$/i;
+  var CLOSE_LABEL = /(^|\b)(close|dismiss|cancel)(\b|$)|닫기|취소|閉じる|关闭|關閉|đóng/i;
+  var CLOSE_NAME = /(^|[\s_-])(close|closer|dismiss|cancel|btn-?x|x-?btn)([\s_-]|btn|button|$)|(close|cancel|dismiss)(btn|button)|^x$/i;
+
+  function alphaOf(c) {
+    if (!c || c === 'transparent') return 0;
+    var m = /rgba?\(([^)]+)\)/.exec(c);
+    if (!m) return 1;
+    var p = m[1].split(/[\s,\/]+/).filter(Boolean);
+    if (p.length < 4) return 1;
+    var a = p[3];
+    return a.slice(-1) === '%' ? parseFloat(a) / 100 : parseFloat(a);
+  }
+
+  function shown(el) {
+    if (!el || !el.isConnected) return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.pointerEvents === 'none' || parseFloat(cs.opacity) < 0.05) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
+  function exempt(el) {
+    return !!(el.closest && el.closest('[' + NO + ']'));
+  }
+
+  /** 이 요소가 창의 딤인가(누를 수 있는 배경) */
+  function isBackdrop(el) {
+    if (!el || el.nodeType !== 1 || el === document.body || el === document.documentElement) return false;
+    if (el.hasAttribute('data-modal-backdrop')) return shown(el);
+    var cs = getComputedStyle(el);
+    if (cs.position !== 'fixed' && cs.position !== 'absolute') return false;
+    if (!shown(el)) return false;
+    var r = el.getBoundingClientRect();
+    if (r.width < innerWidth * 0.85 || r.height < innerHeight * 0.85) return false;
+    if (el.tagName === 'CANVAS' || el.querySelector('canvas')) return false; // 게임 판 틀은 딤이 아니다
+    var a = alphaOf(cs.backgroundColor);
+    var blur = (cs.backdropFilter && cs.backdropFilter !== 'none') || (cs.webkitBackdropFilter && cs.webkitBackdropFilter !== 'none');
+    var shade = (a > 0.04 && a < 0.985) || blur;
+    if (!shade && a === 0 && cs.backgroundImage && cs.backgroundImage !== 'none' && /gradient/.test(cs.backgroundImage)) shade = /rgba?\([^)]*,\s*0?\.\d+\)/.test(cs.backgroundImage);
+    return !!shade;
+  }
+
+  /** 딤이 품은(빈 딤이면 형제와 같은 부모가 품은) 창 범위 */
+  function scopeOf(dim) {
+    if (dim.children.length) return dim;
+    var p = dim.parentElement;
+    return p && p !== document.body && p !== document.documentElement ? p : null;
+  }
+
+  function textOf(el) {
+    return (el.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /** 창의 닫기 단추 — 같은 경로로 닫는다 */
+  function findClose(scope) {
+    if (!scope) return null;
+    var explicit = scope.querySelector('[data-modal-close]');
+    if (explicit && shown(explicit)) return explicit;
+    var all = scope.querySelectorAll('button,[role="button"],a,input[type="button"],div,span,img,i,svg');
+    var best = null, rank = 9;
+    for (var i = 0; i < all.length && i < 3000; i++) {
+      var el = all[i];
+      if (!shown(el)) continue;
+      // 안쪽 다른 창의 단추는 그 창 몫이다
+      var inner = el.parentElement, nested = false;
+      while (inner && inner !== scope) { if (inner !== el && isBackdrop(inner)) { nested = true; break; } inner = inner.parentElement; }
+      if (nested) continue;
+      var label = (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '') + ' ' + (el.getAttribute('alt') || '');
+      var t = el.children.length === 0 || /^(BUTTON|A)$/.test(el.tagName) || el.getAttribute('role') === 'button' ? textOf(el) : '';
+      var name = (typeof el.className === 'string' ? el.className : (el.getAttribute('class') || '')) + ' ' + (el.id || '');
+      var r = 9;
+      if (CLOSE_LABEL.test(label)) r = 1;
+      else if (t && t.length <= 12 && CLOSE_WORD.test(t)) r = 2;
+      else if (CLOSE_NAME.test(name)) r = 3;
+      if (r < rank || (r === rank && r < 9 && best && best.contains(el))) { best = el; rank = r; if (r === 1) break; } // 같은 급이면 안쪽(실제 단추)
+    }
+    // 글자 단추 안쪽 span 을 골랐으면 누를 수 있는 바깥 단추로 올린다
+    if (best) {
+      var btn = best.closest('button,[role="button"],a');
+      if (btn && scope.contains(btn)) best = btn;
+    }
+    return best;
+  }
+
+  /** 창이 바뀌는지(닫힘·숨김) 지켜본다 */
+  function watch(dim) {
+    var scope = scopeOf(dim) || dim;
+    var seen = { changed: false };
+    var mo = new MutationObserver(function () { seen.changed = true; });
+    mo.observe(scope, { attributes: true, childList: true, subtree: true });
+    if (scope.parentNode) mo.observe(scope.parentNode, { childList: true });
+    seen.stop = function () { mo.disconnect(); };
+    seen.gone = function () { return seen.changed || !dim.isConnected || !shown(dim); };
+    return seen;
+  }
+
+  function press(btn) {
+    try { btn.click(); } catch (e) { /* 아래로 */ }
+  }
+  function pressPointer(btn) {
+    var r = btn.getBoundingClientRect();
+    var o = { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerId: 1, pointerType: 'touch', isPrimary: true };
+    try {
+      btn.dispatchEvent(new PointerEvent('pointerdown', o));
+      btn.dispatchEvent(new PointerEvent('pointerup', o));
+    } catch (e) { /* PointerEvent 없는 옛 웹뷰 */ }
+  }
+
+  /** 닫기 단추로 닫는다 — click 이 안 먹으면(창이 그대로면) 누름·뗌으로 한 번 더 */
+  function closeVia(dim, done) {
+    if (exempt(dim) || dim.getAttribute('data-modal-outside') === 'own') return done && done(false);
+    var btn = findClose(scopeOf(dim));
+    if (!btn) return done && done(false);
+    var w = watch(dim);
+    press(btn);
+    setTimeout(function () {
+      if (!w.gone()) pressPointer(btn);
+      w.stop();
+      if (done) done(true);
+    }, 60);
+  }
+
+  /** 맨 위에 떠 있는 창의 딤 */
+  function topBackdrop() {
+    var els = document.body ? document.body.querySelectorAll('*') : [];
+    var top = null, topZ = -Infinity;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.children.length === 0 && !el.hasAttribute('data-modal-backdrop')) {
+        // 빈 딤(형제 패널 문법)도 받는다 — 단 부모가 창 범위여야
+        if (!el.parentElement || el.parentElement === document.body) continue;
+      }
+      if (!isBackdrop(el)) continue;
+      var z = 0;
+      for (var p = el; p && p !== document.body; p = p.parentElement) {
+        var zi = parseInt(getComputedStyle(p).zIndex, 10);
+        if (!isNaN(zi)) { z = zi; break; }
+      }
+      if (z >= topZ) { top = el; topZ = z; }
+    }
+    return top;
+  }
+
+  /* ── 1. 바깥 탭 ── */
+  var down = null;
+  document.addEventListener('pointerdown', function (e) {
+    down = null;
+    var t = e.target;
+    if (!isBackdrop(t) || exempt(t) || t.getAttribute('data-modal-outside') === 'own') return;
+    down = { el: t, w: watch(t) };
+  }, true);
+  window.addEventListener('click', function (e) {
+    var d = down;
+    down = null;
+    if (!d) return;
+    var gameHandled = d.w.changed || e.defaultPrevented;
+    d.w.stop();
+    if (e.target !== d.el || gameHandled) return;
+    // 게임 자신의 click 처리(프레임워크 다시 그리기 포함)가 끝난 뒤에 본다
+    var w2 = watch(d.el);
+    setTimeout(function () {
+      var handled = w2.gone();
+      w2.stop();
+      if (!handled) closeVia(d.el);
+    }, 0);
+  });
+
+  /* ── 2. ESC · 뒤로 = 맨 위 창 ── */
+  function closeTopSoon() {
+    var dim = topBackdrop();
+    if (!dim || exempt(dim)) return false;
+    if (!findClose(scopeOf(dim))) return false;
+    var w = watch(dim);
+    setTimeout(function () { // 게임이 같은 키로 먼저 닫았으면 그대로 둔다
+      var handled = w.gone();
+      w.stop();
+      if (!handled) closeVia(dim);
+    }, 0);
+    return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') closeTopSoon();
+  }, true);
+
+  var capBack = false;
+  document.addEventListener('backbutton', function () {
+    if (!capBack) closeTopSoon();
+  });
+  function wireCapacitor() {
+    var C = window.Capacitor;
+    if (window.__DGL_BACK_OWNED || !C || !C.isNativePlatform || !C.isNativePlatform()) return;
+    if (C.isPluginAvailable && !C.isPluginAvailable('App')) return;
+    var App = (C.Plugins && C.Plugins.App) || null;
+    if (!App || !App.addListener) return;
+    capBack = true;
+    App.addListener('backButton', function (ev) {
+      if (closeTopSoon()) return;
+      if (ev && ev.canGoBack) history.back(); // 귀가 없을 때 Capacitor 가 하던 그대로
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(wireCapacitor, 0);
+  else window.addEventListener('load', function () { setTimeout(wireCapacitor, 0); });
+
+  window.__DGL_MODAL_DISMISS_API = { isBackdrop: isBackdrop, findClose: findClose, topBackdrop: topBackdrop, closeTop: closeTopSoon };
+})();</script></body>
 </html>

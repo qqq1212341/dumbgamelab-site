@@ -1,5 +1,5 @@
 "use strict";
-/* Dumb Game Lab — 소리 환경 판정 (web-capacitor 공용 드롭인 · 의존성 0)
+/* 소리 환경 판정 (web-capacitor 공용 드롭인 · 의존성 0)
  *
  * ★★ 이 파일이 «로컬은 무음 · 배포는 유음» 의 SOT 다 (2026-08-30 사장님 지시:
  *    "내 컴퓨터 소리 키고 싶은데 게임들이 로컬에서 소리 뜨는 게 짜증난다 —
@@ -122,6 +122,11 @@
             this.muted = true;
             this.volume = 0;
           } catch (e) {}
+          /* 소리 없는 그림 영상(<video>)은 소리를 못 낸다 — 막으면 장면이 첫 프레임에 멎는다(더빙 파티 움직이는 컷 · 2026-12-10).
+             muted 를 걸었으니 원래 play 로 돌린다. 오디오(<audio>)는 그대로 삼킨다 */
+          if (this.tagName === 'VIDEO') {
+            try { return play.apply(this, arguments); } catch (e) { return Promise.resolve(); }
+          }
           return Promise.resolve();
         };
         M.play.__dgl = play;
@@ -259,9 +264,30 @@
         };
       });
     }
+    /* ★ 아이폰이 오디오 장치를 못 잡은 순간에 만든 컨텍스트는 sampleRate 가 0 이라 `currentTime`(프레임 ÷ sampleRate)이
+       평생 NaN 이다. Phaser 가 그 값을 `setValueAtTime` 에 넣다 던지고(«The provided value is non-finite»), 시작 못 한 곡을
+       앱을 내릴 때 멈추다 또 던졌다(«cannot call stop without calling start first» · 찜질방 iOS 1.0.30 t-261204-89jt·pc7k).
+       그 컨텍스트는 이번 판엔 소리가 없다 — 시각은 0 으로 주고, 소스의 시작·멈춤이 던지는 것도 받아 게임은 그대로 돈다.
+       (sampleRate 를 억지로 줘서 다시 만들지 않는다 — 장치 값이 0 이면 WebKit 리샘플러 배율이 무한대가 된다) */
+    function calmDeadContext(context) {
+      if (typeof context.currentTime !== 'number' || isFinite(context.currentTime)) return;
+      console.warn('[audio] 오디오 장치 없이 만들어진 컨텍스트 — 이번 판은 무음 · sampleRate ' + context.sampleRate);
+      Object.defineProperty(context, 'currentTime', { configurable: true, get: function () { return 0; } });
+      var nativeSource = context.createBufferSource;
+      context.createBufferSource = function () {
+        var source = nativeSource.apply(context, arguments);
+        ['start', 'stop'].forEach(function (method) {
+          var native = source[method];
+          source[method] = function () {
+            try { native.apply(source, arguments); } catch (e) {}
+          };
+        });
+        return source;
+      };
+    }
     /* ★ 앱을 내린 동안엔 게임이 부르는 resume()·play() 를 막는다 — 돌아오면 그때 켠다.
        게임 코드는 소리를 낼 때마다 «잠들었으면 깨운다»(ctx.resume())를 부르는 게 흔하다. 그러면 stop() 이 재운 직후
-       다음 BGM 음표가 다시 깨워 앱을 내려도 소리가 계속 났다(치치 캠프 안드로이드 2026-10-21 · 예전부터 고질).
+       다음 BGM 음표가 다시 깨워 앱을 내려도 소리가 계속 났다(안드로이드 2026-10-21 · 예전부터 고질).
        게임마다 고치지 않고 여기서 한 번에 막는다: 쉬는 중의 resume 은 «돌아오면 켤 목록» 에 넣고 바로 끝낸다. */
     function holdWhileInactive(context) {
       var nativeResume = context.resume;
@@ -282,7 +308,13 @@
           if (pausedMedia.indexOf(this) < 0) pausedMedia.push(this);
           return Promise.resolve();
         }
-        return nativePlay.apply(this, arguments);
+        /* ★ 자동재생 정책이 재생을 거절해도(«The play method is not allowed …» — 파이어폭스가 탭을 뒤에서 열었다
+           앞으로 가져왔을 때 · PC방 웹 474fed761 t-261113-tzvf) 그건 «이번엔 소리를 못 켰다»일 뿐이다 — 위 resume() 과 같다.
+           받는 손 없이 부른 play() 도 있다(서드파티·옛 코드). 거절을 여기서 한 번 받아 unhandledrejection 으로 새지 않게 하고,
+           부른 쪽은 원래 약속을 그대로 받는다(직접 then/catch 를 걸어도 된다). */
+        var promise = nativePlay.apply(this, arguments);
+        if (promise && typeof promise.catch === 'function') promise.catch(function () {});
+        return promise;
       };
     }
     ['AudioContext', 'webkitAudioContext'].forEach(function (name) {
@@ -290,6 +322,7 @@
       if (!NativeContext) return;
       function TrackedContext(options) {
         var context = new NativeContext(options);
+        calmDeadContext(context);
         quietRejections(context);
         holdWhileInactive(context);
         contexts.push(context);
