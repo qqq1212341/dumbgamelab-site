@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "complete": true,
- "version": "93-ec70668d30",
+ "version": "93-27ee8bba8b",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
   {
    "id": "space-words",
    "day": 1,
-   "hash": "76e5feaf1af6dd49",
+   "hash": "e2df4ded52763298",
    "ep": "episodes/space-words.json",
    "i18n": {
     "en": "i18n/en/space-words.json",
@@ -20,7 +20,7 @@
   {
    "id": "sea-otter",
    "day": 2,
-   "hash": "22275a08a019d76a",
+   "hash": "ec82da71f3f604e7",
    "ep": "episodes/sea-otter.json",
    "i18n": {
     "en": "i18n/en/sea-otter.json",
@@ -32,7 +32,7 @@
   {
    "id": "ok",
    "day": 3,
-   "hash": "62602029995bd951",
+   "hash": "cb1123cacab65c66",
    "ep": "episodes/ok.json",
    "i18n": {
     "en": "i18n/en/ok.json",
@@ -44,7 +44,7 @@
   {
    "id": "banana-berry",
    "day": 4,
-   "hash": "7f07d01777b05d8c",
+   "hash": "b1905e4b4ffeb068",
    "ep": "episodes/banana-berry.json",
    "i18n": {
     "en": "i18n/en/banana-berry.json",
@@ -56,7 +56,7 @@
   {
    "id": "gps-relativity",
    "day": 5,
-   "hash": "6579d6c0d528b9c0",
+   "hash": "681c7d83a17954a2",
    "ep": "episodes/gps-relativity.json",
    "i18n": {
     "en": "i18n/en/gps-relativity.json",
@@ -68,7 +68,7 @@
   {
    "id": "barcode-gum",
    "day": 6,
-   "hash": "bf372da659188ab7",
+   "hash": "fd1a83bfed5795f2",
    "ep": "episodes/barcode-gum.json",
    "i18n": {
     "en": "i18n/en/barcode-gum.json",
@@ -92,7 +92,7 @@
   {
    "id": "semantic-satiation",
    "day": 8,
-   "hash": "38d84e9c4fade483",
+   "hash": "085b9fefd12bf156",
    "ep": "episodes/semantic-satiation.json",
    "i18n": {
     "en": "i18n/en/semantic-satiation.json",
@@ -104,7 +104,7 @@
   {
    "id": "naked-mole-rat",
    "day": 9,
-   "hash": "f644d6fdd88a00db",
+   "hash": "02cbd745e21b9286",
    "ep": "episodes/naked-mole-rat.json",
    "i18n": {
     "en": "i18n/en/naked-mole-rat.json",
@@ -116,7 +116,7 @@
   {
    "id": "newton-mint",
    "day": 10,
-   "hash": "cb1d8fae3ea4cb62",
+   "hash": "b7a6697057a5d7a9",
    "ep": "episodes/newton-mint.json",
    "i18n": {
     "en": "i18n/en/newton-mint.json",
@@ -128,7 +128,7 @@
   {
    "id": "do-was-ut",
    "day": 11,
-   "hash": "b5a1b4243063d31b",
+   "hash": "01ac0fe3e2df72aa",
    "ep": "episodes/do-was-ut.json",
    "i18n": {
     "en": "i18n/en/do-was-ut.json",
@@ -140,7 +140,7 @@
   {
    "id": "south-pole-time",
    "day": 12,
-   "hash": "f1356ee569fdb4b6",
+   "hash": "f3ab88ed7504936b",
    "ep": "episodes/south-pole-time.json",
    "i18n": {
     "en": "i18n/en/south-pole-time.json",
@@ -152,7 +152,7 @@
   {
    "id": "koala-fingerprint",
    "day": 13,
-   "hash": "c85f36340847e25d",
+   "hash": "01fba7df19c8eadf",
    "ep": "episodes/koala-fingerprint.json",
    "i18n": {
     "en": "i18n/en/koala-fingerprint.json",
@@ -164,7 +164,7 @@
   {
    "id": "yawn-dog",
    "day": 14,
-   "hash": "ae430ede69a76b23",
+   "hash": "83f06a39070fef63",
    "ep": "episodes/yawn-dog.json",
    "i18n": {
     "en": "i18n/en/yawn-dog.json",
@@ -176,7 +176,7 @@
   {
    "id": "morning-height",
    "day": 15,
-   "hash": "5f87a68fecc6d3c9",
+   "hash": "e8b91b442c5d5711",
    "ep": "episodes/morning-height.json",
    "i18n": {
     "en": "i18n/en/morning-height.json",
@@ -188,7 +188,7 @@
   {
    "id": "ketchup-fish",
    "day": 16,
-   "hash": "8af52bb54b9af4e7",
+   "hash": "894dde3fd00b9d63",
    "ep": "episodes/ketchup-fish.json",
    "i18n": {
     "en": "i18n/en/ketchup-fish.json",
@@ -200,7 +200,7 @@
   {
    "id": "qr-baduk",
    "day": 17,
-   "hash": "6e0a8b469c1fecba",
+   "hash": "9f8b35a294abb33c",
    "ep": "episodes/qr-baduk.json",
    "i18n": {
     "en": "i18n/en/qr-baduk.json",
@@ -212,7 +212,7 @@
   {
    "id": "hello-ahoy",
    "day": 18,
-   "hash": "5648a98eb51da5a9",
+   "hash": "fffbd47376a1a62f",
    "ep": "episodes/hello-ahoy.json",
    "i18n": {
     "en": "i18n/en/hello-ahoy.json",
@@ -224,7 +224,7 @@
   {
    "id": "gold-medal-silver",
    "day": 19,
-   "hash": "6b0385b90c1739a7",
+   "hash": "411e9141acdecb9a",
    "ep": "episodes/gold-medal-silver.json",
    "i18n": {
     "en": "i18n/en/gold-medal-silver.json",
@@ -236,7 +236,7 @@
   {
    "id": "venus-west",
    "day": 20,
-   "hash": "962a4606dc088c9e",
+   "hash": "af90d1cf748e70fe",
    "ep": "episodes/venus-west.json",
    "i18n": {
     "en": "i18n/en/venus-west.json",
@@ -248,7 +248,7 @@
   {
    "id": "shortest-flight",
    "day": 21,
-   "hash": "3af8737e412ebc6b",
+   "hash": "a9e7d6edcf258b10",
    "ep": "episodes/shortest-flight.json",
    "i18n": {
     "en": "i18n/en/shortest-flight.json",
@@ -260,7 +260,7 @@
   {
    "id": "iss-16-sunrises",
    "day": 22,
-   "hash": "b013a968b5bf236f",
+   "hash": "ef326487b3cb9295",
    "ep": "episodes/iss-16-sunrises.json",
    "i18n": {
     "en": "i18n/en/iss-16-sunrises.json",
@@ -272,7 +272,7 @@
   {
    "id": "space-candle",
    "day": 23,
-   "hash": "49776dd692e85a3d",
+   "hash": "39a5a0fef980a91b",
    "ep": "episodes/space-candle.json",
    "i18n": {
     "en": "i18n/en/space-candle.json",
@@ -284,7 +284,7 @@
   {
    "id": "crow-faces",
    "day": 24,
-   "hash": "69b09bcfa537bc9b",
+   "hash": "cdfeaf181c219268",
    "ep": "episodes/crow-faces.json",
    "i18n": {
     "en": "i18n/en/crow-faces.json",
@@ -296,7 +296,7 @@
   {
    "id": "spaghetti-tree",
    "day": 25,
-   "hash": "074dfeacedf5f333",
+   "hash": "dd90283c983adc74",
    "ep": "episodes/spaghetti-tree.json",
    "i18n": {
     "en": "i18n/en/spaghetti-tree.json",
@@ -308,7 +308,7 @@
   {
    "id": "space-cold-weld",
    "day": 26,
-   "hash": "924639e48a88d528",
+   "hash": "ab0158a3ef1b175b",
    "ep": "episodes/space-cold-weld.json",
    "i18n": {
     "en": "i18n/en/space-cold-weld.json",
@@ -320,7 +320,7 @@
   {
    "id": "space-taller",
    "day": 27,
-   "hash": "6bc05aea6ea0c3b1",
+   "hash": "481b243d06c9c57f",
    "ep": "episodes/space-taller.json",
    "i18n": {
     "en": "i18n/en/space-taller.json",
@@ -332,7 +332,7 @@
   {
    "id": "olympic-art",
    "day": 28,
-   "hash": "9dd24adffd0f613b",
+   "hash": "4b26676e82d416c9",
    "ep": "episodes/olympic-art.json",
    "i18n": {
     "en": "i18n/en/olympic-art.json",
@@ -344,7 +344,7 @@
   {
    "id": "diomede-islands",
    "day": 29,
-   "hash": "7027d428a2db1079",
+   "hash": "9662a0e28fcb8f89",
    "ep": "episodes/diomede-islands.json",
    "i18n": {
     "en": "i18n/en/diomede-islands.json",
@@ -356,7 +356,7 @@
   {
    "id": "catgut-strings",
    "day": 30,
-   "hash": "c9c71e9fec90a165",
+   "hash": "b9fb35953fde3f23",
    "ep": "episodes/catgut-strings.json",
    "i18n": {
     "en": "i18n/en/catgut-strings.json",
@@ -368,7 +368,7 @@
   {
    "id": "window-tax",
    "day": 31,
-   "hash": "fc0d42d7c8f65d70",
+   "hash": "e519b84cbc22ebc7",
    "ep": "episodes/window-tax.json",
    "i18n": {
     "en": "i18n/en/window-tax.json",
@@ -380,7 +380,7 @@
   {
    "id": "bubble-wrap",
    "day": 32,
-   "hash": "af252200aa1e1172",
+   "hash": "3abcfd365135f8b3",
    "ep": "episodes/bubble-wrap.json",
    "i18n": {
     "en": "i18n/en/bubble-wrap.json",
@@ -392,7 +392,7 @@
   {
    "id": "eorida-fool",
    "day": 33,
-   "hash": "04bc847071b5b07a",
+   "hash": "08db8b43b10053d2",
    "ep": "episodes/eorida-fool.json",
    "i18n": {
     "en": "i18n/en/eorida-fool.json",
@@ -404,7 +404,7 @@
   {
    "id": "zipper-boots",
    "day": 34,
-   "hash": "50719c5bd0e68a75",
+   "hash": "dc3bdd2394626841",
    "ep": "episodes/zipper-boots.json",
    "i18n": {
     "en": "i18n/en/zipper-boots.json",
@@ -416,7 +416,7 @@
   {
    "id": "bee-ball-play",
    "day": 35,
-   "hash": "6330ffb4767ddaaf",
+   "hash": "edf45f7fb2bd7d53",
    "ep": "episodes/bee-ball-play.json",
    "i18n": {
     "en": "i18n/en/bee-ball-play.json",
@@ -428,7 +428,7 @@
   {
    "id": "mailboat-jumpers",
    "day": 36,
-   "hash": "bfc8a5cf2e2f6e1b",
+   "hash": "a0097dd32e355850",
    "ep": "episodes/mailboat-jumpers.json",
    "i18n": {
     "en": "i18n/en/mailboat-jumpers.json",
@@ -440,7 +440,7 @@
   {
    "id": "hidden-book-painting",
    "day": 37,
-   "hash": "01315aea5b787680",
+   "hash": "282c45a51b9c6a1a",
    "ep": "episodes/hidden-book-painting.json",
    "i18n": {
     "en": "i18n/en/hidden-book-painting.json",
@@ -452,7 +452,7 @@
   {
    "id": "boxer-crab-gloves",
    "day": 38,
-   "hash": "11fba15dfdd598ca",
+   "hash": "0d0f0e171bf8a8e5",
    "ep": "episodes/boxer-crab-gloves.json",
    "i18n": {
     "en": "i18n/en/boxer-crab-gloves.json",
@@ -464,7 +464,7 @@
   {
    "id": "ice-cream-disguise",
    "day": 39,
-   "hash": "88bfab3f9f2ca7f0",
+   "hash": "c913c29d56c299ea",
    "ep": "episodes/ice-cream-disguise.json",
    "i18n": {
     "en": "i18n/en/ice-cream-disguise.json",
@@ -476,7 +476,7 @@
   {
    "id": "beach-runway",
    "day": 40,
-   "hash": "93f78967a4310360",
+   "hash": "a4c41933a2d7b683",
    "ep": "episodes/beach-runway.json",
    "i18n": {
     "en": "i18n/en/beach-runway.json",
@@ -488,7 +488,7 @@
   {
    "id": "caterpillar-frass",
    "day": 41,
-   "hash": "8917029113d13cdd",
+   "hash": "34524e07705d94ac",
    "ep": "episodes/caterpillar-frass.json",
    "i18n": {
     "en": "i18n/en/caterpillar-frass.json",
@@ -500,7 +500,7 @@
   {
    "id": "curling-pebbles",
    "day": 42,
-   "hash": "1a4a0f9e14988114",
+   "hash": "4e5d4a54803c5ed0",
    "ep": "episodes/curling-pebbles.json",
    "i18n": {
     "en": "i18n/en/curling-pebbles.json",
@@ -512,7 +512,7 @@
   {
    "id": "float-glass-tin",
    "day": 43,
-   "hash": "04b7e928d6ef8274",
+   "hash": "47354fe81e0b84b4",
    "ep": "episodes/float-glass-tin.json",
    "i18n": {
     "en": "i18n/en/float-glass-tin.json",
@@ -524,7 +524,7 @@
   {
    "id": "table-galleon-cannon",
    "day": 44,
-   "hash": "34f2f3d36c350cb2",
+   "hash": "cadbc50174f30e28",
    "ep": "episodes/table-galleon-cannon.json",
    "i18n": {
     "en": "i18n/en/table-galleon-cannon.json",
@@ -536,7 +536,7 @@
   {
    "id": "pineapple-status",
    "day": 45,
-   "hash": "528988361f977866",
+   "hash": "a5f771e2189c960c",
    "ep": "episodes/pineapple-status.json",
    "i18n": {
     "en": "i18n/en/pineapple-status.json",
@@ -548,7 +548,7 @@
   {
    "id": "blood-falls",
    "day": 46,
-   "hash": "eb5d550a2983757d",
+   "hash": "e3059f9a3741939f",
    "ep": "episodes/blood-falls.json",
    "i18n": {
     "en": "i18n/en/blood-falls.json",
@@ -560,7 +560,7 @@
   {
    "id": "wine-color-tasters",
    "day": 47,
-   "hash": "6775d29d0de9818b",
+   "hash": "3e75b1c534cc0da4",
    "ep": "episodes/wine-color-tasters.json",
    "i18n": {
     "en": "i18n/en/wine-color-tasters.json",
@@ -572,7 +572,7 @@
   {
    "id": "americas-cup-yacht",
    "day": 48,
-   "hash": "5c9dd14a7a9a6569",
+   "hash": "d09d1a1bc67071eb",
    "ep": "episodes/americas-cup-yacht.json",
    "i18n": {
     "en": "i18n/en/americas-cup-yacht.json",
@@ -584,7 +584,7 @@
   {
    "id": "goosebumps-hair",
    "day": 49,
-   "hash": "bc61b5ab33dd75d6",
+   "hash": "4f12b24774d4769f",
    "ep": "episodes/goosebumps-hair.json",
    "i18n": {
     "en": "i18n/en/goosebumps-hair.json",
@@ -596,7 +596,7 @@
   {
    "id": "tycoon-shogun",
    "day": 50,
-   "hash": "936b09e89c7743f8",
+   "hash": "ce97d13ff1aebe44",
    "ep": "episodes/tycoon-shogun.json",
    "i18n": {
     "en": "i18n/en/tycoon-shogun.json",
@@ -608,7 +608,7 @@
   {
    "id": "pitch-drop",
    "day": 51,
-   "hash": "69dfcc73fcbd5871",
+   "hash": "f2a68df9eefbc056",
    "ep": "episodes/pitch-drop.json",
    "i18n": {
     "en": "i18n/en/pitch-drop.json",
@@ -620,7 +620,7 @@
   {
    "id": "chopsticks-waltz",
    "day": 52,
-   "hash": "72586f6757f17a2e",
+   "hash": "a4a012b553392eba",
    "ep": "episodes/chopsticks-waltz.json",
    "i18n": {
     "en": "i18n/en/chopsticks-waltz.json",
@@ -632,7 +632,7 @@
   {
    "id": "frog-eyes",
    "day": 53,
-   "hash": "48da6243a8273da5",
+   "hash": "1794858a2f6df89d",
    "ep": "episodes/frog-eyes.json",
    "i18n": {
     "en": "i18n/en/frog-eyes.json",
@@ -644,7 +644,7 @@
   {
    "id": "narwhal-throne",
    "day": 54,
-   "hash": "cb1cf67381c549fc",
+   "hash": "ce94c211d2cf7f04",
    "ep": "episodes/narwhal-throne.json",
    "i18n": {
     "en": "i18n/en/narwhal-throne.json",
@@ -656,7 +656,7 @@
   {
    "id": "tickle-self",
    "day": 55,
-   "hash": "b005c77fc1c32a3b",
+   "hash": "324d7e70167078a9",
    "ep": "episodes/tickle-self.json",
    "i18n": {
     "en": "i18n/en/tickle-self.json",
@@ -668,7 +668,7 @@
   {
    "id": "moon-golf",
    "day": 56,
-   "hash": "7fec4402e69329ec",
+   "hash": "a4ecccbce3f1ac05",
    "ep": "episodes/moon-golf.json",
    "i18n": {
     "en": "i18n/en/moon-golf.json",
@@ -680,7 +680,7 @@
   {
    "id": "ikea-effect",
    "day": 57,
-   "hash": "df5d55b25f921f96",
+   "hash": "d4f77de41a238979",
    "ep": "episodes/ikea-effect.json",
    "i18n": {
     "en": "i18n/en/ikea-effect.json",
@@ -692,7 +692,7 @@
   {
    "id": "eiffel-sun",
    "day": 58,
-   "hash": "e8129b9eb13b14a8",
+   "hash": "7e5454a6da4e5578",
    "ep": "episodes/eiffel-sun.json",
    "i18n": {
     "en": "i18n/en/eiffel-sun.json",
@@ -704,7 +704,7 @@
   {
    "id": "null-island",
    "day": 59,
-   "hash": "0842b2707338e4cf",
+   "hash": "a9953dc156d4d82b",
    "ep": "episodes/null-island.json",
    "i18n": {
     "en": "i18n/en/null-island.json",
@@ -716,7 +716,7 @@
   {
    "id": "maple-heist",
    "day": 60,
-   "hash": "f90f23aab692ca7e",
+   "hash": "9499f30af636cd5e",
    "ep": "episodes/maple-heist.json",
    "i18n": {
     "en": "i18n/en/maple-heist.json",
@@ -728,7 +728,7 @@
   {
    "id": "alcohol-kohl",
    "day": 61,
-   "hash": "5569d22b456c82d0",
+   "hash": "b5a3d0f4f8612903",
    "ep": "episodes/alcohol-kohl.json",
    "i18n": {
     "en": "i18n/en/alcohol-kohl.json",
@@ -740,7 +740,7 @@
   {
    "id": "goal-net",
    "day": 62,
-   "hash": "f7a930669f61487c",
+   "hash": "f28473ee43a83651",
    "ep": "episodes/goal-net.json",
    "i18n": {
     "en": "i18n/en/goal-net.json",
@@ -752,7 +752,7 @@
   {
    "id": "limpet-teeth",
    "day": 63,
-   "hash": "f44b4f2857b0f3b0",
+   "hash": "b87acb6f5def9228",
    "ep": "episodes/limpet-teeth.json",
    "i18n": {
     "en": "i18n/en/limpet-teeth.json",
@@ -764,7 +764,7 @@
   {
    "id": "cash-register",
    "day": 64,
-   "hash": "23592d5583eeb022",
+   "hash": "cac3624cdc17abf0",
    "ep": "episodes/cash-register.json",
    "i18n": {
     "en": "i18n/en/cash-register.json",
@@ -776,7 +776,7 @@
   {
    "id": "slow-organ",
    "day": 65,
-   "hash": "7f817b37fb48215f",
+   "hash": "323b8a562579c21c",
    "ep": "episodes/slow-organ.json",
    "i18n": {
     "en": "i18n/en/slow-organ.json",
@@ -788,7 +788,7 @@
   {
    "id": "neptune-first-lap",
    "day": 66,
-   "hash": "cd201b89b8f9a7df",
+   "hash": "1b45ab8b9757588b",
    "ep": "episodes/neptune-first-lap.json",
    "i18n": {
     "en": "i18n/en/neptune-first-lap.json",
@@ -800,7 +800,7 @@
   {
    "id": "yap-stone-money-sunken",
    "day": 67,
-   "hash": "bb380ab3e12e7160",
+   "hash": "3edfaebcbb160280",
    "ep": "episodes/yap-stone-money-sunken.json",
    "i18n": {
     "en": "i18n/en/yap-stone-money-sunken.json",
@@ -812,7 +812,7 @@
   {
    "id": "bouba-kiki-himba",
    "day": 68,
-   "hash": "2fcad861fb94d117",
+   "hash": "efbbe25f74ab10a0",
    "ep": "episodes/bouba-kiki-himba.json",
    "i18n": {
     "en": "i18n/en/bouba-kiki-himba.json",
@@ -824,7 +824,7 @@
   {
    "id": "brazil-nuts-on-top-paper",
    "day": 69,
-   "hash": "762c518d5cc4d1de",
+   "hash": "a0cfaf4f5cedcebc",
    "ep": "episodes/brazil-nuts-on-top-paper.json",
    "i18n": {
     "en": "i18n/en/brazil-nuts-on-top-paper.json",
@@ -836,7 +836,7 @@
   {
    "id": "franklin-armonica-mesmer",
    "day": 70,
-   "hash": "a71ffd8a36330afc",
+   "hash": "c68d6c966c74e8de",
    "ep": "episodes/franklin-armonica-mesmer.json",
    "i18n": {
     "en": "i18n/en/franklin-armonica-mesmer.json",
@@ -848,7 +848,7 @@
   {
    "id": "troxler-fading-1804",
    "day": 71,
-   "hash": "416f6c21be2b54a0",
+   "hash": "2e28f10e910ef1d1",
    "ep": "episodes/troxler-fading-1804.json",
    "i18n": {
     "en": "i18n/en/troxler-fading-1804.json",
@@ -860,7 +860,7 @@
   {
    "id": "france-paris-time-minus-9min21s",
    "day": 72,
-   "hash": "1072f5ddb09097f3",
+   "hash": "7aaf0e6b4c6fa7c0",
    "ep": "episodes/france-paris-time-minus-9min21s.json",
    "i18n": {
     "en": "i18n/en/france-paris-time-minus-9min21s.json",
@@ -872,7 +872,7 @@
   {
    "id": "stalacpipe-organ-cave",
    "day": 73,
-   "hash": "b06472ced485a4b5",
+   "hash": "2700e6ad1b91ab18",
    "ep": "episodes/stalacpipe-organ-cave.json",
    "i18n": {
     "en": "i18n/en/stalacpipe-organ-cave.json",
@@ -884,7 +884,7 @@
   {
    "id": "silbo-gomero-whistle-language",
    "day": 74,
-   "hash": "35cd9f2657e1f4da",
+   "hash": "dc1b94e3fed2d9fd",
    "ep": "episodes/silbo-gomero-whistle-language.json",
    "i18n": {
     "en": "i18n/en/silbo-gomero-whistle-language.json",
@@ -896,7 +896,7 @@
   {
    "id": "oxford-electric-bell-1840",
    "day": 75,
-   "hash": "79dda1cefa97d353",
+   "hash": "7b82c097a8ebbaef",
    "ep": "episodes/oxford-electric-bell-1840.json",
    "i18n": {
     "en": "i18n/en/oxford-electric-bell-1840.json",
@@ -908,7 +908,7 @@
   {
    "id": "oaxaca-radish-night",
    "day": 76,
-   "hash": "a84c115550a6d522",
+   "hash": "512227335adf8267",
    "ep": "episodes/oaxaca-radish-night.json",
    "i18n": {
     "en": "i18n/en/oaxaca-radish-night.json",
@@ -920,7 +920,7 @@
   {
    "id": "chessboxing-comic-to-sport",
    "day": 77,
-   "hash": "ad3b1404aac05466",
+   "hash": "9ef4f5052be44e1d",
    "ep": "episodes/chessboxing-comic-to-sport.json",
    "i18n": {
     "en": "i18n/en/chessboxing-comic-to-sport.json",
@@ -932,7 +932,7 @@
   {
    "id": "child-mailed-parcel-post-1914",
    "day": 78,
-   "hash": "922c67001830a81c",
+   "hash": "987c8053face8e97",
    "ep": "episodes/child-mailed-parcel-post-1914.json",
    "i18n": {
     "en": "i18n/en/child-mailed-parcel-post-1914.json",
@@ -944,7 +944,7 @@
   {
    "id": "moon-trees-lost-and-found",
    "day": 79,
-   "hash": "5acef8e837eb3623",
+   "hash": "316c99533f155d84",
    "ep": "episodes/moon-trees-lost-and-found.json",
    "i18n": {
     "en": "i18n/en/moon-trees-lost-and-found.json",
@@ -956,7 +956,7 @@
   {
    "id": "great-stink-1858",
    "day": 80,
-   "hash": "25396e6d3547eb94",
+   "hash": "fad3cb650c1ac55c",
    "ep": "episodes/great-stink-1858.json",
    "i18n": {
     "en": "i18n/en/great-stink-1858.json",
@@ -968,7 +968,7 @@
   {
    "id": "godwit-nonstop",
    "day": 81,
-   "hash": "f66cde064e4733df",
+   "hash": "2fda6cbd25ac1197",
    "ep": "episodes/godwit-nonstop.json",
    "i18n": {
     "en": "i18n/en/godwit-nonstop.json",
@@ -980,7 +980,7 @@
   {
    "id": "croquet-1900-olympics",
    "day": 82,
-   "hash": "4c23eabefa4a9ea2",
+   "hash": "26bd012671fbd4f1",
    "ep": "episodes/croquet-1900-olympics.json",
    "i18n": {
     "en": "i18n/en/croquet-1900-olympics.json",
@@ -992,7 +992,7 @@
   {
    "id": "cheerleader-effect",
    "day": 83,
-   "hash": "58d09b6df7870001",
+   "hash": "17d2aa905b14043f",
    "ep": "episodes/cheerleader-effect.json",
    "i18n": {
     "en": "i18n/en/cheerleader-effect.json",
@@ -1004,7 +1004,7 @@
   {
    "id": "fortune-cookie-japan",
    "day": 84,
-   "hash": "0141253c93c72d38",
+   "hash": "410af592620ec24a",
    "ep": "episodes/fortune-cookie-japan.json",
    "i18n": {
     "en": "i18n/en/fortune-cookie-japan.json",
@@ -1016,7 +1016,7 @@
   {
    "id": "monowi-population-one",
    "day": 85,
-   "hash": "9893b1bc84485e9c",
+   "hash": "851376bca3470700",
    "ep": "episodes/monowi-population-one.json",
    "i18n": {
     "en": "i18n/en/monowi-population-one.json",
@@ -1028,7 +1028,7 @@
   {
    "id": "pringles-inventor-urn",
    "day": 86,
-   "hash": "c269e0f28fef5f65",
+   "hash": "a1becc12297e7a01",
    "ep": "episodes/pringles-inventor-urn.json",
    "i18n": {
     "en": "i18n/en/pringles-inventor-urn.json",
@@ -1040,7 +1040,7 @@
   {
    "id": "body-temp-wunderlich",
    "day": 87,
-   "hash": "fd0dd6e217c78e93",
+   "hash": "479c3ad9f910d673",
    "ep": "episodes/body-temp-wunderlich.json",
    "i18n": {
     "en": "i18n/en/body-temp-wunderlich.json",
@@ -1052,7 +1052,7 @@
   {
    "id": "blind-violin-test",
    "day": 88,
-   "hash": "9990eebf35ea6a09",
+   "hash": "99394afe73139835",
    "ep": "episodes/blind-violin-test.json",
    "i18n": {
     "en": "i18n/en/blind-violin-test.json",
@@ -1064,7 +1064,7 @@
   {
    "id": "antikythera-planets",
    "day": 89,
-   "hash": "06ca6bc5c0f69382",
+   "hash": "345d528961ab0d1d",
    "ep": "episodes/antikythera-planets.json",
    "i18n": {
     "en": "i18n/en/antikythera-planets.json",
@@ -1076,7 +1076,7 @@
   {
    "id": "isner-mahut-11h",
    "day": 90,
-   "hash": "6e33d8d2b74ab1ea",
+   "hash": "0ae614e3f68cfb98",
    "ep": "episodes/isner-mahut-11h.json",
    "i18n": {
     "en": "i18n/en/isner-mahut-11h.json",
@@ -1088,7 +1088,7 @@
   {
    "id": "mars-face-2m",
    "day": 91,
-   "hash": "b5e78fb981ecbcf1",
+   "hash": "ea39eb780329e566",
    "ep": "episodes/mars-face-2m.json",
    "i18n": {
     "en": "i18n/en/mars-face-2m.json",
@@ -1100,7 +1100,7 @@
   {
    "id": "prince-rupert-drop",
    "day": 92,
-   "hash": "120f58addf3e2d26",
+   "hash": "9c59316efc75ab35",
    "ep": "episodes/prince-rupert-drop.json",
    "i18n": {
     "en": "i18n/en/prince-rupert-drop.json",
@@ -1112,7 +1112,7 @@
   {
    "id": "black-hole-bflat",
    "day": 93,
-   "hash": "2fdf264862765530",
+   "hash": "bda9f945e43abe44",
    "ep": "episodes/black-hole-bflat.json",
    "i18n": {
     "en": "i18n/en/black-hole-bflat.json",
