@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"jjimjilbang","build":"20fe20dc2e","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"jjimjilbang","build":"287cb17ca5","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -448,7 +448,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"20fe20dc2e","game":"jjimjilbang","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"287cb17ca5","game":"jjimjilbang","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
 <meta name="description" content="손님이 걷는 길을 짜는 찜질방 경영 게임. 신발장부터 탕·불가마·식혜·수면실까지 동선을 놓아요. · Plan the path guests walk through a Korean bathhouse: lockers, tubs, kiln sauna, sikhye and the sleep room.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="찜질방 키우기">
@@ -601,7 +601,7 @@
       font-display: block;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-13qHl52a.js"></script>
+  <script type="module" crossorigin src="./assets/index-Ck4G4Ghg.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
@@ -872,6 +872,64 @@
     if (MENU) root.style.display = "none"; /* 메뉴형은 떠 있는 것이 없다 — 페이지만 연다 */
     document.body.appendChild(root);
   }
+
+  /* ── 개발자의 편지(2026-12-11 사장님 «도움 된 의견엔 게임 안 편지 + 간단 젬 · 단순은 빼고») ──
+   * 의견이 실제 수정으로 이어지면 맥(core/tools/feedback/letters.mjs)이 그 사람(익명 번호)에게 편지를 수집기에 넣는다.
+   * 여기서는 의견을 낸 적 있는 기기만 켤 때 한 번 묻고(GET /m), 있으면 카드 한 장 → «받기» = POST /m(젬은 서버가 한 번만).
+   * 젬을 주는 손은 게임이 건다: window.DGL_LETTER_TAKER = { icon: "<그림 주소>", show: function (n) { return 보일 수 }, take: function (n, id) {} } (타이쿤 = render/devLetterHost).
+   * 손이 없는 게임에서 젬이 든 편지는 손이 생길 때까지(2분) 기다렸다가 이번 판은 넘긴다 — 젬을 허공에 받지 않는다.
+   * 딤을 누르면 닫힌다(안 받음 · 다음에 켤 때 또 뜬다). 문구 = 맥이 그 사람 말로 쓴 편지 · 단추만 여기 말. */
+  var LETTER = { ko: { title: "개발자의 편지", take: "받기", ok: "확인" }, en: { title: "A note from the developer", take: "Claim", ok: "OK" } };
+  function letterOn() {
+    var C = window.Capacitor, native = !!(C && C.isNativePlatform && C.isNativePlatform());
+    if (robot || BETA || !CFG.game || !player.id || !player.fbn) return false;
+    return native || !/^(localhost|127\.|192\.168\.)/.test(location.hostname) || /[?&]dglSend=1/.test(location.search);
+  }
+  function letterUrl(id) { return "https://e.dumbgamelab.com/m?g=" + encodeURIComponent(CFG.game) + "&p=" + encodeURIComponent(player.id) + (id ? "&id=" + encodeURIComponent(id) : ""); }
+  function showLetter(L, tries) {
+    var taker = window.DGL_LETTER_TAKER;
+    if (L.gems > 0 && !(taker && typeof taker.take === "function")) { if (tries < 12) setTimeout(function () { showLetter(L, tries + 1); }, 10000); return; }
+    if (document.getElementById("dgl-letter")) return;
+    var T = LETTER[lang()];
+    var dim = document.createElement("div");
+    dim.id = "dgl-letter";
+    dim.setAttribute("style", "position:fixed;inset:0;z-index:2147483002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.55);font:600 15px/1.5 system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent");
+    var card = document.createElement("div");
+    card.setAttribute("role", "dialog"); card.setAttribute("aria-label", T.title);
+    card.setAttribute("style", "width:min(100%,360px);max-height:80vh;overflow:auto;box-sizing:border-box;padding:20px;border-radius:20px;background:var(--dgl-fb-bg,#faf6f1);color:var(--dgl-fb-ink,#2b2420);box-shadow:0 10px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:14px");
+    var h = document.createElement("div"); h.textContent = T.title; h.setAttribute("style", "font-size:17px;font-weight:800;text-align:center");
+    var body = document.createElement("div"); body.textContent = L.text; body.setAttribute("style", "white-space:pre-wrap;font-weight:500;padding:14px 16px;border-radius:14px;background:var(--dgl-fb-card,#fff)");
+    card.appendChild(h); card.appendChild(body);
+    if (L.gems > 0) {
+      var gift = document.createElement("div"); gift.setAttribute("style", "display:flex;align-items:center;justify-content:center;gap:6px;font-size:20px;font-weight:800");
+      if (taker.icon) { var im = document.createElement("img"); im.src = taker.icon; im.alt = ""; im.setAttribute("style", "width:28px;height:28px;object-fit:contain"); gift.appendChild(im); }
+      var shown = L.gems; try { if (typeof taker.show === "function") shown = taker.show(L.gems); } catch (e) {}
+      var n = document.createElement("span"); n.textContent = "+" + shown; gift.appendChild(n); card.appendChild(gift);
+    }
+    var go = document.createElement("button"); go.type = "button"; go.textContent = L.gems > 0 ? T.take : T.ok;
+    go.setAttribute("style", "min-height:52px;border:0;border-radius:16px;background:var(--dgl-fb-accent,#ffcf33);color:var(--dgl-fb-accent-ink,#111);font:800 16px/1 system-ui,sans-serif;cursor:pointer");
+    card.appendChild(go); dim.appendChild(card);
+    ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "keydown", "keyup", "click"].forEach(function (t) { dim.addEventListener(t, function (e) { e.stopPropagation(); }); });
+    function shut() { dim.remove(); removeEventListener("hashchange", shut); }
+    dim.addEventListener("click", function (e) { if (e.target === dim) shut(); });
+    addEventListener("hashchange", shut);
+    go.addEventListener("click", function () {
+      go.disabled = true;
+      send("dev_letter", { id: String(L.id).slice(0, 40), gems: L.gems });
+      fetch(letterUrl(L.id), { method: "POST" }).then(function (r) { return r.json(); }).then(function (o) {
+        var g = (o && +o.gems) || 0;
+        if (g > 0) try { window.DGL_LETTER_TAKER.take(g, String(L.id)); } catch (e) {}
+      }).catch(function () {}).then(shut);
+    });
+    document.body.appendChild(dim);
+  }
+  function checkLetters() {
+    if (!letterOn() || typeof fetch !== "function") return;
+    fetch(letterUrl()).then(function (r) { return r.json(); }).then(function (list) {
+      if (Array.isArray(list) && list.length) showLetter(list[0], 0);
+    }).catch(function () {});
+  }
+  setTimeout(checkLetters, 8000);
   if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
 })();
 </script>
@@ -987,11 +1045,16 @@
     }
     var dy = Math.min(Math.max(0, raw + gap - visibleBottom), Math.max(0, raw - 40));
     if (!dy || !t) { drop(); return; }
-    if (!lifted) lifted = { el: t, prev: t.style.transform, prevT: t.style.transition, dy: 0 };
+    if (!lifted) {
+      /* 판이 스타일시트로 이미 transform 을 쓰면(가운데 맞춤 translateX(-50%) 등) 그 위에 얹는다 — 인라인만 보면 덮어써서
+         판이 옆으로 반 칸 밀렸다(2026-12-11 북부 대공 안드로이드 · .app{left:50%;transform:translateX(-50%)}) */
+      var cs = t.style.transform ? '' : getComputedStyle(t).transform;
+      lifted = { el: t, prev: t.style.transform, prevT: t.style.transition, dy: 0, base: t.style.transform || (cs && cs !== 'none' ? cs : '') };
+    }
     if (Math.abs(lifted.dy - dy) < 1) return;
     lifted.dy = dy;
     t.style.transition = 'transform .18s ease-out';
-    t.style.transform = 'translateY(' + (-dy) + 'px)' + (lifted.prev ? ' ' + lifted.prev : '');
+    t.style.transform = 'translateY(' + (-dy) + 'px)' + (lifted.base ? ' ' + lifted.base : '');
   }
 
   var queued = 0;
