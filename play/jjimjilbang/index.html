@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"jjimjilbang","build":"287cb17ca5","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"jjimjilbang","build":"ed91a30eb4","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -448,7 +448,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"287cb17ca5","game":"jjimjilbang","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"ed91a30eb4","game":"jjimjilbang","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
 <meta name="description" content="손님이 걷는 길을 짜는 찜질방 경영 게임. 신발장부터 탕·불가마·식혜·수면실까지 동선을 놓아요. · Plan the path guests walk through a Korean bathhouse: lockers, tubs, kiln sauna, sikhye and the sleep room.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="찜질방 키우기">
@@ -727,6 +727,7 @@
   var COPY = {
     ko: { btn: "의견", ph: "불편한 점이나 바라는 점을 한 줄로", send: "보내기", close: "닫기", thanks: "받았어요. 고맙습니다", empty: "한 줄만 적어 주세요" },
     en: { btn: "Feedback", ph: "Tell us what bugged you, in one line", send: "Send", close: "Close", thanks: "Got it. Thank you", empty: "Please write one line" },
+    ja: { btn: "ご意見", ph: "不便な点やご要望をひとことで", send: "送信", close: "閉じる", thanks: "受け取りました。ありがとうございます", empty: "ひとことだけ書いてください" },
   };
   /* 설정 줄 문구 — 키는 언어 접두(중국어만 간·번체를 나눈다). 없으면 영어 */
   var MENU_LABEL = { ko: "의견 보내기", en: "Send feedback", ja: "ご意見を送る", "zh-hans": "发送反馈", "zh-hant": "傳送意見", id: "Kirim masukan", th: "ส่งความคิดเห็น", vi: "Gửi góp ý", es: "Enviar comentarios", pt: "Enviar sugestão", tr: "Geri bildirim gönder" };
@@ -750,13 +751,21 @@
     try { window.dispatchEvent(new CustomEvent("dgl:feedback-sent", { detail: detail })); } catch (e) {}
   }
   function menuLabel() {
+    if (lang() === "ja") return MENU_LABEL.ja;
     var l = String((window.DGL_I18N && window.DGL_I18N.locale) || document.documentElement.lang || "ko").toLowerCase().replace("_", "-");
     if (l.indexOf("zh") === 0) return MENU_LABEL[/hant|tw|hk|mo/.test(l) ? "zh-hant" : "zh-hans"];
     return MENU_LABEL[l.split("-")[0]] || MENU_LABEL.en;
   }
+  /* 위젯 말 = ko·en·ja 셋. 게임 언어(DGL_I18N.locale·html lang)가 ko 면 ko 그대로, ja 면 ja.
+   * 그 밖엔 기기 언어(navigator.language)가 ja 일 때만 ja — 일본 기기에서 «Close/Send» 가 나오던 것(2026-12-11 SeimeiJp).
+   * 게임 언어가 비었고 기기도 ja 가 아니면 예전처럼 ko · 나머지는 en. */
   function lang() {
-    var l = (window.DGL_I18N && window.DGL_I18N.locale) || document.documentElement.lang || "ko";
-    return String(l).toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
+    var l = String((window.DGL_I18N && window.DGL_I18N.locale) || document.documentElement.lang || "").toLowerCase();
+    if (l.indexOf("ko") === 0) return "ko";
+    if (l.indexOf("ja") === 0) return "ja";
+    var dev = String((window.navigator && (navigator.language || (navigator.languages && navigator.languages[0]))) || "").toLowerCase();
+    if (dev.indexOf("ja") === 0) return "ja";
+    return l ? "en" : "ko";
   }
   function build() {
     var C = COPY[lang()];
@@ -879,7 +888,7 @@
    * 젬을 주는 손은 게임이 건다: window.DGL_LETTER_TAKER = { icon: "<그림 주소>", show: function (n) { return 보일 수 }, take: function (n, id) {} } (타이쿤 = render/devLetterHost).
    * 손이 없는 게임에서 젬이 든 편지는 손이 생길 때까지(2분) 기다렸다가 이번 판은 넘긴다 — 젬을 허공에 받지 않는다.
    * 딤을 누르면 닫힌다(안 받음 · 다음에 켤 때 또 뜬다). 문구 = 맥이 그 사람 말로 쓴 편지 · 단추만 여기 말. */
-  var LETTER = { ko: { title: "개발자의 편지", take: "받기", ok: "확인" }, en: { title: "A note from the developer", take: "Claim", ok: "OK" } };
+  var LETTER = { ko: { title: "개발자의 편지", take: "받기", ok: "확인" }, en: { title: "A note from the developer", take: "Claim", ok: "OK" }, ja: { title: "開発者からの手紙", take: "受け取る", ok: "OK" } };
   function letterOn() {
     var C = window.Capacitor, native = !!(C && C.isNativePlatform && C.isNativePlatform());
     if (robot || BETA || !CFG.game || !player.id || !player.fbn) return false;
