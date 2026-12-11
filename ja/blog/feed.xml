@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>サッカーのゴールネットは、ゴールか否かの争いの後にできた</title>
+    <link>https://dumbgamelab.com/ja/blog/goal-net/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/goal-net/</guid>
+    <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
+    <description>1889年のゴール判定の争いを見たリバプールの技術者ジョン＝ブロディが、ゴールの後ろにネットを張る特許を取った。彼はこのネットを最も誇らしい発明に挙げた。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/goal-net-balls.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>チムジルバンは男女一緒？どこで何を着るか、子ども連れは満4歳で日本より早い</title>
     <link>https://dumbgamelab.com/ja/blog/jjimjilbang-mixed-zone-clothes-ja/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/jjimjilbang-mixed-zone-clothes-ja/</guid>
@@ -224,14 +232,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/hide-white-text-score-1-0/</guid>
     <pubDate>Tue, 24 Nov 2026 15:00:00 GMT</pubDate>
     <description>同じ10枚で10回以上スコアを測っても、画面の形を変えても0.9前後から下がりませんでした。HUDを丸ごと隠すと1.000。画面を区域に切って測ってやっと原因が見えました。数字はすべて公開します。</description>
-  </item>
-  <item>
-    <title>パイナップルは食べるために買うものではなかった</title>
-    <link>https://dumbgamelab.com/ja/blog/pineapple-status/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/pineapple-status/</guid>
-    <pubDate>Tue, 24 Nov 2026 15:00:00 GMT</pubDate>
-    <description>18世紀のイギリスでは、パイナップル一つを育てるのに新しい馬車一台ほどの費用がかかったという推算がある。食べるより、パーティーで見せびらかすものだった。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/pineapple-status-dunmore.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

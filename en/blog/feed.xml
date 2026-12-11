@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Soccer Goal Nets Came Out of a Fight Over Whether It Was a Goal</title>
+    <link>https://dumbgamelab.com/en/blog/goal-net/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/goal-net/</guid>
+    <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
+    <description>After a goal dispute in 1889, Liverpool engineer John Brodie patented a net to hang behind the goal. He later named it his proudest invention.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/goal-net-balls.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Jjimjilbang Men and Women: Who Shares What, and What You Wear Where</title>
     <link>https://dumbgamelab.com/en/blog/jjimjilbang-mixed-zone-clothes-ja/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/jjimjilbang-mixed-zone-clothes-ja/</guid>
@@ -223,13 +231,6 @@
     <pubDate>Thu, 26 Nov 2026 15:00:00 GMT</pubDate>
     <description>White wine dyed red with an odorless dye was described in red wine aroma words by 54 oenology undergraduates.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/wine-color-tasters.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>What is a roguelike shooter? One run, start to finish</title>
-    <link>https://dumbgamelab.com/en/blog/what-is-a-roguelike-shooter-mobile/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/what-is-a-roguelike-shooter-mobile/</guid>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-    <description>What a roguelike shooter is, explained through one run of a mobile game. Pick 1 of 3 augments, play with a single life, and keep permanent upgrades after a run ends, with numbers taken from the game&#39;s own data.</description>
   </item>
 </channel>
 </rss>
