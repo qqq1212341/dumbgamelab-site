@@ -7,6 +7,13 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Jjimjilbang Men and Women: Who Shares What, and What You Wear Where</title>
+    <link>https://dumbgamelab.com/en/blog/jjimjilbang-mixed-zone-clothes-ja/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/jjimjilbang-mixed-zone-clothes-ja/</guid>
+    <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
+    <description>In a jjimjilbang only the baths and changing rooms are split by gender. The sauna floor is shared. What to wear in each area, the age-4 cutoff that matters when you bring kids, and the overnight rules for teens, based on Korean law.</description>
+  </item>
+  <item>
     <title>Alcohol Was Originally the Name of an Eye Makeup Powder</title>
     <link>https://dumbgamelab.com/en/blog/alcohol-kohl/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/alcohol-kohl/</guid>
@@ -223,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/what-is-a-roguelike-shooter-mobile/</guid>
     <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
     <description>What a roguelike shooter is, explained through one run of a mobile game. Pick 1 of 3 augments, play with a single life, and keep permanent upgrades after a run ends, with numbers taken from the game&#39;s own data.</description>
-  </item>
-  <item>
-    <title>Blood-Red Water Flows From Antarctic Ice</title>
-    <link>https://dumbgamelab.com/en/blog/blood-falls/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/blood-falls/</guid>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-    <description>The red water flowing from an Antarctic glacier is clear when it comes out. Beneath it live microbes thought to have survived for at least 1.5 million years.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/blood-falls.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

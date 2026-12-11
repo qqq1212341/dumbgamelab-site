@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>汗蒸幕男女分開嗎？哪裡一起用、在哪裡穿什麼</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/jjimjilbang-mixed-zone-clothes-ja/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/jjimjilbang-mixed-zone-clothes-ja/</guid>
+    <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
+    <description>汗蒸幕只有浴池和更衣室男女分開，汗蒸區是男女共用。各區要穿什麼、帶小孩去時卡關的滿4歲規定、青少年晚上過夜的規則，依韓國法規一次整理。</description>
+  </item>
+  <item>
     <title>2026 韓國汗蒸幕價格，各地區要多少錢？</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/jjimjilbang-price-by-area-2026/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/jjimjilbang-price-by-area-2026/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/do-alarm-5m-rows/</guid>
     <pubDate>Mon, 09 Nov 2026 15:00:00 GMT</pubDate>
     <description>Cloudflare 免費版 Durable Objects 每天讀取 500 萬列的額度，被遊戲伺服器的一個鬧鐘用掉 498 萬列，連錯誤收集伺服器也跟著出現 1101。這篇記錄追查原因，以及用索引、快取和監控修好的過程。</description>
-  </item>
-  <item>
-    <title>同一個批評聽了二十次,規則寫兩遍也沒用</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/told-ai-not-to-be-sloppy-20-times/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/told-ai-not-to-be-sloppy-20-times/</guid>
-    <pubDate>Sun, 08 Nov 2026 15:00:00 GMT</pubDate>
-    <description>每次給人看遊戲畫面,都會聽到「好敷衍」,累計二十次。把規則寫了兩遍也沒減少,於是改成:給人看之前,先和標準答案畫面並排放在一起打分。這是這次遊戲開發品質檢驗流程調整的紀錄。</description>
   </item>
 </channel>
 </rss>
