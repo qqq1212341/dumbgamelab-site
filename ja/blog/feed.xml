@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>韓国のあかすり（垢すり）とは？流れと料金、誰にお金を払うか</title>
+    <link>https://dumbgamelab.com/ja/blog/seshin-korean-body-scrub-what-it-is/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/seshin-korean-body-scrub-what-it-is/</guid>
+    <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
+    <description>韓国のあかすり（垢すり・セシン）は、あかすり師がイタリータオルで全身の垢を落としてくれるサービスです。銭湯・チムジルバンでは2万〜3万ウォン台で、入場料とは別。受ける流れ、所要時間、現金払いとカウンター払いの違い、初めての人が驚く点を整理しました。</description>
+  </item>
+  <item>
     <title>サッカーのゴールネットは、ゴールか否かの争いの後にできた</title>
     <link>https://dumbgamelab.com/ja/blog/goal-net/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/goal-net/</guid>
@@ -225,13 +232,6 @@
     <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
     <description>南極の氷河から流れ出る赤い水は、出てくるときは透明だ。その下には、少なくとも150万年生きてきたとみられる微生物がいる。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/blood-falls.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>HUDを隠したらスコアが1.0になった</title>
-    <link>https://dumbgamelab.com/ja/blog/hide-white-text-score-1-0/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/hide-white-text-score-1-0/</guid>
-    <pubDate>Tue, 24 Nov 2026 15:00:00 GMT</pubDate>
-    <description>同じ10枚で10回以上スコアを測っても、画面の形を変えても0.9前後から下がりませんでした。HUDを丸ごと隠すと1.000。画面を区域に切って測ってやっと原因が見えました。数字はすべて公開します。</description>
   </item>
 </channel>
 </rss>

@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>韓國搓澡是什麼？怎麼搓、要付多少、錢付給誰</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/seshin-korean-body-scrub-what-it-is/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/seshin-korean-body-scrub-what-it-is/</guid>
+    <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
+    <description>韓國搓澡（세신）是搓澡師用義大利毛巾幫你把全身的老廢角質搓掉。大眾澡堂約2萬～3萬韓元，和入場費分開算。這篇整理搓澡的流程、要花多久、付現金和在櫃台結帳有什麼不同，以及第一次搓澡的人最常嚇到的地方。</description>
+  </item>
+  <item>
     <title>汗蒸幕男女分開嗎？哪裡一起用、在哪裡穿什麼</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/jjimjilbang-mixed-zone-clothes-ja/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/jjimjilbang-mixed-zone-clothes-ja/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/roulette-ab-zero-install/</guid>
     <pubDate>Tue, 10 Nov 2026 15:00:00 GMT</pubDate>
     <description>我把轉盤抽籤 App 的宣傳短影音分成 App 螢幕錄影（A）和角色動畫（B）兩種來發。七天的觀看數是 681 對 588，從商店連結帶來的安裝兩邊都是 0。數字和限制都照實寫下來。</description>
-  </item>
-  <item>
-    <title>一個鬧鐘獨吞每日 500 萬列讀取額度：Durable Objects 1101 追查紀錄</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/do-alarm-5m-rows/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/do-alarm-5m-rows/</guid>
-    <pubDate>Mon, 09 Nov 2026 15:00:00 GMT</pubDate>
-    <description>Cloudflare 免費版 Durable Objects 每天讀取 500 萬列的額度，被遊戲伺服器的一個鬧鐘用掉 498 萬列，連錯誤收集伺服器也跟著出現 1101。這篇記錄追查原因，以及用索引、快取和監控修好的過程。</description>
   </item>
 </channel>
 </rss>
