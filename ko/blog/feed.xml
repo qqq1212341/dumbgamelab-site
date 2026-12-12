@@ -7,6 +7,14 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>바위에 붙은 작은 고둥 이빨이 거미줄보다 세다</title>
+    <link>https://dumbgamelab.com/ko/blog/limpet-teeth/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/limpet-teeth/</guid>
+    <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
+    <description>삿갓조개는 철 광물 섬유가 든 이빨로 바위의 조류를 긁어 먹는다. 2015년 연구에서 이 이빨이 버티는 힘은 거미줄보다 높게 나왔다.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/limpet-teeth-rock.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>세신이 뭔가요, 어떻게 받고 얼마를 내나요</title>
     <link>https://dumbgamelab.com/ko/blog/seshin-korean-body-scrub-what-it-is/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/seshin-korean-body-scrub-what-it-is/</guid>
@@ -222,14 +230,6 @@
     <pubDate>Sat, 28 Nov 2026 15:00:00 GMT</pubDate>
     <description>쥐 실험에서 소름을 만드는 신경과 근육이 털 줄기세포도 조절했다. 사람에게도 같은지는 이 연구로 알 수 없다.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/goosebumps-hair-beach.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>아메리카스컵의 아메리카는 나라가 아니라 배 이름이었다</title>
-    <link>https://dumbgamelab.com/ko/blog/americas-cup-yacht/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/americas-cup-yacht/</guid>
-    <pubDate>Fri, 27 Nov 2026 15:00:00 GMT</pubDate>
-    <description>아메리카스컵의 아메리카는 1851년에 우승한 요트의 이름이다.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/americas-cup-yacht.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

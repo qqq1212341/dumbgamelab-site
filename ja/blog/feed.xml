@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>岩に張りついた小さな巻貝の歯は、クモの糸より強い</title>
+    <link>https://dumbgamelab.com/ja/blog/limpet-teeth/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/limpet-teeth/</guid>
+    <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
+    <description>カサガイは、鉄の鉱物の繊維が入った歯で、岩の藻をこそげて食べる。2015年の研究で、この歯が耐える力はクモの糸より高く出た。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/limpet-teeth-rock.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>韓国のあかすり（垢すり）とは？流れと料金、誰にお金を払うか</title>
     <link>https://dumbgamelab.com/ja/blog/seshin-korean-body-scrub-what-it-is/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/seshin-korean-body-scrub-what-it-is/</guid>
@@ -224,14 +232,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-is-a-roguelike-shooter-mobile/</guid>
     <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
     <description>ローグライク シューティングがどんなゲームか、スマホゲームの1プレイの流れで説明します。3択の拡張、ライフ1つ、プレイが終わっても残る永久強化を、ゲームの実データの数字で紹介します。</description>
-  </item>
-  <item>
-    <title>南極の氷から血のように赤い水が流れ出る</title>
-    <link>https://dumbgamelab.com/ja/blog/blood-falls/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/blood-falls/</guid>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-    <description>南極の氷河から流れ出る赤い水は、出てくるときは透明だ。その下には、少なくとも150万年生きてきたとみられる微生物がいる。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/blood-falls.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
