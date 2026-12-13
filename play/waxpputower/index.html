@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+<script id="dgl-compat">/* compat — 옛 안드로이드 웹뷰(Chrome 90 안팎)·옛 iOS 에 없는 함수를 게임 스크립트보다 먼저 채운다. SOT = core/tools/crash/README.md «호환 심»
+ * 오류 수집기와 같은 자리(<head> 맨 앞)에 crash/inject.mjs 가 심는다 → 스토어 앱·사이트·포털 번들 전부(수집기가 빠지는 포털·crash.none 도 심은 들어간다).
+ * ★ 왜: 2026-10-26 수집기 첫날에 잡힌 부팅 오류 — roundRect(0913sample)·Array.at·structuredClone(찜질방·PC방).
+ *   게임마다 고치면 다음 게임이 또 밟는다(엔진 shareCard 도 roundRect). 새로 잡히면 여기 한 줄 더한다. */
+(function () {
+  /* globalThis(Chrome 71+) — 옛 웹뷰는 «globalThis is not defined» 로 부팅에서 죽는다(문법을 es2018 로 내린 판이 그다음 밟는 것 · t-261101-gfj0) */
+  if (typeof globalThis === 'undefined') window.globalThis = window;
+  var def = function (o, k, v) { if (o && !o[k]) Object.defineProperty(o, k, { value: v, writable: true, configurable: true }); };
+  function at(n) { n = Math.trunc(n) || 0; if (n < 0) n += this.length; return n < 0 || n >= this.length ? undefined : this[n]; }
+  [Array.prototype, String.prototype].forEach(function (p) { def(p, 'at', at); });
+  if (typeof Int8Array !== 'undefined') def(Object.getPrototypeOf(Int8Array.prototype), 'at', at);
+  def(Array.prototype, 'findLast', function (f, t) { for (var i = this.length - 1; i >= 0; i--) if (f.call(t, this[i], i, this)) return this[i]; return undefined; });
+  def(Array.prototype, 'findLastIndex', function (f, t) { for (var i = this.length - 1; i >= 0; i--) if (f.call(t, this[i], i, this)) return i; return -1; });
+  /* flat·flatMap·Object.fromEntries(es2019 · Chrome 69/73) — 옛 웹뷰는 «Object.entries(...).flatMap is not a function»(DotClan weapon.ts 무기 그림 읽기 · t-261111-v922).
+   * build.target es2018 은 문법만 내리고 함수는 안 채운다 */
+  function flat(d) { d = d === undefined ? 1 : Math.trunc(d) || 0; var out = []; (function go(a, k) { for (var i = 0; i < a.length; i++) { if (!(i in a)) continue; var v = a[i]; if (k > 0 && Array.isArray(v)) go(v, k - 1); else out.push(v); } })(this, d); return out; }
+  def(Array.prototype, 'flat', flat);
+  def(Array.prototype, 'flatMap', function (f, t) { var out = []; for (var i = 0; i < this.length; i++) { if (!(i in this)) continue; var v = f.call(t, this[i], i, this); if (Array.isArray(v)) for (var j = 0; j < v.length; j++) { if (j in v) out.push(v[j]); } else out.push(v); } return out; });
+  def(Object, 'fromEntries', function (it) { var o = {}; Array.from(it, function (e) { o[e[0]] = e[1]; }); return o; });
+  /* trimStart·trimEnd(Chrome 66) · queueMicrotask(Chrome 71) — 옛 웹뷰는 «n.trimEnd is not a function»(DotClan data/chatter.ts 말머리 · 1.0.3 판의 75% · 수집기 b5ed4d311fd142b2).
+   * 옛 이름 trimLeft·trimRight 는 그때도 있다 */
+  def(String.prototype, 'trimStart', String.prototype.trimLeft || function () { return String(this).replace(/^\s+/, ''); });
+  def(String.prototype, 'trimEnd', String.prototype.trimRight || function () { return String(this).replace(/\s+$/, ''); });
+  if (typeof window.queueMicrotask !== 'function') window.queueMicrotask = function (f) { Promise.resolve().then(f).catch(function (e) { setTimeout(function () { throw e; }); }); };
+  /* Promise.allSettled(Chrome 76·iOS 13) — vite 5 의 동적 import 도우미(__vitePreload)가 부른다 → 옛 웹뷰는 entry.ts 의 import('./main') 에서
+   * «Promise.allSettled is not a function» 으로 부팅째 죽는다(뿌주크랜드 1.0.16 판의 10% · t-261126-7z8r). 모든 vite 게임이 같은 도우미를 쓴다 */
+  if (typeof Promise !== 'undefined') def(Promise, 'allSettled', function (it) {
+    var P = this || Promise;
+    return P.all(Array.from(it, function (x) {
+      return P.resolve(x).then(function (v) { return { status: 'fulfilled', value: v }; }, function (e) { return { status: 'rejected', reason: e }; });
+    }));
+  });
+  def(Object, 'hasOwn', function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); });
+  /* replaceChildren(Chrome 86·iOS 14) — 옛 웹뷰는 첫 화면 mount 에서 «replaceChildren is not a function»(wordchain t-261028-fecr · 엔진 대화창·여러 게임이 쓴다) */
+  function replaceChildren() {
+    while (this.lastChild) this.removeChild(this.lastChild);
+    var d = this.ownerDocument || this;
+    for (var i = 0; i < arguments.length; i++) { var n = arguments[i]; this.appendChild(typeof n === 'object' && n ? n : d.createTextNode(String(n))); }
+  }
+  ['Element', 'Document', 'DocumentFragment'].forEach(function (n) { if (window[n]) def(window[n].prototype, 'replaceChildren', replaceChildren); });
+  /* crypto.randomUUID(Chrome 92·iOS 15.4) — 옛 웹뷰는 뽑기 버튼에서 «crypto.randomUUID is not a function»(0913sample social.js begin · t-261103-7rs3).
+   * getRandomValues(Chrome 11) 로 RFC 4122 v4 를 만든다 · 그마저 없으면 Math.random */
+  var cr = window.crypto || window.msCrypto;
+  if (cr) def(cr, 'randomUUID', function () {
+    var b = new Uint8Array(16), i, h = [];
+    if (cr.getRandomValues) cr.getRandomValues(b); else for (i = 0; i < 16; i++) b[i] = Math.random() * 256 | 0;
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    for (i = 0; i < 16; i++) h.push((b[i] + 256).toString(16).slice(1));
+    return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' + h.slice(6, 8).join('') + '-' + h.slice(8, 10).join('') + '-' + h.slice(10).join('');
+  });
+  /* __t 대체(원문 그대로 · {0} 치환) — 사이트에서 고전 스크립트(i18n.js 등)가 망 끊김으로 한꺼번에 못 불려도 번들은 실린다.
+   * 그러면 모듈 최상위 __t('음료 자판기')(엔진 facilities.ts)가 «__t is not defined» 로 부팅째 죽는다(PC방 사이트 t-261118-7lxl).
+   * 이 심은 html 안에 박혀 있어 못 불릴 일이 없다 · 진짜 i18n.js 가 실리면 window.__t 를 덮어쓴다 */
+  if (typeof window.__t !== 'function') window.__t = function (ko) {
+    var a = Array.prototype.slice.call(arguments, 1), s = String(ko);
+    return a.length ? s.replace(/\{(\d+)\}/g, function (w, i) { var v = a[+i]; return v === undefined || v === null ? w : String(v); }) : s;
+  };
+  if (typeof structuredClone === 'undefined') window.structuredClone = function (v) { return v === undefined ? v : JSON.parse(JSON.stringify(v)); };
+  /* roundRect(x, y, w, h, radii) — radii 는 숫자 하나 또는 배열(1~4개) */
+  function roundRect(x, y, w, h, r) {
+    var a = Array.isArray(r) ? r : [r == null ? 0 : r];
+    var v = function (q) { return typeof q === 'object' && q ? (q.x || 0) : (q || 0); };
+    var tl = v(a[0]), tr = v(a.length > 1 ? a[1] : a[0]), br = v(a.length > 2 ? a[2] : a[0]), bl = v(a.length > 3 ? a[3] : a.length > 1 ? a[1] : a[0]);
+    var m = Math.min(Math.abs(w), Math.abs(h)) / 2; tl = Math.min(tl, m); tr = Math.min(tr, m); br = Math.min(br, m); bl = Math.min(bl, m);
+    this.moveTo(x + tl, y); this.lineTo(x + w - tr, y); this.arcTo(x + w, y, x + w, y + tr, tr);
+    this.lineTo(x + w, y + h - br); this.arcTo(x + w, y + h, x + w - br, y + h, br);
+    this.lineTo(x + bl, y + h); this.arcTo(x, y + h, x, y + h - bl, bl);
+    this.lineTo(x, y + tl); this.arcTo(x, y, x + tl, y, tl); this.closePath();
+  }
+  ['CanvasRenderingContext2D', 'OffscreenCanvasRenderingContext2D', 'Path2D'].forEach(function (n) { if (window[n]) def(window[n].prototype, 'roundRect', roundRect); });
+  /* getTransform(Chrome 68) — 옛 웹뷰는 첫 프레임에서 «ctx.getTransform is not a function»(머지 스탬피드 2.0.8 render.js layer · t-261126-0l83).
+   * 없는 판만 변환 함수를 감싸 행렬을 직접 센다 · 캔버스 크기가 바뀌면(브라우저가 변환을 초기화한다) 단위 행렬로 돌아간다.
+   * setTransform(행렬 객체) 꼴도 옛 판은 못 받으니 여섯 숫자로 풀어 넘긴다 */
+  ['CanvasRenderingContext2D', 'OffscreenCanvasRenderingContext2D'].forEach(function (n) {
+    var P = window[n] && window[n].prototype;
+    if (!P || P.getTransform || !P.setTransform) return;
+    var o = { setTransform: P.setTransform, transform: P.transform, translate: P.translate, scale: P.scale, rotate: P.rotate, save: P.save, restore: P.restore, resetTransform: P.resetTransform };
+    function st(c) {
+      var cv = c.canvas, w = cv ? cv.width : 0, h = cv ? cv.height : 0, s = c.__dglTf;
+      if (!s || s.w !== w || s.h !== h) s = c.__dglTf = { w: w, h: h, m: [1, 0, 0, 1, 0, 0], k: [] };
+      return s;
+    }
+    function mul(s, a, b, c2, d, e, f) {
+      var m = s.m;
+      s.m = [m[0] * a + m[2] * b, m[1] * a + m[3] * b, m[0] * c2 + m[2] * d, m[1] * c2 + m[3] * d, m[0] * e + m[2] * f + m[4], m[1] * e + m[3] * f + m[5]];
+    }
+    var wrap = function (k, f) { if (o[k]) P[k] = f; };
+    wrap('setTransform', function (a, b, c2, d, e, f) {
+      if (arguments.length <= 1) { var q = a || {}; a = q.a == null ? 1 : q.a; b = q.b || 0; c2 = q.c || 0; d = q.d == null ? 1 : q.d; e = q.e || 0; f = q.f || 0; }
+      st(this).m = [+a, +b, +c2, +d, +e, +f];
+      return o.setTransform.call(this, a, b, c2, d, e, f);
+    });
+    wrap('resetTransform', function () { st(this).m = [1, 0, 0, 1, 0, 0]; return o.resetTransform.call(this); });
+    wrap('transform', function (a, b, c2, d, e, f) { mul(st(this), +a, +b, +c2, +d, +e, +f); return o.transform.apply(this, arguments); });
+    wrap('translate', function (x, y) { mul(st(this), 1, 0, 0, 1, +x, +y); return o.translate.apply(this, arguments); });
+    wrap('scale', function (x, y) { mul(st(this), +x, 0, 0, +y, 0, 0); return o.scale.apply(this, arguments); });
+    wrap('rotate', function (t) { var cs = Math.cos(t), sn = Math.sin(t); mul(st(this), cs, sn, -sn, cs, 0, 0); return o.rotate.apply(this, arguments); });
+    wrap('save', function () { var s = st(this); s.k.push(s.m.slice()); return o.save.apply(this, arguments); });
+    wrap('restore', function () { var s = st(this); if (s.k.length) s.m = s.k.pop(); return o.restore.apply(this, arguments); });
+    def(P, 'getTransform', function () {
+      var m = st(this).m;
+      if (typeof window.DOMMatrix === 'function') { try { return new window.DOMMatrix(m); } catch (e) { /* 아래 평범한 객체 */ } }
+      return { a: m[0], b: m[1], c: m[2], d: m[3], e: m[4], f: m[5], m11: m[0], m12: m[1], m21: m[2], m22: m[3], m41: m[4], m42: m[5], is2D: true };
+    });
+  });
+  /* Animation.finished(Chrome 84+) — 옛 웹뷰는 el.animate() 는 되는데 .finished 가 undefined 라 «.then of undefined»(0913sample t-261028-wg0m).
+   * ★ 프로토타입의 게터를 읽으면 진짜 브라우저는 Illegal invocation 이라 `in` 으로만 본다. 끝나면 풀고 취소되면 AbortError 로 거른다(표준과 같다).
+   * ★ 2026-11-26 같은 지문이 1.0.7(심 들어간 판)에서 또 났다 — Chrome 84 미만은 전역 window.Animation 을 안 내놓고 el.animate() 가 돌려준
+   *   객체만 있다. 그래서 전역이 없으면 실물 한 번(빈 div.animate)의 프로토타입을 메운다. */
+  var AP = window.Animation && window.Animation.prototype;
+  if (!AP && window.Element && window.Element.prototype.animate && window.document && document.createElement) {
+    try { var probe = document.createElement('div').animate([], 0); AP = Object.getPrototypeOf(probe); if (probe.cancel) probe.cancel(); } catch (e) { AP = null; }
+  }
+  if (AP && !('finished' in AP)) {
+    Object.defineProperty(AP, 'finished', { configurable: true, get: function () {
+      var a = this;
+      if (!a.__dglFinished) a.__dglFinished = new Promise(function (ok, no) {
+        if (a.playState === 'finished') return ok(a);
+        var done = function () { ok(a); }, fail = function () { var e = new Error('Animation was aborted'); e.name = 'AbortError'; no(e); };
+        if (a.addEventListener) { a.addEventListener('finish', done); a.addEventListener('cancel', fail); }
+        else { var f = a.onfinish, c = a.oncancel; a.onfinish = function (e) { if (f) f.call(a, e); done(); }; a.oncancel = function (e) { if (c) c.call(a, e); fail(); }; }
+      });
+      return a.__dglFinished;
+    } });
+  }
+})();
+</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"2c29028005","game":"waxpputower"};</script>
+<meta name="description" content="말랑한 왁뿌를 밟으며 탑 꼭대기까지 올라가요. 설치 없이 바로 플레이. · Hop up a tower of squishy wax pops with crunchy ASMR sounds — play right in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="왁뿌 타워 ASMR · Wax Ppu Tower">
+<meta property="og:description" content="말랑한 왁뿌를 밟으며 탑 꼭대기까지 올라가요. 설치 없이 바로 플레이. · Hop up a tower of squishy wax pops with crunchy ASMR sounds — play right in your browser.">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:url" content="https://dumbgamelab.com/play/waxpputower/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="왁뿌 타워 ASMR · Wax Ppu Tower">
+<meta name="twitter:description" content="말랑한 왁뿌를 밟으며 탑 꼭대기까지 올라가요. 설치 없이 바로 플레이. · Hop up a tower of squishy wax pops with crunchy ASMR sounds — play right in your browser.">
+<link rel="canonical" href="https://dumbgamelab.com/play/waxpputower/">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>왁뿌타워 : 점프 말랑이 키보드 ASMR</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #02112a;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12059840,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	<!-- dgl-keyboard-guard --><script>(function () {
+  if (window.__DGL_KB_GUARD) return;
+  window.__DGL_KB_GUARD = true;
+  var TEXTY = /^(text|search|email|number|tel|url|password|)$/;
+  var lifted = null;
+  var fakeView = null;
+  var root = document.documentElement;
+
+  function isField(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.isContentEditable) return true;
+    var tag = el.tagName;
+    if (tag === 'TEXTAREA') return !el.readOnly && !el.disabled;
+    if (tag === 'INPUT') return TEXTY.test((el.getAttribute('type') || '').toLowerCase()) && !el.readOnly && !el.disabled;
+    return false;
+  }
+
+  function fakeRatio() {
+    var f = Number(window.__DGL_KB_FAKE);
+    return f > 0 && f < 0.95 ? f : 0;
+  }
+
+  /* 키보드 높이(CSS px) — 레이아웃 창 아래쪽 중 보이는 창이 못 덮는 부분 */
+  function kbHeight() {
+    var f = fakeRatio();
+    if (f) return Math.round(window.innerHeight * f);
+    var vv = window.visualViewport;
+    if (!vv) return 0;
+    var h = window.innerHeight - vv.height - vv.offsetTop;
+    return h > 40 ? Math.round(h) : 0; // 주소창 접힘 같은 작은 차이는 키보드가 아니다
+  }
+
+  function liftTarget(el) {
+    for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      var pos = getComputedStyle(p).position;
+      if (pos === 'fixed' || pos === 'sticky') return p;
+    }
+    var top = el;
+    while (top.parentElement && top.parentElement !== document.body) top = top.parentElement;
+    return top === el ? null : top;
+  }
+
+  function drop() {
+    if (!lifted) return;
+    lifted.el.style.transform = lifted.prev;
+    lifted.el.style.transition = lifted.prevT;
+    lifted = null;
+  }
+
+  function paintFake(kb) {
+    if (!fakeRatio()) { if (fakeView) fakeView.style.display = 'none'; return; }
+    if (!fakeView) {
+      fakeView = document.createElement('div');
+      fakeView.id = 'dgl-kb-fake';
+      fakeView.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483646;background:#292b30;pointer-events:none';
+      document.body.appendChild(fakeView);
+    }
+    fakeView.style.height = kb + 'px';
+    fakeView.style.display = kb > 0 && isField(document.activeElement) ? 'block' : 'none';
+  }
+
+  function fit() {
+    var kb = kbHeight();
+    root.style.setProperty('--dgl-kb-height', kb + 'px');
+    root.classList.toggle('dgl-kb-open', kb > 0);
+    paintFake(kb);
+    var el = document.activeElement;
+    if (!isField(el)) { drop(); return; }
+    var vv = window.visualViewport;
+    var visibleBottom = fakeRatio() || !vv ? window.innerHeight - kb : vv.offsetTop + vv.height;
+    var gap = 12;
+    var t = liftTarget(el);
+    if (lifted && lifted.el !== t) drop();
+    /* 올리기 전 자리(지금 올린 만큼 되돌려 잰다) — 키보드가 줄면 덜 올린다 */
+    var raw = el.getBoundingClientRect().bottom + (lifted ? lifted.dy : 0);
+    if (!lifted && raw + gap > visibleBottom) {
+      try { el.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e) { /* 옛 웹뷰 */ }
+      raw = el.getBoundingClientRect().bottom;
+    }
+    var dy = Math.min(Math.max(0, raw + gap - visibleBottom), Math.max(0, raw - 40));
+    if (!dy || !t) { drop(); return; }
+    if (!lifted) {
+      /* 판이 스타일시트로 이미 transform 을 쓰면(가운데 맞춤 translateX(-50%) 등) 그 위에 얹는다 — 인라인만 보면 덮어써서
+         판이 옆으로 반 칸 밀렸다(2026-12-11 북부 대공 안드로이드 · .app{left:50%;transform:translateX(-50%)}) */
+      var cs = t.style.transform ? '' : getComputedStyle(t).transform;
+      lifted = { el: t, prev: t.style.transform, prevT: t.style.transition, dy: 0, base: t.style.transform || (cs && cs !== 'none' ? cs : '') };
+    }
+    if (Math.abs(lifted.dy - dy) < 1) return;
+    lifted.dy = dy;
+    t.style.transition = 'transform .18s ease-out';
+    t.style.transform = 'translateY(' + (-dy) + 'px)' + (lifted.base ? ' ' + lifted.base : '');
+  }
+
+  var queued = 0;
+  function later() {
+    if (queued) return;
+    queued = setTimeout(function () { queued = 0; fit(); }, 60);
+  }
+
+  document.addEventListener('focusin', function (e) { if (isField(e.target)) { later(); setTimeout(fit, 350); } }, true);
+  document.addEventListener('focusout', function () { setTimeout(function () { if (!isField(document.activeElement)) { drop(); fit(); } }, 0); }, true);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', later);
+    window.visualViewport.addEventListener('scroll', later);
+  }
+  window.addEventListener('resize', later);
+  window.__DGL_KB_FIT = fit; // 시험용 — 가짜 키보드 값을 바꾼 뒤 바로 맞춘다
+})();</script><!-- dgl-modal-dismiss --><script>(function () {
+  if (window.__DGL_MODAL_DISMISS) return;
+  window.__DGL_MODAL_DISMISS = true;
+  var NO = 'data-modal-no-outside-close';
+  var CLOSE_WORD = /^(×|✕|✖|╳|ⓧ|x|닫기|close|cancel|취소|돌아가기|back|나중에|다음에|later|not now|閉じる|とじる|キャンセル|关闭|關閉|取消|đóng|hủy|cerrar|fermer|schließen|fechar|chiudi|tutup|ปิด)$/i;
+  var CLOSE_LABEL = /(^|\b)(close|dismiss|cancel)(\b|$)|닫기|취소|閉じる|关闭|關閉|đóng/i;
+  var CLOSE_NAME = /(^|[\s_-])(close|closer|dismiss|cancel|btn-?x|x-?btn)([\s_-]|btn|button|$)|(close|cancel|dismiss)(btn|button)|^x$/i;
+
+  function alphaOf(c) {
+    if (!c || c === 'transparent') return 0;
+    var m = /rgba?\(([^)]+)\)/.exec(c);
+    if (!m) return 1;
+    var p = m[1].split(/[\s,\/]+/).filter(Boolean);
+    if (p.length < 4) return 1;
+    var a = p[3];
+    return a.slice(-1) === '%' ? parseFloat(a) / 100 : parseFloat(a);
+  }
+
+  function shown(el) {
+    if (!el || !el.isConnected) return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.pointerEvents === 'none' || parseFloat(cs.opacity) < 0.05) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
+  function exempt(el) {
+    return !!(el.closest && el.closest('[' + NO + ']'));
+  }
+
+  /** 이 요소가 창의 딤인가(누를 수 있는 배경) */
+  function isBackdrop(el) {
+    if (!el || el.nodeType !== 1 || el === document.body || el === document.documentElement) return false;
+    if (el.hasAttribute('data-modal-backdrop')) return shown(el);
+    var cs = getComputedStyle(el);
+    if (cs.position !== 'fixed' && cs.position !== 'absolute') return false;
+    if (!shown(el)) return false;
+    var r = el.getBoundingClientRect();
+    if (r.width < innerWidth * 0.85 || r.height < innerHeight * 0.85) return false;
+    if (el.tagName === 'CANVAS' || el.querySelector('canvas')) return false; // 게임 판 틀은 딤이 아니다
+    var a = alphaOf(cs.backgroundColor);
+    var blur = (cs.backdropFilter && cs.backdropFilter !== 'none') || (cs.webkitBackdropFilter && cs.webkitBackdropFilter !== 'none');
+    var shade = (a > 0.04 && a < 0.985) || blur;
+    if (!shade && a === 0 && cs.backgroundImage && cs.backgroundImage !== 'none' && /gradient/.test(cs.backgroundImage)) shade = /rgba?\([^)]*,\s*0?\.\d+\)/.test(cs.backgroundImage);
+    return !!shade;
+  }
+
+  /** 딤이 품은(빈 딤이면 형제와 같은 부모가 품은) 창 범위 */
+  function scopeOf(dim) {
+    if (dim.children.length) return dim;
+    var p = dim.parentElement;
+    return p && p !== document.body && p !== document.documentElement ? p : null;
+  }
+
+  function textOf(el) {
+    return (el.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /** 창의 닫기 단추 — 같은 경로로 닫는다 */
+  function findClose(scope) {
+    if (!scope) return null;
+    var explicit = scope.querySelector('[data-modal-close]');
+    if (explicit && shown(explicit)) return explicit;
+    var all = scope.querySelectorAll('button,[role="button"],a,input[type="button"],div,span,img,i,svg');
+    var best = null, rank = 9;
+    for (var i = 0; i < all.length && i < 3000; i++) {
+      var el = all[i];
+      if (!shown(el)) continue;
+      // 안쪽 다른 창의 단추는 그 창 몫이다
+      var inner = el.parentElement, nested = false;
+      while (inner && inner !== scope) { if (inner !== el && isBackdrop(inner)) { nested = true; break; } inner = inner.parentElement; }
+      if (nested) continue;
+      var label = (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '') + ' ' + (el.getAttribute('alt') || '');
+      var t = el.children.length === 0 || /^(BUTTON|A)$/.test(el.tagName) || el.getAttribute('role') === 'button' ? textOf(el) : '';
+      var name = (typeof el.className === 'string' ? el.className : (el.getAttribute('class') || '')) + ' ' + (el.id || '');
+      var r = 9;
+      if (CLOSE_LABEL.test(label)) r = 1;
+      else if (t && t.length <= 12 && CLOSE_WORD.test(t)) r = 2;
+      else if (CLOSE_NAME.test(name)) r = 3;
+      if (r < rank || (r === rank && r < 9 && best && best.contains(el))) { best = el; rank = r; if (r === 1) break; } // 같은 급이면 안쪽(실제 단추)
+    }
+    // 글자 단추 안쪽 span 을 골랐으면 누를 수 있는 바깥 단추로 올린다
+    if (best) {
+      var btn = best.closest('button,[role="button"],a');
+      if (btn && scope.contains(btn)) best = btn;
+    }
+    return best;
+  }
+
+  /** 창이 바뀌는지(닫힘·숨김) 지켜본다 */
+  function watch(dim) {
+    var scope = scopeOf(dim) || dim;
+    var seen = { changed: false };
+    var mo = new MutationObserver(function () { seen.changed = true; });
+    mo.observe(scope, { attributes: true, childList: true, subtree: true });
+    if (scope.parentNode) mo.observe(scope.parentNode, { childList: true });
+    seen.stop = function () { mo.disconnect(); };
+    seen.gone = function () { return seen.changed || !dim.isConnected || !shown(dim); };
+    return seen;
+  }
+
+  function press(btn) {
+    try { btn.click(); } catch (e) { /* 아래로 */ }
+  }
+  function pressPointer(btn) {
+    var r = btn.getBoundingClientRect();
+    var o = { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerId: 1, pointerType: 'touch', isPrimary: true };
+    try {
+      btn.dispatchEvent(new PointerEvent('pointerdown', o));
+      btn.dispatchEvent(new PointerEvent('pointerup', o));
+    } catch (e) { /* PointerEvent 없는 옛 웹뷰 */ }
+  }
+
+  /** 닫기 단추로 닫는다 — click 이 안 먹으면(창이 그대로면) 누름·뗌으로 한 번 더 */
+  function closeVia(dim, done) {
+    if (exempt(dim) || dim.getAttribute('data-modal-outside') === 'own') return done && done(false);
+    var btn = findClose(scopeOf(dim));
+    if (!btn) return done && done(false);
+    var w = watch(dim);
+    press(btn);
+    setTimeout(function () {
+      if (!w.gone()) pressPointer(btn);
+      w.stop();
+      if (done) done(true);
+    }, 60);
+  }
+
+  /** 맨 위에 떠 있는 창의 딤 */
+  function topBackdrop() {
+    var els = document.body ? document.body.querySelectorAll('*') : [];
+    var top = null, topZ = -Infinity;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.children.length === 0 && !el.hasAttribute('data-modal-backdrop')) {
+        // 빈 딤(형제 패널 문법)도 받는다 — 단 부모가 창 범위여야
+        if (!el.parentElement || el.parentElement === document.body) continue;
+      }
+      if (!isBackdrop(el)) continue;
+      var z = 0;
+      for (var p = el; p && p !== document.body; p = p.parentElement) {
+        var zi = parseInt(getComputedStyle(p).zIndex, 10);
+        if (!isNaN(zi)) { z = zi; break; }
+      }
+      if (z >= topZ) { top = el; topZ = z; }
+    }
+    return top;
+  }
+
+  /* ── 1. 바깥 탭 ── */
+  var down = null;
+  document.addEventListener('pointerdown', function (e) {
+    down = null;
+    var t = e.target;
+    if (!isBackdrop(t) || exempt(t) || t.getAttribute('data-modal-outside') === 'own') return;
+    down = { el: t, w: watch(t) };
+  }, true);
+  window.addEventListener('click', function (e) {
+    var d = down;
+    down = null;
+    if (!d) return;
+    var gameHandled = d.w.changed || e.defaultPrevented;
+    d.w.stop();
+    if (e.target !== d.el || gameHandled) return;
+    // 게임 자신의 click 처리(프레임워크 다시 그리기 포함)가 끝난 뒤에 본다
+    var w2 = watch(d.el);
+    setTimeout(function () {
+      var handled = w2.gone();
+      w2.stop();
+      if (!handled) closeVia(d.el);
+    }, 0);
+  });
+
+  /* ── 2. ESC · 뒤로 = 맨 위 창 ── */
+  function closeTopSoon() {
+    var dim = topBackdrop();
+    if (!dim || exempt(dim)) return false;
+    if (!findClose(scopeOf(dim))) return false;
+    var w = watch(dim);
+    setTimeout(function () { // 게임이 같은 키로 먼저 닫았으면 그대로 둔다
+      var handled = w.gone();
+      w.stop();
+      if (!handled) closeVia(dim);
+    }, 0);
+    return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') closeTopSoon();
+  }, true);
+
+  var capBack = false;
+  document.addEventListener('backbutton', function () {
+    if (!capBack) closeTopSoon();
+  });
+  function wireCapacitor() {
+    var C = window.Capacitor;
+    if (window.__DGL_BACK_OWNED || !C || !C.isNativePlatform || !C.isNativePlatform()) return;
+    if (C.isPluginAvailable && !C.isPluginAvailable('App')) return;
+    var App = (C.Plugins && C.Plugins.App) || null;
+    if (!App || !App.addListener) return;
+    capBack = true;
+    App.addListener('backButton', function (ev) {
+      if (closeTopSoon()) return;
+      if (ev && ev.canGoBack) history.back(); // 귀가 없을 때 Capacitor 가 하던 그대로
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(wireCapacitor, 0);
+  else window.addEventListener('load', function () { setTimeout(wireCapacitor, 0); });
+
+  window.__DGL_MODAL_DISMISS_API = { isBackdrop: isBackdrop, findClose: findClose, topBackdrop: topBackdrop, closeTop: closeTopSoon };
+})();</script></body>
+</html>
+
