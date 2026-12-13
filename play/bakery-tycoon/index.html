@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dongnebakery","build":"e87aca0f6e","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dongnebakery","build":"02254d7f4","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -30,7 +30,8 @@
   var nav_ = typeof navigator !== "undefined" ? navigator : {};
   var inApp = !native && (!!nav_.webdriver || /FBAN|FBAV|FB_IAB|Instagram|Barcelona|KAKAOTALK|NAVER\(inapp|DaumApps|Line\/|musical_ly|BytedanceWebview|TikTok|Snapchat|; wv\)/i.test(String(nav_.userAgent || "")));
   /* 같은 사이트(dumbgamelab.com/play/*)의 게임들은 저장소 칸 하나를 같이 쓴다 — 지난 판의 게임은 그 판이 적은 g 로 보낸다(지금 연 게임 탓으로 세지 않게) */
-  var run = { sid: sid, g: CFG.game, ver: ver, fg: document.visibilityState === "hidden" ? 0 : 1, ia: inApp ? 1 : 0, crumbs: crumbs, at: t0 };
+  /* lt = 마지막 누름 시각(0 = 이 판에선 아직 안 누름) — 웹 비정상 종료가 «하던 판»인지 «자리 비운 탭»인지 가른다(t-261026-u4zq) */
+  var run = { sid: sid, g: CFG.game, ver: ver, fg: document.visibilityState === "hidden" ? 0 : 1, ia: inApp ? 1 : 0, crumbs: crumbs, at: t0, lt: 0 };
   function clock() { var d = new Date(); return ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2) + "." + Math.floor(d.getMilliseconds() / 100); }
   var saveT = 0, lastCrumb = "", rep = 1;
   /* 같은 줄이 잇달아 오면 한 칸에 «×N» 으로 센다 — 부팅 때 같은 경고 104줄(치치캠프 THREE toNonIndexed)이 30칸을 전부 밀어내
@@ -78,7 +79,7 @@
     var tx = (el.innerText || el.getAttribute && el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 20);
     return s + (tx ? " «" + tx + "»" : "");
   }
-  document.addEventListener("pointerdown", function (e) { crumb("누름 " + (e.target && e.target.tagName === "CANVAS" ? "canvas " + Math.round(e.clientX) + "," + Math.round(e.clientY) : label(e.target))); }, true);
+  document.addEventListener("pointerdown", function (e) { run.lt = Date.now(); crumb("누름 " + (e.target && e.target.tagName === "CANVAS" ? "canvas " + Math.round(e.clientX) + "," + Math.round(e.clientY) : label(e.target))); }, true);
   ["warn", "error"].forEach(function (lv) {
     var orig = console[lv];
     console[lv] = function () { try { crumb("console." + lv + " " + [].slice.call(arguments).map(function (a) { return a && a.message || String(a); }).join(" ")); } catch (e) { /* 그만 */ } return orig.apply(console, arguments); };
@@ -180,7 +181,12 @@
    * 같은 탭 다시 읽기가 «앞 화면에서 꺼짐»으로 섰다(PC방 웹 3f9b5d33f · t-261114-o1cn). 브라우저가 버렸다고 말하거나(document.wasDiscarded),
    * 마지막으로 살아 있던 때(hb·없으면 시작)에서 3분 넘게 지나 다시 읽혔으면 세지 않는다 — 앞 화면 죽음은 곧바로 다시 읽힌다(사파리 자동·크롬 «앗, 이런!» 다시 읽기) */
   var prevAlive = prev ? Math.max(+prev.hb || 0, +prev.at || 0) : 0;
-  var webDied = !native && !!prev && navType() === "reload" && tabPrev === prev.sid && !document.wasDiscarded && !!prevAlive && Date.now() - prevAlive < 180000;
+  /* 자리 비운 탭 — 켜 두고 10분 넘게(또는 한 번도) 안 누른 채 보이는 탭으로 남았다 사라진 판은 세지 않는다. 한 번뿐인 인생 웹 20fe20dc2e:
+   * 첫 화면 통계 요청 한 줄 뒤 누름 0번으로 한 시간 가까이 살아 있다가 다시 읽혔다(빵부스러기 «30:04 요청 실패» · 보고 «:29:54» · t-261026-u4zq).
+   * 첫 화면을 한 시간 띄운 JS 힙은 평탄(6.8MB)했다 — 플레이어가 없던 탭의 끝(브라우저 다시 켜기·세션 복원·기기 쪽 정리)과 앞 화면 죽음을 못 가른다.
+   * 하던 판(10분 안에 누름)은 그대로 센다 · lt 를 안 적던 옛 번들 기록은 예전처럼 센다 */
+  var idleTab = !!prev && prev.lt !== undefined && !(+prev.lt > 0 && prevAlive - +prev.lt < 600000);
+  var webDied = !native && !!prev && navType() === "reload" && tabPrev === prev.sid && !document.wasDiscarded && !!prevAlive && Date.now() - prevAlive < 180000 && !idleTab;
   if (prev && prev.fg === 1 && prev.sid && !iosGone && !prev.ia && !inApp && (native ? !(prev.hb && Date.now() - prev.hb < 12000) : webDied)) {
     /* 지난 판 기록으로 보낸다(그 판의 버전·행동) — 지문이 «비정상 종료 + 마지막 화면» 으로 묶인다 */
     var last = (prev.crumbs || []).filter(function (c) { return / 화면 /.test(c); }).pop() || "";
@@ -198,7 +204,11 @@
       heldT = setTimeout(noAnswer, 90000);
       window.addEventListener("load", function () { if (held) { clearTimeout(heldT); heldT = setTimeout(noAnswer, 20000); } });
     }
-    else post("/e", ab);
+    else {
+      /* 웹 — 판 길이·마지막 누름·마지막 살아 있음을 한 줄로(다음 재발이 «하던 판 죽음»인지 바로 보이게 · t-261026-u4zq) */
+      if (!native) { var nw = Date.now(), mn = function (ms) { return Math.round(ms / 6000) / 10 + "분"; }; ab.b = ab.b.concat(["웹 다시 읽기 — 판 " + mn(prevAlive - (+prev.at || prevAlive)) + " · 마지막 누름 " + (+prev.lt > 0 ? mn(nw - prev.lt) + " 전" : "기록 없음") + " · 마지막 살아 있음 " + Math.round((nw - prevAlive) / 1000) + "초 전"]); }
+      post("/e", ab);
+    }
   }
   if (!run.fg) crumb("뒤에서 켜짐");
   store(run);
@@ -244,6 +254,13 @@
     for (var i = 0; i < arguments.length; i++) { var n = arguments[i]; this.appendChild(typeof n === 'object' && n ? n : d.createTextNode(String(n))); }
   }
   ['Element', 'Document', 'DocumentFragment'].forEach(function (n) { if (window[n]) def(window[n].prototype, 'replaceChildren', replaceChildren); });
+  /* toggleAttribute(name, force)(Chrome 69·iOS 12) — 옛 웹뷰는 캐릭터 고르기 단추에서 «a.toggleAttribute is not a function»(UselessApp pick.ts sync · t-261213-dgmn).
+   * 빵집 hud·한 번뿐인 인생·뿌주크랜드 튜토리얼도 쓴다 · 돌려주는 값 = 붙어 있나(표준과 같다) */
+  if (window.Element) def(window.Element.prototype, 'toggleAttribute', function (name, force) {
+    var on = force === undefined ? !this.hasAttribute(name) : !!force;
+    if (on) { if (!this.hasAttribute(name)) this.setAttribute(name, ''); } else this.removeAttribute(name);
+    return on;
+  });
   /* crypto.randomUUID(Chrome 92·iOS 15.4) — 옛 웹뷰는 뽑기 버튼에서 «crypto.randomUUID is not a function»(0913sample social.js begin · t-261103-7rs3).
    * getRandomValues(Chrome 11) 로 RFC 4122 v4 를 만든다 · 그마저 없으면 Math.random */
   var cr = window.crypto || window.msCrypto;
@@ -448,7 +465,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"e87aca0f6e","game":"dongnebakery","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"02254d7f4","game":"dongnebakery","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
 <meta name="description" content="골목 작은 빵집을 다시 열어 6단계로 키워요. 반죽·속·토핑을 골라 빵 24종을 굽고 진열대를 채워요. · Idle bakery tycoon. Bake 24 named breads, fill the shelves and grow a tiny alley bakery into a national landmark.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="동네빵집 키우기 · Bakery Simulator: Idle Tycoon">
@@ -606,7 +623,7 @@
     #dgl-boot-static i::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 4px; background: #e8a83c; animation: dgl-boot-static 1.1s ease-in-out infinite; }
     @keyframes dgl-boot-static { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-BhcF0KG9.js"></script>
+  <script type="module" crossorigin src="./assets/index-_iYI3f81.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
