@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>The Cash Register Was Born From a Ship Propeller Counter</title>
+    <link>https://dumbgamelab.com/en/blog/cash-register/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/cash-register/</guid>
+    <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Bar owner James Ritty suspected staff of pocketing money and built the cash register after seeing a ship&#39;s propeller counter. He and his brother patented it in 1879.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/cash-register.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>My Virtual Joystick Felt Sluggish. I Kept Tuning Deceleration, but the Circle Was the Culprit</title>
     <link>https://dumbgamelab.com/en/blog/joystick-circle-not-following/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/joystick-circle-not-following/</guid>
@@ -222,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/games-like-bakery-story/</guid>
     <pubDate>Sat, 28 Nov 2026 15:00:00 GMT</pubDate>
     <description>8 bakery and restaurant games like Bakery Story, installed on a Galaxy Z Flip5 on Nov 29, 2026. First screens, airplane-mode relaunch, downloads and Play Offline labels.</description>
-  </item>
-  <item>
-    <title>When Mice Got Cold, Their Goosebump Nerves Even Grew New Fur</title>
-    <link>https://dumbgamelab.com/en/blog/goosebumps-hair/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/goosebumps-hair/</guid>
-    <pubDate>Sat, 28 Nov 2026 15:00:00 GMT</pubDate>
-    <description>In mice, the nerve and muscle behind goosebumps also controlled hair stem cells. This study can&#39;t say whether the same is true in people.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/goosebumps-hair-beach.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

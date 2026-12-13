@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>收银机，是看了船上的螺旋桨计数器才想到的</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/cash-register/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/cash-register/</guid>
+    <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
+    <description>怀疑店员私吞钱款的酒馆老板里蒂（James Ritty），从船上螺旋桨的转数计数器得到启发，造出了收银机。1879年他和弟弟一起拿到了专利。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/cash-register.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>贴在礁石上的小海螺，牙比蜘蛛丝还结实</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/limpet-teeth/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/limpet-teeth/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
     <description>熊蜂在没有食物奖励的情况下反复滚动小球。研究团队认为，这种行为符合动物玩耍的判定标准。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/bee-ball-cover.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>“Zipper”原本是胶靴的名字</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/zipper-boots/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/zipper-boots/</guid>
-    <pubDate>Fri, 13 Nov 2026 15:00:00 GMT</pubDate>
-    <description>Zipper 原本是1923年一款胶靴的商品名，后来却成了拉链的名字。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/zipper-coil.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
