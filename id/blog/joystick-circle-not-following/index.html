@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joystick virtual game tembak mobile terasa berat: biangnya bukan nilai perlambatan, tapi lingkarannya</title>
+<meta name="description" content="Kontrol game tembak mobile saya terasa berat, jadi saya utak-atik nilai perlambatan dulu, tapi bukan itu. Akar masalahnya lingkaran luar joystick tidak mengikuti jari. Saya tulis angka hasil ukur di ponsel dan cara memperbaikinya.">
+<link rel="canonical" href="https://dumbgamelab.com/id/blog/joystick-circle-not-following/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/id/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Joystick virtual game tembak mobile terasa berat: biangnya bukan nilai perlambatan, tapi lingkarannya">
+<meta property="og:description" content="Kontrol game tembak mobile saya terasa berat, jadi saya utak-atik nilai perlambatan dulu, tapi bukan itu. Akar masalahnya lingkaran luar joystick tidak mengikuti jari. Saya tulis angka hasil ukur di ponsel dan cara memperbaikinya.">
+<meta property="og:url" content="https://dumbgamelab.com/id/blog/joystick-circle-not-following/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg">
+<meta property="og:locale" content="id">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Joystick terasa berat, saya cuma utak-atik perlambatan. Biangnya lingkaran","description":"Kontrol game tembak mobile saya terasa berat, jadi saya utak-atik nilai perlambatan dulu, tapi bukan itu. Akar masalahnya lingkaran luar joystick tidak mengikuti jari. Saya tulis angka hasil ukur di ponsel dan cara memperbaikinya.","inLanguage":"id","datePublished":"2026-12-13","dateModified":"2026-12-13","image":"https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg","mainEntityOfPage":"https://dumbgamelab.com/id/blog/joystick-circle-not-following/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Trigger Trio","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/id/blog/"},{"@type":"ListItem","position":3,"name":"Joystick terasa berat, saya cuma utak-atik perlambatan. Biangnya lingkaran","item":"https://dumbgamelab.com/id/blog/joystick-circle-not-following/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kenapa joystick virtual di mobile terasa berat?","acceptedAnswer":{"@type":"Answer","text":"Sering kali penyebabnya penanganan titik asal input, bukan nilai perlambatan. Kalau lingkaran terkunci di tempat pertama disentuh, menarik jari balik tetap menghasilkan input ke arah yang sama. Kalau lingkaran luar dibuat mengikuti jari yang melewatinya, respons saat tarik balik jadi lebih cepat."}},{"@type":"Question","name":"Joystick yang lingkarannya mengikuti jari disebut apa?","acceptedAnswer":{"@type":"Answer","text":"Biasanya disebut floating joystick, atau joystick dengan lingkaran yang mengikuti jari. Begitu jari melewati radius lingkaran luar, pusat lingkaran tertarik ke arah jari."}},{"@type":"Question","name":"Bagaimana cara mengukur rasa kontrol?","acceptedAnswer":{"@type":"Answer","text":"Saya memasukkan lintasan jari yang sama ke dua game, lalu membandingkan waktu start, kecepatan 90%, belok, berhenti, dan tarik balik dalam ms. Jeda antar frame juga saya ukur untuk menyingkirkan dulu kemungkinan masalah render."}},{"@type":"Question","name":"Berapa nilai perlambatan yang pas?","acceptedAnswer":{"@type":"Answer","text":"Jawabannya beda di tiap game. Di Trigger Trio, dengan τ 0,12 luncuran setelah jari lepas 36~41px, mendekati 31~39px milik game populer yang saya bandingkan."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/id/games/">Game</a><a href="/id/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/id/blog/">Blog</a> · Di balik layar</p>
+    <p class="kicker">Catatan kesalahan developer solo</p>
+    <h1>Joystick terasa berat, saya cuma utak-atik perlambatan. Biangnya lingkaran</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-13">2026-12-13</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/joystick-circle-not-following/stage1.jpg" alt="Layar pertarungan Trigger Trio. Lingkaran joystick virtual terlihat di kiri bawah, dan sang pahlawan bergerak di antara dinding ungu dan semak biru" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio" width="52" height="52">
+  <p class="gs-title">Trigger Trio</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Did%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">Saat membuat Trigger Trio, ada yang bilang kontrolnya berat. Awalnya saya curiga nilai perlambatan dan memutar nilainya berkali-kali, tapi rasanya tetap sama. Setelah saya ukur lintasan jari di ponsel dengan kondisi yang sama, akselerasi, belok, dan frame ternyata tidak bermasalah. Penyebab sebenarnya: lingkaran luar joystick tertancap di tempat pertama kali disentuh, jadi saat jari ditarik balik, karakter masih terus jalan ke arah yang sama cukup lama. Setelah lingkarannya saya buat mengikuti jari, respons saat jari ditarik balik mulai berbalik di 218~232ms.</p>
+    <nav class="toc"><p>Isi artikel</p><ol><li><a href="#s1">Mengubah kata «berat» jadi angka</a></li><li><a href="#s2">Tiga tersangka ternyata tidak bersalah</a></li><li><a href="#s3">Lingkarannya tertancap di tempat pertama disentuh</a></li><li><a href="#s4">Perbaikan dan hasil ukur di ponsel</a></li><li><a href="#s5">Mencegah kesalahan yang sama dengan uji otomatis</a></li><li><a href="#s6">Malam itu tetap terasa berat</a></li></ol></nav>
+    <section id="s1"><h2>Mengubah kata «berat» jadi angka</h2>
+<p>Saat membuat Trigger Trio, game tembak 3 lawan 3, yang paling sering saya dengar adalah «geraknya berat». Begitu saya coba sendiri game populer sejenis, saya langsung merasakan bedanya. Jadi saya mulai dari tersangka yang paling umum: nilai perlambatan, yang menentukan seberapa jauh karakter meluncur setelah jari dilepas.</p>
+<p>Tapi seberapa pun nilainya diputar, rasa berat itu tetap ada. Saya menilai tidak ada gunanya mengandalkan perasaan, jadi saya ganti cara. Di ponsel, saya masukkan lintasan jari yang persis sama ke game populer itu dan ke game saya, lalu mengukur start, kecepatan maksimum, belok, berhenti, dan tarik balik dalam satuan ms.</p>
+<figure><img src="/blog/img/joystick-circle-not-following/stage3.jpg" alt="Pertarungan stage 3 di Trigger Trio. Lingkaran joystick di kiri bawah dan tombol serang di kanan bawah terlihat" loading="lazy" decoding="async"><figcaption>Uji kontrol dijalankan di layar ini dengan memasukkan lintasan jari apa adanya.</figcaption></figure></section>
+<section id="s2"><h2>Tiga tersangka ternyata tidak bersalah</h2>
+<p>Awalnya saya curiga pada tiga hal: akselerasi, belok, dan frame render. Hasilnya terpisah dengan cukup jelas. Ketiganya menghasilkan nilai hampir sama dengan game populer itu, jadi dari angka saja sudah pasti bukan di situ yang perlu dikutak-katik.</p>
+<div class="tbl"><table><thead><tr><th>Yang dicurigai</th><th>Nilai terukur</th><th>Putusan</th></tr></thead><tbody><tr><td>Frame render</td><td>Median jeda antar frame 16.8ms, sama dengan game populer itu</td><td>Tidak bersalah</td></tr><tr><td>Akselerasi (start)</td><td>Game kami 185~201ms, game populer 205~246ms</td><td>Tidak bersalah</td></tr><tr><td>Belok</td><td>Game kami 227~241ms, game populer 192~242ms</td><td>Tidak bersalah</td></tr><tr><td>Meluncur setelah jari lepas</td><td>Game kami 49px, game populer 31~39px</td><td>Agak panjang</td></tr><tr><td>Respons saat jari ditarik balik</td><td>Game populer berbalik dalam 178ms, game kami tidak berbalik</td><td>Biang keladi</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>Lingkarannya tertancap di tempat pertama disentuh</h2>
+<p>Joystick di game populer itu membuat lingkaran luarnya mengikuti jari begitu jari melewati radiusnya. Jadi walau jari sedang ditarik jauh, cukup ditarik balik sedikit, pusat lingkaran langsung mendekat dan input berbalik ke arah sebaliknya. Radiusnya 0,14 kali tinggi layar.</p>
+<p>Di game saya, titik asalnya terkunci di tempat pertama kali disentuh. Sampai jari melewati titik itu, input tetap mengarah ke sisi yang sama dan karakter terus berjalan ke sana. Ibu jari sudah ditarik pelan-pelan, tapi karakter malah makin ke arah dinding. Persis rasa berat itu.</p>
+<figure><img src="/blog/img/joystick-circle-not-following/combat.jpg" alt="Adegan pertarungan Trigger Trio. Sang pahlawan menembakkan api sambil melewati semak biru" loading="lazy" decoding="async"><figcaption>Di stage sempit di antara semak yang sering menuntut ganti arah, perbedaan ini terasa makin besar.</figcaption></figure></section>
+<section id="s4"><h2>Perbaikan dan hasil ukur di ponsel</h2>
+<p>Saya buat lingkarannya mengikuti jari dan menyetel radius maksimum gagang di 0,14h. Perlambatan τ juga saya turunkan dari 0,17 ke 0,12, sehingga luncuran setelah jari lepas turun dari 49px menjadi 36~41px.</p>
+<div class="tbl"><table><thead><tr><th>Ukur di ponsel (ms)</th><th>Game populer</th><th>Sebelum diperbaiki</th><th>Sesudah diperbaiki</th></tr></thead><tbody><tr><td>Start</td><td>205~246</td><td>201</td><td>185</td></tr><tr><td>Kecepatan 90%</td><td>542~555</td><td>368</td><td>399~485</td></tr><tr><td>Berhenti</td><td>381~451</td><td>363</td><td>297~330</td></tr><tr><td>Meluncur (px)</td><td>31~39</td><td>49</td><td>36~41</td></tr><tr><td>Berbalik saat ditarik balik</td><td>178</td><td>Tidak berbalik</td><td>218~232</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>Mencegah kesalahan yang sama dengan uji otomatis</h2>
+<p>Supaya angka yang sama bisa dicek lagi nanti, saya buat uji kontrol. Uji ini mengukur start, kecepatan 90%, belok, berhenti, sampai apakah lingkaran mengikuti jari, dengan rentang yang diizinkan dari game populer itu. Kalau dijalankan di versi lama, tiga kolom meleset dan ujinya gagal, jadi ujinya sendiri bisa mengenali versi yang salah.</p>
+</section>
+<section id="s6"><h2>Malam itu tetap terasa berat</h2>
+<p>Angka yang mirip belum berarti rasa di tangan sama. Malam itu juga saya coba sendiri dan masih terasa berat. Sebabnya, saya hanya mencocokkan video dan tangkapan layar dengan game populer itu, tidak mengukur rasa jari berdampingan, lalu langsung mendorongnya ke arah rilis.</p>
+<p>Satu hal yang saya putuskan dari kejadian ini. Rasa kontrol harus diukur dengan tangan, berdampingan dengan game populer itu, bukan lewat video. Penilaian berikutnya saya lakukan dengan cara itu.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Kenapa joystick virtual di mobile terasa berat?</summary><p>Sering kali penyebabnya penanganan titik asal input, bukan nilai perlambatan. Kalau lingkaran terkunci di tempat pertama disentuh, menarik jari balik tetap menghasilkan input ke arah yang sama. Kalau lingkaran luar dibuat mengikuti jari yang melewatinya, respons saat tarik balik jadi lebih cepat.</p></details><details><summary>Joystick yang lingkarannya mengikuti jari disebut apa?</summary><p>Biasanya disebut floating joystick, atau joystick dengan lingkaran yang mengikuti jari. Begitu jari melewati radius lingkaran luar, pusat lingkaran tertarik ke arah jari.</p></details><details><summary>Bagaimana cara mengukur rasa kontrol?</summary><p>Saya memasukkan lintasan jari yang sama ke dua game, lalu membandingkan waktu start, kecepatan 90%, belok, berhenti, dan tarik balik dalam ms. Jeda antar frame juga saya ukur untuk menyingkirkan dulu kemungkinan masalah render.</p></details><details><summary>Berapa nilai perlambatan yang pas?</summary><p>Jawabannya beda di tiap game. Di Trigger Trio, dengan τ 0,12 luncuran setelah jari lepas 36~41px, mendekati 31~39px milik game populer yang saya bandingkan.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Tembak 3v3, pilih 1 dari 3</p><p class="gb-title"><a href="/id/games/chichibrawl/">Trigger Trio</a></p><p class="gb-hook">Coba tarik balik jari kamu sendiri di Trigger Trio. Kabari saya bagaimana joystick-nya sekarang, nanti saya masukkan ke perbaikan berikutnya.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Did%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Bahasa lain</span><a href="/en/blog/joystick-circle-not-following/" hreflang="en" lang="en">English</a><a href="/ko/blog/joystick-circle-not-following/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/joystick-circle-not-following/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/joystick-circle-not-following/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>Bahasa Indonesia</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

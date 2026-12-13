@@ -7,6 +7,13 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>My Virtual Joystick Felt Sluggish. I Kept Tuning Deceleration, but the Circle Was the Culprit</title>
+    <link>https://dumbgamelab.com/en/blog/joystick-circle-not-following/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/joystick-circle-not-following/</guid>
+    <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
+    <description>My mobile shooter&#39;s virtual joystick felt sluggish, so I tweaked deceleration first. Wrong suspect. The outer circle never followed the thumb. Here are the numbers I measured on a phone and the fix.</description>
+  </item>
+  <item>
     <title>A Tiny Snail&#39;s Teeth on a Rock Are Stronger Than Spider Silk</title>
     <link>https://dumbgamelab.com/en/blog/limpet-teeth/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/limpet-teeth/</guid>
@@ -223,14 +230,6 @@
     <pubDate>Sat, 28 Nov 2026 15:00:00 GMT</pubDate>
     <description>In mice, the nerve and muscle behind goosebumps also controlled hair stem cells. This study can&#39;t say whether the same is true in people.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/goosebumps-hair-beach.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>The “America” in the America&#39;s Cup Was a Boat, Not a Country</title>
-    <link>https://dumbgamelab.com/en/blog/americas-cup-yacht/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/americas-cup-yacht/</guid>
-    <pubDate>Fri, 27 Nov 2026 15:00:00 GMT</pubDate>
-    <description>The America in the America&#39;s Cup is the name of the yacht that won in 1851.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/americas-cup-yacht.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

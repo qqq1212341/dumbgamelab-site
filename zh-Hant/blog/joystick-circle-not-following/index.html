@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虛擬搖桿操作手感很悶？問題不在減速值，而是那個圓</title>
+<meta name="description" content="手機射擊遊戲的操作手感很悶，我先去調減速值，結果找錯方向。真正的原因是搖桿外圈沒有跟著手指走。這篇整理我在實機上量到的數字和修正方法。">
+<link rel="canonical" href="https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/joystick-circle-not-following/">
+<link rel="alternate" type="application/rss+xml" href="/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="虛擬搖桿操作手感很悶？問題不在減速值，而是那個圓">
+<meta property="og:description" content="手機射擊遊戲的操作手感很悶，我先去調減速值，結果找錯方向。真正的原因是搖桿外圈沒有跟著手指走。這篇整理我在實機上量到的數字和修正方法。">
+<meta property="og:url" content="https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"搖桿手感很悶，我一直調減速值，其實兇手是那個圓","description":"手機射擊遊戲的操作手感很悶，我先去調減速值，結果找錯方向。真正的原因是搖桿外圈沒有跟著手指走。這篇整理我在實機上量到的數字和修正方法。","inLanguage":"zh-TW","datePublished":"2026-12-13","dateModified":"2026-12-13","image":"https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg","mainEntityOfPage":"https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Trigger Trio Roguelike Shooter","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://dumbgamelab.com/zh-Hant/blog/"},{"@type":"ListItem","position":3,"name":"搖桿手感很悶，我一直調減速值，其實兇手是那個圓","item":"https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手機虛擬搖桿為什麼會覺得悶？","acceptedAnswer":{"@type":"Answer","text":"原因常常不是減速值，而是輸入原點的處理。圓如果釘在最初按下的位置，手指往回拉時還是會一直輸入同一個方向。讓圓跟著超過外圈的手指走，回拉的反應就會變快。"}},{"@type":"Question","name":"圓會跟著手指走的搖桿叫什麼？","acceptedAnswer":{"@type":"Answer","text":"一般叫浮動搖桿，也有人說跟手搖桿。手指超過外圈半徑時，圓心會被拉向手指的方向。"}},{"@type":"Question","name":"操作手感要怎麼量？","acceptedAnswer":{"@type":"Answer","text":"我把同一條手指軌跡輸入兩個遊戲，用 ms 比較起步、90% 速度、轉向、停止和回拉的時間。影格間隔也一起量，先排除是不是渲染的問題。"}},{"@type":"Question","name":"減速值設多少才合適？","acceptedAnswer":{"@type":"Answer","text":"答案每款遊戲都不一樣。Trigger Trio 在 τ 0.12 時，放手後的滑行是 36~41px，接近我比較的熱門射擊遊戲的 31~39px。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/zh-Hant/games/">遊戲</a><a href="/zh-Hant/blog/">部落格</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/zh-Hant/blog/">部落格</a> · 開發幕後</p>
+    <p class="kicker">獨立開發失誤紀錄</p>
+    <h1>搖桿手感很悶，我一直調減速值，其實兇手是那個圓</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-13">2026-12-13</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/joystick-circle-not-following/stage1.jpg" alt="Trigger Trio 戰鬥畫面。左下角有虛擬搖桿的圓，英雄在紫色牆壁和藍色草叢之間移動" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio Roguelike Shooter" width="52" height="52">
+  <p class="gs-title">Trigger Trio Roguelike Shooter</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Dzh-Hant%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">我在做 Trigger Trio 時聽到操作很悶，一開始懷疑是減速值，反覆調了好幾次，手感還是沒變。後來在手機上用同一條手指軌跡去量，加速、轉向和影格都沒有問題。真正的原因是搖桿外圈釘在最初按下的位置，手指往回拉時，角色還是會往同一個方向走一段。把圓改成會跟著手指之後，回拉的反應變成 218~232ms。</p>
+    <nav class="toc"><p>本文目錄</p><ol><li><a href="#s1">把「很悶」變成數字</a></li><li><a href="#s2">三個嫌疑犯都無罪</a></li><li><a href="#s3">圓被釘在原地</a></li><li><a href="#s4">修正內容與實機量測</a></li><li><a href="#s5">用測試擋住同樣的失誤</a></li><li><a href="#s6">那天晚上還是覺得悶</a></li></ol></nav>
+    <section id="s1"><h2>把「很悶」變成數字</h2>
+<p>我在做 3 對 3 射擊遊戲 Trigger Trio，聽到最多的就是「移動很悶」。我自己玩同類型的熱門射擊遊戲，一上手就覺得不一樣。所以我先抓最常見的嫌疑犯，也就是決定放手後角色會滑多遠的減速值。</p>
+<p>但不管怎麼調，那種悶還是一樣。我判斷光靠感覺沒辦法再改，就換了方式：在實機上把同一條手指軌跡分別輸入熱門射擊遊戲和我們的遊戲，用 ms 量起步、最高速、轉向、停止和回拉的反應。</p>
+<figure><img src="/blog/img/joystick-circle-not-following/stage3.jpg" alt="Trigger Trio 第 3 關戰鬥。左下角是搖桿的圓，右下角是攻擊按鈕" loading="lazy" decoding="async"><figcaption>操作測試就是在這個畫面上，直接輸入手指軌跡跑出來的。</figcaption></figure></section>
+<section id="s2"><h2>三個嫌疑犯都無罪</h2>
+<p>我先懷疑加速、轉向和渲染影格這三項，結果分得很乾脆，三項的數值都和熱門射擊遊戲幾乎一樣，用數字確認了不是該動手的地方。</p>
+<div class="tbl"><table><thead><tr><th>懷疑的項目</th><th>量到的數值</th><th>判定</th></tr></thead><tbody><tr><td>渲染影格</td><td>影格間隔中位數 16.8ms，和熱門射擊遊戲相同</td><td>無罪</td></tr><tr><td>加速（起步）</td><td>我們 185~201ms，熱門射擊遊戲 205~246ms</td><td>無罪</td></tr><tr><td>轉向</td><td>我們 227~241ms，熱門射擊遊戲 192~242ms</td><td>無罪</td></tr><tr><td>放手後滑行</td><td>我們 49px，熱門射擊遊戲 31~39px</td><td>稍微長一點</td></tr><tr><td>手指回拉時的反應</td><td>熱門射擊遊戲 178ms 就反向，我們不會轉</td><td>兇手</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>圓被釘在原地</h2>
+<p>熱門射擊遊戲的搖桿，只要手指超過外圈半徑，圓就會跟著手指走。拉得很遠之後只要稍微往回拉，圓心就靠近了，輸入馬上變成反方向。半徑是螢幕高度的 0.14 倍。</p>
+<p>我們的版本是原點固定在最初按下的位置，手指沒越過那個點之前，輸入一直指向同一邊，角色也一直往那邊走。拇指輕輕往回拉，角色卻還往牆邊衝，就是那種悶。</p>
+<figure><img src="/blog/img/joystick-circle-not-following/combat.jpg" alt="Trigger Trio 戰鬥場景。英雄噴出火焰，穿過藍色草叢" loading="lazy" decoding="async"><figcaption>在狹窄草叢裡常常轉向的關卡，這個差異感受特別明顯。</figcaption></figure></section>
+<section id="s4"><h2>修正內容與實機量測</h2>
+<p>我讓圓跟著手指走，並把搖桿最大半徑調成 0.14h。減速 τ 也從 0.17 降到 0.12，放手後的滑行就從 49px 變成 36~41px。</p>
+<div class="tbl"><table><thead><tr><th>實機量測(ms)</th><th>熱門射擊遊戲</th><th>修正前</th><th>修正後</th></tr></thead><tbody><tr><td>起步</td><td>205~246</td><td>201</td><td>185</td></tr><tr><td>90% 速度</td><td>542~555</td><td>368</td><td>399~485</td></tr><tr><td>停止</td><td>381~451</td><td>363</td><td>297~330</td></tr><tr><td>滑行(px)</td><td>31~39</td><td>49</td><td>36~41</td></tr><tr><td>回拉時反向</td><td>178</td><td>不會轉</td><td>218~232</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>用測試擋住同樣的失誤</h2>
+<p>為了下次還能確認同樣的數字，我做了一個操作測試。起步、90% 速度、轉向、停止，再到圓有沒有跟手，都用熱門射擊遊戲的容許範圍來量。拿舊版去跑會有三格對不上而失敗，所以測試自己就能認出錯誤的版本。</p>
+</section>
+<section id="s6"><h2>那天晚上還是覺得悶</h2>
+<p>數字接近了，手上的感覺卻沒有一起變得一樣。同一天晚上我自己玩，還是覺得很悶。因為我只確認影片和截圖跟熱門射擊遊戲對得上，沒有把手指的感覺並排量，就把版本送去準備上架了。</p>
+<p>這件事我只決定了一件事：手感要用手、跟熱門射擊遊戲並排來量，不能靠影片。下一次判定就照這個方式重來。</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>手機虛擬搖桿為什麼會覺得悶？</summary><p>原因常常不是減速值，而是輸入原點的處理。圓如果釘在最初按下的位置，手指往回拉時還是會一直輸入同一個方向。讓圓跟著超過外圈的手指走，回拉的反應就會變快。</p></details><details><summary>圓會跟著手指走的搖桿叫什麼？</summary><p>一般叫浮動搖桿，也有人說跟手搖桿。手指超過外圈半徑時，圓心會被拉向手指的方向。</p></details><details><summary>操作手感要怎麼量？</summary><p>我把同一條手指軌跡輸入兩個遊戲，用 ms 比較起步、90% 速度、轉向、停止和回拉的時間。影格間隔也一起量，先排除是不是渲染的問題。</p></details><details><summary>減速值設多少才合適？</summary><p>答案每款遊戲都不一樣。Trigger Trio 在 τ 0.12 時，放手後的滑行是 36~41px，接近我比較的熱門射擊遊戲的 31~39px。</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio Roguelike Shooter" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Pick 1 of 3 Augments &amp; 3v3</p><p class="gb-title"><a href="/zh-Hant/games/chichibrawl/">Trigger Trio Roguelike Shooter</a></p><p class="gb-hook">請你在 Trigger Trio 裡親手把手指往回拉看看。告訴我現在搖桿的手感如何，我會用在下一次修正。</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Dzh-Hant%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>更多文章</h2><div class="cards"><a class="pcard" href="/zh-Hant/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>溫泉與澡堂題材的遊戲8款，用商店標示比較</b><span class="pc-desc">溫泉、澡堂題材的遊戲，依 Steam、Google Play、App Store 原文標示排成一張表。價格、評價、是否放置、有沒有韓文與日文都列出，也寫了我們自己遊戲的弱點。</span></a><a class="pcard" href="/zh-Hant/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-zh-Hant.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>離線也能玩的放置經營手遊，用商店標示篩出的8款</b><span class="pc-desc">放置經營手遊哪些能離線玩？依 Google Play 與 App Store 原文標示，把標籤、說明、價格、廣告列成一張表，也寫出我們自己遊戲的弱點。</span></a><a class="pcard" href="/zh-Hant/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-zh-Hant.jpg" alt="" loading="lazy"><span class="pc-type">類似遊戲</span><b>開羅遊戲玩完了：依喜歡的味道挑下一款，共14款</b><span class="pc-desc">玩過一輪開羅遊戲（Kairosoft）的人，下一款可以從「短時間慢慢養、經營小店照顧員工、看居民的人生、擺設搭配益智」四個方向挑。我們確認了14款遊戲的Steam定價、評價與介面語言。</span></a><a class="pcard" href="/zh-Hant/blog/best-pc-cafe-games-2026/"><img src="/blog/img/best-pc-cafe-games-2026/hero.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>網咖經營遊戲 2026,連 iPhone 也有的 17 款</b><span class="pc-desc">想找網咖模擬器?我們挑出 iPhone、Android、Steam 共 17 款網咖經營遊戲,附上直接在商店頁面讀到的價格、評分、離線標示,也寫出我們自家遊戲的缺點。</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>新遊戲與小消息，大約每月一封。</p><input type="email" name="email" required placeholder="電子郵件地址" aria-label="電子郵件地址"><input type="hidden" name="embed" value="1"><button type="submit">訂閱</button></form></section>
+<div class="langs"><div class="langs-in"><span>其他語言</span><a href="/en/blog/joystick-circle-not-following/" hreflang="en" lang="en">English</a><a href="/ko/blog/joystick-circle-not-following/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/joystick-circle-not-following/" hreflang="ja" lang="ja">日本語</a><b>繁體中文</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

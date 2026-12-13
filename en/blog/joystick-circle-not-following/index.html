@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Joystick Feels Sluggish? It Wasn&#39;t the Deceleration, It Was the Stick Circle</title>
+<meta name="description" content="My mobile shooter&#39;s virtual joystick felt sluggish, so I tweaked deceleration first. Wrong suspect. The outer circle never followed the thumb. Here are the numbers I measured on a phone and the fix.">
+<link rel="canonical" href="https://dumbgamelab.com/en/blog/joystick-circle-not-following/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/joystick-circle-not-following/">
+<link rel="alternate" type="application/rss+xml" href="/en/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Virtual Joystick Feels Sluggish? It Wasn&#39;t the Deceleration, It Was the Stick Circle">
+<meta property="og:description" content="My mobile shooter&#39;s virtual joystick felt sluggish, so I tweaked deceleration first. Wrong suspect. The outer circle never followed the thumb. Here are the numbers I measured on a phone and the fix.">
+<meta property="og:url" content="https://dumbgamelab.com/en/blog/joystick-circle-not-following/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"My Virtual Joystick Felt Sluggish. I Kept Tuning Deceleration, but the Circle Was the Culprit","description":"My mobile shooter's virtual joystick felt sluggish, so I tweaked deceleration first. Wrong suspect. The outer circle never followed the thumb. Here are the numbers I measured on a phone and the fix.","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","image":"https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg","mainEntityOfPage":"https://dumbgamelab.com/en/blog/joystick-circle-not-following/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Trigger Trio Roguelike Shooter","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/en/blog/"},{"@type":"ListItem","position":3,"name":"My Virtual Joystick Felt Sluggish. I Kept Tuning Deceleration, but the Circle Was the Culprit","item":"https://dumbgamelab.com/en/blog/joystick-circle-not-following/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does a mobile virtual joystick feel sluggish?","acceptedAnswer":{"@type":"Answer","text":"Often the cause is how the input origin is handled, not the deceleration value. If the circle stays pinned where you first touched, the same direction keeps registering after you pull your finger back. Letting the circle follow a finger that passes the outer radius makes reversing respond faster."}},{"@type":"Question","name":"What do you call a joystick whose circle follows your finger?","acceptedAnswer":{"@type":"Answer","text":"Usually a floating joystick, or a joystick whose circle follows the finger. Once the finger passes the outer radius, the circle's center gets dragged toward it."}},{"@type":"Question","name":"How do you measure game feel?","acceptedAnswer":{"@type":"Answer","text":"I fed the same finger path into two games and compared start, 90% speed, turning, stopping and reversing time in ms. I also measured the frame interval, which rules out a rendering problem first."}},{"@type":"Question","name":"What deceleration value is right?","acceptedAnswer":{"@type":"Answer","text":"It differs per game. In Trigger Trio, τ 0.12 gave a slide of 36~41px after release, close to the 31~39px of the popular shooter I compared against."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/en/games/">Games</a><a href="/en/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/en/blog/">Blog</a> · Behind the scenes</p>
+    <p class="kicker">Solo dev mistake log</p>
+    <h1>My Virtual Joystick Felt Sluggish. I Kept Tuning Deceleration, but the Circle Was the Culprit</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-13">2026-12-13</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/joystick-circle-not-following/stage1.jpg" alt="Trigger Trio combat screen. A virtual joystick circle sits at the lower left while a hero moves between purple walls and blue bushes" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio Roguelike Shooter" width="52" height="52">
+  <p class="gs-title">Trigger Trio Roguelike Shooter</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Den%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">While building Trigger Trio, I heard that the controls felt sluggish. I suspected deceleration first and turned that value many times, but the feel never changed. When I measured finger paths on a phone under identical conditions, acceleration, turning and frame timing all checked out. The real cause was the joystick&#39;s outer circle. It stayed pinned where I first touched, so after I pulled my thumb back, the character kept moving the same way for a while. Once the circle followed the finger, reversing took 218 to 232ms.</p>
+    <nav class="toc"><p>In this post</p><ol><li><a href="#s1">Turning &quot;sluggish&quot; into numbers</a></li><li><a href="#s2">Three suspects cleared</a></li><li><a href="#s3">The circle was pinned in place</a></li><li><a href="#s4">The fix and the phone measurements</a></li><li><a href="#s5">Locking it in with a test</a></li><li><a href="#s6">It still felt sluggish that night</a></li></ol></nav>
+    <section id="s1"><h2>Turning &quot;sluggish&quot; into numbers</h2>
+<p>Trigger Trio is a 3v3 shooter, and the comment I heard most was that movement felt sluggish. I felt it too the moment I picked up a popular shooter in the same genre. So I went after the most common suspect, the deceleration value, which decides how far the character slides after you let go.</p>
+<p>No matter what I set, the sluggishness stayed. I decided I couldn&#39;t fix it by feel. Instead, I fed the same finger path into the popular shooter and into our game on a test phone, then measured start, top speed, turning, stopping and reversing in milliseconds.</p>
+<figure><img src="/blog/img/joystick-circle-not-following/stage3.jpg" alt="Trigger Trio stage 3 combat. The joystick circle is at the lower left and the attack button at the lower right" loading="lazy" decoding="async"><figcaption>I replayed the recorded finger path on this screen for the control test.</figcaption></figure></section>
+<section id="s2"><h2>Three suspects cleared</h2>
+<p>I first doubted acceleration, turning and rendering frames. The results split cleanly. All three came out nearly identical to the popular shooter, so the numbers said they weren&#39;t the place to dig.</p>
+<div class="tbl"><table><thead><tr><th>Suspect</th><th>Measured</th><th>Verdict</th></tr></thead><tbody><tr><td>Rendering frames</td><td>Median frame interval 16.8ms, same as the popular shooter</td><td>Cleared</td></tr><tr><td>Acceleration (start)</td><td>Ours 185~201ms, popular shooter 205~246ms</td><td>Cleared</td></tr><tr><td>Turning</td><td>Ours 227~241ms, popular shooter 192~242ms</td><td>Cleared</td></tr><tr><td>Slide after release</td><td>Ours 49px, popular shooter 31~39px</td><td>A bit long</td></tr><tr><td>Response when reversing the finger</td><td>Popular shooter reverses in 178ms, ours never turns</td><td>Culprit</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>The circle was pinned in place</h2>
+<p>In the popular shooter, the circle follows your finger once it passes the outer radius. Drag far, pull back a little, and the circle&#39;s center is already closer, so the input flips to the opposite direction right away. The radius was 0.14 times the screen height.</p>
+<p>In our version the origin stayed where I first touched. Until the finger crossed that point, the input kept pointing the same way and the character kept going that way too. I nudged my thumb back and the hero still ran toward the wall, which is exactly the sluggish feeling.</p>
+<figure><img src="/blog/img/joystick-circle-not-following/combat.jpg" alt="Trigger Trio combat scene. A hero fires flames while passing between blue bushes" loading="lazy" decoding="async"><figcaption>The difference felt biggest in tight bushes where you turn often.</figcaption></figure></section>
+<section id="s4"><h2>The fix and the phone measurements</h2>
+<p>I made the circle follow the finger and set the stick&#39;s max radius to 0.14h. I also cut the deceleration τ from 0.17 to 0.12, which brought the slide after release from 49px down to 36~41px.</p>
+<div class="tbl"><table><thead><tr><th>Phone measurement (ms)</th><th>Popular shooter</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Start</td><td>205~246</td><td>201</td><td>185</td></tr><tr><td>90% speed</td><td>542~555</td><td>368</td><td>399~485</td></tr><tr><td>Stop</td><td>381~451</td><td>363</td><td>297~330</td></tr><tr><td>Slide (px)</td><td>31~39</td><td>49</td><td>36~41</td></tr><tr><td>Reverse on pull-back</td><td>178</td><td>Never turns</td><td>218~232</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>Locking it in with a test</h2>
+<p>To check the same numbers next time, I wrote a control test. It measures start, 90% speed, turning, stopping and whether the circle follows, all against the popular shooter&#39;s allowed range. Run it on the old version and three cells fail, so the test can spot the broken build by itself.</p>
+</section>
+<section id="s6"><h2>It still felt sluggish that night</h2>
+<p>Matching the numbers didn&#39;t make it feel the same in my hand. I played it myself that night and it still felt sluggish. I had only checked that video and screenshots matched the popular shooter, never measured the finger feel side by side, and I&#39;d already queued the build for release.</p>
+<p>I decided one thing from this. Control feel gets judged by hand, next to the popular shooter, not by video. The next review will work that way.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Why does a mobile virtual joystick feel sluggish?</summary><p>Often the cause is how the input origin is handled, not the deceleration value. If the circle stays pinned where you first touched, the same direction keeps registering after you pull your finger back. Letting the circle follow a finger that passes the outer radius makes reversing respond faster.</p></details><details><summary>What do you call a joystick whose circle follows your finger?</summary><p>Usually a floating joystick, or a joystick whose circle follows the finger. Once the finger passes the outer radius, the circle&#39;s center gets dragged toward it.</p></details><details><summary>How do you measure game feel?</summary><p>I fed the same finger path into two games and compared start, 90% speed, turning, stopping and reversing time in ms. I also measured the frame interval, which rules out a rendering problem first.</p></details><details><summary>What deceleration value is right?</summary><p>It differs per game. In Trigger Trio, τ 0.12 gave a slide of 36~41px after release, close to the 31~39px of the popular shooter I compared against.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio Roguelike Shooter" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Pick 1 of 3 Augments &amp; 3v3</p><p class="gb-title"><a href="/en/games/chichibrawl/">Trigger Trio Roguelike Shooter</a></p><p class="gb-hook">Try pulling your thumb back in Trigger Trio yourself. Tell me how the joystick feels now and I&#39;ll use it in the next fix.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Den%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>More from the blog</h2><div class="cards"><a class="pcard" href="/en/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>We ran 9 Android ASMR games on a real phone</b><span class="pc-desc">We installed nine ASMR games on a Samsung Galaxy Z Flip5 and relaunched each in airplane mode. Install size, first screen and whether an ad blocks the game, checked on 20 November 2026.</span></a><a class="pcard" href="/en/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>Onsen and bathhouse games: 8 compared by what the store pages say</b><span class="pc-desc">Onsen and bathhouse games from Steam, Google Play and the App Store in one table: price, rating, idle or not, Korean and Japanese support, plus the weak spots of our own game.</span></a><a class="pcard" href="/en/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-en.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>Idle tycoon games that work offline: 8 picks sorted by store labels</b><span class="pc-desc">Which idle tycoon games work offline? Google Play tag, store wording, list price and ads in one table, plus our own game&#39;s weak spots.</span></a><a class="pcard" href="/en/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-en.jpg" alt="" loading="lazy"><span class="pc-type">Games like</span><b>Finished Kairosoft? 14 games to play next, sorted by what you loved</b><span class="pc-desc">If you have played through Kairosoft, here are 14 games sorted into four flavors: short grow-it sessions, running a shop, watching residents live, and layout puzzles. Steam list prices, review scores and UI languages checked by hand.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Read in</span><b>English</b><a href="/ko/blog/joystick-circle-not-following/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/joystick-circle-not-following/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/joystick-circle-not-following/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

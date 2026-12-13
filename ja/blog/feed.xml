@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>ジョイスティックが重くて減速値ばかり触っていました。犯人は円でした</title>
+    <link>https://dumbgamelab.com/ja/blog/joystick-circle-not-following/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/joystick-circle-not-following/</guid>
+    <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
+    <description>スマホのシューティングで操作感が重く、まず減速値をいじりましたが外れでした。ジョイスティックの外側の円が指に付いてこないのが本当の原因です。実機で測った数値と直し方をまとめました。</description>
+  </item>
+  <item>
     <title>岩に張りついた小さな巻貝の歯は、クモの糸より強い</title>
     <link>https://dumbgamelab.com/ja/blog/limpet-teeth/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/limpet-teeth/</guid>
@@ -225,13 +232,6 @@
     <pubDate>Thu, 26 Nov 2026 15:00:00 GMT</pubDate>
     <description>白ワインに香りのない赤い色素を加えただけで、醸造学部の学部生54人はそのワインを赤ワインの香りの言葉で表現した。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/wine-color-tasters.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>ローグライク シューティングとは？ 1プレイの流れで説明します</title>
-    <link>https://dumbgamelab.com/ja/blog/what-is-a-roguelike-shooter-mobile/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-is-a-roguelike-shooter-mobile/</guid>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-    <description>ローグライク シューティングがどんなゲームか、スマホゲームの1プレイの流れで説明します。3択の拡張、ライフ1つ、プレイが終わっても残る永久強化を、ゲームの実データの数字で紹介します。</description>
   </item>
 </channel>
 </rss>

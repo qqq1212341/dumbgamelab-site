@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จอยสติ๊กเสมือนในเกมยิงมือถือรู้สึกหนืด: ตัวการไม่ใช่ค่าหน่วงความเร็ว แต่เป็นวงกลม</title>
+<meta name="description" content="เกมยิงมือถือของผมถูกบอกว่าบังคับหนืด ผมเลยไล่แก้ค่าหน่วงความเร็วก่อน แต่ไม่ใช่ต้นเหตุ รากของปัญหาคือวงกลมรอบนอกของจอยสติ๊กไม่ตามนิ้ว ผมจดตัวเลขที่วัดบนมือถือกับวิธีแก้ไว้">
+<link rel="canonical" href="https://dumbgamelab.com/th/blog/joystick-circle-not-following/">
+<meta name="robots" content="noindex">
+
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="จอยสติ๊กเสมือนในเกมยิงมือถือรู้สึกหนืด: ตัวการไม่ใช่ค่าหน่วงความเร็ว แต่เป็นวงกลม">
+<meta property="og:description" content="เกมยิงมือถือของผมถูกบอกว่าบังคับหนืด ผมเลยไล่แก้ค่าหน่วงความเร็วก่อน แต่ไม่ใช่ต้นเหตุ รากของปัญหาคือวงกลมรอบนอกของจอยสติ๊กไม่ตามนิ้ว ผมจดตัวเลขที่วัดบนมือถือกับวิธีแก้ไว้">
+<meta property="og:url" content="https://dumbgamelab.com/th/blog/joystick-circle-not-following/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg">
+<meta property="og:locale" content="th">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"จอยสติ๊กหนืด ผมแก้แต่ค่าหน่วงความเร็ว ตัวการคือวงกลม","description":"เกมยิงมือถือของผมถูกบอกว่าบังคับหนืด ผมเลยไล่แก้ค่าหน่วงความเร็วก่อน แต่ไม่ใช่ต้นเหตุ รากของปัญหาคือวงกลมรอบนอกของจอยสติ๊กไม่ตามนิ้ว ผมจดตัวเลขที่วัดบนมือถือกับวิธีแก้ไว้","inLanguage":"th","datePublished":"2026-12-13","dateModified":"2026-12-13","image":"https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg","mainEntityOfPage":"https://dumbgamelab.com/th/blog/joystick-circle-not-following/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Trigger Trio","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"บล็อก","item":"https://dumbgamelab.com/th/blog/"},{"@type":"ListItem","position":3,"name":"จอยสติ๊กหนืด ผมแก้แต่ค่าหน่วงความเร็ว ตัวการคือวงกลม","item":"https://dumbgamelab.com/th/blog/joystick-circle-not-following/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ทำไมจอยสติ๊กเสมือนบนมือถือถึงรู้สึกหนืด","acceptedAnswer":{"@type":"Answer","text":"หลายครั้งสาเหตุอยู่ที่การจัดการจุดตั้งต้นของอินพุต ไม่ใช่ค่าหน่วงความเร็ว ถ้าวงกลมถูกตรึงที่จุดแตะครั้งแรก ต่อให้ดึงนิ้วกลับ อินพุตก็ยังไปทิศเดิม ถ้าทำให้วงกลมรอบนอกตามนิ้วที่ข้ามออกไป ปฏิกิริยาตอนดึงกลับจะเร็วขึ้น"}},{"@type":"Question","name":"จอยสติ๊กที่วงกลมตามนิ้วเรียกว่าอะไร","acceptedAnswer":{"@type":"Answer","text":"มักเรียกว่า floating joystick หรือจอยสติ๊กที่วงกลมตามนิ้ว เมื่อนิ้วพ้นรัศมีวงกลมรอบนอก จุดศูนย์กลางวงจะถูกดึงเข้าหานิ้ว"}},{"@type":"Question","name":"วัดความรู้สึกในการบังคับยังไง","acceptedAnswer":{"@type":"Answer","text":"ผมใส่เส้นทางนิ้วเดียวกันเข้าไปในสองเกม แล้วเทียบเวลาการออกตัว ความเร็ว 90% การหักเลี้ยว การหยุด และการดึงกลับเป็น ms ผมวัดช่วงห่างระหว่างเฟรมด้วย เพื่อคัดทิ้งก่อนว่าเป็นปัญหาการเรนเดอร์หรือเปล่า"}},{"@type":"Question","name":"ค่าหน่วงความเร็วเท่าไรถึงเหมาะ","acceptedAnswer":{"@type":"Answer","text":"คำตอบต่างกันไปตามเกม ใน Trigger Trio ที่ τ 0.12 การไถลหลังปล่อยนิ้วอยู่ที่ 36~41px ใกล้กับ 31~39px ของเกมดังที่ผมเทียบ"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/th/games/">เกม</a><a href="/th/blog/">บล็อก</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/th/blog/">บล็อก</a> · เบื้องหลัง</p>
+    <p class="kicker">บันทึกความผิดพลาดของคนทำเกมคนเดียว</p>
+    <h1>จอยสติ๊กหนืด ผมแก้แต่ค่าหน่วงความเร็ว ตัวการคือวงกลม</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-13">2026-12-13</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/joystick-circle-not-following/stage1.jpg" alt="หน้าจอต่อสู้ของ Trigger Trio เห็นวงกลมจอยสติ๊กเสมือนอยู่มุมซ้ายล่าง และฮีโร่เคลื่อนที่ระหว่างกำแพงสีม่วงกับพุ่มหญ้าสีน้ำเงิน" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio" width="52" height="52">
+  <p class="gs-title">Trigger Trio</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Dth%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">ระหว่างทำ Trigger Trio มีคนบอกว่าบังคับหนืด ผมสงสัยค่าหน่วงความเร็วก่อน หมุนค่าไปหลายรอบแต่ความรู้สึกยังเหมือนเดิม พอวัดเส้นทางนิ้วบนมือถือด้วยเงื่อนไขเดียวกัน ก็พบว่าความเร่ง การหักเลี้ยว และเฟรมไม่มีปัญหา สาเหตุจริงคือวงกลมรอบนอกของจอยสติ๊กถูกตรึงอยู่ที่จุดที่แตะครั้งแรก พอดึงนิ้วกลับ ตัวละครจึงยังเดินไปทางเดิมอยู่พักใหญ่ หลังแก้ให้วงกลมตามนิ้ว ปฏิกิริยาตอนดึงกลับเริ่มกลับทิศที่ 218~232ms</p>
+    <nav class="toc"><p>สารบัญ</p><ol><li><a href="#s1">เปลี่ยนคำว่า «หนืด» ให้เป็นตัวเลข</a></li><li><a href="#s2">ผู้ต้องสงสัยทั้งสามพ้นข้อกล่าวหา</a></li><li><a href="#s3">วงกลมถูกตรึงอยู่ที่จุดแตะครั้งแรก</a></li><li><a href="#s4">สิ่งที่แก้ และตัวเลขที่วัดบนมือถือ</a></li><li><a href="#s5">ใช้การทดสอบกันความผิดพลาดซ้ำ</a></li><li><a href="#s6">คืนนั้นก็ยังรู้สึกหนืดอยู่ดี</a></li></ol></nav>
+    <section id="s1"><h2>เปลี่ยนคำว่า «หนืด» ให้เป็นตัวเลข</h2>
+<p>ตอนทำ Trigger Trio เกมยิง 3 ต่อ 3 คำที่ผมได้ยินบ่อยที่สุดคือ «ขยับแล้วหนืด» พอผมลองเล่นเกมดังแนวเดียวกันเองก็รู้สึกทันทีว่าต่างกันจริง ผมเลยเริ่มจากผู้ต้องสงสัยที่คนมักนึกถึงก่อน คือค่าหน่วงความเร็ว ซึ่งกำหนดว่าตัวละครจะไถลไปไกลแค่ไหนหลังปล่อยนิ้ว</p>
+<p>แต่หมุนค่ายังไงความหนืดก็ไม่หาย ผมเห็นว่าใช้แค่ความรู้สึกไปต่อไม่ได้ จึงเปลี่ยนวิธี ใช้มือถือใส่เส้นทางนิ้วเดียวกันเป๊ะเข้าไปทั้งในเกมดังนั้นและเกมของผม แล้ววัดการออกตัว ความเร็วสูงสุด การหักเลี้ยว การหยุด และการดึงกลับเป็นหน่วย ms</p>
+<figure><img src="/blog/img/joystick-circle-not-following/stage3.jpg" alt="ฉากต่อสู้ด่าน 3 ของ Trigger Trio เห็นวงกลมจอยสติ๊กมุมซ้ายล่างและปุ่มโจมตีมุมขวาล่าง" loading="lazy" decoding="async"><figcaption>การทดสอบการบังคับรันบนหน้าจอนี้ โดยใส่เส้นทางนิ้วเข้าไปตามจริง</figcaption></figure></section>
+<section id="s2"><h2>ผู้ต้องสงสัยทั้งสามพ้นข้อกล่าวหา</h2>
+<p>ผมสงสัยสามอย่างก่อน คือความเร่ง การหักเลี้ยว และเฟรมเรนเดอร์ ผลออกมาแยกกันชัดเจน ทั้งสามให้ค่าใกล้เคียงกับเกมดังนั้น ตัวเลขยืนยันได้ว่าไม่ใช่จุดที่ต้องไปแก้</p>
+<div class="tbl"><table><thead><tr><th>สิ่งที่สงสัย</th><th>ค่าที่วัดได้</th><th>ผลตัดสิน</th></tr></thead><tbody><tr><td>เฟรมเรนเดอร์</td><td>ค่ากลางของช่วงห่างระหว่างเฟรม 16.8ms เท่ากับเกมดังนั้น</td><td>พ้นข้อกล่าวหา</td></tr><tr><td>ความเร่ง (ออกตัว)</td><td>เกมเรา 185~201ms เกมดัง 205~246ms</td><td>พ้นข้อกล่าวหา</td></tr><tr><td>การหักเลี้ยว</td><td>เกมเรา 227~241ms เกมดัง 192~242ms</td><td>พ้นข้อกล่าวหา</td></tr><tr><td>การไถลหลังปล่อยนิ้ว</td><td>เกมเรา 49px เกมดัง 31~39px</td><td>ยาวไปนิดหน่อย</td></tr><tr><td>ปฏิกิริยาตอนดึงนิ้วกลับ</td><td>เกมดังกลับทิศใน 178ms ส่วนเกมเราไม่กลับ</td><td>ตัวการ</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>วงกลมถูกตรึงอยู่ที่จุดแตะครั้งแรก</h2>
+<p>จอยสติ๊กของเกมดังนั้นให้วงกลมรอบนอกเคลื่อนตามนิ้วเมื่อนิ้วพ้นรัศมี ดังนั้นต่อให้ลากนิ้วไปไกล แค่ดึงกลับนิดเดียวจุดศูนย์กลางวงก็เข้ามาใกล้นิ้ว และอินพุตก็สลับเป็นทิศตรงข้ามทันที รัศมีนั้นคือ 0.14 เท่าของความสูงหน้าจอ</p>
+<p>ส่วนของผม จุดตั้งต้นถูกล็อกไว้ที่จุดแตะครั้งแรก จนกว่านิ้วจะข้ามจุดนั้น อินพุตก็ยังไปทางเดิม และตัวละครก็เดินไปทางนั้นต่อเรื่อย ๆ ผมใช้นิ้วโป้งดึงกลับเบา ๆ แต่ตัวละครกลับพุ่งเข้าหากำแพงมากขึ้น นั่นแหละคือความหนืดที่รู้สึก</p>
+<figure><img src="/blog/img/joystick-circle-not-following/combat.jpg" alt="ฉากต่อสู้ของ Trigger Trio ฮีโร่ยิงเปลวไฟขณะผ่านพุ่มหญ้าสีน้ำเงิน" loading="lazy" decoding="async"><figcaption>ยิ่งเป็นด่านแคบระหว่างพุ่มหญ้าที่ต้องเปลี่ยนทิศบ่อย ความต่างนี้ยิ่งรู้สึกชัด</figcaption></figure></section>
+<section id="s4"><h2>สิ่งที่แก้ และตัวเลขที่วัดบนมือถือ</h2>
+<p>ผมแก้ให้วงกลมตามนิ้ว และตั้งรัศมีสูงสุดของด้ามจับไว้ที่ 0.14h ผมลดค่าหน่วง τ จาก 0.17 เหลือ 0.12 ด้วย การไถลหลังปล่อยนิ้วจึงลดจาก 49px เหลือ 36~41px</p>
+<div class="tbl"><table><thead><tr><th>วัดบนมือถือ (ms)</th><th>เกมดัง</th><th>ก่อนแก้</th><th>หลังแก้</th></tr></thead><tbody><tr><td>ออกตัว</td><td>205~246</td><td>201</td><td>185</td></tr><tr><td>ความเร็ว 90%</td><td>542~555</td><td>368</td><td>399~485</td></tr><tr><td>หยุด</td><td>381~451</td><td>363</td><td>297~330</td></tr><tr><td>ไถล (px)</td><td>31~39</td><td>49</td><td>36~41</td></tr><tr><td>กลับทิศตอนดึงกลับ</td><td>178</td><td>ไม่กลับ</td><td>218~232</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>ใช้การทดสอบกันความผิดพลาดซ้ำ</h2>
+<p>เพื่อให้ตรวจตัวเลขเดิมได้อีกในครั้งต่อไป ผมทำการทดสอบการบังคับไว้ มันวัดการออกตัว ความเร็ว 90% การหักเลี้ยว การหยุด ไปจนถึงว่าวงกลมตามนิ้วหรือไม่ ตามช่วงที่ยอมรับได้ของเกมดังนั้น ถ้ารันกับเวอร์ชันเก่า สามช่องจะคลาดและการทดสอบล้มเหลว การทดสอบจึงจับเวอร์ชันที่ผิดได้เอง</p>
+</section>
+<section id="s6"><h2>คืนนั้นก็ยังรู้สึกหนืดอยู่ดี</h2>
+<p>ตัวเลขใกล้กันไม่ได้แปลว่าสัมผัสที่มือจะเหมือนกัน คืนวันเดียวกันผมลองเล่นเองแล้วก็ยังรู้สึกหนืด เพราะผมดูแค่ว่าวิดีโอและภาพหน้าจอตรงกับเกมดังนั้นไหม แต่ไม่ได้วัดความรู้สึกที่นิ้วเทียบกันข้าง ๆ แล้วก็ดันขึ้นไปทางปล่อยเกมเลย</p>
+<p>เรื่องนี้ทำให้ผมตัดสินใจข้อเดียว ความรู้สึกในการบังคับต้องวัดด้วยมือ วางเทียบกับเกมดังนั้น ไม่ใช่วัดผ่านวิดีโอ การตัดสินครั้งหน้าผมจะทำแบบนั้น</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>ทำไมจอยสติ๊กเสมือนบนมือถือถึงรู้สึกหนืด</summary><p>หลายครั้งสาเหตุอยู่ที่การจัดการจุดตั้งต้นของอินพุต ไม่ใช่ค่าหน่วงความเร็ว ถ้าวงกลมถูกตรึงที่จุดแตะครั้งแรก ต่อให้ดึงนิ้วกลับ อินพุตก็ยังไปทิศเดิม ถ้าทำให้วงกลมรอบนอกตามนิ้วที่ข้ามออกไป ปฏิกิริยาตอนดึงกลับจะเร็วขึ้น</p></details><details><summary>จอยสติ๊กที่วงกลมตามนิ้วเรียกว่าอะไร</summary><p>มักเรียกว่า floating joystick หรือจอยสติ๊กที่วงกลมตามนิ้ว เมื่อนิ้วพ้นรัศมีวงกลมรอบนอก จุดศูนย์กลางวงจะถูกดึงเข้าหานิ้ว</p></details><details><summary>วัดความรู้สึกในการบังคับยังไง</summary><p>ผมใส่เส้นทางนิ้วเดียวกันเข้าไปในสองเกม แล้วเทียบเวลาการออกตัว ความเร็ว 90% การหักเลี้ยว การหยุด และการดึงกลับเป็น ms ผมวัดช่วงห่างระหว่างเฟรมด้วย เพื่อคัดทิ้งก่อนว่าเป็นปัญหาการเรนเดอร์หรือเปล่า</p></details><details><summary>ค่าหน่วงความเร็วเท่าไรถึงเหมาะ</summary><p>คำตอบต่างกันไปตามเกม ใน Trigger Trio ที่ τ 0.12 การไถลหลังปล่อยนิ้วอยู่ที่ 36~41px ใกล้กับ 31~39px ของเกมดังที่ผมเทียบ</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">ยิง 3v3 เลือกพลัง 1 ใน 3</p><p class="gb-title"><a href="/th/games/chichibrawl/">Trigger Trio</a></p><p class="gb-hook">ลองดึงนิ้วกลับเองใน Trigger Trio แล้วบอกผมว่าตอนนี้จอยสติ๊กเป็นอย่างไร ผมจะเอาไปใส่ในการแก้ครั้งต่อไป</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Dth%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>ภาษาอื่น</span><a href="/en/blog/joystick-circle-not-following/" hreflang="en" lang="en">English</a><a href="/ko/blog/joystick-circle-not-following/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/joystick-circle-not-following/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/joystick-circle-not-following/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>ไทย</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

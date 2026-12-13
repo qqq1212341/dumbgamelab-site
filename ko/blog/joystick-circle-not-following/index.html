@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일 슈팅 조이스틱이 답답한 이유: 감속값이 아니라 원이 범인이었다</title>
+<meta name="description" content="모바일 슈팅 게임 조작감이 답답해서 감속값부터 손댔는데 아니었습니다. 조이스틱 바깥 원이 손가락을 따라오지 않은 게 뿌리였고, 폰에서 잰 숫자와 고친 방법을 적었습니다.">
+<link rel="canonical" href="https://dumbgamelab.com/ko/blog/joystick-circle-not-following/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/joystick-circle-not-following/">
+<link rel="alternate" type="application/rss+xml" href="/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="모바일 슈팅 조이스틱이 답답한 이유: 감속값이 아니라 원이 범인이었다">
+<meta property="og:description" content="모바일 슈팅 게임 조작감이 답답해서 감속값부터 손댔는데 아니었습니다. 조이스틱 바깥 원이 손가락을 따라오지 않은 게 뿌리였고, 폰에서 잰 숫자와 고친 방법을 적었습니다.">
+<meta property="og:url" content="https://dumbgamelab.com/ko/blog/joystick-circle-not-following/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"조이스틱이 답답해서 감속값만 만졌습니다. 범인은 원이었어요","description":"모바일 슈팅 게임 조작감이 답답해서 감속값부터 손댔는데 아니었습니다. 조이스틱 바깥 원이 손가락을 따라오지 않은 게 뿌리였고, 폰에서 잰 숫자와 고친 방법을 적었습니다.","inLanguage":"ko","datePublished":"2026-12-13","dateModified":"2026-12-13","image":"https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg","mainEntityOfPage":"https://dumbgamelab.com/ko/blog/joystick-circle-not-following/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Trigger Trio Roguelike Shooter","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://dumbgamelab.com/ko/blog/"},{"@type":"ListItem","position":3,"name":"조이스틱이 답답해서 감속값만 만졌습니다. 범인은 원이었어요","item":"https://dumbgamelab.com/ko/blog/joystick-circle-not-following/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"모바일 가상 조이스틱이 답답하게 느껴지는 이유는 뭔가요?","acceptedAnswer":{"@type":"Answer","text":"감속값보다 입력 원점 처리가 원인인 경우가 많습니다. 원이 처음 누른 자리에 고정되면 손가락을 되돌려도 같은 방향 입력이 계속 들어갑니다. 바깥 원을 넘은 손가락을 원이 따라오게 하면 되돌릴 때 반응이 빨라집니다."}},{"@type":"Question","name":"조이스틱 원이 손가락을 따라오는 방식을 뭐라고 하나요?","acceptedAnswer":{"@type":"Answer","text":"보통 플로팅 조이스틱, 또는 원이 따라오는 조이스틱이라고 부릅니다. 손가락이 바깥 원 반경을 넘으면 원 중심이 손가락 쪽으로 끌려옵니다."}},{"@type":"Question","name":"조작감은 어떻게 재야 하나요?","acceptedAnswer":{"@type":"Answer","text":"같은 손가락 궤적을 두 게임에 넣고 출발, 90% 속도, 꺾기, 멈춤, 되돌리기 시간을 ms로 비교했습니다. 프레임 간격도 같이 재서 렌더링 문제인지 먼저 걸러냅니다."}},{"@type":"Question","name":"감속값은 얼마가 적당한가요?","acceptedAnswer":{"@type":"Answer","text":"정답은 게임마다 다릅니다. 트리거 트리오는 τ 0.12에서 손 뗀 뒤 미끄러짐이 36~41px로, 비교한 인기작 31~39px에 가까웠습니다."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ko/games/">게임</a><a href="/ko/blog/">블로그</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ko/blog/">블로그</a> · 개발 이야기</p>
+    <p class="kicker">1인 개발 실수 기록</p>
+    <h1>조이스틱이 답답해서 감속값만 만졌습니다. 범인은 원이었어요</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-13">2026-12-13</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/joystick-circle-not-following/stage1.jpg" alt="트리거 트리오 전투 화면. 왼쪽 아래에 가상 조이스틱 원이 보이고 보라색 벽과 파란 풀숲 사이로 영웅이 움직인다" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/chichibrawl.png" alt="트리거 트리오" width="52" height="52">
+  <p class="gs-title">트리거 트리오</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Dko%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">트리거 트리오를 만들다 조작이 답답하다는 말을 들었고, 처음엔 감속값부터 의심해 값을 몇 번이나 돌려 봤는데 느낌은 그대로였습니다. 폰에서 손가락 궤적을 같은 조건으로 재 보니 가속·꺾기·프레임은 문제가 아니었어요. 조이스틱 바깥 원이 처음 누른 자리에 박혀 있어서, 손가락을 되돌려도 캐릭터가 한참 같은 쪽으로 가던 게 진짜 원인이었죠. 원이 손가락을 따라오게 고치자 되돌릴 때 반응이 218~232ms로 돌기 시작했습니다.</p>
+    <nav class="toc"><p>이 글의 순서</p><ol><li><a href="#s1">답답하다는 말, 숫자로 바꾸기</a></li><li><a href="#s2">용의자 셋이 무죄가 됐다</a></li><li><a href="#s3">원이 그 자리에 박혀 있었다</a></li><li><a href="#s4">고친 것과 폰 실측</a></li><li><a href="#s5">같은 실수를 시험으로 막기</a></li><li><a href="#s6">그래도 그날 밤엔 여전히 답답했다</a></li></ol></nav>
+    <section id="s1"><h2>답답하다는 말, 숫자로 바꾸기</h2>
+<p>3대3 슈팅 트리거 트리오를 만들면서 가장 자주 들은 말이 «움직임이 답답하다»였고, 같은 장르의 인기작을 직접 만져 보면 확실히 다르다는 건 저도 만져 보자마자 바로 느꼈어요. 그래서 제일 흔한 용의자부터 잡았죠. 손을 뗐을 때 캐릭터가 미끄러지는 정도를 정하는 감속값입니다.</p>
+<p>그런데 값을 아무리 돌려도 답답함은 그대로였어요. 느낌으로는 더 못 고친다고 판단하고 방향을 바꿔서, 업무폰에서 같은 손가락 궤적을 인기작과 우리 게임에 똑같이 넣어 출발·최고 속도·꺾기·멈춤·되돌리기를 ms 단위로 재는 쪽으로 바꿨습니다.</p>
+<figure><img src="/blog/img/joystick-circle-not-following/stage3.jpg" alt="트리거 트리오 3스테이지 전투. 왼쪽 아래 조이스틱 원과 오른쪽 아래 공격 단추가 보인다" loading="lazy" decoding="async"><figcaption>조작 시험은 이 화면에서 손가락 궤적을 그대로 넣어 돌렸습니다.</figcaption></figure></section>
+<section id="s2"><h2>용의자 셋이 무죄가 됐다</h2>
+<p>가속, 꺾기, 렌더링 프레임 세 가지를 먼저 의심했는데, 결과는 의외로 깔끔하게 갈렸고 세 용의자 모두 인기작과 거의 같은 값이 나와서 손댈 곳이 아니라는 게 숫자로 확인됐습니다.</p>
+<div class="tbl"><table><thead><tr><th>의심한 것</th><th>잰 값</th><th>판정</th></tr></thead><tbody><tr><td>렌더링 프레임</td><td>프레임 간격 중앙값 16.8ms, 인기작과 같음</td><td>무죄</td></tr><tr><td>가속(출발)</td><td>우리 185~201ms, 인기작 205~246ms</td><td>무죄</td></tr><tr><td>꺾기</td><td>우리 227~241ms, 인기작 192~242ms</td><td>무죄</td></tr><tr><td>손 뗀 뒤 미끄러짐</td><td>우리 49px, 인기작 31~39px</td><td>조금 길다</td></tr><tr><td>손가락을 되돌릴 때 반응</td><td>인기작 178ms 만에 반대로 감, 우리는 안 돎</td><td>범인</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>원이 그 자리에 박혀 있었다</h2>
+<p>인기작의 조이스틱은 손가락이 바깥 원 반경을 넘으면 원이 손가락을 따라오기 때문에, 멀리 끈 채 손가락을 조금만 되돌려도 원 중심이 가까워져 바로 반대 방향 입력이 됩니다. 반경은 화면 높이의 0.14배였어요.</p>
+<p>우리 판은 원점이 처음 누른 자리에 고정되어 있어서, 손가락이 그 점을 넘을 때까지는 계속 같은 방향 입력이 들어가고 캐릭터도 그쪽으로 계속 갑니다. 엄지로 슬쩍 되돌렸는데 벽 쪽으로 더 가는, 딱 그 답답함이었어요.</p>
+<figure><img src="/blog/img/joystick-circle-not-following/combat.jpg" alt="트리거 트리오 전투 장면. 영웅이 불꽃을 쏘며 파란 풀숲 사이를 지난다" loading="lazy" decoding="async"><figcaption>좁은 풀숲 사이에서 방향을 자주 꺾는 판일수록 이 차이가 크게 느껴졌습니다.</figcaption></figure></section>
+<section id="s4"><h2>고친 것과 폰 실측</h2>
+<p>원이 손가락을 따라오게 바꾸고 손잡이 최대 반경을 0.14h로 맞췄습니다. 감속 τ도 0.17에서 0.12로 줄였더니 손 뗀 뒤 미끄러짐이 49px에서 36~41px가 됐습니다.</p>
+<div class="tbl"><table><thead><tr><th>폰 실측(ms)</th><th>인기작</th><th>고치기 전</th><th>고친 뒤</th></tr></thead><tbody><tr><td>출발</td><td>205~246</td><td>201</td><td>185</td></tr><tr><td>90% 속도</td><td>542~555</td><td>368</td><td>399~485</td></tr><tr><td>멈춤</td><td>381~451</td><td>363</td><td>297~330</td></tr><tr><td>미끄러짐(px)</td><td>31~39</td><td>49</td><td>36~41</td></tr><tr><td>되돌리기에서 반대로</td><td>178</td><td>안 돎</td><td>218~232</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>같은 실수를 시험으로 막기</h2>
+<p>같은 숫자를 다음에도 확인하도록 조작 시험을 만들어 두었습니다. 출발, 90% 속도, 꺾기, 멈춤, 원이 따라오는지까지 인기작 허용 범위로 재는데, 옛 판으로 돌리면 세 칸이 어긋나 실패하니 시험이 틀린 판을 스스로 알아봅니다.</p>
+</section>
+<section id="s6"><h2>그래도 그날 밤엔 여전히 답답했다</h2>
+<p>숫자가 비슷해졌다고 해서 손에 닿는 느낌까지 같아지지는 않았고, 같은 날 밤 직접 만져 보고도 여전히 답답하다고 느꼈습니다. 영상과 스크린샷이 인기작과 맞는지만 보고 손가락 감각은 나란히 재지 않은 채 출시 쪽으로 올려 둔 탓이에요.</p>
+<p>이 일로 정한 건 하나입니다. 조작감은 영상 대신 손으로, 인기작과 나란히 놓고 재기로 했어요. 다음 판정은 그 방식으로 다시 합니다.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>모바일 가상 조이스틱이 답답하게 느껴지는 이유는 뭔가요?</summary><p>감속값보다 입력 원점 처리가 원인인 경우가 많습니다. 원이 처음 누른 자리에 고정되면 손가락을 되돌려도 같은 방향 입력이 계속 들어갑니다. 바깥 원을 넘은 손가락을 원이 따라오게 하면 되돌릴 때 반응이 빨라집니다.</p></details><details><summary>조이스틱 원이 손가락을 따라오는 방식을 뭐라고 하나요?</summary><p>보통 플로팅 조이스틱, 또는 원이 따라오는 조이스틱이라고 부릅니다. 손가락이 바깥 원 반경을 넘으면 원 중심이 손가락 쪽으로 끌려옵니다.</p></details><details><summary>조작감은 어떻게 재야 하나요?</summary><p>같은 손가락 궤적을 두 게임에 넣고 출발, 90% 속도, 꺾기, 멈춤, 되돌리기 시간을 ms로 비교했습니다. 프레임 간격도 같이 재서 렌더링 문제인지 먼저 걸러냅니다.</p></details><details><summary>감속값은 얼마가 적당한가요?</summary><p>정답은 게임마다 다릅니다. 트리거 트리오는 τ 0.12에서 손 뗀 뒤 미끄러짐이 36~41px로, 비교한 인기작 31~39px에 가까웠습니다.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/chichibrawl.png" alt="트리거 트리오" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">3대3 슈팅, 3장 중 1장 선택</p><p class="gb-title"><a href="/ko/games/chichibrawl/">트리거 트리오</a></p><p class="gb-hook">트리거 트리오에서 직접 손가락을 되돌려 보세요. 지금 조이스틱이 어떤지 알려 주시면 다음 수정에 반영합니다.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Dko%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>다른 글</h2><div class="cards"><a class="pcard" href="/ko/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>안드로이드 ASMR 게임 9개를 폰에서 켜 봤습니다</b><span class="pc-desc">안드로이드 ASMR 게임 9개를 삼성 갤럭시 Z플립5에 깔아 비행기 모드로 다시 켰습니다. 설치 크기와 첫 화면, 광고가 앞을 막는지를 2026년 11월 20일 기준으로 비교했습니다.</span></a><a class="pcard" href="/ko/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>온천과 목욕탕이 소재인 게임 8종, 스토어 표기로 비교했습니다</b><span class="pc-desc">온천과 목욕탕이 소재인 게임을 Steam, 구글 플레이, 앱스토어 원문 표기로 한 표에 모았습니다. 가격, 평점, 방치형 여부, 한국어·일본어 지원을 비교하고 우리 게임의 약점도 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>오프라인으로 되는 방치형 타이쿤 게임, 스토어 표기로 가린 8종</b><span class="pc-desc">방치형 타이쿤 중 오프라인으로 되는 게임을 구글 플레이와 앱스토어 원문 표기로 가렸습니다. 태그, 스토어 문구, 가격, 광고를 한 표로 비교하고 우리 게임의 약점도 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-ko.jpg" alt="" loading="lazy"><span class="pc-type">비슷한 게임</span><b>카이로소프트 다 깼다면: 어떤 맛이 좋았는지로 고르는 다음 게임 14개</b><span class="pc-desc">카이로소프트를 다 해 본 사람이 다음에 할 게임을 «짧게 키우는 맛·가게 돌보는 맛·주민 인생 구경·배치 퍼즐» 네 갈래로 나눴습니다. Steam 정가와 평가, 한국어 지원 여부를 확인한 14개를 적었습니다.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>새 게임과 작은 소식을 한 달에 한 번쯤 보냅니다.</p><input type="email" name="email" required placeholder="이메일 주소" aria-label="이메일 주소"><input type="hidden" name="embed" value="1"><button type="submit">구독</button></form></section>
+<div class="langs"><div class="langs-in"><span>다른 언어</span><a href="/en/blog/joystick-circle-not-following/" hreflang="en" lang="en">English</a><b>한국어</b><a href="/ja/blog/joystick-circle-not-following/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/joystick-circle-not-following/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

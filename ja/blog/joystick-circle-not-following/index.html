@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バーチャルジョイスティックの操作感が重い原因：減速値ではなく「円」が犯人だった</title>
+<meta name="description" content="スマホのシューティングで操作感が重く、まず減速値をいじりましたが外れでした。ジョイスティックの外側の円が指に付いてこないのが本当の原因です。実機で測った数値と直し方をまとめました。">
+<link rel="canonical" href="https://dumbgamelab.com/ja/blog/joystick-circle-not-following/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/joystick-circle-not-following/">
+<link rel="alternate" type="application/rss+xml" href="/ja/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="バーチャルジョイスティックの操作感が重い原因：減速値ではなく「円」が犯人だった">
+<meta property="og:description" content="スマホのシューティングで操作感が重く、まず減速値をいじりましたが外れでした。ジョイスティックの外側の円が指に付いてこないのが本当の原因です。実機で測った数値と直し方をまとめました。">
+<meta property="og:url" content="https://dumbgamelab.com/ja/blog/joystick-circle-not-following/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg">
+<meta property="og:locale" content="ja">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ジョイスティックが重くて減速値ばかり触っていました。犯人は円でした","description":"スマホのシューティングで操作感が重く、まず減速値をいじりましたが外れでした。ジョイスティックの外側の円が指に付いてこないのが本当の原因です。実機で測った数値と直し方をまとめました。","inLanguage":"ja","datePublished":"2026-12-13","dateModified":"2026-12-13","image":"https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg","mainEntityOfPage":"https://dumbgamelab.com/ja/blog/joystick-circle-not-following/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Trigger Trio Roguelike Shooter","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://dumbgamelab.com/ja/blog/"},{"@type":"ListItem","position":3,"name":"ジョイスティックが重くて減速値ばかり触っていました。犯人は円でした","item":"https://dumbgamelab.com/ja/blog/joystick-circle-not-following/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"スマホのバーチャルジョイスティックが重く感じるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"減速値より入力の基準点の扱いが原因のことが多いです。円が最初に押した場所に固定されると、指を戻しても同じ方向の入力が続きます。外側の円を越えた指に円が付いてくるようにすると、切り返しの反応が速くなります。"}},{"@type":"Question","name":"円が指に付いてくるジョイスティックは何と呼びますか？","acceptedAnswer":{"@type":"Answer","text":"一般にフローティングジョイスティックと呼ばれます。指が外側の円の半径を越えると、円の中心が指のほうへ引っ張られます。"}},{"@type":"Question","name":"操作感はどう測ればいいですか？","acceptedAnswer":{"@type":"Answer","text":"同じ指の軌跡を2つのゲームに入れ、発進、90%速度、切り返し、停止、戻しの時間をmsで比べました。フレーム間隔も測って、描画の問題かどうかを先に切り分けます。"}},{"@type":"Question","name":"減速値はいくつが適切ですか？","acceptedAnswer":{"@type":"Answer","text":"正解はゲームごとに違います。Trigger Trioではτ 0.12で指を離した後の滑りが36~41pxになり、比べた人気シューティングの31~39pxに近づきました。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ja/games/">ゲーム</a><a href="/ja/blog/">ブログ</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ja/blog/">ブログ</a> · 開発の裏側</p>
+    <p class="kicker">個人開発の失敗記録</p>
+    <h1>ジョイスティックが重くて減速値ばかり触っていました。犯人は円でした</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-13">2026-12-13</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/joystick-circle-not-following/stage1.jpg" alt="Trigger Trioの戦闘画面。左下にバーチャルジョイスティックの円があり、紫の壁と青い草むらの間をヒーローが動く" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio Roguelike Shooter" width="52" height="52">
+  <p class="gs-title">Trigger Trio Roguelike Shooter</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Dja%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">トリガートリオ（Trigger Trio）を作っていて操作が重いと言われ、まず減速値を疑って何度も値を変えましたが、感触は変わりませんでした。実機で同じ指の軌跡を入れて測ると、加速も切り返しもフレームも問題ありません。本当の原因は、ジョイスティックの外側の円が最初に押した場所に固定されていたことです。指を戻してもキャラがしばらく同じ方向へ進んでいました。円が指に付いてくるよう直すと、切り返しの反応は218~232msになりました。</p>
+    <nav class="toc"><p>目次</p><ol><li><a href="#s1">「重い」を数字にする</a></li><li><a href="#s2">容疑者3人はシロでした</a></li><li><a href="#s3">円がその場所に固定されていた</a></li><li><a href="#s4">直した内容と実機の測定値</a></li><li><a href="#s5">同じ失敗をテストで防ぐ</a></li><li><a href="#s6">それでもその夜はまだ重かった</a></li></ol></nav>
+    <section id="s1"><h2>「重い」を数字にする</h2>
+<p>3対3のシューティングTrigger Trioを作っていて一番多く聞いた言葉が「動きが重い」でした。同じジャンルの人気シューティングを触ると、私も触った瞬間に違うと感じました。そこで、いちばん疑われやすい減速値から手を付けました。指を離したときにキャラがどれだけ滑るかを決める値です。</p>
+<p>ところが値をどう変えても重さはそのままでした。感覚ではこれ以上直せないと判断して、方針を変えます。業務用の実機で、人気シューティングと自作ゲームに同じ指の軌跡を入れ、発進・最高速・切り返し・停止・戻しの反応をms単位で測ることにしました。</p>
+<figure><img src="/blog/img/joystick-circle-not-following/stage3.jpg" alt="Trigger Trioのステージ3の戦闘。左下にジョイスティックの円、右下に攻撃ボタンが見える" loading="lazy" decoding="async"><figcaption>操作テストは、この画面に指の軌跡をそのまま入れて動かしました。</figcaption></figure></section>
+<section id="s2"><h2>容疑者3人はシロでした</h2>
+<p>まず加速、切り返し、描画フレームの3つを疑いました。結果ははっきり分かれ、3つとも人気シューティングとほぼ同じ値で、手を入れる場所ではないと数字で確認できました。</p>
+<div class="tbl"><table><thead><tr><th>疑ったもの</th><th>測定値</th><th>判定</th></tr></thead><tbody><tr><td>描画フレーム</td><td>フレーム間隔の中央値16.8ms、人気シューティングと同じ</td><td>シロ</td></tr><tr><td>加速（発進）</td><td>自作185~201ms、人気シューティング205~246ms</td><td>シロ</td></tr><tr><td>切り返し</td><td>自作227~241ms、人気シューティング192~242ms</td><td>シロ</td></tr><tr><td>指を離した後の滑り</td><td>自作49px、人気シューティング31~39px</td><td>少し長い</td></tr><tr><td>指を戻したときの反応</td><td>人気シューティングは178msで逆向き、自作は切り替わらない</td><td>犯人</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>円がその場所に固定されていた</h2>
+<p>人気シューティングのジョイスティックは、指が外側の円の半径を越えると円が指に付いてきます。遠くまで引いたまま少し指を戻すだけで円の中心が近づき、すぐ逆向きの入力になります。半径は画面の高さの0.14倍でした。</p>
+<p>自作ゲームは基準点が最初に押した場所に固定されていて、指がその点を越えるまで同じ方向の入力が続き、キャラもそちらへ進み続けます。親指でそっと戻したのに壁のほうへ余計に進む、あの重さそのものでした。</p>
+<figure><img src="/blog/img/joystick-circle-not-following/combat.jpg" alt="Trigger Trioの戦闘シーン。ヒーローが炎を撃ちながら青い草むらの間を通る" loading="lazy" decoding="async"><figcaption>狭い草むらで何度も向きを変えるステージほど、この差を強く感じました。</figcaption></figure></section>
+<section id="s4"><h2>直した内容と実機の測定値</h2>
+<p>円が指に付いてくるよう変更し、スティックの最大半径を0.14hに合わせました。減速τも0.17から0.12に下げると、指を離した後の滑りが49pxから36~41pxになりました。</p>
+<div class="tbl"><table><thead><tr><th>実機の測定(ms)</th><th>人気シューティング</th><th>修正前</th><th>修正後</th></tr></thead><tbody><tr><td>発進</td><td>205~246</td><td>201</td><td>185</td></tr><tr><td>90%速度</td><td>542~555</td><td>368</td><td>399~485</td></tr><tr><td>停止</td><td>381~451</td><td>363</td><td>297~330</td></tr><tr><td>滑り(px)</td><td>31~39</td><td>49</td><td>36~41</td></tr><tr><td>戻しで逆向きに</td><td>178</td><td>切り替わらない</td><td>218~232</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>同じ失敗をテストで防ぐ</h2>
+<p>次も同じ数字を確認できるよう、操作テストを作りました。発進、90%速度、切り返し、停止、円が付いてくるかまでを人気シューティングの許容範囲で測ります。古い版で動かすと3項目がずれて失敗するので、テストが間違った版を自分で見分けてくれます。</p>
+</section>
+<section id="s6"><h2>それでもその夜はまだ重かった</h2>
+<p>数字が近づいても、手に伝わる感触まで同じにはなりませんでした。同じ日の夜に自分で触っても、まだ重いと感じました。動画とスクリーンショットが人気シューティングと合っているかだけを見て、指の感覚を並べて測らないまま、リリース側に回していたせいです。</p>
+<p>この件で決めたことは1つです。操作感は動画ではなく手で、人気シューティングと並べて測ります。次の判定はその方法でやり直します。</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>スマホのバーチャルジョイスティックが重く感じるのはなぜですか？</summary><p>減速値より入力の基準点の扱いが原因のことが多いです。円が最初に押した場所に固定されると、指を戻しても同じ方向の入力が続きます。外側の円を越えた指に円が付いてくるようにすると、切り返しの反応が速くなります。</p></details><details><summary>円が指に付いてくるジョイスティックは何と呼びますか？</summary><p>一般にフローティングジョイスティックと呼ばれます。指が外側の円の半径を越えると、円の中心が指のほうへ引っ張られます。</p></details><details><summary>操作感はどう測ればいいですか？</summary><p>同じ指の軌跡を2つのゲームに入れ、発進、90%速度、切り返し、停止、戻しの時間をmsで比べました。フレーム間隔も測って、描画の問題かどうかを先に切り分けます。</p></details><details><summary>減速値はいくつが適切ですか？</summary><p>正解はゲームごとに違います。Trigger Trioではτ 0.12で指を離した後の滑りが36~41pxになり、比べた人気シューティングの31~39pxに近づきました。</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio Roguelike Shooter" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Pick 1 of 3 Augments &amp; 3v3</p><p class="gb-title"><a href="/ja/games/chichibrawl/">Trigger Trio Roguelike Shooter</a></p><p class="gb-hook">Trigger Trioで実際に指を戻してみてください。今のジョイスティックの感触を教えてもらえれば、次の修正に反映します。</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Dja%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>ほかの記事</h2><div class="cards"><a class="pcard" href="/ja/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>温泉・銭湯が題材のゲーム8本、ストア表記で比べました</b><span class="pc-desc">温泉や銭湯が題材のゲームを、Steam、Google Play、App Storeの表記で1つの表にまとめました。価格、評価、放置系かどうか、韓国語・日本語対応を比べ、自社ゲームの弱点も書いています。</span></a><a class="pcard" href="/ja/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ja.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>オフラインで遊べる放置系タイクーン、ストア表記で選んだ8本</b><span class="pc-desc">オフラインで遊べる放置系タイクーンを、Google Playとアプリストアの表記で選別しました。タグ、説明文、価格、広告を1つの表で比べ、自社ゲームの弱点も書いています。</span></a><a class="pcard" href="/ja/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-ja.jpg" alt="" loading="lazy"><span class="pc-type">似ているゲーム</span><b>カイロソフトの次は何を遊ぶ？好きだった要素で選ぶおすすめ14本</b><span class="pc-desc">カイロソフトを遊び尽くした人向けに、次のゲームを「短く育てる楽しさ・お店と店員を育てる楽しさ・住人の人生を眺める楽しさ・配置パズル」の4つに分けて選びました。Steamの定価と評価、対応言語を確認した14本を載せています。</span></a><a class="pcard" href="/ja/blog/best-pc-cafe-games-2026/"><img src="/blog/img/best-pc-cafe-games-2026/hero.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>ネットカフェ経営ゲーム 2026、iPhone も含めた17本</b><span class="pc-desc">ネットカフェを経営するシミュレーターを iPhone・Android・Steam で17本選びました。ストアページで直接確認した価格・評価・オフライン表記と、自作ゲームの弱点も載せています。</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>新作ゲームと小さなお知らせを、月に1回ほどお届けします。</p><input type="email" name="email" required placeholder="メールアドレス" aria-label="メールアドレス"><input type="hidden" name="embed" value="1"><button type="submit">購読する</button></form></section>
+<div class="langs"><div class="langs-in"><span>他の言語</span><a href="/en/blog/joystick-circle-not-following/" hreflang="en" lang="en">English</a><a href="/ko/blog/joystick-circle-not-following/" hreflang="ko" lang="ko">한국어</a><b>日本語</b><a href="/zh-Hant/blog/joystick-circle-not-following/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

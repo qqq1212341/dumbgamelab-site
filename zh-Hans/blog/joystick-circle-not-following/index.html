@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虚拟摇杆手感发闷？问题不在减速值，而是那个圆</title>
+<meta name="description" content="手机射击游戏的操作手感发闷，我先去调减速值，结果找错了方向。真正的原因是摇杆外圈没有跟着手指走。这篇整理我在真机上测到的数字和修复方法。">
+<link rel="canonical" href="https://dumbgamelab.com/zh-Hans/blog/joystick-circle-not-following/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="虚拟摇杆手感发闷？问题不在减速值，而是那个圆">
+<meta property="og:description" content="手机射击游戏的操作手感发闷，我先去调减速值，结果找错了方向。真正的原因是摇杆外圈没有跟着手指走。这篇整理我在真机上测到的数字和修复方法。">
+<meta property="og:url" content="https://dumbgamelab.com/zh-Hans/blog/joystick-circle-not-following/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"摇杆手感发闷，我一直在调减速值，其实元凶是那个圆","description":"手机射击游戏的操作手感发闷，我先去调减速值，结果找错了方向。真正的原因是摇杆外圈没有跟着手指走。这篇整理我在真机上测到的数字和修复方法。","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","image":"https://dumbgamelab.com/blog/img/joystick-circle-not-following/stage1.jpg","mainEntityOfPage":"https://dumbgamelab.com/zh-Hans/blog/joystick-circle-not-following/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Trigger Trio Roguelike Shooter","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://dumbgamelab.com/zh-Hans/blog/"},{"@type":"ListItem","position":3,"name":"摇杆手感发闷，我一直在调减速值，其实元凶是那个圆","item":"https://dumbgamelab.com/zh-Hans/blog/joystick-circle-not-following/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手机虚拟摇杆为什么会觉得闷？","acceptedAnswer":{"@type":"Answer","text":"原因常常不是减速值，而是输入原点的处理。圆如果钉在最初按下的位置，手指往回拉时还是会一直输入同一个方向。让圆跟着超过外圈的手指走，回拉的反应就会变快。"}},{"@type":"Question","name":"圆会跟着手指走的摇杆叫什么？","acceptedAnswer":{"@type":"Answer","text":"一般叫浮动摇杆，也有人说跟手摇杆。手指超过外圈半径时，圆心会被拉向手指的方向。"}},{"@type":"Question","name":"操作手感要怎么测？","acceptedAnswer":{"@type":"Answer","text":"我把同一条手指轨迹输入两个游戏，用 ms 比较起步、90% 速度、转向、停止和回拉的时间。帧间隔也一起测，先排除是不是渲染的问题。"}},{"@type":"Question","name":"减速值设多少才合适？","acceptedAnswer":{"@type":"Answer","text":"答案每款游戏都不一样。Trigger Trio 在 τ 0.12 时，松手后的滑行是 36~41px，接近我比较的热门射击游戏的 31~39px。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/zh-Hans/games/">游戏</a><a href="/zh-Hans/blog/">博客</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/zh-Hans/blog/">博客</a> · 开发幕后</p>
+    <p class="kicker">独立开发失误记录</p>
+    <h1>摇杆手感发闷，我一直在调减速值，其实元凶是那个圆</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-13">2026-12-13</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/joystick-circle-not-following/stage1.jpg" alt="Trigger Trio 战斗画面。左下角有虚拟摇杆的圆，英雄在紫色墙壁和蓝色草丛之间移动" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio Roguelike Shooter" width="52" height="52">
+  <p class="gs-title">Trigger Trio Roguelike Shooter</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Dzh-Hans%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">我在做 Trigger Trio 时听到操作发闷，一开始怀疑是减速值，反复调了好几次，手感还是没变。后来在手机上用同一条手指轨迹去测，加速、转向和帧都没有问题。真正的原因是摇杆外圈被钉在最初按下的位置，手指往回拉时，角色还是会朝同一个方向走一段。把圆改成跟着手指走之后，回拉的反应变成了 218~232ms。</p>
+    <nav class="toc"><p>本文目录</p><ol><li><a href="#s1">把“发闷”变成数字</a></li><li><a href="#s2">三个嫌疑对象都清白</a></li><li><a href="#s3">圆被钉在原地</a></li><li><a href="#s4">修复内容与真机测量</a></li><li><a href="#s5">用测试挡住同样的失误</a></li><li><a href="#s6">那天晚上还是觉得闷</a></li></ol></nav>
+    <section id="s1"><h2>把“发闷”变成数字</h2>
+<p>我在做 3 对 3 射击游戏 Trigger Trio，听到最多的就是“移动发闷”。我自己玩同类型的热门射击游戏，一上手就觉得不一样。所以我先抓最常见的嫌疑对象，也就是决定松手后角色滑多远的减速值。</p>
+<p>但不管怎么调，那种闷还是一样。我判断光凭感觉没法再改，就换了办法：在真机上把同一条手指轨迹分别输入热门射击游戏和我们的游戏，用 ms 测起步、最高速、转向、停止和回拉的反应。</p>
+<figure><img src="/blog/img/joystick-circle-not-following/stage3.jpg" alt="Trigger Trio 第 3 关战斗。左下角是摇杆的圆，右下角是攻击按钮" loading="lazy" decoding="async"><figcaption>操作测试就是在这个画面上，直接输入手指轨迹跑出来的。</figcaption></figure></section>
+<section id="s2"><h2>三个嫌疑对象都清白</h2>
+<p>我先怀疑加速、转向和渲染帧这三项，结果分得很干脆，三项的数值都和热门射击游戏几乎一样，用数字确认了这不是该下手的地方。</p>
+<div class="tbl"><table><thead><tr><th>怀疑的项目</th><th>测到的数值</th><th>判定</th></tr></thead><tbody><tr><td>渲染帧</td><td>帧间隔中位数 16.8ms，和热门射击游戏相同</td><td>清白</td></tr><tr><td>加速（起步）</td><td>我们 185~201ms，热门射击游戏 205~246ms</td><td>清白</td></tr><tr><td>转向</td><td>我们 227~241ms，热门射击游戏 192~242ms</td><td>清白</td></tr><tr><td>松手后滑行</td><td>我们 49px，热门射击游戏 31~39px</td><td>稍微长一点</td></tr><tr><td>手指回拉时的反应</td><td>热门射击游戏 178ms 就反向，我们不会转</td><td>元凶</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>圆被钉在原地</h2>
+<p>热门射击游戏的摇杆，只要手指超过外圈半径，圆就会跟着手指走。拉得很远之后只要稍微往回拉，圆心就靠近了，输入马上变成反方向。半径是屏幕高度的 0.14 倍。</p>
+<p>我们的版本是原点固定在最初按下的位置，手指没越过那个点之前，输入一直指向同一边，角色也一直往那边走。拇指轻轻往回拉，角色却还往墙边冲，就是那种闷。</p>
+<figure><img src="/blog/img/joystick-circle-not-following/combat.jpg" alt="Trigger Trio 战斗场景。英雄喷出火焰，穿过蓝色草丛" loading="lazy" decoding="async"><figcaption>在狭窄草丛里经常转向的关卡，这个差异感受特别明显。</figcaption></figure></section>
+<section id="s4"><h2>修复内容与真机测量</h2>
+<p>我让圆跟着手指走，并把摇杆最大半径调成 0.14h。减速 τ 也从 0.17 降到 0.12，松手后的滑行就从 49px 变成了 36~41px。</p>
+<div class="tbl"><table><thead><tr><th>真机测量(ms)</th><th>热门射击游戏</th><th>修复前</th><th>修复后</th></tr></thead><tbody><tr><td>起步</td><td>205~246</td><td>201</td><td>185</td></tr><tr><td>90% 速度</td><td>542~555</td><td>368</td><td>399~485</td></tr><tr><td>停止</td><td>381~451</td><td>363</td><td>297~330</td></tr><tr><td>滑行(px)</td><td>31~39</td><td>49</td><td>36~41</td></tr><tr><td>回拉时反向</td><td>178</td><td>不会转</td><td>218~232</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>用测试挡住同样的失误</h2>
+<p>为了下次还能确认同样的数字，我做了一个操作测试。起步、90% 速度、转向、停止，再到圆有没有跟手，都用热门射击游戏的允许范围来测。拿旧版去跑会有三格对不上而失败，所以测试自己就能认出错误的版本。</p>
+</section>
+<section id="s6"><h2>那天晚上还是觉得闷</h2>
+<p>数字接近了，手上的感觉却没有一起变得一样。同一天晚上我自己玩，还是觉得很闷。因为我只确认视频和截图跟热门射击游戏对得上，没有把手指的感觉并排测，就把版本送去准备上架了。</p>
+<p>这件事我只决定了一件事：手感要用手、跟热门射击游戏并排来测，不能靠视频。下一次判定就按这个方式重来。</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>手机虚拟摇杆为什么会觉得闷？</summary><p>原因常常不是减速值，而是输入原点的处理。圆如果钉在最初按下的位置，手指往回拉时还是会一直输入同一个方向。让圆跟着超过外圈的手指走，回拉的反应就会变快。</p></details><details><summary>圆会跟着手指走的摇杆叫什么？</summary><p>一般叫浮动摇杆，也有人说跟手摇杆。手指超过外圈半径时，圆心会被拉向手指的方向。</p></details><details><summary>操作手感要怎么测？</summary><p>我把同一条手指轨迹输入两个游戏，用 ms 比较起步、90% 速度、转向、停止和回拉的时间。帧间隔也一起测，先排除是不是渲染的问题。</p></details><details><summary>减速值设多少才合适？</summary><p>答案每款游戏都不一样。Trigger Trio 在 τ 0.12 时，松手后的滑行是 36~41px，接近我比较的热门射击游戏的 31~39px。</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio Roguelike Shooter" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Pick 1 of 3 Augments &amp; 3v3</p><p class="gb-title"><a href="/zh-Hans/games/chichibrawl/">Trigger Trio Roguelike Shooter</a></p><p class="gb-hook">请你在 Trigger Trio 里亲手把手指往回拉试试。告诉我现在摇杆的手感如何，我会用在下一次修复。</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djoystick-circle-not-following%26utm_content%3Dzh-Hans%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>其他语言</span><a href="/en/blog/joystick-circle-not-following/" hreflang="en" lang="en">English</a><a href="/ko/blog/joystick-circle-not-following/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/joystick-circle-not-following/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/joystick-circle-not-following/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>简体中文</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

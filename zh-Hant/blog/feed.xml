@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>搖桿手感很悶，我一直調減速值，其實兇手是那個圓</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/</guid>
+    <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
+    <description>手機射擊遊戲的操作手感很悶，我先去調減速值，結果找錯方向。真正的原因是搖桿外圈沒有跟著手指走。這篇整理我在實機上量到的數字和修正方法。</description>
+  </item>
+  <item>
     <title>韓國搓澡是什麼？怎麼搓、要付多少、錢付給誰</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/seshin-korean-body-scrub-what-it-is/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/seshin-korean-body-scrub-what-it-is/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/fixed-bugs-16-reports/</guid>
     <pubDate>Wed, 11 Nov 2026 15:00:00 GMT</pubDate>
     <description>打開當機收集器開的工單，16 件全是早就修好的 bug。原因是沒更新的舊版 App 一直在回報錯誤，被我當成新 bug 來算。這篇寫我判斷錯在哪裡，以及現在過濾的順序。</description>
-  </item>
-  <item>
-    <title>觀看數跑到 1,269 次，安裝卻連一筆都沒有</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/roulette-ab-zero-install/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/roulette-ab-zero-install/</guid>
-    <pubDate>Tue, 10 Nov 2026 15:00:00 GMT</pubDate>
-    <description>我把轉盤抽籤 App 的宣傳短影音分成 App 螢幕錄影（A）和角色動畫（B）兩種來發。七天的觀看數是 681 對 588，從商店連結帶來的安裝兩邊都是 0。數字和限制都照實寫下來。</description>
   </item>
 </channel>
 </rss>
