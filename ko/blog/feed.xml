@@ -7,6 +7,14 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>2001년에 시작한 오르간 연주가 2640년에 끝난다</title>
+    <link>https://dumbgamelab.com/ko/blog/slow-organ/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/slow-organ/</guid>
+    <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
+    <description>존 케이지의 곡 가능한 한 느리게를 2001년부터 2640년까지 639년 동안 연주한다. 모래주머니가 페달을 눌러 소리를 잇고, 음은 몇 달이나 몇 년에 한 번 바뀐다.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/slow-organ.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>인터넷 없이 되는 3대3 슈팅 게임, 5개를 끊고 켜 봤습니다</title>
     <link>https://dumbgamelab.com/ko/blog/offline-3v3-shooter-alternatives/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/offline-3v3-shooter-alternatives/</guid>
@@ -222,13 +230,6 @@
     <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
     <description>망치로 치면 깨지는 역청이 사실은 아주 느린 액체다. 2014년까지 아홉 방울이 떨어졌고, 관리자 두 명은 그 순간을 보지 못했다.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/pitch-drop.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>신규 사용자는 비슷한데 광고 수익이 7배 벌어진 이유</title>
-    <link>https://dumbgamelab.com/ko/blog/same-users-7x-ad-revenue/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/same-users-7x-ad-revenue/</guid>
-    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
-    <description>모바일 게임 두 개의 28일 신규 사용자는 2,353명과 2,902명으로 비슷했는데 광고 수익은 $41.6 대 $6.1이었습니다. 1일차 복귀율 29% 대 8.6%가 어디서 갈렸는지, 1인 개발자가 숫자로 적었습니다.</description>
   </item>
 </channel>
 </rss>

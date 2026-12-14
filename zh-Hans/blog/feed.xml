@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>2001年开始的管风琴演奏，要到2640年才结束</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/slow-organ/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/slow-organ/</guid>
+    <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
+    <description>凯奇（John Cage）的《尽可能慢》从2001年到2640年，要演奏639年。沙袋压住踏板让声音不断，音每隔几个月或几年才换一次。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/slow-organ.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>收银机，是看了船上的螺旋桨计数器才想到的</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/cash-register/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/cash-register/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Sun, 15 Nov 2026 15:00:00 GMT</pubDate>
     <description>美国威斯康星州的日内瓦湖，夏季邮递员在码头与行驶中的船之间跳跃送信。没赶上回程一跳，船长会回来接人。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/mailboat-walworth.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>饭在那边，这只蜂却先去滚球</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/bee-ball-play/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/bee-ball-play/</guid>
-    <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
-    <description>熊蜂在没有食物奖励的情况下反复滚动小球。研究团队认为，这种行为符合动物玩耍的判定标准。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/bee-ball-cover.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

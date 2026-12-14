@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>An Organ Performance That Began in 2001 Ends in 2640</title>
+    <link>https://dumbgamelab.com/en/blog/slow-organ/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/slow-organ/</guid>
+    <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
+    <description>John Cage&#39;s piece As Slow as Possible is being played from 2001 to 2640, a span of 639 years. Sandbags press the pedals to sustain the sound, and the note changes once every few months or years.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/slow-organ.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>3v3 Offline Games on Android: We Cut the Internet and Relaunched 5</title>
     <link>https://dumbgamelab.com/en/blog/offline-3v3-shooter-alternatives/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/offline-3v3-shooter-alternatives/</guid>
@@ -222,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/</guid>
     <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
     <description>Two mobile games drew 2,353 and 2,902 new users in 28 days, yet ad revenue came to $41.6 versus $6.1. A solo developer lays out where the D1 retention gap (29% vs 8.6%) came from.</description>
-  </item>
-  <item>
-    <title>Tycoon Originally Meant the Shogun</title>
-    <link>https://dumbgamelab.com/en/blog/tycoon-shogun/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/tycoon-shogun/</guid>
-    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
-    <description>Tycoon comes from the Japanese taikun. It first referred to the shogun, and the sense of a powerful businessman came after World War 1.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/tycoon-shogun-perry.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
