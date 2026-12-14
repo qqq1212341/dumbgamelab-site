@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>不用網路的3對3射擊手遊，我們斷網重開了5款</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/offline-3v3-shooter-alternatives/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/offline-3v3-shooter-alternatives/</guid>
+    <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
+    <description>把5款3對3團隊射擊和肉鴿射擊手遊裝進Galaxy，開飛航模式重新啟動。哪款卡在伺服器錯誤、哪款能一路開到對戰畫面，直接用實際畫面給你看。</description>
+  </item>
+  <item>
     <title>搖桿手感很悶，我一直調減速值，其實兇手是那個圓</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/joystick-circle-not-following/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/ticket-101-made-78-done/</guid>
     <pubDate>Thu, 12 Nov 2026 15:00:00 GMT</pubDate>
     <description>一個人開發的 backlog 我整天都在關，剩下的數量卻跟昨天一樣。這篇寫那天關掉 78 張、新開 101 張的數字，以及我把「關掉的張數」當成工作量，判斷錯在哪裡。</description>
-  </item>
-  <item>
-    <title>我把修好的 bug 又回報修了 16 次</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/fixed-bugs-16-reports/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/fixed-bugs-16-reports/</guid>
-    <pubDate>Wed, 11 Nov 2026 15:00:00 GMT</pubDate>
-    <description>打開當機收集器開的工單，16 件全是早就修好的 bug。原因是沒更新的舊版 App 一直在回報錯誤，被我當成新 bug 來算。這篇寫我判斷錯在哪裡，以及現在過濾的順序。</description>
   </item>
 </channel>
 </rss>
