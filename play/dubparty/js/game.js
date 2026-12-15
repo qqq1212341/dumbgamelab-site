@@ -220,7 +220,7 @@ async function boot() {
   const room = (new URLSearchParams(location.search).get("room") || "").toUpperCase().replace(/[^A-Z]/g, "");
   if (room.length === 4) {
     RoomPlay.linkCode = room;
-    window.DGL?.track?.("room_link_open", {});
+    if (window.DGL && typeof window.DGL.track === "function") window.DGL.track("room_link_open", {});
     Screens.roomMenu(room);
   }   // 초대 링크로 왔다 — 코드가 채워진 방 입구
   else Game.home();

@@ -1,6 +1,6 @@
 "use strict";
 /* 더빙 파티 서비스워커. JS/CSS/HTML 변경 시 CACHE 버전 +1. 에셋 추가 시 tools/gen_sw_assets.js 로 목록 재생성. */
-const CACHE = "dubparty-v31";
+const CACHE = "dubparty-v32";
 const CACHE_SCOPE = "dubparty-";   // activate 에서 **내 캐시만** 지우기 위한 접두
 // === ASSETS:BEGIN (tools/gen_sw_assets.js 자동 생성) ===
 const ASSETS = [

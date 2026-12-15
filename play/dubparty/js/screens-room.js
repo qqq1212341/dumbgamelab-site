@@ -105,7 +105,7 @@ const RoomPlay = {
   async enterRoom(code) {
     try {
       const j = await Net.join(code, RoomPlay.me);
-      window.DGL?.track?.("room_join_ok", { via: RoomPlay.linkCode === code ? "link" : "manual" });
+      if (window.DGL && typeof window.DGL.track === "function") window.DGL.track("room_join_ok", { via: RoomPlay.linkCode === code ? "link" : "manual" });
       const p = j.state.players[j.me];
       /* 얼굴이 겹쳐 서버가 빈 얼굴로 바꿨다 — 이름이 옛 얼굴 이름 그대로면 새 얼굴 이름으로 */
       if (p.av !== RoomPlay.me.av && p.name === AVATARS[RoomPlay.me.av].name) Net.act("profile", { name: AVATARS[p.av].name }).catch(() => {});
