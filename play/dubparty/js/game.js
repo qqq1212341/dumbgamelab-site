@@ -60,7 +60,7 @@ const Party = {
 
   /** 배역이 빈 곳이 있나 — 시작 막기 */
   emptyRoles() {
-    return P.clip.roles.filter((r) => !P.cast[r.id]?.length);
+    return P.clip.roles.filter((r) => !P.cast[r.id] || !P.cast[r.id].length);
   },
 
   linesOf(i) {
