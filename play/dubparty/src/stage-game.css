@@ -347,3 +347,27 @@ body:has(.screen.gm) .toast { background: var(--bz-ink); box-shadow: inset 0 0 0
   box-shadow: 0 3px var(--bz-ink); text-wrap: balance;
 }
 .gm .quick-cue .ic { width: 24px; height: 24px; }
+
+.gm .ad-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-evenly;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  font-size: 19px;
+  overflow-y: auto;
+}
+.gm .ad-body .ad-title { color: var(--bz-yel); font-size: 22px; }
+.gm .ad-body :is(.btn, .bar, .sub-line, .ad-row) { width: 100%; }
+.gm .ad-body .btn { font-size: 18px; height: auto; min-height: 52px; white-space: normal; }
+.gm .ad-row { display: flex; gap: 10px; }
+.gm .ad-row .btn { flex: 1; }
+.gm .ad-body .marquee { width: min(100%, 38dvh); }
+.gm .ad-body .sub-line { font-size: 20px; }
+.gm.quick-result .foot .btn { font-size: 18px; }
+.gm.quick-result .body { overflow-y: auto; }
+.gm.quick-result .body .btn { width: 100%; }
+.screen[data-screen="adlib"] { grid-template-rows: auto minmax(0, 1fr) auto; }
+.gm .ad-body:has([data-act="save"]) { gap: 8px; }
+.gm .ad-body:has([data-act="save"]) .marquee { width: min(90%, 31dvh); }

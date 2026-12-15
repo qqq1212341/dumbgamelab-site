@@ -35,6 +35,8 @@ const Export = (() => {
 
   /** 굽기 → Blob. onProgress(0~1) */
   async function render({ clip, act = 0, watermark = true, onProgress }) {
+    const adlib = P.adlib;
+    const recording = line => adlib ? adlib.audio[line.id] : Party.take(line, act);
     const names = [...new Set(clip.cuts.flatMap((c) => Scene.lipImages(c.img))), "plaque", "frame", "bg-stage", ...P.players.map(faceOf)];
     const pics = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await img(n)])));
     /* 움직이는 컷 영상 — 실시간으로 굽기 때문에 컷이 바뀔 때 감고 틀어 두면 그대로 그려진다 */
@@ -61,7 +63,7 @@ const Export = (() => {
     const t0 = c.currentTime + 0.15;
     const srcs = [];
     for (const line of clip.lines) {
-      const tk = Party.take(line, act);
+      const tk = recording(line);
       if (!tk || !tk.buffer) continue;
       const s = c.createBufferSource();
       s.buffer = tk.buffer;
@@ -78,7 +80,7 @@ const Export = (() => {
       const bg = pics["bg-stage"];
       if (bg) { const s = Math.max(W / bg.width, H / bg.height); g.drawImage(bg, (W - bg.width * s) / 2, 0, bg.width * s, bg.height * s); }
       const line = clip.lines.filter((l) => t >= l.start - 0.1 && t <= l.end + 0.2).pop();   // 겹치면 다음 대사가 이긴다
-      const tk = line && Party.take(line, act);
+      const tk = line && recording(line);
       const v = tk && tk.buffer ? Scene.loud(tk.buffer, t - (tk.recAt - CONFIG.latency)) : 0;
       const now = Scene.cutOf(clip, t), fv = now.vid && films[now.vid];
       if (fv && filmKey !== `${now.vid}@${now.t}`) { filmKey = `${now.vid}@${now.t}`; fv.currentTime = Math.max(0, t - now.t); fv.play().catch(() => {}); }
@@ -98,9 +100,14 @@ const Export = (() => {
       g.textAlign = "center";
       g.fillStyle = "#FFC93C";
       g.font = pop(64);
-      g.fillText(clip.title, W / 2, 240);
+      g.fillText(clip.title, W / 2, 240, W - 80);
+      if (adlib) {
+        g.font = pop(48);
+        g.fillText(adlib.names[Number(t >= adlib.split)], W / 2, 145, W - 80);
+        if (adlib.duel) g.fillText(__t('A vs B, 어느 쪽이 더 웃겨?'), W / 2, 850, W - 80);
+      }
       if (line) {
-        const p = !(P.partners && P.partners[line.id]) && P.players[Party.speaker(line, act)];
+        const p = !adlib && !(P.partners && P.partners[line.id]) && P.players[Party.speaker(line, act)];
         /* 말한 사람 얼굴 — 장면 아래 모서리에 걸친다(배역 순서대로 왼쪽·오른쪽). 목소리 크기만큼 커진다 */
         const face = p && pics[faceOf(p)];
         puff += (v - puff) * 0.35;
@@ -170,6 +177,20 @@ const Export = (() => {
       const file = new File([blob], name, { type: blob.type });
       /* 글 = 클립 제목 + 설치 링크(받는 쪽 앱이 글을 버려도 영상 워터마크에 주소가 있다) */
       const text = __t('«{0}» 우리 목소리로 더빙했어 {1}', clip.title, CONFIG.shareUrl);
+      const plugins = window.Capacitor && window.Capacitor.Plugins;
+      if (plugins && plugins.Share && plugins.Filesystem) {
+        const data = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result.split(",")[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+        const { uri } = await plugins.Filesystem.writeFile({ path:name, directory:"CACHE", data });
+        try {
+          await plugins.Share.share({ title:__t('더빙 파티'), text, files:[uri] });
+          return "shared";
+        } catch (e) { return "cancelled"; }
+      }
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: __t('더빙 파티'), text }); return "shared"; }
     } catch (e) { if (e && e.name === "AbortError") return "cancelled"; }
     const a = document.createElement("a");
@@ -187,14 +208,14 @@ const Export = (() => {
 /* 저장 화면 — 무료(워터마크) · 워터마크 없이(광고·젬·프리미엄) → 굽기 막대 → 공유 */
 Object.assign(Screens, {
   save() {
-    const clip = P.clip;
+    const clip = P.adlib ? P.adlib.movie : P.clip;
     const prem = Shop.premium();
     const adOk = ADS.ready() && !prem;
     let busy = false;   // 광고 기다림·굽기 중
     UI.show("save", __t('\n      {0}\n      <div class="body center">\n        {1}\n        <div class="save-col" id="saveCol">\n          {2}\n        </div>\n        <div class="save-prog" id="saveProg" hidden><div class="bar"><i id="saveFill" style="width:0%"></i></div><b id="savePct">0%</b></div>\n      </div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back" id="saveBack">커튼콜</button></footer>', UI.plaque(__t('결과 저장')), UI.marquee(`<img class="scene" src="${IMG(clip.cuts[0].img)}" alt="">
           <div class="scene-cap"><b>${UI.esc(clip.title)}</b><span class="chip">${UI.icon("clock")}0:${String(Math.round(clip.dur)).padStart(2, "0")}</span></div>`, "sm"), prem ? __t('<button class="btn btn-gold" data-act="clean">{0}<span>워터마크 없이 저장</span></button>', UI.icon("share"))
             : __t('{0}\n               <button class="btn btn-blue" data-act="cleanGem" {1}>{2}<span>{3} · 워터마크 없이</span></button>\n               <button class="btn btn-ghost" data-act="free">{4}<span>워터마크 넣고 저장</span></button>', adOk ? __t('<button class="btn btn-gold" data-act="cleanAd">{0}<span>광고 보고 워터마크 없이</span></button>', UI.icon("ad")) : "", state.gems >= SHOP.cost.clean ? "" : 'aria-disabled="true"', UI.icon("gem"), SHOP.cost.clean, UI.icon("share"))), {
-      back: () => { if (!busy) Screens.curtain(); },
+      back: () => { if (!busy) P.adlib ? Adlib.result() : Screens.curtain(); },
       clean: () => go(false, "premium"),
       /* 광고는 늦게 뜰 수 있다 — 기다리는 동안 다른 단추는 안 먹고, 그새 화면을 떠났으면 굽지 않는다(2026-12-13 오류 f2d3bbbd) */
       cleanAd: async () => {
@@ -221,9 +242,10 @@ Object.assign(Screens, {
       Shop.track("result_save", { how, watermark: watermark ? 1 : 0, bytes: blob.size });
       window.__dpExport = { size: blob.size, type: blob.type, watermark };   // 자율 QA 가 읽는다
       const r = await Export.deliver(blob, clip);
+      if (P.adlib) funnelTrack("adlib_share", { result:r, mode:P.mode });
       if (UI.token() !== here) return;
       UI.toast(r === "shared" ? __t('공유했어요') : r === "saved" ? __t('저장했어요') : __t('저장을 멈췄어요'));
-      Screens.curtain();
+      P.adlib ? Adlib.result() : Screens.curtain();
     }
   },
 });

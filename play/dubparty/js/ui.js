@@ -8,7 +8,7 @@ const UI = (() => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /** 게임 UI 문법(docs/UI-DIRECTION.md · src/stage-game.css)으로 옮긴 화면 — 한 회차에 한 화면씩 늘린다 */
-  const GAME_UI = new Set(["booth", "premiere", "curtain", "save", "home", "clips", "roles", "handoff", "greenroom", "popcorn", "vote", "room-vote", "room-wait", "shop", "settings", "pack", "daily", "daily-done", "room-menu", "room-lobby"]);
+  const GAME_UI = new Set(["adlib", "booth", "premiere", "curtain", "save", "home", "clips", "roles", "handoff", "greenroom", "popcorn", "vote", "room-vote", "room-wait", "shop", "settings", "pack", "daily", "daily-done", "room-menu", "room-lobby"]);
 
   /** 화면 하나를 그린다 — handlers = { 이름: (el, ev) => … } */
   function show(name, html, handlers = {}) {
@@ -18,7 +18,7 @@ const UI = (() => {
     acts = handlers;
     const r = root();
     r.dataset.screen = name;
-    r.classList.remove("bz-on");
+    r.classList.remove("bz-on", "quick-result");
     r.classList.toggle("gm", GAME_UI.has(name));   // 녹음 부스의 «녹음 중» 표시는 화면을 바꾸면 걷는다
     r.innerHTML = html;
     r.scrollTop = 0;

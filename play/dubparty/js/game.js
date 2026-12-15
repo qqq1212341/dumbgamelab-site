@@ -60,7 +60,7 @@ const Party = {
 
   /** 배역이 빈 곳이 있나 — 시작 막기 */
   emptyRoles() {
-    return P.clip.roles.filter((r) => !P.cast[r.id].length);
+    return P.clip.roles.filter((r) => !P.cast[r.id]?.length);
   },
 
   linesOf(i) {
@@ -142,11 +142,12 @@ const funnelTrack = (n, p) => { try { window.DGL && window.DGL.track(n, p || {})
 const Game = {
   home() { Screens.home(); },
   clips(mode) { Party.create(mode); Screens.clips(); },
-  async quick(clip) {
+  async quick(clip, auto = false) {
     const here = UI.token();
     const p = Party.create("solo");
     p.clip = clip;
     p.quick = await Party.partners(p);
+    p.auto = p.quick && auto;
     if (UI.token() !== here || P !== p) return;
     Game.pickClip(clip);
   },
@@ -172,6 +173,11 @@ const Game = {
   },
   premiere() { Screens.premiere(0); },
   afterPremiere() {
+    if (P.auto && P.completed) {
+      Dubs.keep();
+      return Screens.curtain();
+    }
+    P.completed = true;
     state.plays++;
     saveState();
     funnelTrack("show_done", { mode: P.mode, clip: P.clip && P.clip.id, plays: state.plays });

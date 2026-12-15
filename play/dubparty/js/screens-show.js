@@ -65,6 +65,7 @@ Object.assign(Screens, {
       },
       onEnd: () => {
         document.getElementById("goBtn").removeAttribute("aria-disabled");
+        if (P.auto && !replay) return next();
         if (room) setTimeout(() => { if (UI.token() === here) next(); }, 1200);
       },
       onAbort: () => document.getElementById("goBtn").removeAttribute("aria-disabled"),
@@ -96,6 +97,7 @@ Object.assign(Screens, {
           : P.mode === "room" ? "" : Screens.starterEntry("curtain"), UI.icon("share"), Shop.premium() ? "" : __t('<span class="chip">{0}워터마크 없이</span>', UI.icon("ad")), UI.icon("play"), P.mode !== "room" ? `<button class="btn btn-blue" data-act="next">${UI.icon("next")}<span>${P.dub ? __t('홈') : __t('다음 클립')}</span></button>`
           : Net.me === 0 ? __t('<button class="btn btn-blue" data-act="again2">{0}<span>방으로</span></button>', UI.icon("next"))
           : __t('<span class="score-chip wait-chip">방장이 다음 판을 열어요</span>')), {
+      edit: () => Screens.booth(0,0),
       again: () => Screens.premiere(0, true),
       next: () => Game.nextClip(),
       save: () => Screens.save(),
@@ -104,6 +106,20 @@ Object.assign(Screens, {
       drop: async (el) => { if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = __t('정말 지우기'); return; } await Dubs.remove(P.dub.id); Dubs.back(); },
       again2: () => Net.act("again").catch(() => {}),
     });
+    if (P.auto && !P.dub) {
+      const edit = document.createElement("button");
+      edit.className = "btn btn-blue";
+      edit.dataset.act = "edit";
+      edit.textContent = __t('목소리 바꾸기');
+      const root = UI.root();
+      root.classList.add("quick-result");
+      root.querySelector(".plaque-title").textContent = __t('내 더빙 완성!');
+      const caption = document.createElement("div");
+      caption.className = "sub-line gm-card";
+      caption.textContent = P.clip.lines[P.clip.lines.length - 1].text;
+      root.querySelector(".best-title").replaceWith(caption);
+      root.querySelector(".podiums").replaceWith(edit);
+    }
     /* 복귀 알림 — 이 판을 «내 기록»으로 남기고, 첫 시사를 끝낸 이 자리에서 허락을 한 번 묻는다(notify.js) */
     if (!P.dub && typeof NOTIFY !== "undefined" && NOTIFY) { NOTIFY.remember(); const here = UI.token(); setTimeout(() => { if (UI.token() === here) NOTIFY.ask("show_done"); }, 1200); }
   },

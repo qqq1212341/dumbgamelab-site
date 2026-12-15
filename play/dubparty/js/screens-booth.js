@@ -50,7 +50,8 @@ Object.assign(Screens, {
       },
       next: () => {
         if (recording) return;
-        if (last) Game.doneTurn(i);
+        if (P.adlib) Adlib.recorded();
+        else if (last) Game.doneTurn(i);
         else Screens.booth(i, k + 1);
       },
     });
@@ -76,11 +77,16 @@ Object.assign(Screens, {
       if (P.daily) return Screens.daily();
       if (P.mode === "room") return RoomPlay.leave();
       if (k) return Screens.booth(i, k - 1);
+      if (P.adlib) return Adlib.menu(P.adlib.original);
       if (P.quick) return Game.home();
       if (solo) return Screens.clips();
       Screens.handoff(i);
     }
 
+    if (P.adlib) {
+      document.getElementById("scoreChip").remove();
+      UI.root().querySelector('[data-act="next"]').textContent = __t('완료');
+    }
     const voices = document.createElement("div");
     if (take && P.mode !== "room") {
       voices.className = "bz-voices";
@@ -162,7 +168,7 @@ Object.assign(Screens, {
         } else if (t < cue.off) showSignal("speak", speak);
         else showSignal("finish", finish);
       }
-      const stamp = `${UI.fmt(t)} / ${UI.fmt(clip.dur)}`;
+      const stamp = P.adlib ? UI.fmt(Math.ceil(Math.max(0, Math.min(5, line.end - t)))) : `${UI.fmt(t)} / ${UI.fmt(clip.dur)}`;
       if (timeTag.textContent !== stamp) timeTag.textContent = stamp;
       if (!recording && !take) drawWave(t);
     }
@@ -171,7 +177,7 @@ Object.assign(Screens, {
       drawWave(line.start);
     });
     tick(line.start);
-    const cueReady = cueOf(clip, line).then((c) => {
+    const cueReady = P.adlib ? Promise.resolve() : cueOf(clip, line).then((c) => {
       cue = c;
       if (take) showTiming();
     });
@@ -250,10 +256,11 @@ Object.assign(Screens, {
             P.takes[i][line.id] = tk;
             if (P.mode === "room") Net.upload(line.id, blob, recAt, tk.score).then((ok) => { if (!ok) UI.toast(__t('녹음을 못 올렸어요 — 다시 녹음해 주세요')); });
             if (first) { state.lines++; Daily.bump("lines"); }
-            state.bestTiming = Math.max(state.bestTiming, Math.round(tk.score * 100));
+            if (!P.adlib) state.bestTiming = Math.max(state.bestTiming, Math.round(tk.score * 100));
             saveState();
             busy = false;
-            Screens._previewAuto = true;
+            if (P.auto && first) return Game.doneTurn(i);
+            Screens._previewAuto = !P.adlib;
             Screens.booth(i, k);
           },
         });
@@ -269,7 +276,7 @@ Object.assign(Screens, {
       },
     };
     /* 가이드 보이스(설정) — 새 대사에 들어오면 원음을 한 번 먼저 들려준다 */
-    if (!take && !Screens._previewAuto && state.settings.guide) {
+    if (!P.adlib && !take && !Screens._previewAuto && state.settings.guide) {
       setTimeout(() => { if (UI.token() === here0 && !busy) booth.guide(); }, 350);
     }
     if (Screens._previewAuto) {

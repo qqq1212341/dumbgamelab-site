@@ -27,7 +27,8 @@ Object.assign(Screens, {
       feature: (el) => { Screens._feature = +el.dataset.i; Screens.home(); },
       solo: () => Game.clips("solo"),
       /* 첫 판 = 목록을 건너뛰고 지금 보이는 클립으로 바로 녹음실 */
-      first: () => Game.quick(clip),
+      first: () => Game.quick(clip, true),
+      adlib: () => Adlib.menu(clip),
       quick: () => Game.quick(clip),
       party: () => Game.clips("party"),
       room: () => Screens.roomMenu(),
@@ -37,6 +38,11 @@ Object.assign(Screens, {
       settings: () => Screens.settings(() => Game.home()),
       shop: () => Screens.shop(() => Game.home(), "chip"),
     });
+    const duel = document.createElement("button");
+    duel.className = "btn btn-green";
+    duel.dataset.act = "adlib";
+    duel.textContent = Adlib.title();
+    UI.root().querySelector(".week").before(duel);
     if (Shop.clipOpen(clip)) {
       const line = clip.lines[clip.lines.length - 1];
       const cue = document.createElement("button");
