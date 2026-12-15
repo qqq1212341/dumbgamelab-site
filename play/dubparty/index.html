@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="canonical" href="https://dumbgamelab.com/play/dubparty/">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>더빙 파티</title>
+<meta name="referrer" content="no-referrer" />
+<meta name="description" content="더빙 파티 — 친구랑 목소리 게임" />
+<meta name="theme-color" content="#2A1E5C" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="더빙 파티" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<style>
+  /* 안전 영역 계약 — 화면은 이 두 변수만 읽는다(core/tools/lib/safe-area.cjs) */
+  :root { --dgl-safe-top: env(safe-area-inset-top, 0px); --dgl-safe-bottom: env(safe-area-inset-bottom, 0px); }
+</style>
+<link rel="stylesheet" href="src/stage-ui.css" />
+<link rel="stylesheet" href="src/stage-room.css" />
+<link rel="stylesheet" href="src/stage-shell.css" />
+<link rel="stylesheet" href="src/stage-booth.css" />
+<link rel="stylesheet" href="src/stage-game.css" />
+<link rel="stylesheet" href="src/stage-game-shell.css" />
+<link rel="stylesheet" href="css/i18n-fonts.css" />
+<script src="js/audio-env.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/analytics.js"></script>
+</head>
+<body>
+<main id="game" class="stage">
+  <section id="screen" class="screen" aria-live="polite"></section>
+  <div id="toasts" class="toasts"></div>
+</main>
+<script src="data/clips.js"></script>
+<script src="data/clips-timing.js"></script>
+<script src="js/clip-locale.js"></script>
+<script src="data/packs.js"></script>
+<script src="js/config.js"></script>
+<script src="js/config-shop.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/state.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/review.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/screens-party.js"></script>
+<script src="js/screens-booth.js"></script>
+<script src="js/screens-show.js"></script>
+<script src="js/screens-popcorn.js"></script>
+<script src="js/screens-shell.js"></script>
+<script src="js/export.js"></script>
+<script src="js/net.js"></script>
+<script src="js/screens-room.js"></script>
+<script src="js/game.js"></script>
+<script src="js/daily.js"></script>
+<script src="js/dubs.js"></script>
+<script src="js/notify.js"></script>
+<script src="js/invite.js"></script>
+</body>
+</html>

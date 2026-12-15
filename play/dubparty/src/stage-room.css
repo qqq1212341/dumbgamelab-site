@@ -1,0 +1,40 @@
+/* 더빙 파티 — «친구 폰으로»(방 코드) 화면. 겹치기 없음(absolute 없음) · 색은 stage-ui.css 변수만. */
+.home-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.home-duo .btn { min-height: 64px; font-size: 17px; }
+
+.room-me { display: grid; justify-items: center; gap: 10px; width: min(260px, 80%); }
+.room-me .player-name { text-align: center; }
+.code-join { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; width: min(320px, 90%); }
+.code-input { min-width: 0; min-height: 56px; padding: 0 12px; border: 0; border-radius: 14px; background: var(--line); color: var(--gold); font: 400 28px var(--font-game); letter-spacing: .3em; text-align: center; text-transform: uppercase; outline: none; box-shadow: inset 0 0 0 2px rgba(255, 201, 60, .35); -webkit-user-select: text; user-select: text; }
+.code-input:focus { box-shadow: inset 0 0 0 2px var(--gold); }
+.code-input::placeholder { color: rgba(169, 155, 214, .45); }
+
+.room-code { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius); background: rgba(27, 20, 64, .92); box-shadow: inset 0 0 0 2px var(--gold), 0 var(--depth) 0 var(--line); }
+.room-code-cap { font: 700 13px var(--font-body); color: var(--mute); }
+.room-code-val { font: 400 34px var(--font-game); letter-spacing: .22em; color: var(--gold); text-shadow: 0 3px 0 var(--line); }
+.room-code .btn { min-height: 44px; }
+
+.room-clips .week-clip b { font-size: 12px; }
+.seats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.seat-card { display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 132px; padding: 6px 4px 8px; border-radius: var(--radius); background: rgba(27, 20, 64, .9); box-shadow: inset 0 0 0 2px rgba(255, 201, 60, .25); }
+.seat-card.me { box-shadow: inset 0 0 0 2px var(--gold); }
+.seat-card.empty { align-content: center; background: transparent; box-shadow: inset 0 0 0 2px rgba(169, 155, 214, .3); }
+.seat-host { font: 700 11px var(--font-body); font-style: normal; color: var(--line); background: var(--gold); padding: 1px 8px; border-radius: 99px; }
+.seat-card .player-face { min-width: 44px; min-height: 44px; }
+.seat-name { width: 100%; min-width: 0; text-align: center; font: 400 14px var(--font-game); color: var(--cream); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+input.seat-name { min-height: 36px; padding: 0 4px; border: 0; border-radius: 8px; background: var(--line); outline: none; box-shadow: inset 0 0 0 1.5px rgba(255, 201, 60, .35); -webkit-user-select: text; user-select: text; }
+input.seat-name:focus { box-shadow: inset 0 0 0 1.5px var(--gold); }
+.seat-card .chip-btn { font-size: 12px; padding: 4px 8px; }
+.seat-txt { font: 700 13px var(--font-body); color: var(--mute); }
+.wait-chip { flex: 1; text-align: center; font-size: 14px; color: var(--mute); }
+.home-duo .btn span { white-space: nowrap; }
+.home-duo .av-stack .av { width: 32px; height: 32px; }
+/* 좁은 폰(360 안팎) — 아바타 둘 + «한 폰 파티»가 칸보다 넓어 오른쪽 단추가 화면 밖으로 5px 나갔다(2026-12-13 autoqa fit).
+   칸은 반씩 고정(minmax 0)하고, 좁을 땐 아바타·여백을 줄인다 */
+.home-duo .btn { min-width: 0; }
+@media (max-width: 380px) {
+  .home-duo .btn { padding-inline: 8px; gap: 6px; }
+  .home-duo .av-stack .av { width: 26px; height: 26px; margin-right: -8px; }
+  .home-duo .av-stack .av:last-child { margin-right: 0; }
+}
+.home-duo .btn span:not(.av-stack) { white-space: normal; line-height: 1.05; text-align: left; overflow-wrap: anywhere; }

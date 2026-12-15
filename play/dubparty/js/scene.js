@@ -1,0 +1,140 @@
+"use strict";
+/* 더빙 파티 — 장면 재생기. 그림 컷 타임라인(clip.cuts)을 시계에 맞춰 바꾸고, 소리 목록을 같은 시계로 Web Audio 에 건다.
+ * 게임 시간은 DGL_PAUSE 를 거친다 — 앱을 내리면 장면이 멈추고 소리를 끊는다. */
+const Scene = (() => {
+  let run = null;   // { clip, t, to, onTick, onEnd, raf, last }
+
+  function cutOf(clip, t) {
+    let cut = clip.cuts[0];
+    for (const c of clip.cuts) if (t >= c.t) cut = c;
+    return cut;
+  }
+  const cutAt = (clip, t) => cutOf(clip, t).img;
+
+  /* 말하는 컷의 입 — 컷 그림 → [다문 그림, 벌린 그림]. 여기 없는 컷은 입이 안 움직인다 */
+  const LIPS = {
+    b2: ["b2-shut", "b2"],
+    b3: ["b3", "b3-open"],
+    b4: ["b4", "b4-open"],
+    s2: ["s2", "s2-open"],
+    s3: ["s3", "s3-open"],
+    v2: ["v2", "v2-open"],
+    v3: ["v3", "v3-open"],
+  };
+  const lipImages = (img) => LIPS[img] || [img];
+
+  /** 소리 파일의 시각 t 세기(0~1) */
+  function loud(buffer, t) {
+    const d = buffer.getChannelData(0), r = buffer.sampleRate;
+    const a = Math.max(0, Math.floor((t - 0.04) * r)), b = Math.min(d.length, Math.floor((t + 0.04) * r));
+    let s = 0;
+    for (let i = a; i < b; i += 4) s += d[i] * d[i];
+    return b > a ? Math.min(1, Math.sqrt(s / ((b - a) / 4)) * 4) : 0;
+  }
+
+  /** 목소리 세기 v(0~1)에 맞는 입 — 여닫이는 1초에 12번까지(파르르 떨지 않게) */
+  function mouthAt(img, t, v) {
+    const l = LIPS[img];
+    if (!l) return img;
+    const beat = Math.floor(t * 12);
+    if (mouthAt.img !== img || mouthAt.beat !== beat) { mouthAt.img = img; mouthAt.beat = beat; mouthAt.open = v > 0.16; }
+    return l[mouthAt.open ? 1 : 0];
+  }
+
+  /** 장면 그림 칸을 시각 t 로 맞춘다 */
+  function paint(el, clip, t, v = 0) {
+    if (!el) return;
+    const img = mouthAt(cutAt(clip, t), t, v);
+    if (el.dataset.cut !== img) {
+      el.dataset.cut = img;
+      el.src = IMG(img);
+    }
+    // 첫 대사 준비 중에는 직전에 재생한 영상도 숨기고 첫 컷을 정지해 둔다.
+    if (t < 0) {
+      if (filmEl && filmEl.previousElementSibling === el) filmEl.hidden = true;
+      return;
+    }
+    film(el, cutOf(clip, t), t);
+  }
+
+  /* 움직이는 컷 — 그림 칸 바로 뒤(같은 grid 칸이라 위에 겹친다)에 소리 없는 영상을 둔다. 컷이 바뀔 때만 감는다.
+   * 영상이 컷보다 짧으면 마지막 프레임에 멈춰 있다. 영상이 없으면 그림(입 여닫이)이 그대로 보인다 */
+  let filmEl = null;
+  function film(el, cut, t) {
+    let v = el.nextElementSibling && el.nextElementSibling.classList.contains("scene-vid") ? el.nextElementSibling : null;
+    if (!cut.vid) { if (v && !v.hidden) { v.hidden = true; v.pause(); } return; }
+    if (!v) {
+      v = document.createElement("video");
+      v.className = "scene scene-vid";
+      v.muted = true; v.playsInline = true; v.preload = "auto";
+      v.setAttribute("playsinline", "");
+      el.after(v);
+    }
+    const key = `${cut.vid}@${cut.t}`;
+    if (v.dataset.cut !== key) {
+      v.dataset.cut = key;
+      if (!v.src.endsWith(VID(cut.vid))) v.src = VID(cut.vid);
+      v.currentTime = Math.max(0, t - cut.t);
+      v.play().catch(() => {});
+    }
+    v.hidden = false;
+    filmEl = v;
+  }
+
+  function stop() {
+    if (run) cancelAnimationFrame(run.raf);
+    AudioKit.stopAll();
+    if (filmEl) { filmEl.pause(); filmEl.dataset.cut = ""; }
+    run = null;
+  }
+
+  /**
+   * from→to 를 돈다. sounds = [{ buffer, t }] (t = 장면 시각, 그 순간 소리 시작 · 음수면 앞을 자르고 시작)
+   * onTick(t) 매 프레임 · onEnd() 끝.
+   */
+  function play(clip, from, to, { sounds = [], onTick, onEnd, onAbort, img } = {}) {
+    stop();
+    const c = AudioKit.ac();
+    const t0 = c.currentTime + 0.05;
+    for (const s of sounds) {
+      const rel = s.t - from;
+      if (s.t + s.buffer.duration < from) continue;
+      if (rel >= 0) AudioKit.play(s.buffer, t0 + rel);
+      else AudioKit.play(s.buffer, t0, -rel);
+    }
+    run = { clip, t: from, to, onTick, onEnd, onAbort, img, last: performance.now() };
+    const tick = (now) => {
+      if (!run) return;
+      const dt = window.DGL_PAUSE ? DGL_PAUSE.step((now - run.last) / 1000, 0.1) : (now - run.last) / 1000;
+      run.last = now;
+      run.t = Math.min(run.to, run.t + dt);
+      paint(run.img, clip, run.t, sounds.reduce((m, s) => Math.max(m, s.buffer ? loud(s.buffer, run.t - s.t) : 0), 0));
+      if (run.onTick) run.onTick(run.t);
+      if (run.t >= run.to) {
+        const end = run.onEnd;
+        run = null;
+        if (end) end();
+        return;
+      }
+      run.raf = requestAnimationFrame(tick);
+    };
+    for (const c of clip.cuts) for (const n of lipImages(c.img)) { const im = new Image(); im.src = IMG(n); }   // 입 그림은 미리 받아 둔다(첫 여닫이 깜빡임)
+    paint(img, clip, from);
+    if (onTick) onTick(from);
+    run.raf = requestAnimationFrame(tick);
+    return run;
+  }
+
+  const now = () => (run ? run.t : 0);
+  if (window.DGL_PAUSE) {
+    DGL_PAUSE.clock(now);
+    /* 앱 밖으로 나가면 지금 테이크를 끊는다(반쯤 녹음된 테이크는 버린다) — 돌아와서 다시 누른다 */
+    DGL_PAUSE.on((paused) => {
+      if (!paused || !run) return;
+      const abort = run.onAbort;
+      stop();
+      if (abort) abort();
+    });
+  }
+  return { play, stop, paint, cutAt, cutOf, mouthAt, lipImages, loud, now, playing: () => !!run };
+})();

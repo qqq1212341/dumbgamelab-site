@@ -1,0 +1,281 @@
+"use strict";
+/* 더빙 파티 — 녹음실. 장면 + 대사 줄(원래 속도로 차오름) + 원음 파형·진행 선 + 원음 듣기 · 녹음 · 다시 녹음.
+ * 남 목소리는 여기서 안 들린다 — 내 테이크만 바로 다시 들려준다(시사 때 처음 다 같이 듣는다). */
+Object.assign(Screens, {
+  booth(i, k) {
+    const p = P.players[i];
+    const lines = Party.linesOf(i);
+    const line = lines[k];
+    const role = Party.role(line.role);
+    const clip = P.clip;
+    const take = P.takes[i][line.id];
+    const last = k === lines.length - 1;
+    const left = P.retries[i];
+    const solo = P.mode === "solo";
+    /* 게임 UI 문법(docs/UI-DIRECTION.md) — 사물 장식 없음 · 두꺼운 게임 글꼴(테+그림자) · 채도 높은 두툼한 단추 · 녹음 중엔 장면·대사·키만 */
+    const gl = (n) => `<i class="gw"><span class="gl gl-${n}" aria-hidden="true"></span></i>`;
+    const moreLabel = Shop.premium() ? __t('다시 녹음 +3') : ADS.ready() ? __t('광고 보고 +3') : __t('젬 {0} · +3', SHOP.cost.retry3);
+    UI.show("booth", __t('\n      <header class="bz-head">\n        <div class="bz-who">{0}<b class="bz-name">{1}</b></div>\n        <span class="bz-count" aria-label="대사 {2}/{3}">{4}<b>{5}</b>/{6}</span>\n      </header>\n      <div class="bz-body">\n        <div class="bz-vf"><div class="bz-vf-in">\n          <img class="scene" id="sceneImg" src="{7}" alt="">\n          <div class="bz-hud"><span class="rec" id="recTag" hidden>REC</span><span class="time" id="timeTag">{8} / {9}</span></div>\n        </div></div>\n        <div class="bz-card">\n          <div class="bz-line" id="lineText"><span class="lt-base">{10}</span><span class="lt-fill" id="lineFill">{11}</span></div>\n          <canvas class="bz-wave" id="wave" width="684" height="96"></canvas>\n        </div>\n      </div>\n      <div class="bz-deck">\n        <button class="bz-key blue" data-act="guide" aria-label="원음 듣기"><span class="bz-btn">{12}</span><span class="bz-lab">원음 듣기</span></button>\n        <button class="bz-rec" data-act="rec" id="recBtn"><span class="bz-rec-cap"><img src="{13}" alt="">{14}</span><span class="bz-lab" id="recLabel">{15}</span></button>\n        {16}\n      </div>\n      <footer class="bz-foot">\n        {17}\n        <span class="bz-score {18}" id="scoreChip"><i>타이밍</i><b>{19}</b></span>\n        <button class="bz-next" data-act="next" {20}>{21}{22}</button>\n      </footer>', UI.av(p), solo ? UI.esc(role.name) : UI.esc(p.name), k + 1, lines.length, P.daily ? __t('오늘의 대사 ') : "", k + 1, lines.length, IMG(Scene.cutAt(clip, line.start)), UI.fmt(line.start), UI.fmt(clip.dur), UI.esc(line.text), UI.esc(line.text), gl("speaker"), IMG("rec-key"), gl(take ? "play" : "mic"), take ? __t('다시 듣기') : __t('녹음'), take && left <= 0
+          ? `<button class="bz-key green" data-act="more"><span class="bz-btn">${gl("retry")}</span><span class="bz-lab">${moreLabel}</span></button>`
+          : __t('<button class="bz-key orange" data-act="retry" {0}><span class="bz-btn">{1}<b class="bz-badge">{2}</b></span><span class="bz-lab">다시 찍기</span></button>', !take || left <= 0 ? 'aria-disabled="true"' : "", gl("retry"), left), __t('<button class="bz-back" data-act="quit">뒤로</button>'), take ? "" : "dim", take ? Math.round(take.score * 100) + "%" : "--", take ? "" : 'aria-disabled="true"', P.quick ? __t('시사 시작') : last ? __t('완료') : __t('다음 대사'), gl("next")), {
+      guide: () => booth.guide(),
+      back: leave,
+      quit: leave,
+      voice: (el) => {
+        if (recording || !take) return;
+        Scene.stop();
+        busy = guiding = false;
+        if (!take.original) take.original = take.buffer;
+        take.effect = el.dataset.voice;
+        take.buffer = AudioKit.voice(take.original, take.effect);
+        for (const b of voices.children) b.setAttribute("aria-pressed", String(b === el));
+        booth.preview();
+      },
+      rec: () => (P.takes[i][line.id] ? booth.preview() : booth.record()),
+      retry: () => {
+        if (recording || !P.takes[i][line.id] || P.retries[i] <= 0) return;
+        booth.record();
+      },
+      /* 다시 녹음을 다 썼다 — 보상형 +3(프리미엄은 광고 없이) · 광고가 없으면 젬 */
+      more: async () => {
+        if (busy) return;
+        let ok = false;
+        if (Shop.premium() || ADS.ready()) ok = await ADS.rewarded("retry3");
+        else if (Shop.spend(SHOP.cost.retry3, "retry3")) ok = true;
+        else { UI.toast(__t('젬이 모자라요')); return; }
+        if (!ok || UI.token() !== here0) return;
+        P.retries[i] += 3;
+        Screens.booth(i, k);
+        UI.toast(__t('다시 녹음 +3'));
+      },
+      next: () => {
+        if (recording) return;
+        if (last) Game.doneTurn(i);
+        else Screens.booth(i, k + 1);
+      },
+    });
+
+    const img = document.getElementById("sceneImg");
+    const fill = document.getElementById("lineFill");
+    const timeTag = document.getElementById("timeTag");
+    const recTag = document.getElementById("recTag");
+    const wave = document.getElementById("wave");
+    // 첫 대사도 꼬박 한 박자 준비한다. 듣기는 장면 시작 전의 무음을 건너뛴다.
+    const pre = line.start - CONFIG.preRoll;
+    const end = Math.min(clip.dur, line.end + CONFIG.postRoll);
+    let peaks = new Array(36).fill(0.15);
+    let cue = { on: line.start, off: line.end };   // 말할 구간 — 글자가 차오르는 구간 = 점수가 보는 구간
+    let busy = false, recording = false, activeRec = null;
+    function leave() {
+      if (recording) {
+        if (activeRec) activeRec.stop();
+        AudioKit.releaseMic();
+        Screens.booth(i, k);
+        return;
+      }
+      if (P.daily) return Screens.daily();
+      if (P.mode === "room") return RoomPlay.leave();
+      if (k) return Screens.booth(i, k - 1);
+      if (P.quick) return Game.home();
+      if (solo) return Screens.clips();
+      Screens.handoff(i);
+    }
+
+    const voices = document.createElement("div");
+    if (take && P.mode !== "room") {
+      voices.className = "bz-voices";
+      voices.innerHTML = [["plain", __t('녹음한 대사')], ["hamster", __t('햄찌')], ["alien", __t('외계인')]]
+        .map(([id, label]) => `<button data-act="voice" data-voice="${id}" aria-pressed="${(take.effect || "plain") === id}">${UI.esc(label)}</button>`).join("");
+      wave.hidden = true;
+      wave.after(voices);
+    }
+
+    const signal = document.createElement("div");
+    signal.className = "bz-signal";
+    signal.hidden = true;
+    signal.setAttribute("role", "status");
+    wave.before(signal);
+    const ready = __t('대기'), speak = __t('시작'), finish = __t('끝');
+    function showSignal(phase, text) {
+      if (signal.dataset.phase === phase) return;
+      signal.hidden = false;
+      signal.dataset.phase = phase;
+      signal.textContent = text;
+    }
+
+    // 위는 원음, 아래는 내 목소리. 일찍 말한 구간도 잘리지 않게 양쪽을 같은 자로 잰다.
+    function showTiming() {
+      const mine = takeSpan(take);
+      const start = Math.min(cue.on, mine ? mine.on : cue.on) - 0.2;
+      const stop = Math.max(cue.off, mine ? mine.off : cue.off) + 0.2;
+      const track = (icon, span) => {
+        const bar = span
+          ? `<b style="margin-left:${100 * (span.on - start) / (stop - start)}%;width:${100 * (span.off - span.on) / (stop - start)}%"></b>`
+          : `<strong>×</strong>`;
+        return `${gl(icon)}<div class="bz-track">${bar}</div>`;
+      };
+      const comparison = document.createElement("div");
+      comparison.className = "bz-comparison";
+      comparison.innerHTML = track("speaker", cue) + track("mic", mine);
+      wave.hidden = true;
+      wave.after(comparison);
+    }
+
+    function drawWave(t) {
+      const g = wave.getContext("2d");
+      const W = wave.width, H = wave.height, n = peaks.length, bw = W / n;
+      const prog = Math.max(0, Math.min(1, (t - line.start) / (line.end - line.start)));
+      g.clearRect(0, 0, W, H);
+      /* 게임 문법 — 두툼한 둥근 막대(칸 폭 60%) · 지난 몫은 녹음 빨강 + 남색 테 · 남은 몫은 흐린 보라 · 진행 선 = 남색 둥근 막대 */
+      const bar = Math.max(6, bw * 0.6);
+      for (let j = 0; j < n; j++) {
+        const h = Math.max(bar, peaks[j] * (H - 10));
+        const x = j * bw + (bw - bar) / 2, y = (H - h) / 2;
+        const done = (j + 0.5) / n < prog;
+        g.beginPath();
+        g.roundRect(x, y, bar, h, bar / 2); // shape-ok: 원음 파형 막대
+        g.fillStyle = done ? "#F2323A" : "#CFCAF2";
+        g.fill();
+        if (done) { g.lineWidth = 2; g.strokeStyle = "#141038"; g.stroke(); }
+      }
+      g.beginPath();
+      g.roundRect(prog * W - 3, 0, 6, H, 3); // shape-ok: 파형 진행 선
+      g.fillStyle = "#141038";
+      g.fill();
+    }
+    let rows = 1;
+    const layout = new ResizeObserver(() => {
+      if (!fill.isConnected) { layout.disconnect(); return; }
+      rows = Math.max(1, Math.round(fill.offsetHeight / parseFloat(getComputedStyle(fill).lineHeight)));
+    });
+    layout.observe(fill);
+    function tick(t) {
+      const prog = Math.max(0, Math.min(1, (t - cue.on) / (cue.off - cue.on)));
+      // 두 줄 이상도 윗줄부터 한 줄씩 읽는다.
+      const row = Math.min(rows - 1, Math.floor(prog * rows));
+      const x = (prog * rows - row) * 100, y = row * 100 / rows, bottom = (row + 1) * 100 / rows;
+      fill.style.clipPath = `polygon(0 0,100% 0,100% ${y}%,${x}% ${y}%,${x}% ${bottom}%,0 ${bottom}%)`;
+      if (recording) {
+        if (t < cue.on) {
+          showSignal("ready", ready);
+          signal.style.setProperty("--wait", ((cue.on - t) / (cue.on - pre) * 100) + "%");
+        } else if (t < cue.off) showSignal("speak", speak);
+        else showSignal("finish", finish);
+      }
+      const stamp = `${UI.fmt(t)} / ${UI.fmt(clip.dur)}`;
+      if (timeTag.textContent !== stamp) timeTag.textContent = stamp;
+      if (!recording && !take) drawWave(t);
+    }
+    if (!take) AudioKit.loadGuide(clip.id, line.id).then((buf) => {
+      if (buf) peaks = AudioKit.peaks(buf, 36);
+      drawWave(line.start);
+    });
+    tick(line.start);
+    const cueReady = cueOf(clip, line).then((c) => {
+      cue = c;
+      if (take) showTiming();
+    });
+
+    // 한 줄 더빙은 앞 배우의 질문부터 들려준다. 녹음할 때는 스피커를 끈다.
+    const lead = P.quick && clip.lines[clip.lines.length - 2];
+    function audition(sounds, finish) {
+      if (lead) sounds.unshift({ buffer: P.partners[lead.id].buffer, t: lead.start });
+      Scene.play(clip, lead ? lead.start : Math.max(0, pre), end, {
+        img, sounds, onTick: tick, onEnd: finish, onAbort: finish,
+      });
+    }
+
+    const here0 = UI.token();
+    let guiding = false;   // 원음이 도는 중 — 녹음을 누르면 원음을 끊고 바로 녹음한다
+    const booth = {
+      async guide() {
+        if (busy) return;
+        busy = true;
+        guiding = true;
+        const buf = await AudioKit.loadGuide(clip.id, line.id);
+        if (!guiding || UI.token() !== here0) return;   // 기다리는 사이 녹음을 눌렀다·화면이 바뀌었다
+        audition(buf ? [{ buffer: buf, t: line.start }] : [], () => {
+          busy = guiding = false;
+          tick(line.start);
+        });
+      },
+      async record() {
+        if (busy && !recording) { Scene.stop(); busy = guiding = false; }
+        if (busy) return;
+        recording = busy = true;
+        try {
+          await AudioKit.ensureMic();
+        } catch (e) {
+          if (UI.token() !== here0) return;
+          recording = busy = false;
+          UI.toast(__t('마이크를 허락해 주세요'));
+          return;
+        }
+        if (UI.token() !== here0) return;
+        showSignal("ready", ready);
+        recTag.hidden = false;
+        document.getElementById("recBtn").classList.add("on");
+        document.getElementById("recLabel").textContent = __t('녹음 중');
+        UI.root().classList.add("bz-on");   // 녹음 중엔 장면·대사·키만 남긴다
+        if (navigator.vibrate) navigator.vibrate(12);
+        const rec = activeRec = AudioKit.record();
+        /* 마이크 소리가 실제로 흐를 때까지 장면을 세워 둔다(AudioKit.record 머리말) — 안 흐르면 테이크를 버리지 않고 다시 누르게 한다 */
+        const started = await rec.started;
+        if (UI.token() !== here0) { rec.stop(); return; }
+        if (!started) {
+          rec.stop();
+          busy = false;
+          Screens.booth(i, k);
+          UI.toast(__t('마이크가 아직 안 켜졌어요 — 다시 눌러 주세요'));
+          return;
+        }
+        Scene.play(clip, pre, end, {
+          img, onTick: tick,
+          onAbort: () => { rec.stop(); busy = false; Screens.booth(i, k); },
+          onEnd: async () => {
+            rec.stop();
+            recTag.hidden = true;
+            const blob = await rec.done;
+            const buffer = await AudioKit.decodeBlob(blob);
+            if (UI.token() !== here0) return;
+            if (!buffer) { busy = false; Screens.booth(i, k); UI.toast(__t('컷! 다시 갈까요?')); return; }
+            /* 녹음 0초의 장면 시각 — 끝(장면 end 에서 멈춤)에서 길이만큼 거슬러 잰다. 녹음기 시작 지연이 기기마다 달라 시작 쪽 시각은 믿지 않는다 */
+            const recAt = end - buffer.duration;
+            const tk = { buffer, blob, recAt, span: AudioKit.voiceSpan(buffer) };
+            await cueReady;
+            tk.score = scoreTake(cue, tk);
+            if (UI.token() !== here0) return;
+            const first = !P.takes[i][line.id];
+            if (!first) P.retries[i]--;   // 취소·마이크 오류는 횟수를 쓰지 않는다
+            P.takes[i][line.id] = tk;
+            if (P.mode === "room") Net.upload(line.id, blob, recAt, tk.score).then((ok) => { if (!ok) UI.toast(__t('녹음을 못 올렸어요 — 다시 녹음해 주세요')); });
+            if (first) { state.lines++; Daily.bump("lines"); }
+            state.bestTiming = Math.max(state.bestTiming, Math.round(tk.score * 100));
+            saveState();
+            busy = false;
+            Screens._previewAuto = true;
+            Screens.booth(i, k);
+          },
+        });
+      },
+      preview() {
+        const tk = P.takes[i][line.id];
+        if (busy || !tk || !tk.buffer) return;
+        busy = true;
+        audition([{ buffer: tk.buffer, t: tk.recAt - CONFIG.latency }], () => {
+          busy = false;
+          tick(line.start);
+        });
+      },
+    };
+    /* 가이드 보이스(설정) — 새 대사에 들어오면 원음을 한 번 먼저 들려준다 */
+    if (!take && !Screens._previewAuto && state.settings.guide) {
+      setTimeout(() => { if (UI.token() === here0 && !busy) booth.guide(); }, 350);
+    }
+    if (Screens._previewAuto) {
+      Screens._previewAuto = false;
+      const here = UI.token();
+      setTimeout(() => { if (UI.token() === here && !busy) booth.preview(); }, 250);
+    }
+  },
+});

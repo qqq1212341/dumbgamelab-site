@@ -1,0 +1,229 @@
+"use strict";
+/* 더빙 파티 — 결과 영상 저장. 장면 컷 + 우리 목소리(막 하나) + 자막을 캔버스로 다시 돌려 MediaRecorder 로 굽는다(실시간 = 클립 길이).
+ * 무료 = 오른쪽 아래 «더빙 파티» 간판 워터마크. 워터마크 없이 = 보상형(clean_save) · 젬 · 프리미엄(SOT §7 ③).
+ * 소리는 스피커로 안 내고 MediaStreamDestination 으로만 보낸다(굽는 동안 조용). 그림은 전부 assets/img 파일(장면 컷·전구 테·간판). */
+const Export = (() => {
+  const W = 720, H = 1280;
+
+  function supported() {
+    return typeof MediaRecorder !== "undefined" && !!HTMLCanvasElement.prototype.captureStream;
+  }
+  function mime() {
+    for (const m of ["video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"]) {
+      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+    }
+    return "";
+  }
+  const img = (name) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = IMG(name); });
+
+  const faceOf = (p) => "av-" + AVATARS[p.av].id;
+  /* 영상 글꼴 = 화면과 같은 제목 글꼴(일본어·포르투갈어는 i18n 글꼴 — POP 에 한자·악센트가 없다) */
+  const pop = (px) => `${px}px ${getComputedStyle(document.documentElement).getPropertyValue("--bz-pop").trim() || "'ONE Mobile POP', sans-serif"}`;
+
+  /** 자막을 칸 너비에 맞춰 낱말에서 끊는다 — 두 줄이면 길이를 비슷하게 */
+  function wrap(g, text, max) {
+    if (g.measureText(text).width <= max) return [text];
+    const words = text.split(" ");
+    let best = [text], low = Infinity;
+    for (let i = 1; i < words.length; i++) {
+      const rows = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+      const wide = Math.max(...rows.map((x) => g.measureText(x).width));
+      if (wide < low) { low = wide; best = rows; }
+    }
+    return best;
+  }
+
+  /** 굽기 → Blob. onProgress(0~1) */
+  async function render({ clip, act = 0, watermark = true, onProgress }) {
+    const names = [...new Set(clip.cuts.flatMap((c) => Scene.lipImages(c.img))), "plaque", "frame", "bg-stage", ...P.players.map(faceOf)];
+    const pics = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await img(n)])));
+    /* 움직이는 컷 영상 — 실시간으로 굽기 때문에 컷이 바뀔 때 감고 틀어 두면 그대로 그려진다 */
+    const films = {};
+    await Promise.all([...new Set(clip.cuts.filter((c) => c.vid).map((c) => c.vid))].map((n) => new Promise((ok) => {
+      const v = document.createElement("video");
+      v.muted = true; v.playsInline = true; v.preload = "auto";
+      v.oncanplaythrough = () => ok(); v.onerror = () => { delete films[n]; ok(); };
+      films[n] = v; v.src = VID(n); v.load();
+    })));
+    let filmKey = "";
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const g = cv.getContext("2d");
+    const c = AudioKit.ac();
+    const dest = c.createMediaStreamDestination();
+    const stream = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    const type = mime();
+    const rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 2500000 } : undefined);
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    const done = new Promise((ok) => { rec.onstop = () => ok(new Blob(chunks, { type: rec.mimeType || type || "video/webm" })); });
+
+    const t0 = c.currentTime + 0.15;
+    const srcs = [];
+    for (const line of clip.lines) {
+      const tk = Party.take(line, act);
+      if (!tk || !tk.buffer) continue;
+      const s = c.createBufferSource();
+      s.buffer = tk.buffer;
+      s.connect(dest);
+      const at = tk.recAt - CONFIG.latency;
+      if (at >= 0) s.start(t0 + at); else s.start(t0, -at);
+      srcs.push(s);
+    }
+    rec.start(200);
+
+    const sw = W - 120, sh = Math.round(sw * 2 / 3), sx = 60, sy = 340;
+    let puff = 0;
+    const paintAt = (t) => {
+      const bg = pics["bg-stage"];
+      if (bg) { const s = Math.max(W / bg.width, H / bg.height); g.drawImage(bg, (W - bg.width * s) / 2, 0, bg.width * s, bg.height * s); }
+      const line = clip.lines.filter((l) => t >= l.start - 0.1 && t <= l.end + 0.2).pop();   // 겹치면 다음 대사가 이긴다
+      const tk = line && Party.take(line, act);
+      const v = tk && tk.buffer ? Scene.loud(tk.buffer, t - (tk.recAt - CONFIG.latency)) : 0;
+      const now = Scene.cutOf(clip, t), fv = now.vid && films[now.vid];
+      if (fv && filmKey !== `${now.vid}@${now.t}`) { filmKey = `${now.vid}@${now.t}`; fv.currentTime = Math.max(0, t - now.t); fv.play().catch(() => {}); }
+      const pic = pics[Scene.mouthAt(now.img, t, v)];
+      const cut = fv && fv.readyState >= 2 ? fv : pic;
+      if (cut) {
+        const since = t - Math.max(...clip.cuts.filter((c) => c.t <= t).map((c) => c.t), 0);
+        const cw = cut.videoWidth || cut.width, ch = cut.videoHeight || cut.height;
+        const s = Math.max(sw / cw, sh / ch) * (fv ? 1 : 1 + Math.min(since, 4) * 0.025);   // 그림 컷은 카메라가 천천히 다가간다(영상 컷은 그대로)
+        g.save();
+        g.beginPath(); g.rect(sx, sy, sw, sh); g.clip(); // shape-ok: 장면 칸 자르기(그림을 칸에 맞춤)
+        g.drawImage(cut, sx + (sw - cw * s) / 2, sy + (sh - ch * s) / 2, cw * s, ch * s);
+        g.restore();
+      }
+      /* 전구 테 그림 — 화면의 .marquee 와 같은 여백(가로 9.6% · 세로 9.4%) */
+      if (pics.frame) { const fw = sw / (1 - 0.192), fh = fw * 2 / 3; g.drawImage(pics.frame, sx - fw * 0.096, sy - fh * 0.094 * 1.5, fw, fh); }
+      g.textAlign = "center";
+      g.fillStyle = "#FFC93C";
+      g.font = pop(64);
+      g.fillText(clip.title, W / 2, 240);
+      if (line) {
+        const p = !(P.partners && P.partners[line.id]) && P.players[Party.speaker(line, act)];
+        /* 말한 사람 얼굴 — 장면 아래 모서리에 걸친다(배역 순서대로 왼쪽·오른쪽). 목소리 크기만큼 커진다 */
+        const face = p && pics[faceOf(p)];
+        puff += (v - puff) * 0.35;
+        const right = clip.roles.findIndex((r) => r.id === line.role) % 2 === 1;
+        const size = 240 * (1 + puff * 0.22), cx = right ? sx + sw - 90 : sx + 90, cy = sy + sh + 20;
+        if (face) g.drawImage(face, cx - size / 2, cy - size / 2, size, size);
+        if (p) {
+          g.textAlign = right ? "right" : "left";
+          g.fillStyle = "#FFC93C";
+          g.font = pop(40);
+          g.fillText(p.name, right ? cx - 150 : cx + 150, sy + sh + 85);
+          g.textAlign = "center";
+          /* 녹음 파형 — 지금 이 사람 목소리(최근 0.9초)를 막대로. «그림 넘기기»가 아니라 «친구가 더빙 중»으로 읽히게(12-10 판정자 지적) */
+          if (tk && tk.buffer) {
+            const at = t - (tk.recAt - CONFIG.latency), n = 18, bw = 9, gap = 5, base = sy + sh + 128;
+            g.fillStyle = "#FF5A6E";
+            for (let k = 0; k < n; k++) {
+              const lv = Scene.loud(tk.buffer, at - (n - 1 - k) * 0.05);
+              const bh = 6 + lv * 44;
+              const bx = right ? cx - 150 - (k + 1) * (bw + gap) + gap : cx + 150 + k * (bw + gap);
+              g.fillRect(bx, base - bh / 2, bw, bh); // shape-ok: 목소리 데이터 막대(파형 표시)
+            }
+          }
+        }
+        g.fillStyle = "#FFF6D8";
+        g.font = pop(66);
+        wrap(g, line.text, W - 150).forEach((row, i) => g.fillText(row, W / 2, sy + sh + 235 + i * 84));
+      }
+      if (watermark && pics.plaque) {
+        const ww = 300, wh = ww * 339 / 1134;
+        g.globalAlpha = 0.9;
+        g.drawImage(pics.plaque, W - ww - 24, H - wh - 40, ww, wh);
+        g.fillStyle = "#FFF6D8";
+        g.font = pop(34);
+        g.fillText(__t('더빙 파티'), W - ww / 2 - 24, H - wh / 2 - 28);
+        /* 설치로 오는 길 — 영상만 퍼져도(공유 글이 떨어져도) 주소가 남는다 */
+        g.font = pop(22);
+        g.textAlign = "right";
+        g.fillText(CONFIG.shareLinkText, W - 24, H - 14);
+        g.textAlign = "center";
+        g.globalAlpha = 1;
+      }
+    };
+
+    await new Promise((ok) => {
+      const start = performance.now() + 150;
+      const tick = () => {
+        const t = Math.max(0, (performance.now() - start) / 1000);
+        paintAt(Math.min(t, clip.dur));
+        if (onProgress) onProgress(Math.min(1, t / clip.dur));
+        if (t >= clip.dur + 0.3) { ok(); return; }
+        requestAnimationFrame(tick);
+      };
+      tick();
+    });
+    rec.stop();
+    Object.values(films).forEach((f) => f.pause());
+    srcs.forEach((s) => { try { s.stop(); } catch (e) { /* 끝남 */ } });
+    return done;
+  }
+
+  /** 폰 공유 시트(파일) → 안 되면 내려받기 */
+  async function deliver(blob, clip) {
+    const ext = /mp4/.test(blob.type) ? "mp4" : "webm";
+    const name = `dubparty-${clip.id}.${ext}`;
+    try {
+      const file = new File([blob], name, { type: blob.type });
+      /* 글 = 클립 제목 + 설치 링크(받는 쪽 앱이 글을 버려도 영상 워터마크에 주소가 있다) */
+      const text = __t('«{0}» 우리 목소리로 더빙했어 {1}', clip.title, CONFIG.shareUrl);
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: __t('더빙 파티'), text }); return "shared"; }
+    } catch (e) { if (e && e.name === "AbortError") return "cancelled"; }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    return "saved";
+  }
+
+  return { supported, render, deliver };
+})();
+
+/* 저장 화면 — 무료(워터마크) · 워터마크 없이(광고·젬·프리미엄) → 굽기 막대 → 공유 */
+Object.assign(Screens, {
+  save() {
+    const clip = P.clip;
+    const prem = Shop.premium();
+    const adOk = ADS.ready() && !prem;
+    let busy = false;   // 광고 기다림·굽기 중
+    UI.show("save", __t('\n      {0}\n      <div class="body center">\n        {1}\n        <div class="save-col" id="saveCol">\n          {2}\n        </div>\n        <div class="save-prog" id="saveProg" hidden><div class="bar"><i id="saveFill" style="width:0%"></i></div><b id="savePct">0%</b></div>\n      </div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back" id="saveBack">커튼콜</button></footer>', UI.plaque(__t('결과 저장')), UI.marquee(`<img class="scene" src="${IMG(clip.cuts[0].img)}" alt="">
+          <div class="scene-cap"><b>${UI.esc(clip.title)}</b><span class="chip">${UI.icon("clock")}0:${String(Math.round(clip.dur)).padStart(2, "0")}</span></div>`, "sm"), prem ? __t('<button class="btn btn-gold" data-act="clean">{0}<span>워터마크 없이 저장</span></button>', UI.icon("share"))
+            : __t('{0}\n               <button class="btn btn-blue" data-act="cleanGem" {1}>{2}<span>{3} · 워터마크 없이</span></button>\n               <button class="btn btn-ghost" data-act="free">{4}<span>워터마크 넣고 저장</span></button>', adOk ? __t('<button class="btn btn-gold" data-act="cleanAd">{0}<span>광고 보고 워터마크 없이</span></button>', UI.icon("ad")) : "", state.gems >= SHOP.cost.clean ? "" : 'aria-disabled="true"', UI.icon("gem"), SHOP.cost.clean, UI.icon("share"))), {
+      back: () => { if (!busy) Screens.curtain(); },
+      clean: () => go(false, "premium"),
+      /* 광고는 늦게 뜰 수 있다 — 기다리는 동안 다른 단추는 안 먹고, 그새 화면을 떠났으면 굽지 않는다(2026-12-13 오류 f2d3bbbd) */
+      cleanAd: async () => {
+        if (busy) return;
+        busy = true;
+        const ok = await ADS.rewarded("clean_save");
+        busy = false;
+        if (ok) go(false, "ad");
+      },
+      cleanGem: () => { if (!busy && Shop.spend(SHOP.cost.clean, "clean_save")) go(false, "gems"); },
+      free: () => go(true, "free"),
+    });
+    const screen0 = UI.token();
+    async function go(watermark, how) {
+      if (busy || UI.token() !== screen0 || !document.getElementById("saveCol")) return;
+      if (!Export.supported()) { UI.toast(__t('이 기기에선 영상을 못 만들어요')); return; }
+      busy = true;
+      const here = UI.token();
+      document.getElementById("saveCol").hidden = true;
+      document.getElementById("saveProg").hidden = false;
+      document.getElementById("saveBack").setAttribute("aria-disabled", "true");
+      const fill = document.getElementById("saveFill"), pct = document.getElementById("savePct");
+      const blob = await Export.render({ clip, watermark, onProgress: (v) => { if (UI.token() === here) { fill.style.width = `${Math.round(v * 100)}%`; pct.textContent = `${Math.round(v * 100)}%`; } } });
+      Shop.track("result_save", { how, watermark: watermark ? 1 : 0, bytes: blob.size });
+      window.__dpExport = { size: blob.size, type: blob.type, watermark };   // 자율 QA 가 읽는다
+      const r = await Export.deliver(blob, clip);
+      if (UI.token() !== here) return;
+      UI.toast(r === "shared" ? __t('공유했어요') : r === "saved" ? __t('저장했어요') : __t('저장을 멈췄어요'));
+      Screens.curtain();
+    }
+  },
+});

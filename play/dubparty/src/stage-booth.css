@@ -1,0 +1,237 @@
+/* 더빙 파티 — 녹음 부스. 게임 UI 문법(docs/UI-DIRECTION.md).
+ * 사물 장식(금테·커튼·전구) 없음 · 남보라 그라데이션 + 은은한 무늬 한 장 · 두꺼운 게임 글꼴(남색 테 + 아래 그림자) ·
+ * 채도 높은 두툼한 단추(밑면 두께 · 누르면 내려앉음) · 둥근 패널(남색 테 · 안쪽 밝은 테 · 아래 두께).
+ * 겹치기는 grid 한 칸에 쌓는다(absolute 없음) · 안전 영역은 .stage 가 이미 비켜 선다. */
+:root {
+  --bz-top: #4A45E8;
+  --bz-bot: #2A1F9E;
+  --bz-ink: #141038;          /* 테·그림자 한 색 */
+  --bz-card: #FFFFFF;
+  --bz-card-2: #E6E3FF;
+  --bz-fill: #1E1650;
+  --bz-ghost: #746BA1;
+  --bz-rec: #F2323A;
+  --bz-yel: #FFD23F;
+  --bz-yel-2: #FFB01F;
+  --bz-yel-lip: #D27E06;
+  --bz-blue: #46B4FF;
+  --bz-blue-2: #1F86F0;
+  --bz-blue-lip: #1257B0;
+  --bz-org: #FFA632;
+  --bz-org-2: #FF7A1A;
+  --bz-org-lip: #B9480A;
+  --bz-grn: #5FE06A;
+  --bz-grn-2: #23B23E;
+  --bz-grn-lip: #137A28;
+  --bz-pop: "ONE Mobile POP", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+/* 일본어·포르투갈어 화면 = 공장 i18n 글꼴(css/i18n-fonts.css 의 --font-game) — POP 에 한자·악센트 글자가 없어 빈칸이 났다(12-11 실측) */
+html[lang="ja"], html[lang="pt-BR"] { --bz-pop: var(--font-game); }
+
+/* 부스에 들어오면 무대 그림(커튼·전구)을 걷고 남보라 + 무늬 한 장 */
+html:has(#screen[data-screen="booth"]) { background: var(--bz-bot); }
+body:has(#screen[data-screen="booth"]) {
+  background: url("../assets/img/bg-pattern.webp") center top / 256px repeat, linear-gradient(180deg, var(--bz-top), var(--bz-bot) 85%);
+}
+body:has(#screen[data-screen="booth"]) .toast { background: var(--bz-ink); box-shadow: inset 0 0 0 3px var(--bz-yel); color: #fff; font: 400 17px var(--bz-pop); border-radius: 16px; }
+
+/* 게임 글씨 = 남색 테 + 아래 그림자(브롤·스쿼드 계열 실측: 테 ≈ 글자 높이 8% · 그림자 ≈ 10%) */
+.screen[data-screen="booth"] .bz-name,
+.screen[data-screen="booth"] .bz-lab,
+.screen[data-screen="booth"] .bz-count,
+.screen[data-screen="booth"] .bz-next,
+.screen[data-screen="booth"] .bz-score b,
+.screen[data-screen="booth"] .bz-badge,
+.screen[data-screen="booth"] .bz-hud span {
+  -webkit-text-stroke: 4px var(--bz-ink);
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 var(--bz-ink);
+}
+
+.screen[data-screen="booth"] {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 14px;
+  padding: 8px 18px 14px;
+  font-family: var(--bz-pop);
+  color: #fff;
+}
+
+/* 머리 — 누가 · 몇 번째 */
+/* 머리 띠 — 화면 폭 전체 반투명 남색 띠 + 아래 남색 줄(레퍼 게임 머리 띠) */
+.bz-head {
+  /* shape-ok: 머리 띠(칸 틀) */
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 60px; margin: -8px -18px 0; padding: 6px 18px; background: rgba(20, 16, 56, .62); box-shadow: 0 2px 0 var(--bz-ink); transition: opacity .2s ease-out;
+}
+.bz-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bz-who .av {
+  /* shape-ok: 얼굴 칸 테(초상 그림을 얹는 칸) */
+  width: 44px; height: 44px; flex-shrink: 0; padding: 2px; border-radius: 14px; background: linear-gradient(180deg, #FFF, var(--bz-card-2)); border: 3px solid var(--bz-ink); box-shadow: 0 2px 0 var(--bz-ink);
+}
+.bz-name { font: 400 21px var(--bz-pop); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 2px; }
+.bz-count {
+  /* shape-ok: 진행 칩(숫자 칸) */
+  display: inline-flex; align-items: baseline; gap: 2px; padding: 6px 14px 7px; border-radius: 99px; background: rgba(20, 16, 56, .55); box-shadow: inset 0 2px 0 rgba(0, 0, 0, .25);
+  font: 400 15px var(--bz-pop); color: #CFCBFF; white-space: nowrap;
+}
+.bz-count b { font-size: 20px; color: #fff; }
+
+/* 본문 — 장면 패널 + 대본 카드. 남는 높이는 위아래 빈칸이 먹는다 */
+.bz-body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-evenly; gap: 14px; min-height: 0; }
+
+/* 장면 패널 — 남색 테 3 · 아래 두께 5 · 안쪽 밝은 테 */
+.bz-vf {
+  /* shape-ok: 장면 칸 틀 */
+  display: grid; padding: 4px; border-radius: 20px; background: linear-gradient(180deg, #7E78FF, #4B3FD6); border: 3px solid var(--bz-ink); box-shadow: 0 2px 0 var(--bz-ink), inset 0 2px 0 rgba(255, 255, 255, .45);
+}
+.bz-vf-in { display: grid; border-radius: 14px; overflow: hidden; background: var(--bz-ink); aspect-ratio: 3 / 2; }
+.bz-vf-in > * { grid-area: 1 / 1; min-height: 0; }
+.bz-vf-in .scene { width: 100%; height: 100%; object-fit: cover; }
+.bz-hud { display: flex; justify-content: space-between; align-items: start; padding: 8px; }
+.bz-hud span {
+  /* shape-ok: 장면 위 칩(REC·시간) */
+  padding: 4px 10px 5px; border-radius: 10px; font: 400 14px var(--bz-pop); color: #fff; background: rgba(20, 16, 56, .62); -webkit-text-stroke-width: 3px;
+}
+.bz-hud .rec { background: var(--bz-rec); box-shadow: 0 2px 0 var(--bz-ink); animation: blink 1s steps(2) infinite; }
+.bz-hud .rec[hidden] { display: none; }
+.bz-hud .time { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* 대본 카드 — 흰 카드 · 흐린 보라 위로 진한 남색이 원래 속도로 차오른다 · 아래에 원음 파형 */
+.bz-card {
+  /* shape-ok: 대본 카드 틀 */
+  display: grid; gap: 10px; padding: 16px 16px 12px; border-radius: 20px; background: linear-gradient(180deg, var(--bz-card) 55%, var(--bz-card-2)); border: 3px solid var(--bz-ink); box-shadow: 0 2px 0 var(--bz-ink), inset 0 -4px 0 rgba(30, 22, 80, .08);
+}
+.bz-line { display: grid; text-align: center; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; font: 400 27px/1.3 var(--bz-pop); padding: 6px 0 2px; }
+.bz-line .lt-base, .bz-line .lt-fill { grid-area: 1 / 1; }
+.bz-line .lt-base { color: var(--bz-ghost); }
+.bz-line .lt-fill { color: var(--bz-fill); clip-path: inset(0 100% 0 0); }
+.bz-wave { width: 100%; height: 48px; }
+
+/* 조작대 — 파랑 · 녹음 키 · 주황 */
+.bz-deck { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; justify-items: center; gap: 8px; }
+.bz-lab { font: 400 15px var(--bz-pop); color: #fff; white-space: nowrap; }
+.bz-key { display: grid; justify-items: center; gap: 8px; transition: opacity .2s ease-out; }
+.bz-btn {
+  /* shape-ok: 두툼한 보조 단추 몸(글리프 그림을 얹는 칸) */
+  display: grid; place-items: center; width: 68px; height: 68px; border-radius: 20px; border: 3px solid var(--bz-ink);
+  background: linear-gradient(180deg, var(--c1), var(--c2) 70%);
+  box-shadow: 0 2px 0 var(--bz-ink), inset 0 -6px 0 var(--lip), inset 0 3px 0 rgba(255, 255, 255, .5);
+  transition: transform .08s ease-out, box-shadow .08s ease-out;
+}
+.bz-btn > * { grid-area: 1 / 1; }
+.bz-key.blue { --c1: var(--bz-blue); --c2: var(--bz-blue-2); --lip: var(--bz-blue-lip); }
+.bz-key.orange { --c1: var(--bz-org); --c2: var(--bz-org-2); --lip: var(--bz-org-lip); }
+.bz-key.green { --c1: var(--bz-grn); --c2: var(--bz-grn-2); --lip: var(--bz-grn-lip); }
+.bz-key:active .bz-btn { transform: translateY(2px); box-shadow: 0 0 0 var(--bz-ink), inset 0 -3px 0 var(--lip), inset 0 3px 0 rgba(255, 255, 255, .5); }
+.bz-key[aria-disabled="true"] { pointer-events: none; }
+.bz-key[aria-disabled="true"] .bz-btn { --c1: #9C97CF; --c2: #7C76B8; --lip: #5D5797; }
+.bz-key[aria-disabled="true"] .bz-lab { color: #BDB8F0; }
+.bz-badge {
+  /* shape-ok: 남은 횟수 알림 점(숫자 칸) */
+  justify-self: end; align-self: start; margin: -14px -14px 0 0; min-width: 26px; height: 26px; padding: 0 6px; display: grid; place-items: center;
+  border-radius: 99px; background: var(--bz-rec); border: 3px solid var(--bz-ink); font: 400 14px/1 var(--bz-pop); color: #fff; -webkit-text-stroke-width: 3px;
+}
+.bz-key[aria-disabled="true"] .bz-badge { background: #6E68AA; }
+
+/* 글리프 한 장 = 흰색으로 칠하고(gl-*.webp 알파) 바깥 틀이 남색 그림자를 준다 */
+.gw { display: grid; place-items: center; filter: drop-shadow(0 2px 0 var(--bz-ink)) drop-shadow(0 -1px 0 var(--bz-ink)) drop-shadow(1px 0 0 var(--bz-ink)) drop-shadow(-1px 0 0 var(--bz-ink)); }
+.gl { display: block; width: 30px; height: 30px; background: currentColor; color: #fff; -webkit-mask: var(--g) center / contain no-repeat; mask: var(--g) center / contain no-repeat; }
+.gl-mic { --g: url("../assets/img/gl-mic.webp"); }
+.gl-speaker { --g: url("../assets/img/gl-speaker.webp"); }
+.gl-retry { --g: url("../assets/img/gl-retry.webp"); }
+.gl-play { --g: url("../assets/img/gl-play.webp"); }
+.gl-next { --g: url("../assets/img/gl-next.webp"); }
+
+/* 녹음 키 — 구운 그림(rec-key.webp · 남색 테 · 빨간 밑면) · 누르면 밑면만큼 내려앉는다 */
+.bz-rec { display: grid; justify-items: center; gap: 6px; }
+.bz-rec-cap { display: grid; place-items: center; width: clamp(136px, 42vw, 176px); aspect-ratio: 480 / 500; }
+.bz-rec-cap > * { grid-area: 1 / 1; }
+.bz-rec-cap img { width: 100%; height: 100%; transition: transform .08s ease-out, filter .08s ease-out; }
+.bz-rec-cap .gw { margin-bottom: 9%; transition: transform .08s ease-out; }
+.bz-rec-cap .gl { width: 52px; height: 52px; }
+.bz-rec:active .bz-rec-cap img, .bz-rec.on .bz-rec-cap img { transform: translateY(4px) scale(.97); filter: brightness(.9); }
+.bz-rec:active .bz-rec-cap .gw, .bz-rec.on .bz-rec-cap .gw { transform: translateY(7px) scale(.95); }
+.bz-rec .bz-lab { font-size: 18px; }
+.bz-rec.on .bz-lab { color: #FFD0D2; }
+
+/* 발 — 점수 칩 · 다음(노랑 주 단추) */
+.bz-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: opacity .2s ease-out; }
+.bz-score {
+  /* shape-ok: 점수 칩(숫자 칸) */
+  display: grid; justify-items: center; min-width: 88px; padding: 6px 12px 8px; border-radius: 16px; background: rgba(20, 16, 56, .55); box-shadow: inset 0 2px 0 rgba(0, 0, 0, .25);
+}
+.bz-score i { font: 400 12px var(--bz-pop); font-style: normal; color: #CFCBFF; }
+.bz-score b { font: 400 24px var(--bz-pop); color: var(--bz-yel); font-variant-numeric: tabular-nums; }
+.bz-score.dim b { color: #8E88C8; }
+.bz-next {
+  /* shape-ok: 노랑 주 단추 몸 */
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex: 1; max-width: 240px; min-height: 62px; padding: 0 22px 4px;
+  border-radius: 20px; border: 3px solid var(--bz-ink); color: #fff; font: 400 22px var(--bz-pop);
+  background: linear-gradient(180deg, var(--bz-yel), var(--bz-yel-2) 70%);
+  box-shadow: 0 2px 0 var(--bz-ink), inset 0 -7px 0 var(--bz-yel-lip), inset 0 3px 0 rgba(255, 255, 255, .6);
+  transition: transform .08s ease-out, box-shadow .08s ease-out;
+}
+.bz-next .gl { width: 24px; height: 24px; }
+.bz-next:active { transform: translateY(2px); box-shadow: 0 0 0 var(--bz-ink), inset 0 -4px 0 var(--bz-yel-lip), inset 0 3px 0 rgba(255, 255, 255, .6); }
+.bz-next[aria-disabled="true"] { pointer-events: none; color: #D9D6FF; background: linear-gradient(180deg, #8F8AC9, #726CB2 70%); box-shadow: 0 2px 0 var(--bz-ink), inset 0 -7px 0 #554F93, inset 0 3px 0 rgba(255, 255, 255, .3); }
+.bz-back { min-height: 44px; padding: 0 8px; font: 400 16px var(--bz-pop); color: #CFCBFF; }
+
+/* 녹음 중 — 장면·대사·파형·녹음 키만 남는다(자리는 그대로) */
+.screen.bz-on .bz-head, .screen.bz-on .bz-foot, .screen.bz-on .bz-key { opacity: 0; pointer-events: none; }
+
+@media (max-height: 700px) {
+  .screen[data-screen="booth"] { gap: 8px; }
+  .bz-body { gap: 10px; }
+  .bz-line { font-size: 21px; }
+  .bz-rec-cap { width: 110px; }
+  .bz-btn { width: 54px; height: 54px; }
+}
+
+/* 테이크를 들으며 같은 길이로 변조한 목소리를 고른다. */
+.bz-voices { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 5px; }
+.bz-voices button {
+  min-height: 46px; border: 2px solid var(--bz-ink); border-radius: 13px;
+  background: #d2ceff; color: var(--bz-ink); font: 400 clamp(13px, 4vw, 17px)/1.1 var(--bz-pop);
+  box-shadow: 0 2px var(--bz-ink); padding: 2px;
+}
+.bz-voices [aria-pressed="true"] { background: linear-gradient(#ffe687, #ffae21); }
+/* 파형 자리에서 준비 시간을 채운 뒤 말할 때만 초록색으로 바뀐다. */
+.screen.bz-on .bz-voices, .screen.bz-on .bz-wave, .screen.bz-on .bz-comparison { display: none; }
+.bz-signal {
+  /* shape-ok: 녹음 신호와 남은 시간 */
+  display: grid; place-items: center; height: 48px; border: 3px solid var(--bz-ink); border-radius: 14px;
+  font: 400 22px var(--bz-pop); color: var(--bz-ink); background: #d2ceff;
+}
+.bz-signal[hidden] { display: none; }
+.bz-signal[data-phase="ready"] { background: linear-gradient(90deg, var(--bz-yel) calc(100% - var(--wait, 100%)), #d2ceff 0); }
+.bz-signal[data-phase="speak"] { background: var(--bz-grn); }
+.bz-comparison { display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 4px 8px; }
+.bz-comparison .gl { width: 20px; height: 20px; }
+.bz-track { height: 14px; background: #d9d5f5; border-radius: 8px; }
+.bz-track b { display: block; height: 100%; background: var(--bz-blue); border: 2px solid var(--bz-ink); border-radius: inherit; }
+.bz-track:last-child b { background: var(--bz-org); }
+.bz-track strong { display: block; text-align: center; color: #a2133a; font: bold 22px/14px sans-serif; }
+
+/* 긴 번역 대사는 장면 높이를 줄여 담고, 녹음 키와 겹치지 않게 한다. */
+.bz-body { grid-template-rows: minmax(0, auto) max-content; }
+.bz-vf { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.bz-vf-in { width: 100%; min-height: 0; max-height: 100%; grid-template-rows: minmax(0, 1fr); }
+.bz-foot { gap: 6px; }
+.bz-score { min-width: 64px; padding-inline: 6px; }
+.bz-next { min-width: 0; gap: 4px; padding-inline: 6px; font-size: clamp(16px, 5vw, 22px); }
+@media (max-height: 760px) {
+  .bz-line { font-size: 21px; }
+  .bz-rec-cap { width: 112px; }
+  .bz-card { padding-block: 8px; gap: 6px; }
+}
+@media (max-height: 660px) {
+  .bz-vf-in .scene { object-fit: contain; }
+  .bz-head { min-height: 44px; padding-block: 2px; }
+  .bz-line { font-size: 18px; padding-block: 2px; }
+  .bz-card { padding: 6px 10px 9px; }
+  .bz-comparison { gap: 2px 6px; }
+  .bz-comparison .gl { width: 16px; height: 16px; }
+  .bz-lab, .bz-rec .bz-lab { font-size: 14px; }
+  html[lang="ja"] .bz-line { word-break: normal; }
+  .bz-rec-cap { width: 90px; }
+  .bz-next { min-height: 52px; }
+}
