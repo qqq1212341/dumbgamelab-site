@@ -42,13 +42,6 @@
     for (var i = 0; i < arguments.length; i++) { var n = arguments[i]; this.appendChild(typeof n === 'object' && n ? n : d.createTextNode(String(n))); }
   }
   ['Element', 'Document', 'DocumentFragment'].forEach(function (n) { if (window[n]) def(window[n].prototype, 'replaceChildren', replaceChildren); });
-  /* toggleAttribute(name, force)(Chrome 69·iOS 12) — 옛 웹뷰는 캐릭터 고르기 단추에서 «a.toggleAttribute is not a function»(UselessApp pick.ts sync · t-261213-dgmn).
-   * 빵집 hud·한 번뿐인 인생·뿌주크랜드 튜토리얼도 쓴다 · 돌려주는 값 = 붙어 있나(표준과 같다) */
-  if (window.Element) def(window.Element.prototype, 'toggleAttribute', function (name, force) {
-    var on = force === undefined ? !this.hasAttribute(name) : !!force;
-    if (on) { if (!this.hasAttribute(name)) this.setAttribute(name, ''); } else this.removeAttribute(name);
-    return on;
-  });
   /* crypto.randomUUID(Chrome 92·iOS 15.4) — 옛 웹뷰는 뽑기 버튼에서 «crypto.randomUUID is not a function»(0913sample social.js begin · t-261103-7rs3).
    * getRandomValues(Chrome 11) 로 RFC 4122 v4 를 만든다 · 그마저 없으면 Math.random */
   var cr = window.crypto || window.msCrypto;
@@ -136,7 +129,7 @@
   }
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"77658f227","game":"waxpputower"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"93df85e34","game":"waxpputower"};</script>
 <meta name="description" content="말랑한 왁뿌를 밟으며 탑 꼭대기까지 올라가요. 설치 없이 바로 플레이. · Hop up a tower of squishy wax pops with crunchy ASMR sounds — play right in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="왁뿌 타워 ASMR · Wax Ppu Tower">
@@ -256,7 +249,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13378212,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13378308,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
