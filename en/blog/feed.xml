@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Since Its Discovery, Neptune Has Made Just One Lap Around the Sun</title>
+    <link>https://dumbgamelab.com/en/blog/neptune-first-lap/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/neptune-first-lap/</guid>
+    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Neptune needs nearly 165 years for one lap around the Sun, so after its discovery in 1846 it did not finish its first lap until July 2011. Galileo saw Neptune over 230 years earlier but took it for a star.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/neptune-first-lap.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>An Organ Performance That Began in 2001 Ends in 2640</title>
     <link>https://dumbgamelab.com/en/blog/slow-organ/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/slow-organ/</guid>
@@ -223,13 +231,6 @@
     <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
     <description>Pitch that shatters under a hammer is actually a very slow liquid. Nine drops had fallen by 2014, and two custodians never saw one fall.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/pitch-drop.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Why Similar New User Counts Led to 7x the Ad Revenue</title>
-    <link>https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/same-users-7x-ad-revenue/</guid>
-    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
-    <description>Two mobile games drew 2,353 and 2,902 new users in 28 days, yet ad revenue came to $41.6 versus $6.1. A solo developer lays out where the D1 retention gap (29% vs 8.6%) came from.</description>
   </item>
 </channel>
 </rss>

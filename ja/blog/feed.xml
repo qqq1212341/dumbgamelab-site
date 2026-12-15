@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>海王星は見つかってから、太陽をまだ一周しかしていない</title>
+    <link>https://dumbgamelab.com/ja/blog/neptune-first-lap/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/neptune-first-lap/</guid>
+    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
+    <description>海王星は太陽を一周するのに165年近くかかる。だから1846年に発見されてから、最初の公転を終えたのは2011年7月。ガリレオはその230年以上前に海王星を見ていたが、星だと思っていた。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/neptune-first-lap.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>2001年に始まったオルガン演奏は、2640年に終わる</title>
     <link>https://dumbgamelab.com/ja/blog/slow-organ/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/slow-organ/</guid>
@@ -224,14 +232,6 @@
     <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
     <description>tycoonは日本語の大君（たいくん）から来た。最初は将軍を呼ぶ言葉で、大物実業家という意味は第1次世界大戦のあとについた。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/tycoon-shogun-perry.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>ネズミは寒いと、鳥肌を作る神経が新しい毛まで育てた</title>
-    <link>https://dumbgamelab.com/ja/blog/goosebumps-hair/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/goosebumps-hair/</guid>
-    <pubDate>Sat, 28 Nov 2026 15:00:00 GMT</pubDate>
-    <description>ネズミの実験で、鳥肌を作る神経と筋肉が毛の幹細胞も調節していた。人でも同じかどうかは、この研究ではわからない。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/goosebumps-hair-beach.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

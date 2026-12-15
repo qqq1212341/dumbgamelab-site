@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>海王星被发现以后，只绕太阳转了一圈</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/neptune-first-lap/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/neptune-first-lap/</guid>
+    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
+    <description>海王星绕太阳一圈要将近165年，所以它1846年被发现后，直到2011年7月才绕完头一圈。伽利略比这早230多年就看到过海王星，却把它当成了恒星。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/neptune-first-lap.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>2001年开始的管风琴演奏，要到2640年才结束</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/slow-organ/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/slow-organ/</guid>
@@ -237,14 +245,6 @@
     <pubDate>Mon, 16 Nov 2026 15:00:00 GMT</pubDate>
     <description>有些书把画藏在纸页边缘，斜着展开书页才能看见。还有些书，朝不同方向展开会出现不同的画。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/fore-edge-book.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>投完信快跑！船还在走呢</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/mailboat-jumpers/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/mailboat-jumpers/</guid>
-    <pubDate>Sun, 15 Nov 2026 15:00:00 GMT</pubDate>
-    <description>美国威斯康星州的日内瓦湖，夏季邮递员在码头与行驶中的船之间跳跃送信。没赶上回程一跳，船长会回来接人。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/mailboat-walworth.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
