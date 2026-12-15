@@ -183,7 +183,13 @@
       try {
         localStorage.setItem(KEY, n);
       } catch (e) {}
-      location.reload();
+      /* 주소의 ?lang= 은 detect() 최우선이라 그대로 새로고침하면 고른 언어가 묻힌다(t-261105-akfz) —
+         직접 고른 값이 이기도록 lang= 만 빼고 다시 연다 */
+      var url = location.href.replace(/([?&])lang=[\w-]+(&?)/, function (_, a, b) {
+        return b ? a : "";
+      });
+      if (url !== location.href) location.replace(url);
+      else location.reload();
       return true;
     },
     /** 사전이 실제로 붙었나 — QA 게이트가 본다 */
