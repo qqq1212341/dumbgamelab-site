@@ -1217,5 +1217,9 @@ window.__DGL_STRINGS = {
 "위치 변경":"Đổi vị trí",
 "완판":"Bán hết",
 "완판 보너스":"Thưởng bán hết",
-"품절":"Hết hàng"
+"품절":"Hết hàng",
+"주문한 건 언제 나오지?":"Đơn của tôi bao giờ xong thế?",
+"앗, 벌써 꽉 찼네!":"Ôi, đầy hết rồi!",
+"얼마나 더 기다려야 하지?":"Phải đợi bao lâu nữa đây?",
+"빈자리가 없네…":"Không còn chỗ trống…"
 };

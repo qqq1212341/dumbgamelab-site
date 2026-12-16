@@ -1217,5 +1217,9 @@ window.__DGL_STRINGS = {
 "위치 변경":"Ubah Posisi",
 "완판":"Habis Terjual",
 "완판 보너스":"Bonus Habis Terjual",
-"품절":"Stok Habis"
+"품절":"Stok Habis",
+"주문한 건 언제 나오지?":"Kapan pesananku jadi?",
+"앗, 벌써 꽉 찼네!":"Wah, sudah penuh!",
+"얼마나 더 기다려야 하지?":"Harus tunggu berapa lama lagi?",
+"빈자리가 없네…":"Tidak ada tempat kosong…"
 };

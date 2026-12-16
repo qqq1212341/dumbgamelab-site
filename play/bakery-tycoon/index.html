@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dongnebakery","build":"e7c8ad41e","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dongnebakery","build":"41129ac84","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -465,7 +465,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"e7c8ad41e","game":"dongnebakery","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"41129ac84","game":"dongnebakery","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
 <meta name="description" content="골목 작은 빵집을 다시 열어 6단계로 키워요. 반죽·속·토핑을 골라 빵 24종을 굽고 진열대를 채워요. · Idle bakery tycoon. Bake 24 named breads, fill the shelves and grow a tiny alley bakery into a national landmark.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="동네빵집 키우기 · Bakery Simulator: Idle Tycoon">
@@ -623,7 +623,7 @@
     #dgl-boot-static i::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 4px; background: #e8a83c; animation: dgl-boot-static 1.1s ease-in-out infinite; }
     @keyframes dgl-boot-static { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-BM3UwtHj.js"></script>
+  <script type="module" crossorigin src="./assets/index-CNlfRi57.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
@@ -1004,6 +1004,8 @@
   var TEXTY = /^(text|search|email|number|tel|url|password|)$/;
   var lifted = null;
   var fakeView = null;
+  var capKb = 0;
+  var capBaseH = 0; // 키보드가 뜰 때의 창 높이 — 창이 그만큼 줄었으면(안드로이드 adjustResize) 이미 비켰으니 플러그인 높이를 또 빼지 않는다 // Capacitor 키보드 플러그인이 알려 준 높이(iOS resize:"none" 이면 visualViewport 가 안 줄어 이것뿐이다)
   var root = document.documentElement;
 
   function isField(el) {
@@ -1025,9 +1027,17 @@
     var f = fakeRatio();
     if (f) return Math.round(window.innerHeight * f);
     var vv = window.visualViewport;
-    if (!vv) return 0;
-    var h = window.innerHeight - vv.height - vv.offsetTop;
-    return h > 40 ? Math.round(h) : 0; // 주소창 접힘 같은 작은 차이는 키보드가 아니다
+    var h = vv ? window.innerHeight - vv.height - vv.offsetTop : 0;
+    if (h > 40) return Math.round(h); // 주소창 접힘 같은 작은 차이는 키보드가 아니다
+    if (capKb > 40 && window.innerHeight < capBaseH - 40) return 0;
+    return capKb > 40 ? Math.round(capKb) : 0;
+  }
+  /* 보이는 창의 아래 선 — 창이 안 줄었는데 키보드가 떠 있으면(가짜·Capacitor 높이) 창 높이에서 키보드를 뺀다 */
+  function visibleBottomOf(kb) {
+    var vv = window.visualViewport;
+    if (fakeRatio() || !vv) return window.innerHeight - kb;
+    var vvKb = window.innerHeight - vv.height - vv.offsetTop;
+    return vvKb > 40 ? vv.offsetTop + vv.height : window.innerHeight - kb;
   }
 
   function liftTarget(el) {
@@ -1066,8 +1076,7 @@
     paintFake(kb);
     var el = document.activeElement;
     if (!isField(el)) { drop(); return; }
-    var vv = window.visualViewport;
-    var visibleBottom = fakeRatio() || !vv ? window.innerHeight - kb : vv.offsetTop + vv.height;
+    var visibleBottom = visibleBottomOf(kb);
     var gap = 12;
     var t = liftTarget(el);
     if (lifted && lifted.el !== t) drop();
@@ -1104,6 +1113,14 @@
     window.visualViewport.addEventListener('scroll', later);
   }
   window.addEventListener('resize', later);
+  /* Capacitor @capacitor/keyboard — iOS 앱(resize:"none")은 웹뷰도 visualViewport 도 안 줄어 키보드를 못 잰다.
+     2026-12-16 합사주 iPhone 앱: 사파리는 됐는데 앱은 입력바가 키보드 밑에 깔렸다 */
+  function capShow(e) { if (!capKb) capBaseH = window.innerHeight; capKb = (e && e.keyboardHeight) || 0; later(); setTimeout(fit, 320); }
+  function capHide() { capKb = 0; later(); }
+  window.addEventListener('keyboardWillShow', capShow);
+  window.addEventListener('keyboardDidShow', capShow);
+  window.addEventListener('keyboardWillHide', capHide);
+  window.addEventListener('keyboardDidHide', capHide);
   window.__DGL_KB_FIT = fit; // 시험용 — 가짜 키보드 값을 바꾼 뒤 바로 맞춘다
 })();</script><!-- dgl-modal-dismiss --><script>(function () {
   if (window.__DGL_MODAL_DISMISS) return;
