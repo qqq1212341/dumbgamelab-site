@@ -1,0 +1,84 @@
+{
+  "id": "oklo-natural-reactor",
+  "contentNotice": null,
+  "day": 99,
+  "category": "과학",
+  "title": "17억~20억 년 전 아프리카 땅속에서 저절로 원자로가 켜졌다 꺼졌다 했다",
+  "hook": "1972년 가봉의 우라늄 광석 속 U-235 비율이 이상해서 파 보니 자연이 만든 원자로 흔적이었다",
+  "open": {
+    "title": "0.003%p가 모자라서 밝혀진 땅속 비밀",
+    "cover": "oklo-natural-reactor",
+    "line": "1972년 프랑스 연구실에서 가봉에서 온 우라늄 광석의 수치가 이상하게 나왔다."
+  },
+  "summary": "1972년 가봉 오클로 광산의 우라늄에서 U-235 비율이 다른 곳보다 낮게 나왔다. 조사해 보니 약 17억~20억 년 전 자연적으로 핵분열이 일어난 흔적이었다.",
+  "cover": "oklo-natural-reactor",
+  "sources": [
+    {
+      "title": "IAEA: Meet Oklo, the Earth's only known natural nuclear reactor",
+      "url": "https://www.iaea.org/newscenter/news/meet-oklo-the-earths-two-billion-year-old-only-known-natural-nuclear-reactor"
+    },
+    {
+      "title": "TIME 1972: Nature's Reactor",
+      "url": "https://time.com/archive/6840396/science-natures-reactor/"
+    },
+    {
+      "title": "Physics Today: The cycle of the natural nuclear reactor",
+      "url": "https://physicstoday.aip.org/news/the-cycle-of-the-natural-nuclear-reactor"
+    },
+    {
+      "title": "Wikipedia: Oklo Fossil Reactors",
+      "url": "https://en.wikipedia.org/wiki/Oklo_Fossil_Reactors"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "oklo-natural-reactor",
+      "text": [
+        "1972년 프랑스 연구진이 가봉 오클로 광산의 우라늄을 재다가 U-235 비율이 이상한 걸 발견했다.",
+        "오클로를 빼면 지구와 달과 운석 어디서나 0.720퍼센트인데 이 돌은 0.717퍼센트였다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "연구진은 처음엔 이게 천연 우라늄이 아닐 거라고 생각했다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "그럼 누가 빼 간 거야?"
+    },
+    {
+      "type": "image",
+      "img": "oklo-natural-reactor-geology",
+      "text": [
+        "분석 결과 천연 우라늄이 맞았고 핵분열 흔적까지 나왔다.",
+        "오래전에 자연이 스스로 핵분열을 일으켰다는 결론이 났다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그때는 U-235가 지금보다 훨씬 많은 약 3퍼센트였다.",
+        "지하수가 중성자를 늦추는 역할을 했다.",
+        "열로 물이 끓어 없어지면 멈췄다가 식어서 물이 돌아오면 다시 켜졌다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "2004년 크세논 분석으로 30분 켜지고 2시간 반 쉬는 주기를 반복한 것이 밝혀졌다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "oklo-natural-reactor-sample",
+      "text": [
+        "평균 출력은 약 100킬로와트였고 약 15만 년을 돌았다고 추정된다.",
+        "지금의 천연 우라늄은 U-235가 0.72퍼센트뿐이라 물만으로는 같은 일이 다시 일어날 수 없다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

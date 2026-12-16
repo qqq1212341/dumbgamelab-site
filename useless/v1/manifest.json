@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "93-27ee8bba8b",
+ "version": "99-6c0aa967f2",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -1119,6 +1119,78 @@
     "ja": "i18n/ja/black-hole-bflat.json",
     "id": "i18n/id/black-hole-bflat.json",
     "zh": "i18n/zh/black-hole-bflat.json"
+   }
+  },
+  {
+   "id": "pigeon-monet-picasso",
+   "day": 94,
+   "hash": "bccb8c59b95f9eae",
+   "ep": "episodes/pigeon-monet-picasso.json",
+   "i18n": {
+    "en": "i18n/en/pigeon-monet-picasso.json",
+    "ja": "i18n/ja/pigeon-monet-picasso.json",
+    "id": "i18n/id/pigeon-monet-picasso.json",
+    "zh": "i18n/zh/pigeon-monet-picasso.json"
+   }
+  },
+  {
+   "id": "tristan-da-cunha-return",
+   "day": 95,
+   "hash": "0a5e07dbb1ae70a4",
+   "ep": "episodes/tristan-da-cunha-return.json",
+   "i18n": {
+    "en": "i18n/en/tristan-da-cunha-return.json",
+    "ja": "i18n/ja/tristan-da-cunha-return.json",
+    "id": "i18n/id/tristan-da-cunha-return.json",
+    "zh": "i18n/zh/tristan-da-cunha-return.json"
+   }
+  },
+  {
+   "id": "popsicle-frozen-sucker-war",
+   "day": 96,
+   "hash": "0992054812de0e15",
+   "ep": "episodes/popsicle-frozen-sucker-war.json",
+   "i18n": {
+    "en": "i18n/en/popsicle-frozen-sucker-war.json",
+    "ja": "i18n/ja/popsicle-frozen-sucker-war.json",
+    "id": "i18n/id/popsicle-frozen-sucker-war.json",
+    "zh": "i18n/zh/popsicle-frozen-sucker-war.json"
+   }
+  },
+  {
+   "id": "lancaster-musical-road",
+   "day": 97,
+   "hash": "fba173d59dc1c780",
+   "ep": "episodes/lancaster-musical-road.json",
+   "i18n": {
+    "en": "i18n/en/lancaster-musical-road.json",
+    "ja": "i18n/ja/lancaster-musical-road.json",
+    "id": "i18n/id/lancaster-musical-road.json",
+    "zh": "i18n/zh/lancaster-musical-road.json"
+   }
+  },
+  {
+   "id": "cats-eye-percy-shaw",
+   "day": 98,
+   "hash": "ff7694939e866a59",
+   "ep": "episodes/cats-eye-percy-shaw.json",
+   "i18n": {
+    "en": "i18n/en/cats-eye-percy-shaw.json",
+    "ja": "i18n/ja/cats-eye-percy-shaw.json",
+    "id": "i18n/id/cats-eye-percy-shaw.json",
+    "zh": "i18n/zh/cats-eye-percy-shaw.json"
+   }
+  },
+  {
+   "id": "oklo-natural-reactor",
+   "day": 99,
+   "hash": "e1afbf714d5163de",
+   "ep": "episodes/oklo-natural-reactor.json",
+   "i18n": {
+    "en": "i18n/en/oklo-natural-reactor.json",
+    "ja": "i18n/ja/oklo-natural-reactor.json",
+    "id": "i18n/id/oklo-natural-reactor.json",
+    "zh": "i18n/zh/oklo-natural-reactor.json"
    }
   }
  ]

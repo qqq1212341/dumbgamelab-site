@@ -1,0 +1,81 @@
+{
+  "id": "popsicle-frozen-sucker-war",
+  "contentNotice": null,
+  "day": 96,
+  "category": "음식",
+  "title": "둥근 아이스바는 팝시클, 네모난 아이스바는 굿휴머. 두 회사가 모양을 갈라 먹었다",
+  "hook": "1925년 팝시클과 굿휴머 창업자 해리 버트는 둥근 아이스바는 팝시클, 네모난 아이스바는 버트 몫으로 합의했다",
+  "open": {
+    "title": "아이스바 모양을 두 회사가 나눠 가진 날",
+    "cover": "popsicle-frozen-sucker-war",
+    "line": "1925년 두 아이스바 회사가 모양을 두고 합의서를 썼다."
+  },
+  "summary": "프랭크 에퍼슨은 1924년 팝시클 특허를 냈다. 1925년 굿휴머 창업자 해리 버트와의 합의로 둥근 아이스바는 팝시클, 네모난 아이스바는 버트 몫이 됐다.",
+  "cover": "popsicle-frozen-sucker-war",
+  "sources": [
+    {
+      "title": "National Archives Prologue: Popsicle, Frozen on a Stick",
+      "url": "https://www.archives.gov/publications/prologue/2005/spring/popsicle"
+    },
+    {
+      "title": "MIT Lemelson: Frank Epperson",
+      "url": "https://lemelson.mit.edu/resources/frank-epperson"
+    },
+    {
+      "title": "US Patent 1,505,592",
+      "url": "https://patents.google.com/patent/US1505592A/en"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "popsicle-frozen-sucker-war",
+      "text": [
+        "전해지기로 1905년 겨울 열한 살 프랭크 에퍼슨이 소다 가루 음료를 막대째 밖에 두고 잤다가 아침에 얼어붙은 걸 발견했다.",
+        "처음 이름은 엡시클이었는데 아이들이 팝스 시클이라고 불러서 팝시클이 됐다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "1923년 놀이공원과 해변 매점에 처음 나왔고 코니아일랜드의 한 매점은 하루에 8,000개까지 팔았다.",
+        "에퍼슨은 1924년 특허를 냈고 그해 9월 권리를 전부 팝시클 회사에 팔았다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "popsicle-frozen-sucker-war-fruit",
+      "text": [
+        "특허 도면에는 시험관에 시럽을 붓고 막대를 꽂아 얼리는 방법이 적혀 있다.",
+        "막대는 단면이 네모난 모양을 예로 들었고, 빨아 먹으면 시럽 맛이 빠지고 흰 얼음이 남는다는 설명도 적혀 있다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "막대 모양이 그렇게 중요해?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "1925년 10월 팝시클은 굿휴머 창업자 해리 버트와 합의했다.",
+        "둥근 아이스바는 팝시클, 네모난 아이스바는 버트 몫이었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "popsicle-frozen-sucker-war-sticks",
+      "text": [
+        "1931년 팝시클은 2억 개가 넘게 팔렸다.",
+        "1932년 판사는 팝시클의 우유 아이스바를 막는 명령을 내렸다.",
+        "모양이 아니라 우유 제품을 둘러싼 판결이었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "지금은 두 브랜드가 같은 회사 소유다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

@@ -1,0 +1,52 @@
+{
+  "category": "Hewan",
+  "title": "Merpati bisa membedakan Monet dan Picasso, tapi kalau lukisannya dibalik, hanya Monet yang bikin bingung",
+  "hook": "Di eksperimen Jepang tahun 1995, merpati bisa membedakan lukisan Monet dan Picasso, dan saat gambar dibalik, hanya kemampuan membedakan Monet yang ambruk",
+  "open": {
+    "title": "Merpati yang tak lagi mengenali Monet begitu lukisannya dibalik",
+    "line": "Di sebuah lab di Jepang, delapan ekor merpati dengan rajin mematuk di depan lukisan."
+  },
+  "summary": "Tahun 1995, peneliti Universitas Keio melatih merpati membedakan lukisan Monet dan Picasso. Sebagian merpati juga benar pada lukisan baru, dan saat gambar dibalik, hanya kemampuan membedakan Monet yang ambruk.",
+  "panels": [
+    {
+      "text": [
+        "Tahun 1995, peneliti Universitas Keio, Jepang, melatih delapan merpati membedakan lukisan Monet dan Picasso.",
+        "Mematuk tombol saat lukisan salah satu pelukis muncul, keluar makanan. Lukisan satunya tidak."
+      ]
+    },
+    {
+      "text": [
+        "Dua merpati dalam tes ini menebak benar lukisan baru yang tak pernah muncul saat latihan.",
+        "Merpati yang belajar Monet bereaksi sama pada Cézanne dan Renoir.",
+        "Yang belajar Picasso begitu juga pada Braque dan Matisse."
+      ]
+    },
+    {
+      "text": "Jadi mereka punya mata seni?"
+    },
+    {
+      "text": [
+        "Begitu lukisan dibalik, kemampuan mengenali Monet ambruk.",
+        "Kemampuan mengenali Picasso tetap sama."
+      ]
+    },
+    {
+      "text": [
+        "Penulisnya menjelaskan: Monet melukis benda nyata, jadi kalau dibalik bingung.",
+        "Picasso kubisme, hubungannya dengan benda nyata lemah, jadi mungkin dibalik pun tak masalah."
+      ]
+    },
+    {
+      "text": [
+        "Penelitian ini meraih Ig Nobel bidang psikologi di tahun yang sama.",
+        "Tapi merpati bukan menikmati lukisan, mereka cuma belajar mematuk sisi yang memberi hadiah."
+      ]
+    },
+    {
+      "text": [
+        "Tahun 2010, merpati diperlihatkan gambar anak yang oleh orang dewasa dinilai bagus atau jelek.",
+        "Gambar baru pun dipilah dengan standar sama, dan nilainya turun saat dijadikan hitam putih atau diberi mosaik."
+      ]
+    }
+  ]
+}

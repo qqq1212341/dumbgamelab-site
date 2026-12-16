@@ -1,0 +1,51 @@
+{
+  "category": "Animals",
+  "title": "Pigeons can tell Monet from Picasso, but flip the paintings upside down and only Monet stumps them",
+  "hook": "In 1995, pigeons told Monet from Picasso. Flipped upside down, only Monet stumped them",
+  "open": {
+    "title": "The pigeon that stopped recognizing Monet the moment the painting was flipped",
+    "line": "In a Japanese lab, eight pigeons pecked away eagerly in front of paintings."
+  },
+  "summary": "Pigeons trained in 1995 told Monet and Picasso apart. Upside down, only the Monet skill fell apart.",
+  "panels": [
+    {
+      "text": [
+        "In 1995, researchers at Keio University in Japan had eight pigeons sort Monet and Picasso paintings.",
+        "Pecking when one painter's work appeared gave food. The other's gave nothing."
+      ]
+    },
+    {
+      "text": [
+        "Two tested pigeons even got unseen paintings right.",
+        "Monet-trained pigeons reacted the same to Cézanne and Renoir.",
+        "Picasso-trained ones did that with Braque and Matisse."
+      ]
+    },
+    {
+      "text": "Do they have an eye for art?"
+    },
+    {
+      "text": [
+        "When the paintings were turned upside down, the Monet skill collapsed.",
+        "The Picasso skill stayed the same."
+      ]
+    },
+    {
+      "text": [
+        "The authors' take: Monet painted real objects, so flipping confuses. Cubist Picasso is loosely tied to real objects, so flipping may not have mattered."
+      ]
+    },
+    {
+      "text": [
+        "It won a 1995 Ig Nobel Prize.",
+        "But the pigeons did not enjoy art. They just pecked for the reward."
+      ]
+    },
+    {
+      "text": [
+        "In 2010, pigeons sorted children's drawings adults called pretty or ugly.",
+        "New drawings too, but worse in black and white or under a mosaic."
+      ]
+    }
+  ]
+}

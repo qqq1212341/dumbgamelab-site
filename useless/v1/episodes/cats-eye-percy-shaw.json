@@ -1,0 +1,83 @@
+{
+  "id": "cats-eye-percy-shaw",
+  "contentNotice": null,
+  "day": 98,
+  "category": "생활",
+  "title": "도로 위 캐츠아이는 고양이 눈 같다고 불리지만 발명 계기는 설이 엇갈린다",
+  "hook": "퍼시 쇼가 1934년 특허를 낸 캐츠아이는 고양이 눈, 표지판 반사 징, 전차 선로 세 가지 기원 이야기가 있다",
+  "open": {
+    "title": "발명가 본인이 다른 얘기를 했던 도로 위 반짝이",
+    "cover": "cats-eye-percy-shaw",
+    "line": "영국 핼리팩스의 한 공사업자가 1934년 밤길용 유리 반사 징으로 특허를 냈다."
+  },
+  "summary": "영국 퍼시 쇼는 1934년 도로 반사 징 캐츠아이로 특허를 냈다. 박물관은 고양이 눈 일화를 전하지만 쇼 본인은 방송에서 도로 표지판의 반사판에서 힌트를 얻었다고 말했다.",
+  "cover": "cats-eye-percy-shaw",
+  "sources": [
+    {
+      "title": "Calderdale Museums: Percy Shaw",
+      "url": "https://museums.calderdale.gov.uk/explore/famous-figures/percy-shaw"
+    },
+    {
+      "title": "Wikipedia: Percy Shaw",
+      "url": "https://en.wikipedia.org/wiki/Percy_Shaw"
+    },
+    {
+      "title": "Wikipedia: Cat's eye (road)",
+      "url": "https://en.wikipedia.org/wiki/Cat%27s_eye_(road)"
+    },
+    {
+      "title": "GB436290A patent",
+      "url": "https://patents.google.com/patent/GB436290A/en"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "cats-eye-percy-shaw",
+      "text": [
+        "도로 한가운데 박힌 반사 징 캐츠아이는 영국 핼리팩스의 도로 공사업자 퍼시 쇼가 1934년에 특허를 냈다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "박물관이 전하는 이야기는 이렇다. 안개 낀 밤 길가 울타리 위의 고양이 눈이 어둠 속에서 빛나는 걸 보고 아이디어를 얻었다.",
+        "전차 선로 이야기도 함께 전한다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "고양이 눈에서 나온 게 맞네?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "그런데 쇼 본인은 방송 인터뷰에서 다른 얘기를 했다.",
+        "도로 표지판의 반사 징을 노면에 옮기면 어떨까 생각했다는 것이다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "cats-eye-percy-shaw-closeup",
+      "text": [
+        "반사 렌즈 자체는 1927년 영국에서 특허를 낸 리처드 홀린스 머레이의 발명이었다.",
+        "쇼도 그게 아이디어에 도움이 됐다고 인정했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "고무 받침이 빗물을 머금었다가 타이어가 밟으면 눈꺼풀처럼 유리를 덮어 닦아 준다.",
+        "처음엔 판매가 더뎠지만 2차대전 등화관제 때 주문이 쏟아졌다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "cats-eye-percy-shaw-road",
+      "text": [
+        "2006년 영국 디자인 아이콘 10선에 콩코드와 미니와 함께 뽑혔다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

@@ -1,0 +1,90 @@
+{
+  "id": "pigeon-monet-picasso",
+  "contentNotice": null,
+  "day": 94,
+  "category": "동물",
+  "title": "비둘기는 모네와 피카소를 가려낸다. 그림을 뒤집으면 모네만 헷갈린다",
+  "hook": "1995년 일본 실험에서 비둘기는 모네와 피카소 그림을 구별했고, 그림을 거꾸로 하면 모네 쪽만 무너졌다",
+  "open": {
+    "title": "그림을 뒤집으면 모네만 못 알아보는 비둘기",
+    "cover": "pigeon-monet-picasso",
+    "line": "일본 연구실에서 비둘기 여덟 마리가 그림 앞에서 열심히 부리를 쪼았다."
+  },
+  "summary": "1995년 게이오대 연구진은 비둘기가 모네와 피카소 그림을 구별하도록 가르쳤다. 처음 보는 그림도 일부가 맞혔고, 그림을 뒤집자 모네 구별만 무너졌다.",
+  "cover": "pigeon-monet-picasso",
+  "sources": [
+    {
+      "title": "Watanabe, Sakamoto, Wakita 1995, Pigeons discrimination of paintings by Monet and Picasso",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1334394/"
+    },
+    {
+      "title": "APA PsycNet record of the 1995 study",
+      "url": "https://psycnet.apa.org/record/1995-35879-001"
+    },
+    {
+      "title": "Guardian: 1995 Ig Nobel Prize in psychology",
+      "url": "https://theguardian.com/education/2006/mar/14/highereducation.research2"
+    },
+    {
+      "title": "New Scientist: Pecking birds can pick a Picasso",
+      "url": "https://www.newscientist.com/article/1835211-pecking-birds-can-pick-a-picasso/"
+    },
+    {
+      "title": "Watanabe 2010, Pigeons can discriminate good and bad paintings by children",
+      "url": "https://link.springer.com/article/10.1007/s10071-009-0246-8"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "pigeon-monet-picasso",
+      "text": [
+        "1995년 일본 게이오대 연구진이 비둘기 여덟 마리에게 모네와 피카소 그림을 구별시켰다.",
+        "한쪽 화가의 그림이 뜰 때 키를 쪼면 먹이가 나왔고, 다른 화가의 그림에는 아무것도 나오지 않았다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "훈련에 한 번도 나오지 않은 새 그림도 이 검사를 받은 비둘기 두 마리는 맞혔다.",
+        "모네로 배운 비둘기는 세잔과 르누아르 그림에도 같은 반응을 보였다.",
+        "피카소로 배운 비둘기는 브라크와 마티스 그림에도 그랬다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "그림 보는 눈이 있는 거야?"
+    },
+    {
+      "type": "image",
+      "img": "pigeon-monet-picasso-monet",
+      "text": [
+        "그림을 거꾸로 뒤집었더니 모네를 가려내는 실력은 무너졌다.",
+        "피카소를 가려내는 실력은 그대로였다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "저자는 이렇게 풀었다. 모네는 실제 사물을 그려서 뒤집으면 헷갈린다.",
+        "입체파인 피카소는 현실의 사물과 연결이 약해서 뒤집어도 상관없었을 수 있다는 것이다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "이 연구는 같은 해 이그노벨 심리학상을 받았다.",
+        "다만 비둘기는 그림을 즐긴 게 아니라 보상이 나오는 쪽을 쪼도록 배웠을 뿐이다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "pigeon-monet-picasso-rock",
+      "text": [
+        "2010년에는 어른들이 예쁘다와 못났다로 나눈 어린이 그림을 비둘기에게 보여 줬다.",
+        "처음 보는 그림도 같은 기준으로 가려냈고, 흑백으로 바꾸거나 모자이크를 씌우면 성적이 떨어졌다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

@@ -1,0 +1,76 @@
+{
+  "id": "tristan-da-cunha-return",
+  "contentNotice": null,
+  "day": 95,
+  "category": "지리",
+  "title": "화산 때문에 영국으로 피난 간 섬사람들은 투표에서 148 대 5로 섬에 돌아가기로 했다",
+  "hook": "1961년 화산으로 영국에 피난 간 264명 가운데 투표한 성인들은 148 대 5로 귀환을 택했다",
+  "open": {
+    "title": "일자리와 학교를 준다는데도 투표로 돌아가겠다던 섬사람들",
+    "cover": "tristan-da-cunha-return",
+    "line": "1961년 남대서양의 작은 섬에서 주민 264명이 한꺼번에 배를 탔다."
+  },
+  "summary": "1961년 트리스탄다쿠냐에서 화산이 터져 주민 264명이 영국으로 피난했다. 영국 정부는 이주가 영구적일 거라 봤지만 21세 이상 성인 투표는 148 대 5로 귀환이었다.",
+  "cover": "tristan-da-cunha-return",
+  "sources": [
+    {
+      "title": "BBC Culture: The people evacuated to the UK from the remote island in 1961",
+      "url": "https://www.bbc.com/culture/article/20261002-the-people-evacuated-to-the-uk-from-the-worlds-most-remote-inhabited-island-in-1961"
+    },
+    {
+      "title": "Tristan da Cunha Government: 1961 to 1963",
+      "url": "https://tristandc.com/history1961-1963.php"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "tristan-da-cunha-return",
+      "text": [
+        "트리스탄다쿠냐는 남대서양 한가운데 있는 섬이다.",
+        "사람이 사는 다른 땅까지 1,500마일, 약 2,400킬로미터가 넘게 떨어져 있다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "1961년 인구는 264명이었고 성은 일곱 개뿐이었다.",
+        "그해 마을 가까이에서 화산이 터졌다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "tristan-da-cunha-return-longboat",
+      "text": [
+        "주민 전원이 고기잡이배 두 척으로 옆 섬에 피했다.",
+        "그다음 배를 갈아타고 영국으로 갔다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "영국에 도착한 섬사람들은 자동차와 자전거, TV, 소득세 신고서를 처음 봤다.",
+        "영국 정부는 이 이주가 영구적일 거라고 생각했다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "그럼 다들 영국에서 살았겠네?"
+    },
+    {
+      "type": "image",
+      "img": "tristan-da-cunha-return-settlement",
+      "text": [
+        "21세 이상 주민 투표 결과는 섬으로 돌아가자는 쪽이 148, 영국에 남자는 쪽이 5였다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "용암은 마지막 순간에 방향을 틀어 바다로 흘렀고 마을은 큰 피해를 면했다.",
+        "1963년 11월 섬사람들 대부분이 고향으로 돌아갔다."
+      ]
+    }
+  ],
+  "status": "approved"
+}
