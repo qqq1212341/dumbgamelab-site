@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Dumb Game Lab Blog</title>
+  <link>https://dumbgamelab.com/vi/blog/</link>
+  <atom:link href="https://dumbgamelab.com/vi/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Những nơi quen thuộc ở Hàn Quốc, game idle tycoon nhẹ nhàng và ghi chép từ một studio game nhỏ ở Seoul.</description>
+  <language>vi</language>
+  <item>
+    <title>Mở lại 3 game quản lý trạm xăng trên Android, để qua đêm thì thu được bao nhiêu?</title>
+    <link>https://dumbgamelab.com/vi/blog/mobile-gas-station-games-compared/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/vi/blog/mobile-gas-station-games-compared/</guid>
+    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Sau 9 giờ 21 phút, tôi mở két và thấy tiền chỉ tích trong 4 giờ.</description>
+  </item>
+</channel>
+</rss>

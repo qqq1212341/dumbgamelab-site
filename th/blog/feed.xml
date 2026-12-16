@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Dumb Game Lab บล็อก</title>
+  <link>https://dumbgamelab.com/th/blog/</link>
+  <atom:link href="https://dumbgamelab.com/th/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>สถานที่ในชีวิตประจำวันของเกาหลี เกมไอเดิลสบาย ๆ และบันทึกจากสตูดิโอเกมเล็ก ๆ ในโซล</description>
+  <language>th</language>
+  <item>
+    <title>ลองเปิดเกมปั๊มน้ำมัน 3 เกมบน Android อีกครั้ง ทิ้งไว้ข้ามคืนได้เงินกี่ชั่วโมง</title>
+    <link>https://dumbgamelab.com/th/blog/mobile-gas-station-games-compared/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/th/blog/mobile-gas-station-games-compared/</guid>
+    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
+    <description>กลับมาเปิดเกมหลังผ่านไป 9 ชั่วโมง 21 นาที แต่ในตู้เซฟมีรายได้แค่ 4 ชั่วโมง พอเปลี่ยนเกมแล้วปัดไปทางขวา ช่างก็เดินไปหากองยางเก่า</description>
+  </item>
+</channel>
+</rss>
