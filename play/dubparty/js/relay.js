@@ -27,22 +27,7 @@ const Relay = (() => {
     voteNext:__t('다음 사람이 투표해 주세요'), tie:__t('무승부'), winner:__t('우승'), copy:__t('글 복사'),
     local:__t('사진은 이 기기에서만 재생해요'), done:__t('공개했어요')
   });
-  let count = 1, cohort, exposed = false;
-  function group() {
-    if(cohort) return cohort;
-    const key="dubparty.relaySlot.v1";
-    try { cohort=localStorage.getItem(key); } catch (e) {}
-    if(!["relay","adlib"].includes(cohort)) {
-      cohort=Math.random()<0.5?"relay":"adlib";
-      try { localStorage.setItem(key,cohort); } catch (e) {}
-    }
-    return cohort;
-  }
-  function expose() {
-    if(exposed) return;
-    exposed=true;
-    funnelTrack("relay_exposure",{slot:group()});
-  }
+  let count = 1, leave;
   let clip, mission, style, script, photos, lead, reply, active, publicId;
   const $ = selector => UI.root().querySelector(selector);
   const esc = UI.esc;
@@ -55,34 +40,50 @@ const Relay = (() => {
   const src = side => photos ? photos[side] : IMG(cut(side).img);
   const caption = () => missions()[mission]+" · "+styles()[style];
   const code = () => String(stages.indexOf(clip.id))+mission+style;
-  const track = (event, params={}) => funnelTrack("relay_"+event, {clip:photos?"photo":clip.id, slot:group(), turn:count, ...params});
+  const track = (event, params={}) => funnelTrack("relay_"+event, {clip:photos?"photo":clip.id, turn:count, ...params});
   function page(heading, content, actions, back=menu) {
     const toasts=document.getElementById("toasts");
     if(toasts) toasts.textContent="";
     UI.show("relay", UI.plaque(heading)+'<div class="body relay-body ph-no-capture">'+content+'</div><footer class="foot">'+
       btn("back", __t('뒤로'),"ghost")+'</footer>', {...actions, back});
   }
-  function open(c) {
+  function init(c,back) {
+    leave=back || Game.home;
     clip = Shop.clipOpen(c) ? c : CLIPS.find(x=>x.id==="cake");
     mission = 0; style = 0; script = ""; publicId = null;
     reset();
+  }
+  function open(c, entry, back) {
+    init(c,back);
     track("open");
+    if(entry==="send" || entry==="inbox") {
+      if(!stages.includes(clip.id)) clip=CLIPS.find(x=>x.id==="cake");
+      return compose(entry==="inbox",leave);
+    }
     menu();
+    if(entry==="photos") $('[data-act="photos"]').click();
   }
   function reset() {
     count = 1;
     photos = lead = reply = null;
     if (P && P.relay) P = null;
   }
+  function choices(w) {
+    const pick = (id, items, value, label) => '<select aria-label="'+esc(label)+'" id="'+id+'">'+items.map((text,i)=>
+      '<option value="'+i+'" '+(i===value?'selected':'')+'>'+esc(text)+'</option>').join("")+'</select>';
+    return '<div class="relay-choice">'+pick("mission", missions(), mission,w.shuffle)+pick("style",styles(),style,styles()[0])+'</div>';
+  }
+  function bindChoices() {
+    $("#mission").onchange = e=>{mission=+e.target.value; publicId=null;};
+    $("#style").onchange = e=>{style=+e.target.value; publicId=null;};
+  }
   function menu() {
     reset();
     const w = words();
-    const pick = (id, items, value, label) => '<select aria-label="'+esc(label)+'" id="'+id+'">'+items.map((text,i)=>
-      '<option value="'+i+'" '+(i===value?'selected':'')+'>'+esc(text)+'</option>').join("")+'</select>';
     const shareable = stages.includes(clip.id);
     page(title(),
       '<div class="relay-stage">'+shot(0)+'<b>'+esc(clip.title)+'</b></div>'+
-      '<div class="relay-choice">'+pick("mission", missions(), mission,w.shuffle)+pick("style",styles(),style,styles()[0])+'</div>'+
+      choices(w)+
       (script ? hint(script) : '')+
       btn("first",w.first,"gold","mic")+
       pair(btn("next",__t('다음 장면')),btn("photos",w.photos))+
@@ -97,9 +98,8 @@ const Relay = (() => {
         },
         photos:()=>{ UI.toast(w.pick); $("#photos").click(); },
         send:()=>compose(false), inbox:()=>compose(true), board:()=>board(false)
-      },()=>{ script=""; publicId=null; Game.home(); });
-    $("#mission").onchange = e=>{mission=+e.target.value; publicId=null;};
-    $("#style").onchange = e=>{style=+e.target.value; publicId=null;};
+      },()=>{ script=""; publicId=null; leave(); });
+    bindChoices();
     $("#photos").onchange = async e=>{
       const files = Array.from(e.target.files), here=UI.token();
       e.target.value="";
@@ -129,12 +129,12 @@ const Relay = (() => {
   }
 
   // A pasted invitation is plain text. The three digits carry the language-independent settings.
-  function compose(receive) {
+  function compose(receive,back=menu) {
     const w=words();
     let fallback = false;
     const draft = receive ? "" : script;
     page(receive?w.inbox:w.send,
-      shot(0)+(receive ? hint(w.paste) : hint(clip.title+" · "+caption()))+
+      shot(0)+(receive ? hint(w.paste) : hint(clip.title)+choices(w))+
       '<textarea id="draft" maxlength="'+(receive?600:40)+'" placeholder="'+esc(receive?"DP-200":w.line)+'">'+esc(draft)+'</textarea>'+
       (receive ? btn("read",w.open,"gold") :
         btn("share",w.send,"gold","share")+btn("publish",w.publish,"green")+hint(w.privacy)),{
@@ -174,7 +174,8 @@ const Relay = (() => {
             track("publish"); await board(false); if($(".relay-card")) UI.toast(w.done);
           } catch (e) { if(here===UI.token()){el.disabled=false; UI.toast(w.offline);} }
         }
-      });
+      },back);
+    if(!receive) bindChoices();
   }
   const clean = value=>Array.from(value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g," ").trim()).slice(0,40).join("");
   async function api(path="") {
@@ -185,14 +186,26 @@ const Relay = (() => {
       return await res.json();
     } finally { clearTimeout(timer); }
   }
-  async function board(popular, cached) {
+  function discover(c, display, back) {
+    init(c,back);
+    board(true,null,display);
+  }
+  function remix(id,back,local=false) {
+    const c=CLIPS.find(x=>x.id===stages[+id[0]]);
+    if(!c || !Shop.clipOpen(c)) return;
+    init(c,back);
+    mission=+id[1]; style=+id[2]; publicId=local?null:id;
+    track(local?"practice":"remix"); turn(false);
+  }
+  async function board(popular, cached, display) {
     const w=words();
+    const render=(body,actions,best)=>display?display(body,actions,best):page(w.board,body,actions);
     let rows=cached;
     if(!rows) {
-      page(w.board,hint(w.busy),{});
+      render(hint(w.busy),{});
       const here=UI.token();
       try { rows=(await api()).rows; }
-      catch (e) { if(here===UI.token()) page(w.board,hint(w.offline)+btn("retry",w.board),{retry:()=>board(popular)}); return; }
+      catch (e) { if(here===UI.token()) render(hint(w.offline)+btn("retry",__t('다시 시도')),{retry:()=>board(popular,null,display)},null); return; }
       if(here!==UI.token()) return;
     }
     const list=popular?[...rows].sort((a,b)=>b.plays-a.plays):rows;
@@ -202,17 +215,26 @@ const Relay = (() => {
       return '<button class="relay-card" data-act="remix" data-id="'+esc(id)+'"><img src="'+IMG(c.cuts[c.cuts.length-2].img)+'" alt=""><span><b>'+
         esc(c.title)+'</b><br>'+esc(missions()[+id[1]])+'<br>'+esc(styles()[+id[2]])+'</span><strong>'+esc(w.remix)+'<br>'+Number(plays)+'</strong></button>';
     }).join("");
-    page(w.board,pair(btn("recent",w.recent,popular?"blue":"gold"),btn("popular",w.popular,popular?"gold":"blue"))+
-      (cards || hint(w.empty))+btn("make",w.publish,"green"),{
-        popular:()=>board(true,rows), recent:()=>board(false,rows),
+    const day=Math.floor(Date.now()/86400000);
+    const practice=cards || !display ? "" : hint(__t('오늘의 무대'))+
+      stages.map((_,i)=>(day+i)%stages.length).filter(i=>CLIPS.some(c=>c.id===stages[i] && Shop.clipOpen(c)))
+        .slice(0,2).map((index,i)=>{
+          const c=CLIPS.find(x=>x.id===stages[index]), m=(day+i)%missions().length, v=(day+i)%styles().length;
+          return '<button class="relay-card" data-act="practice" data-id="'+index+m+v+'"><img src="'+IMG(c.cuts[0].img)+'" alt=""><span><b>'+
+            esc(__t(c.title))+'</b><br>'+esc(missions()[m])+'<br>'+esc(styles()[v])+'</span>'+UI.icon("mic")+'</button>';
+        }).join("");
+    const best = rows.reduce((a,b)=>b.plays>0 && (!a || b.plays>a.plays)?b:a,null);
+    const featured = best && {
+      id:best.id, clip:CLIPS.find(c=>c.id===stages[+best.id[0]]),
+      cue:missions()[+best.id[1]]+" · "+styles()[+best.id[2]]
+    };
+    render(pair(btn("recent",w.recent,popular?"blue":"gold"),btn("popular",w.popular,popular?"gold":"blue"))+
+      (cards || hint(w.empty))+btn("make",w.publish,"green")+practice,{
+        practice:el=>remix(el.dataset.id,leave,true),
+        popular:()=>board(true,rows,display), recent:()=>board(false,rows,display),
         make:()=>{ if(!stages.includes(clip.id)) clip=CLIPS.find(c=>c.id==="cake"); compose(false); },
-        remix:el=>{
-          const id=el.dataset.id;
-          clip=CLIPS.find(x=>x.id===stages[+id[0]]);
-          mission=+id[1]; style=+id[2]; script=""; publicId=id;
-          track("remix"); turn(false);
-        }
-      });
+        remix:el=>remix(el.dataset.id,leave)
+      },featured);
   }
 
   function turn(second, alternate=false) {
@@ -399,5 +421,5 @@ const Relay = (() => {
     p.adlib={audio,movie:{...clip,cuts,lines,dur},names:[title(),title()],split:cuts[1].t};
     Screens.save();
   }
-  return {title,open,group,expose};
+  return {title,open,discover,remix};
 })();

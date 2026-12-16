@@ -3,67 +3,7 @@
 const Screens = {};
 
 Object.assign(Screens, {
-  home() {
-    /* 처음 온 사람 = 할 수 있는 클립 줄(«이번 주 인기») + 첫 판 단추만 · 내 기록 칸은 돌아온 사람에게만(엔진 TITLE.md §1 과 같은 결) */
-    const fresh = state.plays < 1;
-    const order = clipOrder().filter((i) => !fresh || Shop.clipOpen(CLIPS[i]));
-    // 첫 녹음은 짧은 장면에서 한 호흡으로 끝나는 대사부터. 직접 고른 장면과 재방문 순서는 유지한다.
-    if (fresh) {
-      const short = order.findIndex(i => {
-        const lines = CLIPS[i].lines;
-        const last = lines[lines.length - 1];
-        return last && last.end <= 12 && last.end - last.start <= 1.5;
-      });
-      if (short > 0) order.unshift(order.splice(short, 1)[0]);
-    }
-    const at = order.includes(Screens._feature) ? Screens._feature : order[0];
-    const clip = CLIPS[at];
-    const strip = order.map((i) => [CLIPS[i], i]).map(([c, i]) => `
-      <button class="week-clip ${i === at ? "on" : ""}" data-act="feature" data-i="${i}" aria-label="${UI.esc(c.title)}">
-        <span class="week-thumb"><img src="${IMG(c.cuts[0].img)}" alt="">${Shop.clipOpen(c) ? "" : __t('<img class="lock-badge" src="{0}" alt="잠김">', IMG("ic-lock"))}</span>
-        <b>${UI.esc(c.title)}</b>
-      </button>`).join("");
-    UI.show("home", __t('\n      {0}\n      <div class="body home-body {1}"><div class="home-in">\n        {2}\n        <div class="week">\n          <div class="week-head"><b>{3}</b><span>{4}편</span></div>\n          <div class="week-row">{5}</div>\n        </div>\n        {6}\n        {7}\n        {8}\n      </div></div>\n      <footer class="foot foot-col">\n        <button class="btn btn-gold btn-xl" data-act="{9}">{10}<span>{11}</span></button>\n        <div class="home-duo">\n          <button class="btn btn-blue" data-act="room">{12}<span>친구 폰으로</span></button>\n          <button class="btn btn-blue" data-act="party"><span class="av-stack">{13}{14}</span><span>한 폰 파티</span></button>\n        </div>\n      </footer>', UI.topbar(__t('더빙 파티')), fresh ? "fresh" : "", UI.marquee(__t('<img class="scene" src="{0}" alt="">\n          <div class="scene-cap"><b>{1}</b><span class="chip">{2}0:{3}</span><span class="chip">역할 {4}인</span></div>', IMG(clip.cuts[0].img), UI.esc(clip.title), UI.icon("clock"), String(Math.round(clip.dur)).padStart(2, "0"), clip.roles.length)), fresh ? __t('이번 주 인기 클립') : __t('이번 주 클립'), order.length, strip, Screens.starterEntry(), Screens.dailyEntry(), fresh ? "" : Dubs.row(2), fresh ? "first" : "solo", UI.icon("mic"), fresh ? __t('첫 더빙 시작') : __t('혼자 하기'), UI.icon("share"), UI.av({ name: "", av: 0 }), UI.av({ name: "", av: 1 })), {
-      feature: (el) => { Screens._feature = +el.dataset.i; Screens.home(); },
-      solo: () => Game.clips("solo"),
-      /* 첫 판 = 목록을 건너뛰고 지금 보이는 클립으로 바로 녹음실 */
-      first: () => Game.quick(clip, true),
-      adlib: () => Adlib.menu(clip),
-      relay: () => Relay.open(clip),
-      quick: () => Game.quick(clip),
-      party: () => Game.clips("party"),
-      room: () => Screens.roomMenu(),
-      daily: () => Screens.daily(),
-      dub: (el) => Dubs.play(+el.dataset.id, "home"),
-      starter: () => Screens.shop(() => Game.home(), "entry"),
-      settings: () => Screens.settings(() => Game.home()),
-      shop: () => Screens.shop(() => Game.home(), "chip"),
-    });
-    const duel = document.createElement("button");
-    duel.className = "btn btn-green";
-    duel.dataset.act = "adlib";
-    duel.textContent = Adlib.title();
-    const modes = document.createElement("div");
-    modes.className = "relay-pair";
-    const relay = document.createElement("button");
-    relay.className = "btn btn-gold";
-    relay.dataset.act = "relay";
-    relay.textContent = Relay.title();
-    // Switch only the first slot. Both modes remain available to every player.
-    const group = Relay.group();
-    if (group === "relay") modes.append(relay, duel);
-    else modes.append(duel, relay);
-    Relay.expose();
-    UI.root().querySelector(".week").before(modes);
-    if (Shop.clipOpen(clip)) {
-      const line = clip.lines[clip.lines.length - 1];
-      const cue = document.createElement("button");
-      cue.className = "quick-cue";
-      cue.dataset.act = "quick";
-      cue.innerHTML = UI.icon("mic") + "<span>“" + UI.esc(__t(line.text)) + "”</span>";
-      UI.root().querySelector(".marquee-in").append(cue);
-    }
-  },
+  home() { Hub.open("home"); },
 
   /** 스타터 메인 화면 입구 — 스토어가 가격을 줄 때만 · 첫 시사 뒤부터 · 사면 사라진다(shop-canon «노출 자리» 1) */
   starterEntry(place = "entry") { // @shop-starter-entry
@@ -92,7 +32,7 @@ Object.assign(Screens, {
     UI.show("clips", __t('\n      {0}\n      <div class="body scroll">{1}</div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back">홈</button></footer>', UI.plaque(__t('클립 고르기')), cards), {
       pick: (el) => Game.pickClip(CLIPS[+el.dataset.i]),
       locked: (el) => Screens.pack(el.dataset.pack, () => Screens.clips()),
-      back: () => Game.home(),
+      back: () => Hub.back(),
     });
   },
 

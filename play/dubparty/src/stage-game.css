@@ -364,7 +364,8 @@ body:has(.screen.gm) .toast { background: var(--bz-ink); box-shadow: inset 0 0 0
 .gm .ad-row { display: flex; gap: 10px; }
 .gm .ad-row .btn { flex: 1; }
 .gm .ad-body .marquee { width: min(100%, 38dvh); }
-.gm .ad-body .sub-line { font-size: 20px; }
+.gm .ad-body .sub-line { font-size: 20px; overflow-wrap: anywhere; }
+:lang(ja) .gm .ad-body .sub-line { word-break: normal; }
 .gm.quick-result .foot .btn { font-size: 18px; }
 .gm.quick-result .body { overflow-y: auto; }
 .gm.quick-result .body .btn { width: 100%; }
@@ -429,3 +430,64 @@ body:has(.screen.gm) .toast { background: var(--bz-ink); box-shadow: inset 0 0 0
   .gm .relay-stage b { font-size:14px; padding:2px 8px; }
   .gm .relay-choice select { padding:6px; }
 }
+
+/* 홈·발견·만들기·파티·내 것 — 본문만 스크롤하고 탐색 단추는 안전 영역에 둔다. */
+.screen.gm[data-hub] { gap:9px; padding-inline:14px; }
+.gm .hub-content { display:grid; grid-template-columns:minmax(0,1fr); align-content:start; gap:13px; padding:5px 4px 10px; }
+.gm .hub-content button,.gm .hub-tabs button { min-width:0; font-family:var(--bz-pop); }
+.gm .hub-content .btn { font-size:19px; height:auto; min-height:54px; padding:8px; white-space:normal; line-height:1.18; overflow-wrap:anywhere; }
+.gm .hub-content .btn .ic { width:26px; height:26px; }
+.gm .hub-tabs {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:5px 3px;
+  background:#22174f; border:2px solid #100c31; border-radius:21px;
+  box-shadow:inset 0 2px #6555ac,0 3px #120b38;
+}
+.gm .hub-tabs button { display:grid; gap:3px; justify-items:center; align-content:center; color:#dbd6ff;
+  padding:5px 1px; font-size:14px; line-height:1.1; overflow-wrap:anywhere; border-radius:16px; }
+.gm .hub-tabs button[aria-current] { color:#ffdf62; background:#514294; box-shadow:inset 0 0 0 2px #8678d7; }
+.gm .hub-tabs img { width:29px; height:29px; object-fit:contain; }
+.gm .hub-tabs [data-tab="create"] img { width:35px; height:35px; margin-top:-6px; }
+.gm .hub-tabs span { min-width:0; }
+.gm .hub-hero { display:grid; grid-template-columns:minmax(0,1fr); }
+.gm .hub-hero .marquee-in { isolation:isolate; }
+.gm .hub-hero .scene-cap { z-index:1; pointer-events:none; padding-bottom:15px; }
+.gm .hub-hero .scene-cap b { white-space:normal; line-height:1.08; }
+.gm .hub-listen,.gm .hub-tag { z-index:2; align-self:start; background:#211943ed; color:#ffe78a; }
+.gm .hub-tag { justify-self:start; border-radius:12px; padding:6px 10px; margin:9px; font-size:14px; }
+.gm .hub-listen { justify-self:end; width:44px; height:44px; margin:8px; display:grid; place-items:center; border-radius:50%; border:2px solid #ffe788; }
+.gm .hub-listen img { width:26px; height:26px; }
+.gm .hub-quote { display:flex; align-items:center; justify-content:center; gap:8px; margin:-7px 10px 0; z-index:1; padding:8px 11px;
+  background:#fff0c2; color:#281841; border:3px solid #24133d; border-radius:14px; font-size:17px; line-height:1.15; overflow-wrap:anywhere; }
+.gm .hub-quote img { width:24px; height:24px; }
+.gm .hub-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.gm .hub-actions .btn { font-size:17px; padding-inline:4px; gap:6px; min-height:48px; }
+.gm .hub-content .week-head { align-items:center; gap:8px; }
+.gm .hub-content .week-head button { display:flex; align-items:center; gap:3px; color:#ffe497; font-size:15px; min-height:34px; }
+.gm .hub-content .week-head .ic { width:18px; height:18px; }
+.gm .hub-content .week-row { grid-auto-columns:31%; }
+.gm .hub-content .week-clip.on b { color:#261746; -webkit-text-stroke:0; }
+.gm .hub-card { display:grid; grid-template-columns:32% 1fr 22px; align-items:center; text-align:left; gap:10px;
+  background:linear-gradient(#453593,#302465); color:#fff; padding:9px; border-radius:17px;
+  box-shadow:0 2px 0 #180e3a,inset 0 0 0 2px #9484ed; }
+.gm .hub-card > img:first-child { width:100%; object-fit:cover; aspect-ratio:1.36; border-radius:10px; }
+.gm .hub-card span { min-width:0; overflow-wrap:anywhere; }
+.gm .hub-card b { color:#ffe174; font-size:19px; line-height:1.25; }
+.gm .hub-card small { display:block; margin-top:5px; font:700 14px/1.32 var(--font-body); color:#f3eeff; word-break:keep-all; }
+.gm .hub-card .ic { width:21px; height:21px; }
+.gm .hub-board { display:grid; gap:13px; grid-template-columns:minmax(0,1fr); }
+.gm .hub-board .relay-note { font:400 17px/1.25 var(--bz-pop); }
+.gm .hub-mine .dub-row { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.gm .hub-mine .daily-entry { width:100%; }
+html:not([lang="ko"]) .gm .hub-tabs button { font-size:12px; }
+@media(max-height:745px) {
+  .screen.gm[data-hub] { gap:6px; padding:5px 11px 9px; }
+  .gm .hub-content { gap:10px; }
+  .gm .hub-hero .marquee { width:min(100%,45dvh); justify-self:center; }
+  .gm .hub-content .btn { min-height:46px; font-size:16px; }
+  .gm .hub-actions .btn { min-height:43px; }
+  .gm .hub-quote { font-size:15px; padding-block:6px; }
+  .gm .hub-tabs button { font-size:13px; }
+}
+
+.gm .hub-party .marquee { width:min(100%,34dvh); justify-self:center; }
+.gm .hub-photo { width:29px; height:25px; object-fit:cover; border:2px solid white; border-radius:5px; transform:rotate(-7deg); }

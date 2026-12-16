@@ -18,6 +18,7 @@ const UI = (() => {
     acts = handlers;
     const r = root();
     r.dataset.screen = name;
+    delete r.dataset.hub;
     r.classList.remove("bz-on", "quick-result");
     r.classList.toggle("gm", GAME_UI.has(name));   // 녹음 부스의 «녹음 중» 표시는 화면을 바꾸면 걷는다
     r.innerHTML = html;

@@ -153,7 +153,7 @@ Object.assign(Screens, {
         if (c.length !== 4) { UI.toast(__t('방 코드 4글자를 넣어 주세요')); return; }
         RoomPlay.join(c);
       },
-      back: () => Game.home(),
+      back: () => Hub.back(),
     });
     if (/^[A-Z]{4}$/.test(prefill)) {
       const box = UI.root().querySelector(".room-box");

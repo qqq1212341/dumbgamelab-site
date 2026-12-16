@@ -220,7 +220,7 @@ async function boot() {
   const g = document.getElementById("gemCount"); if (g) g.textContent = Number(state.gems).toLocaleString("ko-KR");
   /* 가격은 켠 뒤 늦게 온다 — 홈이 먼저 그려져 스타터 입구가 빠진 채 남았다. 가격이 오면 홈을 한 번 다시 그린다 */
   const scr = document.querySelector("#screen");
-  if (scr && scr.dataset.screen === "home" && !document.querySelector(".starter-entry") && Shop.forSale(SHOP.starter) && !Shop.owned("starter") && state.plays >= 1) Game.home();
+  if (scr && scr.dataset.screen === "home" && scr.dataset.hub === "mine" && !document.querySelector(".starter-entry") && Shop.forSale(SHOP.starter) && !Shop.owned("starter") && state.plays >= 1) Hub.back();
 });
   window.DGL && (window.DGL.ctx = () => ({ screen: UI.root().dataset.screen, mode: P && P.mode, clip: P && P.clip && P.clip.id, plays: state.plays }));
   const room = (new URLSearchParams(location.search).get("room") || "").toUpperCase().replace(/[^A-Z]/g, "");

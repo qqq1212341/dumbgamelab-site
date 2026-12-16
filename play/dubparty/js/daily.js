@@ -85,7 +85,7 @@ const Daily = (() => {
   document.addEventListener("visibilitychange", () => {
     if (document.hidden || !on() || !roll()) return;
     const s = UI.root().dataset.screen;
-    if (s === "home" || s === "daily") Screens[s]();
+    if (s === "home" || s === "daily") s === "home" ? Hub.back() : Screens.daily();
   });
 
   return { roll, pickFor, line, lineDone, attendDone, count, full, paid, bump, claimAttend, claimTask, finishLine, stamps, on, due, day: () => D().day, score: () => D().lineScore };
@@ -118,7 +118,7 @@ Object.assign(Screens, {
       </div>`;
     }).join("");
     UI.show("daily", __t('\n      {0}\n      <div class="body scroll">\n        <section class="today-card">\n          <span class="pack-cover"><img src="{1}" alt=""></span>\n          <div class="today-txt"><b>오늘의 대사</b><span class="today-line">{2}</span><span class="chips"><span class="chip">{3}</span></span></div>\n          {4}\n        </section>\n        <section class="set-card"><h2 class="set-h">출석</h2><div class="day-row">{5}</div></section>\n        <section class="set-card"><h2 class="set-h">하루 할 일</h2>{6}</section>\n        {7}\n        {8}\n      </div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back">홈</button></footer>', UI.topbar(__t('오늘의 무대')), IMG(Scene.cutAt(clip, line.start)), UI.esc(line.text), UI.esc(role.name), done ? __t('<span class="score-chip">타이밍 <b>{0}%</b></span>', Daily.score()) : __t('<button class="btn btn-gold btn-sm" data-act="line">{0}<span>녹음</span></button>', UI.icon("mic")), days, tasks, goals(), Dubs.row(3)), {
-      back: () => Game.home(),
+      back: () => Hub.back(),
       line: () => Game.dailyLine(),
       dub: (el) => Dubs.play(+el.dataset.id, "daily"),
       attend: () => claim(Daily.claimAttend()),

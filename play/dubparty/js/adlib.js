@@ -21,7 +21,7 @@ const Adlib = (() => {
     UI.show("adlib", UI.plaque(heading) + `<div class="body ad-body"><b class="ad-title">${UI.esc(clip.title)}</b>${shot}${body}</div>
       <footer class="foot">${button("back", __t('뒤로'), "ghost")}</footer>`, { back: Game.home, ...actions });
   }
-  function menu(clip) {
+  function menu(clip, back=Game.home) {
     if (!Shop.clipOpen(clip)) return Screens.pack(Shop.packOf(clip).id, Game.home);
     const lead = clip.lines[clip.lines.length - 2];
     page(title(), clip, `<div class="sub-line gm-card">${UI.esc(lead.text)}</div>
@@ -29,7 +29,7 @@ const Adlib = (() => {
       ${button("duel", __t('한 폰으로 둘이 대결'), "gold")}
       ${button("compare", __t('혼자 원작과 비교'))}
       ${button("hint", __t('원작 대사 보기'), "ghost")}`, {
-      duel: () => start(clip, true), compare: () => start(clip, false),
+      back, duel: () => start(clip, true), compare: () => start(clip, false),
       hint: el => { el.textContent = clip.lines[clip.lines.length - 1].text; },
     });
   }
@@ -124,7 +124,7 @@ const Adlib = (() => {
           a.complete = true;
           state.plays++; saveState(); Daily.bump("show");
           Shop.milestone("firstShow",SHOP.earn.firstShow);
-          funnelTrack("adlib_complete", {mode:P.mode, clip:a.original.id, slot:Relay.group()});
+          funnelTrack("adlib_complete", {mode:P.mode, clip:a.original.id});
         }
         result();
       },

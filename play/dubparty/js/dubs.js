@@ -61,7 +61,7 @@ const Dubs = (() => {
     Shop.track("dub_replay", {});
     Screens.premiere(0, true);
   }
-  const back = () => ((P.dub.from === "daily" ? Screens.daily : Screens.home)());
+  const back = () => ((P.dub.from === "daily" ? Screens.daily : P.dub.from === "mine" ? Hub.back : Screens.home)());
 
   /** 카드 n장(최신부터) — 없으면 빈 글자 */
   function row(n) {
