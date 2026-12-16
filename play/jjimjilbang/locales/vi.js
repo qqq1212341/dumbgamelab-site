@@ -1621,5 +1621,9 @@ window.__DGL_STRINGS={
 "젬이 모자라요":"Không đủ Đá Quý",
 "첫 구매 2배":"Nhân 2 Lần Mua Đầu",
 "완료":"Hoàn tất",
-"위치 변경":"Đổi vị trí"
+"위치 변경":"Đổi vị trí",
+"주문한 건 언제 나오지?":"Đơn của tôi bao giờ xong thế?",
+"앗, 벌써 꽉 찼네!":"Ôi, đầy hết rồi!",
+"얼마나 더 기다려야 하지?":"Phải đợi bao lâu nữa đây?",
+"빈자리가 없네…":"Không còn chỗ trống…"
 };
