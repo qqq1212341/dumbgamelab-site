@@ -215,7 +215,7 @@ Object.assign(Screens, {
     UI.show("save", __t('\n      {0}\n      <div class="body center">\n        {1}\n        <div class="save-col" id="saveCol">\n          {2}\n        </div>\n        <div class="save-prog" id="saveProg" hidden><div class="bar"><i id="saveFill" style="width:0%"></i></div><b id="savePct">0%</b></div>\n      </div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back" id="saveBack">커튼콜</button></footer>', UI.plaque(__t('결과 저장')), UI.marquee(`<img class="scene" src="${IMG(clip.cuts[0].img)}" alt="">
           <div class="scene-cap"><b>${UI.esc(clip.title)}</b><span class="chip">${UI.icon("clock")}0:${String(Math.round(clip.dur)).padStart(2, "0")}</span></div>`, "sm"), prem ? __t('<button class="btn btn-gold" data-act="clean">{0}<span>워터마크 없이 저장</span></button>', UI.icon("share"))
             : __t('{0}\n               <button class="btn btn-blue" data-act="cleanGem" {1}>{2}<span>{3} · 워터마크 없이</span></button>\n               <button class="btn btn-ghost" data-act="free">{4}<span>워터마크 넣고 저장</span></button>', adOk ? __t('<button class="btn btn-gold" data-act="cleanAd">{0}<span>광고 보고 워터마크 없이</span></button>', UI.icon("ad")) : "", state.gems >= SHOP.cost.clean ? "" : 'aria-disabled="true"', UI.icon("gem"), SHOP.cost.clean, UI.icon("share"))), {
-      back: () => { if (!busy) P.adlib ? Adlib.result() : Screens.curtain(); },
+      back: () => { if (!busy) P.relay ? P.relay() : P.adlib ? Adlib.result() : Screens.curtain(); },
       clean: () => go(false, "premium"),
       /* 광고는 늦게 뜰 수 있다 — 기다리는 동안 다른 단추는 안 먹고, 그새 화면을 떠났으면 굽지 않는다(2026-12-13 오류 f2d3bbbd) */
       cleanAd: async () => {
@@ -245,7 +245,7 @@ Object.assign(Screens, {
       if (P.adlib) funnelTrack("adlib_share", { result:r, mode:P.mode });
       if (UI.token() !== here) return;
       UI.toast(r === "shared" ? __t('공유했어요') : r === "saved" ? __t('저장했어요') : __t('저장을 멈췄어요'));
-      P.adlib ? Adlib.result() : Screens.curtain();
+      P.relay ? P.relay() : P.adlib ? Adlib.result() : Screens.curtain();
     }
   },
 });

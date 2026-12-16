@@ -29,6 +29,7 @@ Object.assign(Screens, {
       /* 첫 판 = 목록을 건너뛰고 지금 보이는 클립으로 바로 녹음실 */
       first: () => Game.quick(clip, true),
       adlib: () => Adlib.menu(clip),
+      relay: () => Relay.open(clip),
       quick: () => Game.quick(clip),
       party: () => Game.clips("party"),
       room: () => Screens.roomMenu(),
@@ -42,7 +43,18 @@ Object.assign(Screens, {
     duel.className = "btn btn-green";
     duel.dataset.act = "adlib";
     duel.textContent = Adlib.title();
-    UI.root().querySelector(".week").before(duel);
+    const modes = document.createElement("div");
+    modes.className = "relay-pair";
+    const relay = document.createElement("button");
+    relay.className = "btn btn-gold";
+    relay.dataset.act = "relay";
+    relay.textContent = Relay.title();
+    // Switch only the first slot. Both modes remain available to every player.
+    const group = Relay.group();
+    if (group === "relay") modes.append(relay, duel);
+    else modes.append(duel, relay);
+    Relay.expose();
+    UI.root().querySelector(".week").before(modes);
     if (Shop.clipOpen(clip)) {
       const line = clip.lines[clip.lines.length - 1];
       const cue = document.createElement("button");

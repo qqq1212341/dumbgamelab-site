@@ -1,0 +1,403 @@
+"use strict";
+// 공유 코드의 순서는 고정. 유료 무대, 사진, 자작 대사는 공개 목록에 넣지 않는다.
+const Relay = (() => {
+  const stages = ["speaker","navi","cake","delivery","gym","barber","game","toast","birth","homework"];
+  const missions = () => [
+    __t('들켰다! 뭐라고 둘러댈까?'), __t('뜻밖의 고백을 해 봐!'), __t('엉뚱한 답을 해 봐!'),
+    __t('뉴스 속보처럼 말해 봐!'), __t('둘이 몰래 작전을 짜 봐!'), __t('세상에서 가장 억울한 척해 봐!')
+  ];
+  const styles = () => [__t('자유 연기'), __t('속삭이기'), __t('노래로 대답하기'), __t('로봇 말투')];
+  const title = () => __t('이어 더빙');
+  const words = () => ({
+    first:__t('첫마디 녹음'), reply:__t('답장 녹음'), pass:__t('다음 배우에게 폰을 넘겨 주세요'),
+    start:__t('5초 녹음'), again:__t('다시 녹음'), carry:__t('이 말에 이어서'), alt:__t('다른 결말'),
+    photos:__t('사진 두 장'), pick:__t('사진 두 장을 골라 주세요. 이 기기에서만 재생해요.'),
+    photoError:__t('사진을 열 수 없어요. 다른 사진을 골라 주세요.'),
+    send:__t('친구에게 미션 보내기'), inbox:__t('받은 미션'), paste:__t('친구가 보낸 글을 붙여 넣으세요'),
+    invite:__t('더빙 파티에서 받은 미션을 열고 이 글을 붙여 넣어 줘!'),
+    line:__t('첫 대사를 적어도 돼요'), invalid:__t('미션 코드를 확인해 주세요'),
+    open:__t('미션 열기'), board:__t('공개 무대'), publish:__t('미션 공개하기'),
+    privacy:__t('장면과 연기 조건만 공개돼요. 목소리와 직접 쓴 대사는 보내지 않아요.'),
+    empty:__t('첫 미션을 올려 보세요!'), offline:__t('연결이 안 돼요. 잠시 후 다시 시도해 주세요.'),
+    remix:__t('리믹스'), popular:__t('인기순'), recent:__t('최신순'), busy:__t('잠시만요'),
+    consent:__t('두 목소리를 영상으로 저장해도 될까요? 두 배우 모두 동의하면 눌러 주세요.'),
+    yes:__t('둘 다 동의해요'), end:__t('나가면 녹음과 사진이 사라져요.'), leave:__t('나가기'),
+    next:__t('다음 배우'), preview:__t('두 대사 듣기'), vote:__t('어느 결말이 더 웃겨요?'),
+    original:__t('원작으로 시작'), shuffle:__t('미션 바꾸기'), round:__t('{0}번째 대사', count),
+    voteNext:__t('다음 사람이 투표해 주세요'), tie:__t('무승부'), winner:__t('우승'), copy:__t('글 복사'),
+    local:__t('사진은 이 기기에서만 재생해요'), done:__t('공개했어요')
+  });
+  let count = 1, cohort, exposed = false;
+  function group() {
+    if(cohort) return cohort;
+    const key="dubparty.relaySlot.v1";
+    try { cohort=localStorage.getItem(key); } catch (e) {}
+    if(!["relay","adlib"].includes(cohort)) {
+      cohort=Math.random()<0.5?"relay":"adlib";
+      try { localStorage.setItem(key,cohort); } catch (e) {}
+    }
+    return cohort;
+  }
+  function expose() {
+    if(exposed) return;
+    exposed=true;
+    funnelTrack("relay_exposure",{slot:group()});
+  }
+  let clip, mission, style, script, photos, lead, reply, active, publicId;
+  const $ = selector => UI.root().querySelector(selector);
+  const esc = UI.esc;
+  const btn = (act, label, color="blue", icon="") =>
+    '<button class="btn btn-'+color+'" data-act="'+act+'">'+(icon ? UI.icon(icon) : '')+'<span>'+esc(label)+'</span></button>';
+  const pair = (a,b) => '<div class="relay-pair">'+a+b+'</div>';
+  const hint = text => '<div class="relay-note">'+esc(text)+'</div>';
+  const shot = side => UI.marquee('<img class="scene" id="relayShot" src="'+src(side)+'" alt="">');
+  const cut = side => clip.cuts[clip.cuts.length - 2 + side];
+  const src = side => photos ? photos[side] : IMG(cut(side).img);
+  const caption = () => missions()[mission]+" · "+styles()[style];
+  const code = () => String(stages.indexOf(clip.id))+mission+style;
+  const track = (event, params={}) => funnelTrack("relay_"+event, {clip:photos?"photo":clip.id, slot:group(), turn:count, ...params});
+  function page(heading, content, actions, back=menu) {
+    const toasts=document.getElementById("toasts");
+    if(toasts) toasts.textContent="";
+    UI.show("relay", UI.plaque(heading)+'<div class="body relay-body ph-no-capture">'+content+'</div><footer class="foot">'+
+      btn("back", __t('뒤로'),"ghost")+'</footer>', {...actions, back});
+  }
+  function open(c) {
+    clip = Shop.clipOpen(c) ? c : CLIPS.find(x=>x.id==="cake");
+    mission = 0; style = 0; script = ""; publicId = null;
+    reset();
+    track("open");
+    menu();
+  }
+  function reset() {
+    count = 1;
+    photos = lead = reply = null;
+    if (P && P.relay) P = null;
+  }
+  function menu() {
+    reset();
+    const w = words();
+    const pick = (id, items, value, label) => '<select aria-label="'+esc(label)+'" id="'+id+'">'+items.map((text,i)=>
+      '<option value="'+i+'" '+(i===value?'selected':'')+'>'+esc(text)+'</option>').join("")+'</select>';
+    const shareable = stages.includes(clip.id);
+    page(title(),
+      '<div class="relay-stage">'+shot(0)+'<b>'+esc(clip.title)+'</b></div>'+
+      '<div class="relay-choice">'+pick("mission", missions(), mission,w.shuffle)+pick("style",styles(),style,styles()[0])+'</div>'+
+      (script ? hint(script) : '')+
+      btn("first",w.first,"gold","mic")+
+      pair(btn("next",__t('다음 장면')),btn("photos",w.photos))+
+      (shareable ? btn("send",w.send,"green","share") : '')+
+      pair(btn("inbox",w.inbox,"ghost"),btn("board",w.board,"ghost"))+
+      '<input hidden id="photos" type="file" multiple accept="image/jpeg,image/png,image/webp">', {
+        first:()=>turn(false),
+        next:()=>{
+          const list = CLIPS.filter(c=>Shop.clipOpen(c));
+          clip=list[(list.indexOf(clip)+1)%list.length];
+          publicId=null; script=""; menu();
+        },
+        photos:()=>{ UI.toast(w.pick); $("#photos").click(); },
+        send:()=>compose(false), inbox:()=>compose(true), board:()=>board(false)
+      },()=>{ script=""; publicId=null; Game.home(); });
+    $("#mission").onchange = e=>{mission=+e.target.value; publicId=null;};
+    $("#style").onchange = e=>{style=+e.target.value; publicId=null;};
+    $("#photos").onchange = async e=>{
+      const files = Array.from(e.target.files), here=UI.token();
+      e.target.value="";
+      if(files.length!==2) return UI.toast(w.pick);
+      try {
+        const images=[];
+        for(const file of files) images.push(await photoURL(file));
+        if(here!==UI.token()) return;
+        photos=images; publicId=null; script=""; turn(false);
+      } catch (e) { if(here===UI.token()) UI.toast(w.photoError); }
+    };
+  }
+  async function photoURL(file) {
+    if(!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size>16*1024*1024) throw Error("photo");
+    const url=URL.createObjectURL(file);
+    try {
+      const image=new Image();
+      image.src=url;
+      await image.decode();
+      const canvas=document.createElement("canvas");
+      const scale=Math.min(1,1024/Math.max(image.width,image.height));
+      canvas.width=Math.max(1,Math.round(image.width*scale));
+      canvas.height=Math.max(1,Math.round(image.height*scale));
+      canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);
+      return canvas.toDataURL("image/jpeg",0.85);
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  // A pasted invitation is plain text. The three digits carry the language-independent settings.
+  function compose(receive) {
+    const w=words();
+    let fallback = false;
+    const draft = receive ? "" : script;
+    page(receive?w.inbox:w.send,
+      shot(0)+(receive ? hint(w.paste) : hint(clip.title+" · "+caption()))+
+      '<textarea id="draft" maxlength="'+(receive?600:40)+'" placeholder="'+esc(receive?"DP-200":w.line)+'">'+esc(draft)+'</textarea>'+
+      (receive ? btn("read",w.open,"gold") :
+        btn("share",w.send,"gold","share")+btn("publish",w.publish,"green")+hint(w.privacy)),{
+        read:()=>{
+          const invitation=$("#draft").value.trim();
+          const match=invitation.match(/^DP-([0-9])([0-5])([0-3])(?:\s|$)/i);
+          if(!match) return UI.toast(w.invalid);
+          const c=CLIPS.find(x=>x.id===stages[+match[1]]);
+          if(!c || !Shop.clipOpen(c)) return UI.toast(w.invalid);
+          clip=c; mission=+match[2]; style=+match[3]; publicId=null;
+          script=clean(invitation.split("\n")[1]||"");
+          track("received"); menu();
+        },
+        share:async()=>{
+          if(fallback) { $("#draft").select(); UI.toast(w.copy); return; }
+          script=clean($("#draft").value);
+          const text=["DP-"+code()+" · "+clip.title,script,caption(),w.invite,CONFIG.shareUrl].join("\n");
+          track("share");
+          const native=window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+          try {
+            if(native) return await native.share({text});
+            if(navigator.share) return await navigator.share({text});
+            await navigator.clipboard.writeText(text);
+            UI.toast(__t('초대 글을 복사했어요'));
+          } catch(e) {
+            if(e && e.name==="AbortError") return;
+            const field=$("#draft");
+            if(field) { fallback=true; field.maxLength=600; field.value=text; field.readOnly=true; field.select(); UI.toast(w.copy); }
+          }
+        },
+        publish:async el=>{
+          el.disabled=true;
+          const here=UI.token();
+          try {
+            await api("/publish/"+code());
+            if(here!==UI.token()) return;
+            track("publish"); await board(false); if($(".relay-card")) UI.toast(w.done);
+          } catch (e) { if(here===UI.token()){el.disabled=false; UI.toast(w.offline);} }
+        }
+      });
+  }
+  const clean = value=>Array.from(value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g," ").trim()).slice(0,40).join("");
+  async function api(path="") {
+    const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),6500);
+    try {
+      const res=await fetch(CONFIG.roomApi+"/v1/stage"+path,{method:path?"POST":"GET",signal:ctrl.signal,referrerPolicy:"no-referrer"});
+      if(!res.ok) throw Error("stage");
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+  async function board(popular, cached) {
+    const w=words();
+    let rows=cached;
+    if(!rows) {
+      page(w.board,hint(w.busy),{});
+      const here=UI.token();
+      try { rows=(await api()).rows; }
+      catch (e) { if(here===UI.token()) page(w.board,hint(w.offline)+btn("retry",w.board),{retry:()=>board(popular)}); return; }
+      if(here!==UI.token()) return;
+    }
+    const list=popular?[...rows].sort((a,b)=>b.plays-a.plays):rows;
+    const cards=list.map(({id,plays})=>{
+      const c=CLIPS.find(x=>x.id===stages[+id[0]]);
+      if(!c || !Shop.clipOpen(c)) return "";
+      return '<button class="relay-card" data-act="remix" data-id="'+esc(id)+'"><img src="'+IMG(c.cuts[c.cuts.length-2].img)+'" alt=""><span><b>'+
+        esc(c.title)+'</b><br>'+esc(missions()[+id[1]])+'<br>'+esc(styles()[+id[2]])+'</span><strong>'+esc(w.remix)+'<br>'+Number(plays)+'</strong></button>';
+    }).join("");
+    page(w.board,pair(btn("recent",w.recent,popular?"blue":"gold"),btn("popular",w.popular,popular?"gold":"blue"))+
+      (cards || hint(w.empty))+btn("make",w.publish,"green"),{
+        popular:()=>board(true,rows), recent:()=>board(false,rows),
+        make:()=>{ if(!stages.includes(clip.id)) clip=CLIPS.find(c=>c.id==="cake"); compose(false); },
+        remix:el=>{
+          const id=el.dataset.id;
+          clip=CLIPS.find(x=>x.id===stages[+id[0]]);
+          mission=+id[1]; style=+id[2]; script=""; publicId=id;
+          track("remix"); turn(false);
+        }
+      });
+  }
+
+  function turn(second, alternate=false) {
+    const w=words(), side=second?1-lead.side:0;
+    const cue=second?w.pass:script || caption();
+    function back() {
+      if(reply) return result(false);
+      if(lead || photos) return confirmExit(()=>turn(second,alternate));
+      menu();
+    }
+    page(second?(alternate?w.alt:w.reply):w.first,
+      shot(side)+hint(cue)+
+      (second?btn("listen",__t('다시 듣기'),"green","play"):'')+
+      btn("record",w.start,"gold","mic")+
+      (!second && !photos && !script?btn("guide",w.original):'')+
+      (photos?hint(w.local):hint(second?styles()[style]:clip.title)),{
+        listen:listenLead,
+        record:()=>record(side,second,alternate),
+        guide:async el=>{
+          el.disabled=true;
+          const here=UI.token(), line=clip.lines[clip.lines.length-2];
+          const buffer=await AudioKit.loadGuide(clip.id,line.id);
+          if(here!==UI.token()) return;
+          if(!buffer) {el.disabled=false; UI.toast(__t('원음을 불러오지 못했어요')); return;}
+          lead={side,buffer}; count=2; turn(true);
+        }
+      },back);
+    if(second) listenLead();
+    function listenLead() {
+      play([lead],()=>{
+        const image=$("#relayShot");
+        Scene.stop();
+        if(image.nextElementSibling) image.nextElementSibling.remove();
+        image.src=src(side);
+        delete image.dataset.cut;
+        delete image.dataset.side;
+      });
+    }
+  }
+  function cancel() {
+    const session=active;
+    if(!session) return;
+    active=null; clearTimeout(session.timer);
+    session.rec && session.rec.stop(); AudioKit.releaseMic();
+    session.resume();
+  }
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden) cancel(); });
+  window.addEventListener("pagehide",cancel);
+  async function record(side,second,alternate) {
+    if(active) return;
+    const session=active={resume:()=>turn(second,alternate)};
+    const w=words();
+    AudioKit.ac();
+    page(w.round,shot(side)+hint(second?styles()[style]:script||caption())+
+      '<div class="bar"><i id="time"></i></div>'+btn("finish",w.busy,"gold","mic"),
+      {finish:()=>session.rec && session.rec.stop()},cancel);
+    const stop=$('[data-act="finish"]');
+    stop.disabled=true;
+    try {
+      await AudioKit.ensureMic();
+      if(active!==session) return;
+      const rec=session.rec=AudioKit.record();
+      if(!await rec.started) throw Error("mic");
+      if(active!==session) return;
+      stop.disabled=false;
+      stop.querySelector("span").textContent=__t('녹음 끝');
+      $("#time").style.animation="relay-timer 5s linear forwards";
+      session.timer=setTimeout(()=>rec.stop(),5000);
+      const blob=await rec.done;
+      clearTimeout(session.timer);
+      if(active!==session) return;
+      stop.disabled=true;
+      AudioKit.releaseMic();
+      const buffer=await AudioKit.decodeBlob(blob);
+      if(active!==session) return;
+      if(!buffer || !buffer.length) throw Error("empty");
+      active=null;
+      track("take");
+      review({side,buffer},second,alternate);
+    } catch(e) {
+      if(active!==session) return;
+      cancel();
+      UI.toast(e.name==="NotAllowedError"?__t('마이크를 허락해 주세요'):__t('마이크가 아직 안 켜졌어요 — 다시 눌러 주세요'));
+    }
+  }
+  function play(takes,done) {
+    let t=0;
+    const cuts=[], sounds=[];
+    for(const take of takes) {
+      cuts.push({...cut(take.side),t,side:take.side});
+      sounds.push({t,buffer:take.buffer});
+      t+=take.buffer.duration+0.18;
+    }
+    const image=$("#relayShot");
+    Scene.play({cuts,dur:t},0,t,{
+      sounds,img:photos?null:image,
+      onTick:time=>{
+        if(!photos) return;
+        const side=cuts.length>1 && time>=cuts[1].t ? cuts[1].side : cuts[0].side;
+        if(image.dataset.side!==String(side)) { image.src=src(side); image.dataset.side=side; }
+      }, onEnd:done
+    });
+  }
+  function review(take,second,alternate) {
+    const w=words();
+    const retry=()=>{track("retry"); turn(second,alternate);};
+    function show(effect) {
+      const chosen={...take,buffer:AudioKit.voice(take.buffer,effect)};
+      const fx=(id,label)=>btn(id,label,id===effect?"gold":"blue");
+      page(w.round,shot(take.side)+
+        '<div class="relay-effects">'+fx("plain",__t('녹음한 대사'))+fx("hamster",__t('햄찌'))+fx("alien",__t('외계인'))+'</div>'+
+        pair(btn("listen",__t('다시 듣기')),btn("retry",w.again))+
+        btn("accept",second?w.preview:w.next,"gold","next"),{
+          plain:()=>show("plain"), hamster:()=>show("hamster"), alien:()=>show("alien"),
+          listen:()=>play([chosen]), retry,
+          accept:()=>{
+            if(!second) {lead=chosen; count=2; turn(true); return;}
+            if(alternate) return vote(Math.random()<0.5?[reply,chosen]:[chosen,reply],[]);
+            reply=chosen; result(true);
+          }
+        },retry);
+      play([chosen]);
+    }
+    show("plain");
+  }
+  function vote(options,picks) {
+    const w=words(), finished=picks.length===2;
+    const scores=[0,1].map(n=>picks.filter(x=>x===n).length);
+    const choice=(i,label)=>btn("vote"+i,finished?label+" · "+scores[i]:label,"gold");
+    page(finished?(scores[0]===scores[1]?w.tie:w.winner+" "+(scores[0]>scores[1]?"A":"B")):w.alt,
+      shot(lead.side)+pair(btn("a","A","blue","play"),btn("b","B","blue","play"))+
+      (finished?hint(w.carry):hint(w.vote))+pair(choice(0,"A"),choice(1,"B")),{
+        a:()=>play([lead,options[0]]), b:()=>play([lead,options[1]]),
+        vote0:()=>choose(0), vote1:()=>choose(1)
+      },()=>result(false));
+    function choose(i) {
+      if(finished) {reply=options[i]; result(true); return;}
+      picks.push(i);
+      if(picks.length===1) page(w.next,hint(w.voteNext)+btn("pass",w.next,"gold"),{pass:()=>vote(options,picks)},()=>result(false));
+      else {track("vote"); vote(options,picks);}
+    }
+  }
+  function result(autoplay) {
+    const w=words();
+    if(P && P.relay) P=null;
+    page(title(),shot(lead.side)+hint(w.round+" · "+caption())+
+      btn("carry",w.carry,"gold","next")+
+      pair(btn("listen",__t('다시 듣기'),"blue","play"),btn("retry",w.again))+
+      btn("alt",w.alt,"green")+
+      (photos?hint(w.local):btn("save",__t('결과 저장'),"blue","share")),{
+        carry:()=>{
+          lead=reply; reply=null; count++; script="";
+          track("carry"); turn(true);
+        },
+        listen:()=>play([lead,reply]), retry:()=>turn(true), alt:()=>turn(true,true),
+        save:()=>page(__t('결과 저장'),shot(lead.side)+hint(w.consent)+btn("yes",w.yes,"gold"),{yes:save},()=>result(false))
+      },()=>confirmExit(()=>result(false)));
+    if(autoplay) {
+      track("result");
+      play([lead,reply],()=>{
+        track("watched");
+        if(publicId) { api("/remix/"+publicId).catch(()=>{}); publicId=null; }
+      });
+    }
+  }
+  function confirmExit(resume) {
+    const w=words();
+    page(title(),hint(w.end)+btn("exit",w.leave,"gold"),{exit:menu},resume);
+  }
+  // The existing ad-lib renderer owns the export clock and watermark choices.
+  function save() {
+    if(photos) return;
+    const p=Party.create("party"), audio={}, lines=[], cuts=[];
+    let dur=0;
+    for(const {side,buffer} of [lead,reply]) {
+      const id="relay"+side;
+      cuts.push({...cut(side),t:dur});
+      lines.push({...clip.lines[clip.lines.length-2+side],id,start:dur,end:dur+buffer.duration,text:""});
+      audio[id]={buffer,recAt:dur+CONFIG.latency};
+      dur+=buffer.duration+0.18;
+    }
+    p.clip=clip;
+    p.relay=()=>result(false);
+    p.adlib={audio,movie:{...clip,cuts,lines,dur},names:[title(),title()],split:cuts[1].t};
+    Screens.save();
+  }
+  return {title,open,group,expose};
+})();

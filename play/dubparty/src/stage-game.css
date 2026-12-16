@@ -371,3 +371,61 @@ body:has(.screen.gm) .toast { background: var(--bz-ink); box-shadow: inset 0 0 0
 .screen[data-screen="adlib"] { grid-template-rows: auto minmax(0, 1fr) auto; }
 .gm .ad-body:has([data-act="save"]) { gap: 8px; }
 .gm .ad-body:has([data-act="save"]) .marquee { width: min(90%, 31dvh); }
+
+/* 이어 더빙 — 기기 폭이 좁아도 번역된 동작 이름을 두 줄로 표시한다. */
+.gm .relay-pair, .gm .relay-effects { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); width:100%; gap:9px; }
+.gm .relay-effects { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.gm .relay-body {
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  overflow-y:auto; padding-block:8px 18px; text-align:center;
+  font:400 18px/1.35 var(--bz-pop); color:#fff6dc;
+}
+.gm .relay-body > * { flex:none; width:100%; }
+.gm .relay-body > :first-child { margin-top:auto; }
+.gm .relay-body > :last-child { margin-bottom:auto; }
+.gm .relay-stage { position:relative; }
+.gm .relay-stage b { /* shape-ok: 장면 제목의 번역 길이에 맞춰 늘어나는 이름표 */
+  position:absolute; left:50%; bottom:5%; transform:translateX(-50%); width:max-content; max-width:96%;
+  background:#23143b; border:2px solid #ffce47; border-radius:16px; padding:4px 14px; color:#ffe396;
+}
+.gm .relay-body .marquee { width:min(100%,40dvh); margin-inline:auto; }
+.gm .relay-body .scene { object-fit:cover; }
+.gm .relay-body .btn, .gm .relay-pair .btn {
+  white-space:normal; min-width:0; height:auto; min-height:50px; padding:8px 10px;
+  font-size:18px; line-height:1.18; word-break:keep-all; overflow-wrap:anywhere;
+}
+.gm .relay-pair .btn, .gm .relay-effects .btn { font-size:16px; padding-inline:4px; }
+.gm .relay-body .btn:disabled { opacity:.65; }
+.gm .relay-note { padding:10px; background:#251643ed; border:2px solid #8871ca; border-radius:16px; overflow-wrap:anywhere; }
+.gm .relay-choice { display:grid; gap:7px; }
+.gm .relay-body :is(select,textarea) {
+  min-width:0; width:100%; background:#fff4ce; color:#2d1853; border:3px solid #251339;
+  border-radius:14px; padding:10px; font:400 16px/1.25 var(--bz-pop); user-select:text; -webkit-user-select:text;
+}
+.gm .relay-body textarea { min-height:86px; resize:none; }
+.gm .relay-card {
+  display:grid; grid-template-columns:24% 1fr auto; gap:10px; align-items:center;
+  background:#35205e; border:2px solid #a989ff; padding:10px; border-radius:16px;
+  font:400 15px/1.35 var(--bz-pop); color:#fff; text-align:left;
+}
+.gm .relay-card img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; }
+.gm .relay-card b,.gm .relay-card strong { color:var(--bz-yel); }
+.gm .relay-card strong { text-align:center; }
+@keyframes relay-timer { from {width:0} to {width:100%} }
+.gm .relay-note { word-break:keep-all; text-wrap:balance; }
+.gm .relay-card span { min-width:0; overflow-wrap:anywhere; }
+.gm .home-duo .btn { padding-inline:6px; gap:5px; }
+.gm .home-duo .btn span:not(.av-stack) { word-break:keep-all; text-align:center; }
+.gm .home-duo .av-stack .av { width:26px; height:26px; }
+.gm .relay-body .bar { height:16px; }
+.gm .relay-body .bar i { width:0; }
+.screen.gm[data-screen="relay"] { grid-template-rows:auto minmax(0,1fr) auto; }
+@media (max-height:700px) {
+  .screen.gm[data-screen="relay"] { gap:8px; }
+  .gm .relay-body { gap:8px; padding-block:3px 9px; }
+  .gm .relay-body .btn { min-height:44px; font-size:16px; }
+  .gm .relay-body .marquee { width:min(100%,32dvh); }
+  .gm .relay-stage .marquee { width:min(100%,24dvh); }
+  .gm .relay-stage b { font-size:14px; padding:2px 8px; }
+  .gm .relay-choice select { padding:6px; }
+}

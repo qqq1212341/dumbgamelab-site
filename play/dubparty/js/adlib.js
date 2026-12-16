@@ -124,7 +124,7 @@ const Adlib = (() => {
           a.complete = true;
           state.plays++; saveState(); Daily.bump("show");
           Shop.milestone("firstShow",SHOP.earn.firstShow);
-          funnelTrack("adlib_complete", {mode:P.mode, clip:a.original.id});
+          funnelTrack("adlib_complete", {mode:P.mode, clip:a.original.id, slot:Relay.group()});
         }
         result();
       },
