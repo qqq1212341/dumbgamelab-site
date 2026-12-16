@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"pcbangalba","build":"d58becaef","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"pcbangalba","build":"9a7e7c558","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -366,7 +366,7 @@
  * 실패해도 게임은 안 깨진다(모든 길이 try). 게이트 = core/tools/check-posthog-wiring.mjs */
 (function () {
   if (window.DGL_PH) return;
-  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"pcbangalba","target":"site","events":{"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy"],"prefixes":["first_","iap_","premium","invite_"]},"noise":{"re":"^(Uncaught )?(Script error\\.?$|ResizeObserver loop|(Error: )?Object Not Found Matching Id:\\d+, MethodName:)|\\bwindow\\.ethereum\\b|\\(setting 'selectedAddress'\\)|^(Uncaught )?(\\(in promise\\) )?(NotAllowedError: )?(The play method is not allowed by the user agent|play\\(\\) failed because the user didn't interact with the document first)","flags":"i"}};
+  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"pcbangalba","target":"site","events":{"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","first_open","cutscene_done","first_income","first_purchase","first_staff","first_expand"],"prefixes":["first_","iap_","premium","invite_"]},"noise":{"re":"^(Uncaught )?(Script error\\.?$|ResizeObserver loop|(Error: )?Object Not Found Matching Id:\\d+, MethodName:)|\\bwindow\\.ethereum\\b|\\(setting 'selectedAddress'\\)|^(Uncaught )?(\\(in promise\\) )?(NotAllowedError: )?(The play method is not allowed by the user agent|play\\(\\) failed because the user didn't interact with the document first)","flags":"i"}};
   var q = [], props = {}, ready = false;
   window.DGL_PH = {
     capture: function (n, p) { q.push(['c', n, p]); if (q.length > 200) q.shift(); },
@@ -465,7 +465,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"d58becaef","game":"pcbangalba","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}],"install":{"game":"pcbangalba","ios":"https://apps.apple.com/app/id6779939467","play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.pcbangalba","pt":"128957953","qr":"install-qr.svg","qrFile":"marketing/web/install-qr.svg"}};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"9a7e7c558","game":"pcbangalba","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}],"install":{"game":"pcbangalba","ios":"https://apps.apple.com/app/id6779939467","play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.pcbangalba","pt":"128957953","qr":"install-qr.svg","qrFile":"marketing/web/install-qr.svg"}};</script>
 <meta name="description" content="망해가던 삼촌네 골목 PC방, 이젠 당신 것입니다. 기물을 놓고 알바를 뽑아 전국 1등 PC방으로. · Your uncle's failing back-alley internet cafe is yours now. Place gear, hire staff, play free in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PC방 키우기 · Internet Cafe: Idle Tycoon">
@@ -626,7 +626,7 @@
       font-display: block;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-egBqlF3l.js"></script>
+  <script type="module" crossorigin src="./assets/index-D74sv3yy.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
@@ -1175,6 +1175,8 @@
   var TEXTY = /^(text|search|email|number|tel|url|password|)$/;
   var lifted = null;
   var fakeView = null;
+  var capKb = 0;
+  var capBaseH = 0; // 키보드가 뜰 때의 창 높이 — 창이 그만큼 줄었으면(안드로이드 adjustResize) 이미 비켰으니 플러그인 높이를 또 빼지 않는다 // Capacitor 키보드 플러그인이 알려 준 높이(iOS resize:"none" 이면 visualViewport 가 안 줄어 이것뿐이다)
   var root = document.documentElement;
 
   function isField(el) {
@@ -1196,9 +1198,17 @@
     var f = fakeRatio();
     if (f) return Math.round(window.innerHeight * f);
     var vv = window.visualViewport;
-    if (!vv) return 0;
-    var h = window.innerHeight - vv.height - vv.offsetTop;
-    return h > 40 ? Math.round(h) : 0; // 주소창 접힘 같은 작은 차이는 키보드가 아니다
+    var h = vv ? window.innerHeight - vv.height - vv.offsetTop : 0;
+    if (h > 40) return Math.round(h); // 주소창 접힘 같은 작은 차이는 키보드가 아니다
+    if (capKb > 40 && window.innerHeight < capBaseH - 40) return 0;
+    return capKb > 40 ? Math.round(capKb) : 0;
+  }
+  /* 보이는 창의 아래 선 — 창이 안 줄었는데 키보드가 떠 있으면(가짜·Capacitor 높이) 창 높이에서 키보드를 뺀다 */
+  function visibleBottomOf(kb) {
+    var vv = window.visualViewport;
+    if (fakeRatio() || !vv) return window.innerHeight - kb;
+    var vvKb = window.innerHeight - vv.height - vv.offsetTop;
+    return vvKb > 40 ? vv.offsetTop + vv.height : window.innerHeight - kb;
   }
 
   function liftTarget(el) {
@@ -1237,8 +1247,7 @@
     paintFake(kb);
     var el = document.activeElement;
     if (!isField(el)) { drop(); return; }
-    var vv = window.visualViewport;
-    var visibleBottom = fakeRatio() || !vv ? window.innerHeight - kb : vv.offsetTop + vv.height;
+    var visibleBottom = visibleBottomOf(kb);
     var gap = 12;
     var t = liftTarget(el);
     if (lifted && lifted.el !== t) drop();
@@ -1275,6 +1284,14 @@
     window.visualViewport.addEventListener('scroll', later);
   }
   window.addEventListener('resize', later);
+  /* Capacitor @capacitor/keyboard — iOS 앱(resize:"none")은 웹뷰도 visualViewport 도 안 줄어 키보드를 못 잰다.
+     2026-12-16 합사주 iPhone 앱: 사파리는 됐는데 앱은 입력바가 키보드 밑에 깔렸다 */
+  function capShow(e) { if (!capKb) capBaseH = window.innerHeight; capKb = (e && e.keyboardHeight) || 0; later(); setTimeout(fit, 320); }
+  function capHide() { capKb = 0; later(); }
+  window.addEventListener('keyboardWillShow', capShow);
+  window.addEventListener('keyboardDidShow', capShow);
+  window.addEventListener('keyboardWillHide', capHide);
+  window.addEventListener('keyboardDidHide', capHide);
   window.__DGL_KB_FIT = fit; // 시험용 — 가짜 키보드 값을 바꾼 뒤 바로 맞춘다
 })();</script><!-- dgl-modal-dismiss --><script>(function () {
   if (window.__DGL_MODAL_DISMISS) return;

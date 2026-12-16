@@ -2340,5 +2340,9 @@ window.__DGL_STRINGS={
 "젬이 모자라요":"Permata tidak cukup",
 "첫 구매 2배":"Pembelian Pertama 2x",
 "오늘 남은 {0}/{1}":"Tersisa {0}/{1} hari ini",
-"위치 변경":"Ubah Posisi"
+"위치 변경":"Ubah Posisi",
+"주문한 건 언제 나오지?":"Kapan pesananku jadi?",
+"앗, 벌써 꽉 찼네!":"Wah, sudah penuh!",
+"얼마나 더 기다려야 하지?":"Harus tunggu berapa lama lagi?",
+"빈자리가 없네…":"Tidak ada tempat kosong…"
 };
