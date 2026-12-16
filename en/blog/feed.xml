@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>A Stone No One Had Seen on the Seabed Was Still a Family&#39;s Fortune</title>
+    <link>https://dumbgamelab.com/en/blog/yap-stone-money-sunken/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/yap-stone-money-sunken/</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
+    <description>On Yap, stone money usually stayed put. Even a stone a storm sank was agreed not lost.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/yap-stone-money-sunken.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Moving from Unity to Godot, My FOV Split into 51.67 and 51.99</title>
     <link>https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/</guid>
@@ -222,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/pc-bang-price-2026/</guid>
     <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
     <description>Korean PC bang (internet cafe) price lists mix time units, like &quot;2,000 won for 1 hour 10 minutes.&quot; I converted the lists I read in December 2026 to a per-hour price: how cheap a package is, what a night pass costs and how much more guests pay.</description>
-  </item>
-  <item>
-    <title>The Person Who Wrote Chopsticks Was a 16-Year-Old Girl</title>
-    <link>https://dumbgamelab.com/en/blog/chopsticks-waltz/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/chopsticks-waltz/</guid>
-    <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
-    <description>Chopsticks was published in 1877 by 16-year-old Euphemia Allan under a pen name. Its original title was The Celebrated Chop Waltz, and it is the only piece she ever had published.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/chopsticks-waltz.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

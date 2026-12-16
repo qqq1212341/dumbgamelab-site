@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>海の底で誰も見ていない石が、一家の財産だった</title>
+    <link>https://dumbgamelab.com/ja/blog/yap-stone-money-sunken/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/yap-stone-money-sunken/</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
+    <description>ヤップ島では大きな石の輪をお金にし、取引しても石はたいてい動かさず持ち主だけが変わった。嵐で海に沈んだ石も失われていないとみんなで決め、その一家の財産のままだった。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/yap-stone-money-sunken.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>UnityからGodotへ移行したら画角が51.67と51.99に割れた</title>
     <link>https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/</guid>
@@ -223,14 +231,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/games-like-keyboard-asmr-tower-mobile/</guid>
     <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
     <description>キーボードタワー系のAndroidゲーム8本と自社のワクプタワーを業務用スマホに入れて起動しました。最初の画面、通信を切っても開くか、本当に登るゲームかを比べます。</description>
-  </item>
-  <item>
-    <title>ハンマーで割れる塊が実は液体で、90年以上も一滴ずつ落ちている</title>
-    <link>https://dumbgamelab.com/ja/blog/pitch-drop/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/pitch-drop/</guid>
-    <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
-    <description>ハンマーで割れるピッチは、実はとても遅い液体だ。2014年までに九滴が落ちたが、管理者二人はその瞬間を見られなかった。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/pitch-drop.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
