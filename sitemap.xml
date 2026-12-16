@@ -631,6 +631,34 @@
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/gas-station-game-first-ten-minutes-what-to-place/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/gas-station-game-first-ten-minutes-what-to-place/"/>
   </url>
+  <url><loc>https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+  </url>
+  <url><loc>https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+  </url>
+  <url><loc>https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+  </url>
+  <url><loc>https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/"/>
+  </url>
   <url><loc>https://dumbgamelab.com/en/blog/guess-the-korean-bread-from-description/</loc><lastmod>2026-11-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/guess-the-korean-bread-from-description/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/guess-the-korean-bread-from-description/"/>
@@ -6795,6 +6823,7 @@
   <url><loc>https://dumbgamelab.com/games/diceroller/</loc></url>
   <url><loc>https://dumbgamelab.com/games/dotclan/</loc></url>
   <url><loc>https://dumbgamelab.com/games/dubparty/</loc></url>
+  <url><loc>https://dumbgamelab.com/games/eiseikanri/</loc></url>
   <url><loc>https://dumbgamelab.com/games/escaperoom/</loc></url>
   <url><loc>https://dumbgamelab.com/games/fishingaquarium/</loc></url>
   <url><loc>https://dumbgamelab.com/games/gasstation/</loc></url>
@@ -6820,5 +6849,4 @@
   <url><loc>https://dumbgamelab.com/games/wakppu/</loc></url>
   <url><loc>https://dumbgamelab.com/games/wordchain/</loc></url>
   <url><loc>https://dumbgamelab.com/games/zombiebus/</loc></url>
-  <url><loc>https://dumbgamelab.com/games/eiseikanri/</loc></url>
 </urlset>

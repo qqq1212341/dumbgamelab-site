@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuyển từ Unity sang Godot, góc nhìn lệch 0,3 độ: hóa ra bản gốc mới là bên sai</title>
+<meta name="description" content="Khi chuyển game slime từ Unity sang Godot, mình chạy cùng một kịch bản trên hai engine để so sánh. Góc nhìn camera lệch nhau 51,67 và 51,99, và nguyên nhân nằm ở dữ liệu đã lưu của bản gốc, không phải bản mới chuyển.">
+<link rel="canonical" href="https://dumbgamelab.com/vi/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/vi/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Chuyển từ Unity sang Godot, góc nhìn lệch 0,3 độ: hóa ra bản gốc mới là bên sai">
+<meta property="og:description" content="Khi chuyển game slime từ Unity sang Godot, mình chạy cùng một kịch bản trên hai engine để so sánh. Góc nhìn camera lệch nhau 51,67 và 51,99, và nguyên nhân nằm ở dữ liệu đã lưu của bản gốc, không phải bản mới chuyển.">
+<meta property="og:url" content="https://dumbgamelab.com/vi/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg">
+<meta property="og:locale" content="vi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Chuyển từ Unity sang Godot: góc nhìn camera lệch giữa 51,67 và 51,99","description":"Khi chuyển game slime từ Unity sang Godot, mình chạy cùng một kịch bản trên hai engine để so sánh. Góc nhìn camera lệch nhau 51,67 và 51,99, và nguyên nhân nằm ở dữ liệu đã lưu của bản gốc, không phải bản mới chuyển.","inLanguage":"vi","datePublished":"2026-12-16","dateModified":"2026-12-16","image":"https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg","mainEntityOfPage":"https://dumbgamelab.com/vi/blog/godot-migration-diff-found-unity-was-wobbling/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Game Slime: Làm Slime ASMR","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/vi/blog/"},{"@type":"ListItem","position":3,"name":"Chuyển từ Unity sang Godot: góc nhìn camera lệch giữa 51,67 và 51,99","item":"https://dumbgamelab.com/vi/blog/godot-migration-diff-found-unity-was-wobbling/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Chuyển từ Unity sang Godot thì hình ảnh có khác đi không?","acceptedAnswer":{"@type":"Answer","text":"Trong trường hợp của mình, cả 55 mục luật đều khớp và khung hình trên máy test cũng bằng nhau, Unity 59,8fps và Godot 59,8fps. Có điều nếu trạng thái ban đầu của hai engine không giống nhau thì hiệu ứng có thể làm lệch những con số như camera."}},{"@type":"Question","name":"Làm sao biết kết quả sau khi đổi engine có giống nhau không?","acceptedAnswer":{"@type":"Answer","text":"Mình chạy cùng một kịch bản đầu vào trên hai engine rồi xuất trạng thái màn hình thành số để so sánh. Những chỗ lệch mà mắt bỏ sót thì số sẽ lộ ra. Dung sai càng hẹp thì càng tìm đúng nguyên nhân."}},{"@type":"Question","name":"Godot có dùng được cho game mobile không?","acceptedAnswer":{"@type":"Answer","text":"Mình chuyển Slime Simulator sang Godot và chạy thử trên điện thoại, khung hình bằng bản Unity là 59,8fps. Đó là con số đo ở một game, nên không thể nói game nào cũng vậy."}},{"@type":"Question","name":"Có nên nới dung sai của test không?","acceptedAnswer":{"@type":"Answer","text":"Sau khi đã tìm ra nguyên nhân thì siết lại cũng được. Nới mà chưa biết lý do thì test vẫn qua, nhưng như lần này, bạn sẽ bỏ sót trạng thái ẩn của bên chuẩn."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/vi/games/">Trò chơi</a><a href="/vi/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/vi/blog/">Blog</a> · Hậu trường</p>
+    <p class="kicker">Nhật ký lỗi của dev indie</p>
+    <h1>Chuyển từ Unity sang Godot: góc nhìn camera lệch giữa 51,67 và 51,99</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-16">2026-12-16</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg" alt="Màn hình chơi của Slime Simulator. Trong khối slime hồng có trái tim và quả cherry nổi lên, bên dưới là các nút Change, Studio và Recipes 9/24" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/slimesimulator.png" alt="Game Slime: Làm Slime ASMR" width="52" height="52">
+  <p class="gs-title">Game Slime: Làm Slime ASMR</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dvi%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">Trong lúc chuyển game slime từ Unity sang Godot, mình chạy cùng một kịch bản trên cả hai engine để so sánh, và góc nhìn camera (FOV) lệch nhau 0,3: 51,67 so với 51,99. Lúc đầu mình nghi phần tính toán bên Godot. Nguyên nhân lại ngược lại. Bản Unity được dùng làm đáp án đã bỏ qua hiệu ứng «phát hiện loài mới» vì dữ liệu còn sót lại từ lần thử trước. Bên đang lung lay là bản chuẩn, không phải bản mới chuyển.</p>
+    <nav class="toc"><p>Nội dung</p><ol><li><a href="#s1">Chuyển gì và so sánh gì</a></li><li><a href="#s2">Góc nhìn lệch 0,3</a></li><li><a href="#s3">Chỗ nghi đầu tiên là Godot</a></li><li><a href="#s4">Thủ phạm là dữ liệu đã lưu bên Unity</a></li><li><a href="#s5">Đã sửa gì và siết gì</a></li><li><a href="#s6">Nếu bạn cũng đang ở hoàn cảnh này</a></li></ol></nav>
+    <section id="s1"><h2>Chuyển gì và so sánh gì</h2>
+<p>Slime Simulator là game bạn dùng tay ấn, kéo và vặn slime, còn ngôi sao với trái tim bên trong sẽ chuyển động theo. Mục tiêu của ngày chuyển game từ Unity sang Godot chỉ có một dòng: đưa vào cùng một thao tác như bản Unity thì phải ra cùng con số.</p>
+<p>So bằng mắt thì dễ sót, nên mình chạy y hệt một kịch bản trên hai engine rồi xuất trạng thái màn hình thành số để đối chiếu. Tầng luật khớp cả 55 mục. Vẻ ngoài của 30 loài mới thêm cũng khớp 30 trên 30, còn màn hình cửa hàng được đối chiếu ở 58 trạng thái trên 5 loại máy.</p>
+<div class="tbl"><table><thead><tr><th>Thứ đã so sánh</th><th>Kết quả</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>Tầng luật (tính toán, trạng thái)</td><td>Khớp 55/55</td><td>Cùng đầu vào, cùng kết quả</td></tr><tr><td>Vẻ ngoài 30 loài mới</td><td>Khớp 30/30</td><td>Đối chiếu màu và hình dạng</td></tr><tr><td>Màn hình cửa hàng</td><td>58 trạng thái × 5 máy</td><td>Đối chiếu trên từng máy</td></tr><tr><td>Khung hình trên máy test</td><td>Godot 59,8fps · Unity 59,8fps</td><td>Cùng một máy, cùng một giá trị</td></tr></tbody></table></div>
+<figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/studio.jpg" alt="Màn hình Slime Studio. Có ô chọn thuốc nhuộm và phụ gia, nút Mix và Save, bên dưới là tám slime nền đã làm" loading="lazy" decoding="async"><figcaption>Màn hình Studio cũng được đối chiếu theo cách tương tự.</figcaption></figure></section>
+<section id="s2"><h2>Góc nhìn lệch 0,3</h2>
+<p>Con số không khớp ở đoạn camera di chuyển theo kịch bản. FOV bản Unity là 51,989 còn bản Godot là 51,67. Lệch hơn 0,3 một chút thì mắt thường không thấy, và bài test này khi đó để dung sai FOV khá rộng là 0,5 nên thực ra vẫn qua.</p>
+<p>Cứ để dung sai rộng thì test vẫn xanh. Nhưng cùng một kịch bản mà ra hai con số khác nhau mà không giải thích được thì khó chịu, nên mình quyết định chưa siết dung sai khi chưa tìm ra lý do.</p>
+</section>
+<section id="s3"><h2>Chỗ nghi đầu tiên là Godot</h2>
+<p>Thứ mình xem đầu tiên là phép tính làm độ rung camera giảm dần. Nếu thời gian khung hình đưa vào chỉ lệch một chút thì độ tắt dần sẽ khác, và FOV cũng lệch theo. Mình đối chiếu từng dòng phần tính của Godot với Unity, nhưng con số vẫn y nguyên.</p>
+<p>Chỉ sau khi chắc chắn bên chuyển sang không sai, mình mới đổi câu hỏi: bản Unity mà mình tin là đáp án, có thật sự chạy trong trạng thái sạch không?</p>
+</section>
+<section id="s4"><h2>Thủ phạm là dữ liệu đã lưu bên Unity</h2>
+<p>Đáp án Unity chạy trên dữ liệu đã lưu thật của ứng dụng trên Mac. Lượt thử thăm dò trước đó đã lưu loài Glossy vào sổ sưu tập, và nếu loài đã có trong sổ thì hiệu ứng «phát hiện loài mới» sẽ không xuất hiện ngay khi bài test bắt đầu. Hiệu ứng này làm camera giật 0,7 và bắn ra ánh lấp lánh.</p>
+<p>Bản Godot có sổ sưu tập trống nên cùng thời điểm đó hiệu ứng phát hiện chạy bình thường, và việc hiệu ứng làm camera giật khiến FOV của hai bản dừng ở hai giá trị khác nhau. Không bên nào sai, chỉ là hai bản xuất phát từ hai trạng thái sổ sưu tập khác nhau.</p>
+<ul><li>Đáp án Unity: Glossy do bài test trước lưu sẵn, nên không có hiệu ứng phát hiện</li><li>Godot: bắt đầu từ sổ sưu tập trống nên có hiệu ứng phát hiện</li><li>FOV lệch không phải do tính sai mà do trạng thái ban đầu khác nhau</li></ul>
+</section>
+<section id="s5"><h2>Đã sửa gì và siết gì</h2>
+<p>Mình ghi cố định trạng thái ban đầu vào kịch bản: sổ sưu tập lúc bắt đầu test đã có sẵn Glossy, và trình phát test của Godot sẽ nạp giá trị đó vào sổ. Giờ FOV ở đoạn di chuyển là 51,98905 ở Unity và 51,98905 ở Godot, hai bên bằng nhau.</p>
+<p>Sau đó mình mới siết dung sai từ 0,5 xuống 0,01, và bài test so sánh 504 ô cho ra 0 ô lỗi. Nếu lúc đầu mình nới dung sai để che đi, có lẽ mình sẽ không bao giờ biết đáp án Unity đang dựa vào dữ liệu đã lưu.</p>
+</section>
+<section id="s6"><h2>Nếu bạn cũng đang ở hoàn cảnh này</h2>
+<p>Nếu bạn là dev indie đang đổi engine, mình khuyên hãy ghi lại trạng thái ban đầu của bản chuẩn trước. Với game có dữ liệu lưu, sổ sưu tập hay cài đặt thay đổi ngay trong lúc test, không ai đảm bảo bản chuẩn lần nào cũng xuất phát từ cùng một điểm.</p>
+<ul><li>Trước khi so sánh, cho trạng thái ban đầu của hai bản (dữ liệu lưu, sổ sưu tập, cài đặt) giống nhau</li><li>Khi ra con số lệch, đừng vội nới dung sai mà tìm nguyên nhân trước</li><li>Trước khi nghi bên mới chuyển, thử xóa dữ liệu đã lưu của bản chuẩn một lần</li><li>Ghi trạng thái ban đầu vào kịch bản thì lần chuyển sau vẫn dùng lại được</li></ul>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Chuyển từ Unity sang Godot thì hình ảnh có khác đi không?</summary><p>Trong trường hợp của mình, cả 55 mục luật đều khớp và khung hình trên máy test cũng bằng nhau, Unity 59,8fps và Godot 59,8fps. Có điều nếu trạng thái ban đầu của hai engine không giống nhau thì hiệu ứng có thể làm lệch những con số như camera.</p></details><details><summary>Làm sao biết kết quả sau khi đổi engine có giống nhau không?</summary><p>Mình chạy cùng một kịch bản đầu vào trên hai engine rồi xuất trạng thái màn hình thành số để so sánh. Những chỗ lệch mà mắt bỏ sót thì số sẽ lộ ra. Dung sai càng hẹp thì càng tìm đúng nguyên nhân.</p></details><details><summary>Godot có dùng được cho game mobile không?</summary><p>Mình chuyển Slime Simulator sang Godot và chạy thử trên điện thoại, khung hình bằng bản Unity là 59,8fps. Đó là con số đo ở một game, nên không thể nói game nào cũng vậy.</p></details><details><summary>Có nên nới dung sai của test không?</summary><p>Sau khi đã tìm ra nguyên nhân thì siết lại cũng được. Nới mà chưa biết lý do thì test vẫn qua, nhưng như lần này, bạn sẽ bỏ sót trạng thái ẩn của bên chuẩn.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/slimesimulator.png" alt="Game Slime: Làm Slime ASMR" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Slime ASMR mềm mịn</p><p class="gb-title"><a href="/vi/games/slimesimulator/">Game Slime: Làm Slime ASMR</a></p><p class="gb-hook">Hãy tự tay thử Slime Simulator đã được chuyển engine.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dvi%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>Bài viết khác</h2><div class="cards"><a class="pcard" href="/vi/blog/mobile-gas-station-games-compared/"><img src="/blog/img/mobile-gas-station-games-compared/road.jpg" alt="" loading="lazy"><span class="pc-type"></span><b>Mở lại 3 game quản lý trạm xăng trên Android, để qua đêm thì thu được bao nhiêu?</b><span class="pc-desc">Sau 9 giờ 21 phút, tôi mở két và thấy tiền chỉ tích trong 4 giờ.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Ngôn ngữ khác</span><a href="/en/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="en" lang="en">English</a><a href="/ko/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>Tiếng Việt</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

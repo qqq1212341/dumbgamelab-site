@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유니티에서 Godot로 옮기다 화각이 0.3 어긋났다: 틀린 쪽은 원본이었다</title>
+<meta name="description" content="슬라임 게임을 유니티에서 Godot로 옮기며 같은 각본을 두 엔진에서 돌려 비교했습니다. 화각이 51.67과 51.99로 어긋났고, 원인은 옮긴 쪽이 아니라 원본 저장값에 있었습니다.">
+<link rel="canonical" href="https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" type="application/rss+xml" href="/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="유니티에서 Godot로 옮기다 화각이 0.3 어긋났다: 틀린 쪽은 원본이었다">
+<meta property="og:description" content="슬라임 게임을 유니티에서 Godot로 옮기며 같은 각본을 두 엔진에서 돌려 비교했습니다. 화각이 51.67과 51.99로 어긋났고, 원인은 옮긴 쪽이 아니라 원본 저장값에 있었습니다.">
+<meta property="og:url" content="https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"유니티에서 Godot로 옮기다 화각이 51.67과 51.99로 갈렸다","description":"슬라임 게임을 유니티에서 Godot로 옮기며 같은 각본을 두 엔진에서 돌려 비교했습니다. 화각이 51.67과 51.99로 어긋났고, 원인은 옮긴 쪽이 아니라 원본 저장값에 있었습니다.","inLanguage":"ko","datePublished":"2026-12-16","dateModified":"2026-12-16","image":"https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg","mainEntityOfPage":"https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Slime Making Simulator: ASMR","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://dumbgamelab.com/ko/blog/"},{"@type":"ListItem","position":3,"name":"유니티에서 Godot로 옮기다 화각이 51.67과 51.99로 갈렸다","item":"https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"유니티에서 Godot로 옮기면 화면이 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"제 경우엔 규칙 55개가 전부 일치했고, 업무폰 프레임도 유니티 59.8fps, Godot 59.8fps로 같았습니다. 다만 두 엔진의 시작 상태를 같게 맞추지 않으면 연출 때문에 카메라 같은 숫자가 어긋날 수 있습니다."}},{"@type":"Question","name":"엔진을 옮길 때 결과가 같은지 어떻게 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"같은 입력 각본을 두 엔진에서 돌려 화면 상태를 숫자로 뽑아 비교했습니다. 눈으로 보면 놓치는 차이도 숫자로는 드러납니다. 허용 오차를 좁게 잡을수록 원인을 더 정확히 찾게 됩니다."}},{"@type":"Question","name":"Godot는 모바일 게임에 쓸 만한가요?","acceptedAnswer":{"@type":"Answer","text":"슬라임 시뮬레이터를 Godot로 옮겨 휴대폰에서 돌려 본 결과 프레임은 유니티 판과 같은 59.8fps였습니다. 한 게임에서 잰 값이라 모든 게임에 같다고 말할 수는 없습니다."}},{"@type":"Question","name":"시험 허용 오차를 넓혀도 되나요?","acceptedAnswer":{"@type":"Answer","text":"원인을 찾은 뒤라면 조여도 됩니다. 이유를 모른 채 넓히면 시험은 통과하지만 이번처럼 기준 쪽의 숨은 상태를 놓칩니다."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ko/games/">게임</a><a href="/ko/blog/">블로그</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ko/blog/">블로그</a> · 개발 이야기</p>
+    <p class="kicker">1인 개발 실수 기록</p>
+    <h1>유니티에서 Godot로 옮기다 화각이 51.67과 51.99로 갈렸다</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-16">2026-12-16</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg" alt="슬라임 시뮬레이터 놀이 화면. 분홍 슬라임 속에 하트와 체리 장식이 떠 있고 아래에 Change, Studio, Recipes 9/24 단추가 보인다" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/slimesimulator.png" alt="슬라임 시뮬레이터: 액괴 말랑이 ASMR" width="52" height="52">
+  <p class="gs-title">슬라임 시뮬레이터: 액괴 말랑이 ASMR</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dko%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">슬라임 게임을 유니티에서 Godot로 옮기는 중에 같은 각본을 두 엔진에서 돌려 비교했고, 카메라 화각이 51.67과 51.99로 0.3 어긋났습니다. 처음엔 Godot 쪽 계산을 의심했습니다. 원인은 반대였습니다. 정답으로 삼은 유니티 판이 이전 시험에서 남은 저장값 때문에 «처음 보는 종 발견» 연출을 건너뛰고 있었습니다. 옮긴 쪽이 아니라 기준 쪽이 흔들리고 있던 겁니다.</p>
+    <nav class="toc"><p>이 글의 순서</p><ol><li><a href="#s1">무엇을 옮기고 무엇을 비교했나</a></li><li><a href="#s2">화각이 0.3 어긋났다</a></li><li><a href="#s3">처음 의심한 곳은 Godot였다</a></li><li><a href="#s4">범인은 유니티 쪽 저장값이었다</a></li><li><a href="#s5">고친 것과 조인 것</a></li><li><a href="#s6">같은 처지라면</a></li></ol></nav>
+    <section id="s1"><h2>무엇을 옮기고 무엇을 비교했나</h2>
+<p>슬라임 시뮬레이터는 손으로 슬라임을 누르고 늘리고 비틀면 속의 별과 하트가 따라 움직이는 게임인데 이 게임을 유니티에서 Godot로 옮긴 날의 목표는 한 줄이었습니다. 유니티 판과 같은 입력을 넣으면 같은 숫자가 나와야 한다는 것.</p>
+<p>눈으로 비교하면 놓치는 것이 많아서 같은 각본 하나를 두 엔진에서 똑같이 돌리고, 화면 상태를 숫자로 뽑아 맞춰 봤어요. 규칙 층은 55개 항목이 전부 일치했습니다. 새로 추가한 종 30개의 겉모습도 30개가 일치했고, 가게 화면은 58가지 상태를 기기 5종에서 대조했습니다.</p>
+<div class="tbl"><table><thead><tr><th>비교한 것</th><th>결과</th><th>뜻</th></tr></thead><tbody><tr><td>규칙 층(계산·상태)</td><td>55/55 일치</td><td>같은 입력, 같은 결과</td></tr><tr><td>새 종 30개 겉모습</td><td>30/30 일치</td><td>색·모양 대조</td></tr><tr><td>가게 화면</td><td>58상태 × 5기기</td><td>기기마다 대조</td></tr><tr><td>업무폰 프레임</td><td>Godot 59.8fps · 유니티 59.8fps</td><td>같은 기기에서 같은 값</td></tr></tbody></table></div>
+<figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/studio.jpg" alt="Slime Studio 화면. 염료와 첨가물을 고르는 칸, Mix와 Save 단추, 아래에 만든 슬라임 베이스 여덟 개가 보인다" loading="lazy" decoding="async"><figcaption>스튜디오 화면도 같은 방식으로 대조했습니다.</figcaption></figure></section>
+<section id="s2"><h2>화각이 0.3 어긋났다</h2>
+<p>실험대로 카메라가 이동하는 구간에서 숫자가 맞지 않았습니다. 유니티 판 화각은 51.989이고 Godot 판은 51.67이었어요. 0.3 남짓이라 눈으로는 보이지 않는 차이인데, 그때까지 이 시험은 화각 허용 오차를 0.5로 느슨하게 두고 있어서 사실 통과하는 숫자였습니다.</p>
+<p>허용을 넓혀 둔 채 지나가도 시험은 초록이었을 겁니다. 그래도 같은 각본에서 다른 숫자가 나오는 이유가 설명되지 않는 건 불편했기 때문에 이유를 찾기 전에는 허용을 조이지 않기로 했어요.</p>
+</section>
+<section id="s3"><h2>처음 의심한 곳은 Godot였다</h2>
+<p>가장 먼저 본 것은 카메라 흔들림이 줄어드는 계산이었습니다. 프레임 시간이 조금이라도 다르게 들어가면 감쇠가 달라지고 그러면 화각이 어긋나니까요. Godot 쪽 계산을 한 줄씩 유니티와 맞춰 봤지만 숫자는 그대로였습니다.</p>
+<p>옮긴 쪽에 잘못이 없다는 걸 확인하고 나서야 질문을 바꿨습니다. 정답이라고 믿은 유니티 판은 정말 깨끗한 상태에서 돌았을까.</p>
+</section>
+<section id="s4"><h2>범인은 유니티 쪽 저장값이었다</h2>
+<p>유니티 정답은 맥에서 실행한 앱의 실제 저장값 위에서 돌고 있었습니다. 그 앞에 돌린 탐침 회차가 Glossy 종을 이미 도감에 저장해 둔 상태였고, 도감에 이미 있는 종이면 시험이 시작되는 순간 «처음 보는 종 발견» 연출이 나오지 않아요. 이 연출은 카메라를 0.7만큼 튕기고 반짝임을 터뜨립니다.</p>
+<p>Godot 판은 도감이 비어 있어서 같은 순간에 발견 연출이 정상으로 나왔고 그 연출이 카메라를 튕기는 바람에 두 판의 화각이 서로 다른 값에 도착한 것이니 틀린 곳은 하나도 없었고 두 판이 서로 다른 도감 상태에서 출발했을 뿐입니다.</p>
+<ul><li>유니티 정답: 앞선 시험이 저장해 둔 Glossy가 있어 발견 연출 없음</li><li>Godot: 빈 도감에서 시작해 발견 연출이 나옴</li><li>화각 차이는 계산 오류가 아니라 시작 상태 차이</li></ul>
+</section>
+<section id="s5"><h2>고친 것과 조인 것</h2>
+<p>각본에 시작 상태를 못 박았습니다. 이 시험의 시작 도감에는 Glossy가 이미 들어 있다고 각본에 적고, Godot의 시험 재생기가 그 값을 도감에 넣어 주게 했어요. 이제 이동 구간 화각은 유니티 51.98905, Godot 51.98905로 같습니다.</p>
+<p>그다음에야 허용 오차를 0.5에서 0.01로 조였고 504칸을 비교한 시험에서 실패는 0개가 나왔는데 허용을 먼저 넓혀 덮었다면 유니티 정답이 저장값에 기대고 있다는 사실을 영영 몰랐을 거예요.</p>
+</section>
+<section id="s6"><h2>같은 처지라면</h2>
+<p>엔진을 옮기는 1인 개발자라면 기준 판의 시작 상태를 먼저 적어 두기를 권합니다. 저장값·도감·설정이 시험 도중에 바뀌는 게임은 기준 판이 매번 같은 곳에서 출발한다는 보장이 없습니다.</p>
+<ul><li>비교하기 전에 두 판의 시작 상태(저장값·도감·설정)를 같게 맞춘다</li><li>어긋난 숫자가 나오면 허용부터 넓히지 말고 원인을 먼저 찾는다</li><li>옮긴 쪽을 의심하기 전에 기준 쪽의 저장값을 한 번 비워 본다</li><li>각본에 시작 상태를 적어 두면 다음 옮기기에서도 재사용된다</li></ul>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>유니티에서 Godot로 옮기면 화면이 달라지나요?</summary><p>제 경우엔 규칙 55개가 전부 일치했고, 업무폰 프레임도 유니티 59.8fps, Godot 59.8fps로 같았습니다. 다만 두 엔진의 시작 상태를 같게 맞추지 않으면 연출 때문에 카메라 같은 숫자가 어긋날 수 있습니다.</p></details><details><summary>엔진을 옮길 때 결과가 같은지 어떻게 확인하나요?</summary><p>같은 입력 각본을 두 엔진에서 돌려 화면 상태를 숫자로 뽑아 비교했습니다. 눈으로 보면 놓치는 차이도 숫자로는 드러납니다. 허용 오차를 좁게 잡을수록 원인을 더 정확히 찾게 됩니다.</p></details><details><summary>Godot는 모바일 게임에 쓸 만한가요?</summary><p>슬라임 시뮬레이터를 Godot로 옮겨 휴대폰에서 돌려 본 결과 프레임은 유니티 판과 같은 59.8fps였습니다. 한 게임에서 잰 값이라 모든 게임에 같다고 말할 수는 없습니다.</p></details><details><summary>시험 허용 오차를 넓혀도 되나요?</summary><p>원인을 찾은 뒤라면 조여도 됩니다. 이유를 모른 채 넓히면 시험은 통과하지만 이번처럼 기준 쪽의 숨은 상태를 놓칩니다.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/slimesimulator.png" alt="슬라임 시뮬레이터: 액괴 말랑이 ASMR" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">만지고 만드는 슬라임 ASMR</p><p class="gb-title"><a href="/ko/games/slimesimulator/">슬라임 시뮬레이터: 액괴 말랑이 ASMR</a></p><p class="gb-hook">엔진을 옮긴 슬라임 시뮬레이터를 직접 눌러 보세요.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dko%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>다른 글</h2><div class="cards"><a class="pcard" href="/ko/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>안드로이드 ASMR 게임 9개를 폰에서 켜 봤습니다</b><span class="pc-desc">안드로이드 ASMR 게임 9개를 삼성 갤럭시 Z플립5에 깔아 비행기 모드로 다시 켰습니다. 설치 크기와 첫 화면, 광고가 앞을 막는지를 2026년 11월 20일 기준으로 비교했습니다.</span></a><a class="pcard" href="/ko/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>온천과 목욕탕이 소재인 게임 8종, 스토어 표기로 비교했습니다</b><span class="pc-desc">온천과 목욕탕이 소재인 게임을 Steam, 구글 플레이, 앱스토어 원문 표기로 한 표에 모았습니다. 가격, 평점, 방치형 여부, 한국어·일본어 지원을 비교하고 우리 게임의 약점도 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>오프라인으로 되는 방치형 타이쿤 게임, 스토어 표기로 가린 8종</b><span class="pc-desc">방치형 타이쿤 중 오프라인으로 되는 게임을 구글 플레이와 앱스토어 원문 표기로 가렸습니다. 태그, 스토어 문구, 가격, 광고를 한 표로 비교하고 우리 게임의 약점도 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-ko.jpg" alt="" loading="lazy"><span class="pc-type">비슷한 게임</span><b>카이로소프트 다 깼다면: 어떤 맛이 좋았는지로 고르는 다음 게임 14개</b><span class="pc-desc">카이로소프트를 다 해 본 사람이 다음에 할 게임을 «짧게 키우는 맛·가게 돌보는 맛·주민 인생 구경·배치 퍼즐» 네 갈래로 나눴습니다. Steam 정가와 평가, 한국어 지원 여부를 확인한 14개를 적었습니다.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>새 게임과 작은 소식을 한 달에 한 번쯤 보냅니다.</p><input type="email" name="email" required placeholder="이메일 주소" aria-label="이메일 주소"><input type="hidden" name="embed" value="1"><button type="submit">구독</button></form></section>
+<div class="langs"><div class="langs-in"><span>다른 언어</span><a href="/en/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="en" lang="en">English</a><b>한국어</b><a href="/ja/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

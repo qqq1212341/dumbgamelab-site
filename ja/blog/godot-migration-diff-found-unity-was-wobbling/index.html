@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnityからGodotへ移行したら画角が0.3ずれた：間違っていたのは元のUnity側だった</title>
+<meta name="description" content="スライムのゲームをUnityからGodotへ移行し、同じシナリオを両エンジンで走らせて比べました。画角が51.67と51.99でずれ、原因は移行先ではなく元の保存データにありました。">
+<link rel="canonical" href="https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" type="application/rss+xml" href="/ja/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="UnityからGodotへ移行したら画角が0.3ずれた：間違っていたのは元のUnity側だった">
+<meta property="og:description" content="スライムのゲームをUnityからGodotへ移行し、同じシナリオを両エンジンで走らせて比べました。画角が51.67と51.99でずれ、原因は移行先ではなく元の保存データにありました。">
+<meta property="og:url" content="https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg">
+<meta property="og:locale" content="ja">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"UnityからGodotへ移行したら画角が51.67と51.99に割れた","description":"スライムのゲームをUnityからGodotへ移行し、同じシナリオを両エンジンで走らせて比べました。画角が51.67と51.99でずれ、原因は移行先ではなく元の保存データにありました。","inLanguage":"ja","datePublished":"2026-12-16","dateModified":"2026-12-16","image":"https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg","mainEntityOfPage":"https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"スライム作り：ASMR スクイーズ シミュレーター","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://dumbgamelab.com/ja/blog/"},{"@type":"ListItem","position":3,"name":"UnityからGodotへ移行したら画角が51.67と51.99に割れた","item":"https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"UnityからGodotへ移行すると、画面は変わりますか？","acceptedAnswer":{"@type":"Answer","text":"私の場合はルール55項目がすべて一致し、業務用スマホのフレームもUnity 59.8fps、Godot 59.8fpsで同じでした。ただし二つのエンジンの開始状態をそろえないと、演出のせいでカメラのような数値がずれることがあります。"}},{"@type":"Question","name":"エンジンを移したとき、結果が同じかどうかはどう確かめますか？","acceptedAnswer":{"@type":"Answer","text":"同じ入力のシナリオを両エンジンで走らせ、画面の状態を数値で取り出して比べました。目では見落とす差も、数値なら出てきます。許容誤差を狭くするほど、原因を正確に探せます。"}},{"@type":"Question","name":"Godotはモバイルゲームに使えますか？","acceptedAnswer":{"@type":"Answer","text":"スライムシミュレーターをGodotへ移してスマホで動かしたところ、フレームはUnity版と同じ59.8fpsでした。一つのゲームで測った値なので、すべてのゲームで同じとは言えません。"}},{"@type":"Question","name":"試験の許容誤差を広げてもいいですか？","acceptedAnswer":{"@type":"Answer","text":"原因を見つけたあとなら絞って構いません。理由が分からないまま広げると、試験は通っても、今回のように基準側に隠れた状態を見逃します。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ja/games/">ゲーム</a><a href="/ja/blog/">ブログ</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ja/blog/">ブログ</a> · 開発の裏側</p>
+    <p class="kicker">個人開発の失敗記録</p>
+    <h1>UnityからGodotへ移行したら画角が51.67と51.99に割れた</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-16">2026-12-16</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg" alt="スライムシミュレーターのプレイ画面。ピンクのスライムの中にハートとチェリーの飾りが浮かび、下にChange、Studio、Recipes 9/24のボタンが並んでいる" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/slimesimulator.png" alt="スライム作り：ASMR スクイーズ シミュレーター" width="52" height="52">
+  <p class="gs-title">スライム作り：ASMR スクイーズ シミュレーター</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dja%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">スライムのゲームをUnityからGodotへ移行する途中で、同じシナリオを両エンジンで走らせて数値を比べたところ、カメラの画角が51.67と51.99で0.3ずれました。最初はGodot側の計算を疑いました。原因は逆でした。正解として基準にしていたUnity版が、前の試験で残った保存データのせいで「初めて見る種を発見」の演出を飛ばしていたのです。ずれていたのは移行先ではなく、基準の側でした。</p>
+    <nav class="toc"><p>目次</p><ol><li><a href="#s1">何を移して、何を比べたか</a></li><li><a href="#s2">画角が0.3ずれた</a></li><li><a href="#s3">最初に疑ったのはGodotだった</a></li><li><a href="#s4">犯人はUnity側の保存データだった</a></li><li><a href="#s5">直したことと、絞ったこと</a></li><li><a href="#s6">同じ立場の人へ</a></li></ol></nav>
+    <section id="s1"><h2>何を移して、何を比べたか</h2>
+<p>スライムシミュレーターは、スライムを指で押して伸ばしてひねると、中の星やハートがついて動くゲームです。これをUnityからGodotへ移した日の目標は一行でした。Unity版と同じ入力を入れたら、同じ数値が出ること。</p>
+<p>目で比べると見落としが多いので、同じシナリオを両エンジンでそのまま走らせ、画面の状態を数値で取り出して突き合わせました。ルール層は55項目すべて一致しました。新しく追加した30種の見た目も30件一致し、ショップ画面は58の状態を5機種で照合しました。</p>
+<div class="tbl"><table><thead><tr><th>比べたもの</th><th>結果</th><th>意味</th></tr></thead><tbody><tr><td>ルール層（計算・状態）</td><td>55/55 一致</td><td>同じ入力、同じ結果</td></tr><tr><td>新しい30種の見た目</td><td>30/30 一致</td><td>色と形を照合</td></tr><tr><td>ショップ画面</td><td>58状態 × 5機種</td><td>機種ごとに照合</td></tr><tr><td>業務用スマホのフレーム</td><td>Godot 59.8fps · Unity 59.8fps</td><td>同じ端末で同じ値</td></tr></tbody></table></div>
+<figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/studio.jpg" alt="Slime Studioの画面。染料と添加物を選ぶ欄、MixとSaveのボタン、下に作ったスライムのベースが八つ並んでいる" loading="lazy" decoding="async"><figcaption>Studio画面も同じ方法で照合しました。</figcaption></figure></section>
+<section id="s2"><h2>画角が0.3ずれた</h2>
+<p>シナリオ上でカメラが動く区間で、数値が合いませんでした。Unity版の画角は51.989、Godot版は51.67です。0.3ほどの差は目には見えませんし、この試験は画角の許容誤差を0.5と緩くしていたので、実はそのまま合格する数値でした。</p>
+<p>許容を広げたままでも試験は緑のままだったはずです。それでも、同じシナリオで違う数値が出る理由が説明できないのが気持ち悪くて、理由が分かるまでは許容を絞らないことにしました。</p>
+</section>
+<section id="s3"><h2>最初に疑ったのはGodotだった</h2>
+<p>最初に見たのは、カメラの揺れが収まっていく計算です。フレーム時間が少しでも違って入ると減衰が変わり、画角がずれるからです。Godot側の計算をUnityと一行ずつ突き合わせましたが、数値は変わりませんでした。</p>
+<p>移行先に誤りがないと確かめてから、やっと問いを変えました。正解だと信じていたUnity版は、本当にきれいな状態で動いていたのか。</p>
+</section>
+<section id="s4"><h2>犯人はUnity側の保存データだった</h2>
+<p>Unityの正解は、Macで起動したアプリの実際の保存データの上で動いていました。その前に回した探針の回が、すでにGlossy種を図鑑に保存してしまっていて、図鑑にある種だと試験が始まる瞬間に「初めて見る種を発見」の演出が出ません。この演出はカメラを0.7だけ弾き、きらめきを弾けさせます。</p>
+<p>Godot版は図鑑が空だったので、同じ瞬間に発見演出が普通に出て、その演出がカメラを弾いたせいで、二つの版の画角は別々の値にたどり着きました。間違っている箇所は一つもなく、二つの版が違う図鑑の状態から出発しただけです。</p>
+<ul><li>Unityの正解：前の試験が保存したGlossyがあり、発見演出なし</li><li>Godot：空の図鑑から始まり、発見演出が出る</li><li>画角の差は計算ミスではなく、開始状態の違い</li></ul>
+</section>
+<section id="s5"><h2>直したことと、絞ったこと</h2>
+<p>シナリオに開始状態を固定しました。この試験の開始時の図鑑にはGlossyがすでに入っている、とシナリオに書き、Godotの試験再生機がその値を図鑑に入れるようにしました。これで移動区間の画角は、Unityが51.98905、Godotも51.98905と一致します。</p>
+<p>そのあとで許容誤差を0.5から0.01に絞り、504マスを比べた試験で失敗は0件でした。先に許容を広げて覆っていたら、Unityの正解が保存データに頼っていたことに、一生気づかなかったと思います。</p>
+</section>
+<section id="s6"><h2>同じ立場の人へ</h2>
+<p>エンジンを移す個人開発者なら、基準の版の開始状態を先に書き残すことをおすすめします。保存データ・図鑑・設定が試験の途中で変わるゲームでは、基準の版が毎回同じ場所から出発する保証がありません。</p>
+<ul><li>比べる前に、二つの版の開始状態（保存データ・図鑑・設定）をそろえる</li><li>数値がずれたら、許容を広げる前に原因を探す</li><li>移行先を疑う前に、基準側の保存データを一度空にしてみる</li><li>シナリオに開始状態を書いておけば、次の移行でも使い回せる</li></ul>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>UnityからGodotへ移行すると、画面は変わりますか？</summary><p>私の場合はルール55項目がすべて一致し、業務用スマホのフレームもUnity 59.8fps、Godot 59.8fpsで同じでした。ただし二つのエンジンの開始状態をそろえないと、演出のせいでカメラのような数値がずれることがあります。</p></details><details><summary>エンジンを移したとき、結果が同じかどうかはどう確かめますか？</summary><p>同じ入力のシナリオを両エンジンで走らせ、画面の状態を数値で取り出して比べました。目では見落とす差も、数値なら出てきます。許容誤差を狭くするほど、原因を正確に探せます。</p></details><details><summary>Godotはモバイルゲームに使えますか？</summary><p>スライムシミュレーターをGodotへ移してスマホで動かしたところ、フレームはUnity版と同じ59.8fpsでした。一つのゲームで測った値なので、すべてのゲームで同じとは言えません。</p></details><details><summary>試験の許容誤差を広げてもいいですか？</summary><p>原因を見つけたあとなら絞って構いません。理由が分からないまま広げると、試験は通っても、今回のように基準側に隠れた状態を見逃します。</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/slimesimulator.png" alt="スライム作り：ASMR スクイーズ シミュレーター" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">スライムASMR</p><p class="gb-title"><a href="/ja/games/slimesimulator/">スライム作り：ASMR スクイーズ シミュレーター</a></p><p class="gb-hook">押して、伸ばして、ひねると、中の星とハートも指先に合わせて動きます。色や材料を選んで、自分だけのスライムも作れます。</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dja%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>ほかの記事</h2><div class="cards"><a class="pcard" href="/ja/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>温泉・銭湯が題材のゲーム8本、ストア表記で比べました</b><span class="pc-desc">温泉や銭湯が題材のゲームを、Steam、Google Play、App Storeの表記で1つの表にまとめました。価格、評価、放置系かどうか、韓国語・日本語対応を比べ、自社ゲームの弱点も書いています。</span></a><a class="pcard" href="/ja/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ja.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>オフラインで遊べる放置系タイクーン、ストア表記で選んだ8本</b><span class="pc-desc">オフラインで遊べる放置系タイクーンを、Google Playとアプリストアの表記で選別しました。タグ、説明文、価格、広告を1つの表で比べ、自社ゲームの弱点も書いています。</span></a><a class="pcard" href="/ja/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-ja.jpg" alt="" loading="lazy"><span class="pc-type">似ているゲーム</span><b>カイロソフトの次は何を遊ぶ？好きだった要素で選ぶおすすめ14本</b><span class="pc-desc">カイロソフトを遊び尽くした人向けに、次のゲームを「短く育てる楽しさ・お店と店員を育てる楽しさ・住人の人生を眺める楽しさ・配置パズル」の4つに分けて選びました。Steamの定価と評価、対応言語を確認した14本を載せています。</span></a><a class="pcard" href="/ja/blog/best-pc-cafe-games-2026/"><img src="/blog/img/best-pc-cafe-games-2026/hero.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>ネットカフェ経営ゲーム 2026、iPhone も含めた17本</b><span class="pc-desc">ネットカフェを経営するシミュレーターを iPhone・Android・Steam で17本選びました。ストアページで直接確認した価格・評価・オフライン表記と、自作ゲームの弱点も載せています。</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>新作ゲームと小さなお知らせを、月に1回ほどお届けします。</p><input type="email" name="email" required placeholder="メールアドレス" aria-label="メールアドレス"><input type="hidden" name="embed" value="1"><button type="submit">購読する</button></form></section>
+<div class="langs"><div class="langs-in"><span>他の言語</span><a href="/en/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="en" lang="en">English</a><a href="/ko/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ko" lang="ko">한국어</a><b>日本語</b><a href="/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

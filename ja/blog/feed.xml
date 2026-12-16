@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>UnityからGodotへ移行したら画角が51.67と51.99に割れた</title>
+    <link>https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/</guid>
+    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
+    <description>スライムのゲームをUnityからGodotへ移行し、同じシナリオを両エンジンで走らせて比べました。画角が51.67と51.99でずれ、原因は移行先ではなく元の保存データにありました。</description>
+  </item>
+  <item>
     <title>スマホのガソリンスタンド経営ゲーム3本を再開。留守中の売上、何時間分もらえる？</title>
     <link>https://dumbgamelab.com/ja/blog/mobile-gas-station-games-compared/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/mobile-gas-station-games-compared/</guid>
@@ -224,13 +231,6 @@
     <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
     <description>ハンマーで割れるピッチは、実はとても遅い液体だ。2014年までに九滴が落ちたが、管理者二人はその瞬間を見られなかった。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/pitch-drop.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>新規ユーザーは同じくらいなのに広告収益が7倍開いた理由</title>
-    <link>https://dumbgamelab.com/ja/blog/same-users-7x-ad-revenue/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/same-users-7x-ad-revenue/</guid>
-    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
-    <description>モバイルゲーム2本の28日間の新規ユーザーは2,353人と2,902人でほぼ同じでしたが、広告収益は$41.6と$6.1でした。翌日継続率(D1)29%と8.6%の差がどこで生まれたのか、個人開発者が数字で書きます。</description>
   </item>
 </channel>
 </rss>

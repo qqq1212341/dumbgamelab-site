@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pindah dari Unity ke Godot, sudut pandang kamera meleset 0,3: ternyata yang salah versi aslinya</title>
+<meta name="description" content="Saat memindahkan game slime dari Unity ke Godot, saya menjalankan skenario yang sama di dua engine lalu membandingkannya. Sudut pandang kamera berbeda, 51,67 dan 51,99, dan penyebabnya ada di data tersimpan versi asli, bukan di versi hasil pindahan.">
+<link rel="canonical" href="https://dumbgamelab.com/id/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/id/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Pindah dari Unity ke Godot, sudut pandang kamera meleset 0,3: ternyata yang salah versi aslinya">
+<meta property="og:description" content="Saat memindahkan game slime dari Unity ke Godot, saya menjalankan skenario yang sama di dua engine lalu membandingkannya. Sudut pandang kamera berbeda, 51,67 dan 51,99, dan penyebabnya ada di data tersimpan versi asli, bukan di versi hasil pindahan.">
+<meta property="og:url" content="https://dumbgamelab.com/id/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg">
+<meta property="og:locale" content="id">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Pindah dari Unity ke Godot, sudut pandang kamera terpisah di 51,67 dan 51,99","description":"Saat memindahkan game slime dari Unity ke Godot, saya menjalankan skenario yang sama di dua engine lalu membandingkannya. Sudut pandang kamera berbeda, 51,67 dan 51,99, dan penyebabnya ada di data tersimpan versi asli, bukan di versi hasil pindahan.","inLanguage":"id","datePublished":"2026-12-16","dateModified":"2026-12-16","image":"https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg","mainEntityOfPage":"https://dumbgamelab.com/id/blog/godot-migration-diff-found-unity-was-wobbling/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Slime Simulator: Bikin Slime","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/id/blog/"},{"@type":"ListItem","position":3,"name":"Pindah dari Unity ke Godot, sudut pandang kamera terpisah di 51,67 dan 51,99","item":"https://dumbgamelab.com/id/blog/godot-migration-diff-found-unity-was-wobbling/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah tampilan berubah kalau pindah dari Unity ke Godot?","acceptedAnswer":{"@type":"Answer","text":"Dalam kasus saya, semua 55 aturan cocok dan frame di ponsel uji sama, Unity 59,8fps dan Godot 59,8fps. Tapi kalau keadaan awal kedua engine tidak disamakan, efek bisa membuat angka seperti kamera meleset."}},{"@type":"Question","name":"Bagaimana memastikan hasilnya sama setelah ganti engine?","acceptedAnswer":{"@type":"Answer","text":"Saya menjalankan skenario input yang sama di dua engine dan mengambil keadaan layar sebagai angka untuk dibandingkan. Selisih yang terlewat oleh mata akan terlihat dari angka. Makin sempit toleransinya, makin tepat sebabnya ditemukan."}},{"@type":"Question","name":"Apakah Godot layak dipakai untuk game mobile?","acceptedAnswer":{"@type":"Answer","text":"Setelah memindahkan Slime Simulator ke Godot dan mencobanya di ponsel, frame-nya sama dengan versi Unity, yaitu 59,8fps. Itu angka dari satu game, jadi tidak bisa dibilang berlaku untuk semua game."}},{"@type":"Question","name":"Boleh melonggarkan toleransi uji?","acceptedAnswer":{"@type":"Answer","text":"Setelah sebabnya ketemu, mengetatkannya boleh. Kalau melonggarkan tanpa tahu alasannya, ujinya lolos tapi seperti kali ini, kamu melewatkan keadaan tersembunyi di sisi acuan."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/id/games/">Game</a><a href="/id/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/id/blog/">Blog</a> · Di balik layar</p>
+    <p class="kicker">Catatan kesalahan developer indie</p>
+    <h1>Pindah dari Unity ke Godot, sudut pandang kamera terpisah di 51,67 dan 51,99</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-16">2026-12-16</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg" alt="Layar bermain Slime Simulator. Di dalam slime merah muda melayang hati dan hiasan ceri, dan di bawahnya ada tombol Change, Studio, dan Recipes 9/24" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/slimesimulator.png" alt="Slime Simulator: Bikin Slime" width="52" height="52">
+  <p class="gs-title">Slime Simulator: Bikin Slime</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Did%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">Saat memindahkan game slime dari Unity ke Godot, saya menjalankan skenario yang sama di kedua engine dan sudut pandang kamera (FOV) meleset 0,3: 51,67 lawan 51,99. Awalnya saya curiga pada perhitungan di sisi Godot. Ternyata sebaliknya. Versi Unity yang dijadikan jawaban benar melewatkan efek «penemuan jenis baru» karena data sisa dari uji sebelumnya. Yang goyah adalah versi acuan, bukan versi hasil pindahan.</p>
+    <nav class="toc"><p>Isi artikel</p><ol><li><a href="#s1">Apa yang dipindahkan dan dibandingkan</a></li><li><a href="#s2">Sudut pandang meleset 0,3</a></li><li><a href="#s3">Awalnya yang dicurigai adalah Godot</a></li><li><a href="#s4">Pelakunya data tersimpan di sisi Unity</a></li><li><a href="#s5">Yang diperbaiki dan yang diketatkan</a></li><li><a href="#s6">Kalau kamu di posisi yang sama</a></li></ol></nav>
+    <section id="s1"><h2>Apa yang dipindahkan dan dibandingkan</h2>
+<p>Slime Simulator adalah game tempat kita menekan, menarik, dan memutar slime dengan tangan, lalu bintang dan hati di dalamnya ikut bergerak. Target hari pemindahan dari Unity ke Godot itu hanya satu baris: dengan input yang sama seperti versi Unity, angka yang keluar harus sama.</p>
+<p>Membandingkan dengan mata banyak yang terlewat, jadi saya menjalankan satu skenario yang sama persis di dua engine, lalu mengambil keadaan layar sebagai angka untuk dicocokkan. Lapisan aturan cocok di semua 55 butir. Tampilan 30 jenis baru yang saya tambahkan juga cocok 30 dari 30, dan layar toko dicocokkan di 58 keadaan pada 5 jenis perangkat.</p>
+<div class="tbl"><table><thead><tr><th>Yang dibandingkan</th><th>Hasil</th><th>Artinya</th></tr></thead><tbody><tr><td>Lapisan aturan (hitungan, keadaan)</td><td>Cocok 55/55</td><td>Input sama, hasil sama</td></tr><tr><td>Tampilan 30 jenis baru</td><td>Cocok 30/30</td><td>Warna dan bentuk dicocokkan</td></tr><tr><td>Layar toko</td><td>58 keadaan × 5 perangkat</td><td>Dicocokkan di tiap perangkat</td></tr><tr><td>Frame di ponsel uji</td><td>Godot 59,8fps · Unity 59,8fps</td><td>Perangkat sama, nilai sama</td></tr></tbody></table></div>
+<figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/studio.jpg" alt="Layar Slime Studio. Ada kotak untuk memilih pewarna dan bahan tambahan, tombol Mix dan Save, dan di bawahnya delapan dasar slime yang sudah dibuat" loading="lazy" decoding="async"><figcaption>Layar Studio juga dicocokkan dengan cara yang sama.</figcaption></figure></section>
+<section id="s2"><h2>Sudut pandang meleset 0,3</h2>
+<p>Angkanya tidak cocok di bagian kamera bergerak sesuai skenario. FOV versi Unity 51,989 dan versi Godot 51,67. Selisih 0,3 lebih sedikit tidak terlihat oleh mata, dan saat itu toleransi FOV di uji ini longgar di 0,5, jadi sebenarnya lolos.</p>
+<p>Kalau toleransi dibiarkan lebar, ujinya tetap hijau. Tapi saya tidak nyaman karena skenario yang sama menghasilkan angka berbeda tanpa alasan yang jelas, jadi saya memutuskan tidak mengetatkan toleransi sebelum menemukan sebabnya.</p>
+</section>
+<section id="s3"><h2>Awalnya yang dicurigai adalah Godot</h2>
+<p>Yang pertama saya periksa adalah perhitungan peredaman guncangan kamera. Kalau waktu frame yang masuk sedikit saja berbeda, redamannya berubah dan FOV ikut meleset. Saya menyamakan perhitungan di Godot dengan Unity baris demi baris, tapi angkanya tetap sama.</p>
+<p>Setelah yakin sisi hasil pindahan tidak salah, barulah saya mengganti pertanyaannya: apakah versi Unity yang saya anggap jawaban benar itu betul-betul berjalan dalam keadaan bersih?</p>
+</section>
+<section id="s4"><h2>Pelakunya data tersimpan di sisi Unity</h2>
+<p>Jawaban Unity berjalan di atas data tersimpan asli dari aplikasi yang dijalankan di Mac. Putaran uji penjajakan sebelumnya sudah menyimpan jenis Glossy ke dalam koleksi, dan kalau jenis itu sudah ada di koleksi, efek «penemuan jenis baru» tidak muncul begitu uji dimulai. Efek ini menyentak kamera sebesar 0,7 dan memunculkan kilauan.</p>
+<p>Versi Godot punya koleksi kosong, jadi di saat yang sama efek penemuan muncul normal, dan karena efek itu menyentak kamera, FOV kedua versi berhenti di nilai yang berbeda. Tidak ada yang salah, hanya saja kedua versi mulai dari keadaan koleksi yang berbeda.</p>
+<ul><li>Jawaban Unity: Glossy sudah tersimpan oleh uji sebelumnya, jadi tidak ada efek penemuan</li><li>Godot: mulai dari koleksi kosong, jadi efek penemuan muncul</li><li>Selisih FOV bukan salah hitung, melainkan beda keadaan awal</li></ul>
+</section>
+<section id="s5"><h2>Yang diperbaiki dan yang diketatkan</h2>
+<p>Saya mengunci keadaan awal di skenario: koleksi saat uji dimulai sudah berisi Glossy, dan pemutar uji Godot memasukkan nilai itu ke koleksi. Sekarang FOV di bagian bergerak sama, 51,98905 di Unity dan 51,98905 di Godot.</p>
+<p>Baru setelah itu toleransi saya ketatkan dari 0,5 ke 0,01, dan uji yang membandingkan 504 sel menghasilkan 0 kegagalan. Kalau dulu toleransi saya longgarkan untuk menutupinya, saya mungkin tidak akan pernah tahu bahwa jawaban Unity bergantung pada data tersimpan.</p>
+</section>
+<section id="s6"><h2>Kalau kamu di posisi yang sama</h2>
+<p>Kalau kamu developer indie yang sedang pindah engine, saya sarankan catat dulu keadaan awal versi acuan. Pada game yang data simpanan, koleksi, atau pengaturannya berubah di tengah uji, tidak ada jaminan versi acuan selalu mulai dari titik yang sama.</p>
+<ul><li>Sebelum membandingkan, samakan keadaan awal kedua versi (data simpanan, koleksi, pengaturan)</li><li>Kalau muncul angka yang meleset, jangan melonggarkan toleransi dulu, cari sebabnya</li><li>Sebelum mencurigai sisi hasil pindahan, coba kosongkan data tersimpan versi acuan sekali</li><li>Kalau keadaan awal ditulis di skenario, pemindahan berikutnya bisa memakainya lagi</li></ul>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Apakah tampilan berubah kalau pindah dari Unity ke Godot?</summary><p>Dalam kasus saya, semua 55 aturan cocok dan frame di ponsel uji sama, Unity 59,8fps dan Godot 59,8fps. Tapi kalau keadaan awal kedua engine tidak disamakan, efek bisa membuat angka seperti kamera meleset.</p></details><details><summary>Bagaimana memastikan hasilnya sama setelah ganti engine?</summary><p>Saya menjalankan skenario input yang sama di dua engine dan mengambil keadaan layar sebagai angka untuk dibandingkan. Selisih yang terlewat oleh mata akan terlihat dari angka. Makin sempit toleransinya, makin tepat sebabnya ditemukan.</p></details><details><summary>Apakah Godot layak dipakai untuk game mobile?</summary><p>Setelah memindahkan Slime Simulator ke Godot dan mencobanya di ponsel, frame-nya sama dengan versi Unity, yaitu 59,8fps. Itu angka dari satu game, jadi tidak bisa dibilang berlaku untuk semua game.</p></details><details><summary>Boleh melonggarkan toleransi uji?</summary><p>Setelah sebabnya ketemu, mengetatkannya boleh. Kalau melonggarkan tanpa tahu alasannya, ujinya lolos tapi seperti kali ini, kamu melewatkan keadaan tersembunyi di sisi acuan.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/slimesimulator.png" alt="Slime Simulator: Bikin Slime" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Slime ASMR Squishy</p><p class="gb-title"><a href="/id/games/slimesimulator/">Slime Simulator: Bikin Slime</a></p><p class="gb-hook">Coba langsung Slime Simulator yang sudah berganti engine.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Did%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>Artikel lain</h2><div class="cards"><a class="pcard" href="/id/blog/mobile-gas-station-games-compared/"><img src="/blog/img/mobile-gas-station-games-compared/road.jpg" alt="" loading="lazy"><span class="pc-type"></span><b>Mencoba 3 game pom bensin di Android, berapa hasilnya setelah ditinggal semalaman?</b><span class="pc-desc">Setelah 9 jam 21 menit, brankas saya cuma berisi penghasilan 4 jam.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Bahasa lain</span><a href="/en/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="en" lang="en">English</a><a href="/ko/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>Bahasa Indonesia</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

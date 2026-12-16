@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ย้ายจาก Unity ไป Godot แล้วมุมกล้องคลาด 0.3: ที่ผิดคือต้นฉบับ</title>
+<meta name="description" content="ตอนย้ายเกมสไลม์จาก Unity ไป Godot ผมรันสคริปต์เดียวกันบนสองเอนจินเพื่อเทียบกัน มุมกล้องออกมาต่างกันที่ 51.67 กับ 51.99 และสาเหตุอยู่ที่ค่าที่บันทึกไว้ของต้นฉบับ ไม่ใช่ฝั่งที่ย้ายมา">
+<link rel="canonical" href="https://dumbgamelab.com/th/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/th/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="ย้ายจาก Unity ไป Godot แล้วมุมกล้องคลาด 0.3: ที่ผิดคือต้นฉบับ">
+<meta property="og:description" content="ตอนย้ายเกมสไลม์จาก Unity ไป Godot ผมรันสคริปต์เดียวกันบนสองเอนจินเพื่อเทียบกัน มุมกล้องออกมาต่างกันที่ 51.67 กับ 51.99 และสาเหตุอยู่ที่ค่าที่บันทึกไว้ของต้นฉบับ ไม่ใช่ฝั่งที่ย้ายมา">
+<meta property="og:url" content="https://dumbgamelab.com/th/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg">
+<meta property="og:locale" content="th">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ย้ายจาก Unity ไป Godot แล้วมุมกล้องแยกเป็น 51.67 กับ 51.99","description":"ตอนย้ายเกมสไลม์จาก Unity ไป Godot ผมรันสคริปต์เดียวกันบนสองเอนจินเพื่อเทียบกัน มุมกล้องออกมาต่างกันที่ 51.67 กับ 51.99 และสาเหตุอยู่ที่ค่าที่บันทึกไว้ของต้นฉบับ ไม่ใช่ฝั่งที่ย้ายมา","inLanguage":"th","datePublished":"2026-12-16","dateModified":"2026-12-16","image":"https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg","mainEntityOfPage":"https://dumbgamelab.com/th/blog/godot-migration-diff-found-unity-was-wobbling/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"เกมสไลม์: ทำสไลม์ ASMR","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"บล็อก","item":"https://dumbgamelab.com/th/blog/"},{"@type":"ListItem","position":3,"name":"ย้ายจาก Unity ไป Godot แล้วมุมกล้องแยกเป็น 51.67 กับ 51.99","item":"https://dumbgamelab.com/th/blog/godot-migration-diff-found-unity-was-wobbling/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ย้ายจาก Unity ไป Godot แล้วหน้าจอจะต่างไปไหม","acceptedAnswer":{"@type":"Answer","text":"ในกรณีของผม กติกาทั้ง 55 รายการตรงกัน และเฟรมบนมือถือทดสอบก็เท่ากัน คือ Unity 59.8fps และ Godot 59.8fps แต่ถ้าไม่ทำให้สถานะเริ่มต้นของสองเอนจินเหมือนกัน เอฟเฟกต์อาจทำให้ตัวเลขอย่างกล้องคลาดได้"}},{"@type":"Question","name":"ตอนเปลี่ยนเอนจิน จะเช็กได้อย่างไรว่าผลเหมือนกัน","acceptedAnswer":{"@type":"Answer","text":"ผมรันสคริปต์อินพุตเดียวกันบนสองเอนจิน แล้วดึงสถานะหน้าจอออกมาเป็นตัวเลขเพื่อเทียบ ความต่างที่ตามองข้ามไปจะเห็นได้จากตัวเลข ยิ่งตั้งค่าเผื่อแคบ ก็ยิ่งหาสาเหตุได้ตรงจุด"}},{"@type":"Question","name":"Godot ใช้ทำเกมมือถือได้ไหม","acceptedAnswer":{"@type":"Answer","text":"หลังจากย้าย Slime Simulator ไป Godot แล้วลองรันบนมือถือ เฟรมเท่ากับเวอร์ชัน Unity คือ 59.8fps แต่นี่เป็นค่าที่วัดจากเกมเดียว จึงบอกไม่ได้ว่าทุกเกมจะเหมือนกัน"}},{"@type":"Question","name":"ขยายค่าเผื่อของการทดสอบได้ไหม","acceptedAnswer":{"@type":"Answer","text":"ถ้าหาสาเหตุเจอแล้ว จะบีบให้แคบลงก็ได้ แต่ถ้าขยายทั้งที่ไม่รู้เหตุผล การทดสอบจะผ่าน และเหมือนครั้งนี้ คุณจะพลาดสถานะซ่อนอยู่ฝั่งอ้างอิง"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/th/games/">เกม</a><a href="/th/blog/">บล็อก</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/th/blog/">บล็อก</a> · เบื้องหลัง</p>
+    <p class="kicker">บันทึกความพลาดของนักพัฒนาอินดี้</p>
+    <h1>ย้ายจาก Unity ไป Godot แล้วมุมกล้องแยกเป็น 51.67 กับ 51.99</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-16">2026-12-16</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg" alt="หน้าจอเล่นของ Slime Simulator ในสไลม์สีชมพูมีหัวใจกับเชอร์รีลอยอยู่ และด้านล่างมีปุ่ม Change, Studio และ Recipes 9/24" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/slimesimulator.png" alt="เกมสไลม์: ทำสไลม์ ASMR" width="52" height="52">
+  <p class="gs-title">เกมสไลม์: ทำสไลม์ ASMR</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dth%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">ระหว่างย้ายเกมสไลม์จาก Unity ไป Godot ผมรันสคริปต์เดียวกันบนทั้งสองเอนจินเพื่อเทียบ และมุมกล้อง (FOV) คลาดกัน 0.3 คือ 51.67 กับ 51.99 ตอนแรกผมสงสัยการคำนวณฝั่ง Godot แต่สาเหตุกลับตรงข้าม เวอร์ชัน Unity ที่ใช้เป็นเฉลยข้ามเอฟเฟกต์ «พบสายพันธุ์ใหม่» ไปเพราะค่าที่ค้างจากการทดสอบรอบก่อน ฝั่งที่สั่นคลอนคือต้นแบบที่ใช้อ้างอิง ไม่ใช่ฝั่งที่ย้ายมา</p>
+    <nav class="toc"><p>สารบัญ</p><ol><li><a href="#s1">ย้ายอะไรและเทียบอะไร</a></li><li><a href="#s2">มุมกล้องคลาด 0.3</a></li><li><a href="#s3">ที่สงสัยก่อนคือ Godot</a></li><li><a href="#s4">ตัวการคือค่าที่บันทึกไว้ฝั่ง Unity</a></li><li><a href="#s5">สิ่งที่แก้และสิ่งที่บีบ</a></li><li><a href="#s6">ถ้าคุณอยู่ในสถานการณ์เดียวกัน</a></li></ol></nav>
+    <section id="s1"><h2>ย้ายอะไรและเทียบอะไร</h2>
+<p>Slime Simulator เป็นเกมที่ใช้มือกด ดึง และบิดสไลม์ แล้วดาวกับหัวใจข้างในจะขยับตาม เป้าหมายของวันที่ย้ายเกมจาก Unity ไป Godot มีบรรทัดเดียว คือใส่อินพุตเดียวกับเวอร์ชัน Unity แล้วต้องได้ตัวเลขเดียวกัน</p>
+<p>การเทียบด้วยตามักตกหล่น ผมจึงรันสคริปต์เดียวกันบนสองเอนจินเหมือนกันทุกอย่าง แล้วดึงสถานะหน้าจอออกมาเป็นตัวเลขเพื่อเทียบ ชั้นกติกาตรงกันทั้ง 55 รายการ หน้าตาของสายพันธุ์ใหม่ 30 ชนิดที่เพิ่มเข้ามาก็ตรง 30 จาก 30 ส่วนหน้าจอร้านค้าเทียบกัน 58 สถานะบนอุปกรณ์ 5 แบบ</p>
+<div class="tbl"><table><thead><tr><th>สิ่งที่เทียบ</th><th>ผล</th><th>ความหมาย</th></tr></thead><tbody><tr><td>ชั้นกติกา (การคำนวณ สถานะ)</td><td>ตรง 55/55</td><td>อินพุตเดียวกัน ผลเดียวกัน</td></tr><tr><td>หน้าตาสายพันธุ์ใหม่ 30 ชนิด</td><td>ตรง 30/30</td><td>เทียบสีและรูปทรง</td></tr><tr><td>หน้าจอร้านค้า</td><td>58 สถานะ × 5 อุปกรณ์</td><td>เทียบทีละอุปกรณ์</td></tr><tr><td>เฟรมบนมือถือทดสอบ</td><td>Godot 59.8fps · Unity 59.8fps</td><td>เครื่องเดียวกัน ค่าเดียวกัน</td></tr></tbody></table></div>
+<figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/studio.jpg" alt="หน้าจอ Slime Studio มีช่องเลือกสีย้อมและวัตถุที่ผสมเพิ่ม ปุ่ม Mix กับ Save และด้านล่างมีฐานสไลม์ที่ทำไว้แล้วแปดอัน" loading="lazy" decoding="async"><figcaption>หน้าจอ Studio ก็เทียบด้วยวิธีเดียวกัน</figcaption></figure></section>
+<section id="s2"><h2>มุมกล้องคลาด 0.3</h2>
+<p>ตัวเลขไม่ตรงกันในช่วงที่กล้องเคลื่อนตามสคริปต์ FOV ของ Unity คือ 51.989 ส่วน Godot คือ 51.67 ต่างกัน 0.3 กว่าๆ ซึ่งตามองไม่เห็น และตอนนั้นการทดสอบนี้ตั้งค่าเผื่อ FOV ไว้หลวมที่ 0.5 จึงผ่านอยู่แล้ว</p>
+<p>ถ้าปล่อยค่าเผื่อกว้างไว้ การทดสอบก็ยังเขียวอยู่ดี แต่สคริปต์เดียวกันให้ตัวเลขต่างกันโดยอธิบายไม่ได้ ผมรู้สึกไม่สบายใจ จึงตัดสินใจว่าจะไม่บีบค่าเผื่อจนกว่าจะหาสาเหตุเจอ</p>
+</section>
+<section id="s3"><h2>ที่สงสัยก่อนคือ Godot</h2>
+<p>สิ่งแรกที่ผมดูคือการคำนวณที่ทำให้กล้องสั่นลดลง ถ้าเวลาเฟรมที่ป้อนเข้าไปต่างแม้นิดเดียว ค่าการหน่วงก็เปลี่ยน และ FOV ก็คลาดตามไปด้วย ผมไล่เทียบการคำนวณฝั่ง Godot กับ Unity ทีละบรรทัด แต่ตัวเลขยังเหมือนเดิม</p>
+<p>หลังจากแน่ใจว่าฝั่งที่ย้ายมาไม่ผิด ผมจึงเปลี่ยนคำถามว่า เวอร์ชัน Unity ที่เชื่อว่าเป็นเฉลยนั้นรันในสภาพที่สะอาดจริงหรือเปล่า</p>
+</section>
+<section id="s4"><h2>ตัวการคือค่าที่บันทึกไว้ฝั่ง Unity</h2>
+<p>เฉลยของ Unity รันบนค่าที่บันทึกไว้จริงของแอปที่เปิดบน Mac รอบสำรวจก่อนหน้านั้นได้บันทึกสายพันธุ์ Glossy ลงในสมุดสะสมไว้แล้ว และถ้าสายพันธุ์นั้นอยู่ในสมุดแล้ว เอฟเฟกต์ «พบสายพันธุ์ใหม่» ก็จะไม่ขึ้นในวินาทีที่การทดสอบเริ่ม เอฟเฟกต์นี้ทำให้กล้องกระตุก 0.7 และปล่อยประกายแวววาว</p>
+<p>เวอร์ชัน Godot มีสมุดสะสมว่างอยู่ ในจังหวะเดียวกันเอฟเฟกต์การพบจึงขึ้นตามปกติ และเพราะเอฟเฟกต์นั้นทำให้กล้องกระตุก FOV ของสองเวอร์ชันจึงไปจบที่ค่าต่างกัน ไม่มีฝั่งไหนผิด แค่ทั้งสองเริ่มจากสถานะสมุดสะสมที่ต่างกัน</p>
+<ul><li>เฉลย Unity: มี Glossy ที่การทดสอบก่อนหน้าบันทึกไว้ จึงไม่มีเอฟเฟกต์การพบ</li><li>Godot: เริ่มจากสมุดสะสมว่าง จึงมีเอฟเฟกต์การพบ</li><li>FOV ที่ต่างกันไม่ใช่การคำนวณผิด แต่เป็นสถานะเริ่มต้นที่ต่างกัน</li></ul>
+</section>
+<section id="s5"><h2>สิ่งที่แก้และสิ่งที่บีบ</h2>
+<p>ผมตรึงสถานะเริ่มต้นไว้ในสคริปต์ โดยระบุว่าสมุดสะสมตอนเริ่มทดสอบมี Glossy อยู่แล้ว และให้ตัวเล่นซ้ำการทดสอบของ Godot ใส่ค่านั้นลงสมุด ตอนนี้ FOV ช่วงเคลื่อนที่ของ Unity คือ 51.98905 และ Godot ก็ 51.98905 เท่ากัน</p>
+<p>หลังจากนั้นผมจึงบีบค่าเผื่อจาก 0.5 เหลือ 0.01 และการทดสอบที่เทียบ 504 ช่องได้ผลล้มเหลว 0 ช่อง ถ้าตอนแรกผมขยายค่าเผื่อเพื่อกลบเรื่องนี้ ผมคงไม่มีวันรู้ว่าเฉลยของ Unity พึ่งค่าที่บันทึกไว้อยู่</p>
+</section>
+<section id="s6"><h2>ถ้าคุณอยู่ในสถานการณ์เดียวกัน</h2>
+<p>ถ้าคุณเป็นนักพัฒนาอินดี้ที่กำลังย้ายเอนจิน ผมแนะนำให้จดสถานะเริ่มต้นของเวอร์ชันอ้างอิงไว้ก่อน เกมที่ค่าบันทึก สมุดสะสม หรือการตั้งค่าเปลี่ยนไประหว่างทดสอบ ไม่มีอะไรรับประกันว่าเวอร์ชันอ้างอิงจะเริ่มจากจุดเดียวกันทุกครั้ง</p>
+<ul><li>ก่อนเทียบ ทำให้สถานะเริ่มต้นของสองเวอร์ชัน (ค่าบันทึก สมุดสะสม การตั้งค่า) เหมือนกัน</li><li>ถ้าเจอตัวเลขคลาด อย่าเพิ่งขยายค่าเผื่อ ให้หาสาเหตุก่อน</li><li>ก่อนสงสัยฝั่งที่ย้ายมา ลองล้างค่าที่บันทึกของเวอร์ชันอ้างอิงดูสักครั้ง</li><li>ถ้าจดสถานะเริ่มต้นไว้ในสคริปต์ การย้ายครั้งต่อไปก็ใช้ซ้ำได้</li></ul>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>ย้ายจาก Unity ไป Godot แล้วหน้าจอจะต่างไปไหม</summary><p>ในกรณีของผม กติกาทั้ง 55 รายการตรงกัน และเฟรมบนมือถือทดสอบก็เท่ากัน คือ Unity 59.8fps และ Godot 59.8fps แต่ถ้าไม่ทำให้สถานะเริ่มต้นของสองเอนจินเหมือนกัน เอฟเฟกต์อาจทำให้ตัวเลขอย่างกล้องคลาดได้</p></details><details><summary>ตอนเปลี่ยนเอนจิน จะเช็กได้อย่างไรว่าผลเหมือนกัน</summary><p>ผมรันสคริปต์อินพุตเดียวกันบนสองเอนจิน แล้วดึงสถานะหน้าจอออกมาเป็นตัวเลขเพื่อเทียบ ความต่างที่ตามองข้ามไปจะเห็นได้จากตัวเลข ยิ่งตั้งค่าเผื่อแคบ ก็ยิ่งหาสาเหตุได้ตรงจุด</p></details><details><summary>Godot ใช้ทำเกมมือถือได้ไหม</summary><p>หลังจากย้าย Slime Simulator ไป Godot แล้วลองรันบนมือถือ เฟรมเท่ากับเวอร์ชัน Unity คือ 59.8fps แต่นี่เป็นค่าที่วัดจากเกมเดียว จึงบอกไม่ได้ว่าทุกเกมจะเหมือนกัน</p></details><details><summary>ขยายค่าเผื่อของการทดสอบได้ไหม</summary><p>ถ้าหาสาเหตุเจอแล้ว จะบีบให้แคบลงก็ได้ แต่ถ้าขยายทั้งที่ไม่รู้เหตุผล การทดสอบจะผ่าน และเหมือนครั้งนี้ คุณจะพลาดสถานะซ่อนอยู่ฝั่งอ้างอิง</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/slimesimulator.png" alt="เกมสไลม์: ทำสไลม์ ASMR" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">สไลม์ ASMR นุ่มนิ่ม</p><p class="gb-title"><a href="/th/games/slimesimulator/">เกมสไลม์: ทำสไลม์ ASMR</a></p><p class="gb-hook">ลองเล่น Slime Simulator ที่ย้ายเอนจินแล้วด้วยตัวเอง</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dth%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>บทความอื่น</h2><div class="cards"><a class="pcard" href="/th/blog/mobile-gas-station-games-compared/"><img src="/blog/img/mobile-gas-station-games-compared/road.jpg" alt="" loading="lazy"><span class="pc-type"></span><b>ลองเปิดเกมปั๊มน้ำมัน 3 เกมบน Android อีกครั้ง ทิ้งไว้ข้ามคืนได้เงินกี่ชั่วโมง</b><span class="pc-desc">กลับมาเปิดเกมหลังผ่านไป 9 ชั่วโมง 21 นาที แต่ในตู้เซฟมีรายได้แค่ 4 ชั่วโมง พอเปลี่ยนเกมแล้วปัดไปทางขวา ช่างก็เดินไปหากองยางเก่า</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>ภาษาอื่น</span><a href="/en/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="en" lang="en">English</a><a href="/ko/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>ไทย</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

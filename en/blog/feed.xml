@@ -7,6 +7,13 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Moving from Unity to Godot, My FOV Split into 51.67 and 51.99</title>
+    <link>https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/</guid>
+    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
+    <description>I moved my slime game from Unity to Godot and ran the same script in both engines. The FOV came out 51.67 vs 51.99, and the cause was a saved value in the original, not the port.</description>
+  </item>
+  <item>
     <title>Three gas station games on Android, from collecting cash to clearing scrap</title>
     <link>https://dumbgamelab.com/en/blog/mobile-gas-station-games-compared/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/mobile-gas-station-games-compared/</guid>
@@ -223,13 +230,6 @@
     <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
     <description>Chopsticks was published in 1877 by 16-year-old Euphemia Allan under a pen name. Its original title was The Celebrated Chop Waltz, and it is the only piece she ever had published.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/chopsticks-waltz.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Keyboard Tower ASMR Game Picks: We Opened 9 on a Phone</title>
-    <link>https://dumbgamelab.com/en/blog/games-like-keyboard-asmr-tower-mobile/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/games-like-keyboard-asmr-tower-mobile/</guid>
-    <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
-    <description>We installed 8 keyboard tower style Android games plus our own Wakppu Tower on a work phone. First screens, offline relaunch, and which ones are really about climbing.</description>
   </item>
 </channel>
 </rss>

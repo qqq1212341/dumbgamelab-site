@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>Unity 轉 Godot 時，視角值分成 51.67 和 51.99</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/</guid>
+    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
+    <description>把史萊姆遊戲從 Unity 移植到 Godot，並用同一份腳本在兩個引擎上跑一遍做比對。視角出現 51.67 和 51.99 的落差，原因不在移植的一方，而在原版的存檔值。</description>
+  </item>
+  <item>
     <title>手機加油站遊戲實測三款，睡一晚能領幾小時的收益？</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/mobile-gas-station-games-compared/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/mobile-gas-station-games-compared/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/roblox-asmr-tower-on-phone/</guid>
     <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
     <description>想在手機玩 Roblox 的 ASMR 塔嗎？整理了用 Roblox App 進入的方式，以及不需要 Roblox、只用一個 App 就能爬的 8 張地圖 ASMR 跳躍遊戲瓦普塔，兩者有什麼不同。</description>
-  </item>
-  <item>
-    <title>新開的 165 張工單裡，有 122 張是同一種檢查</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/tickets-165-122-same-bug/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/tickets-165-122-same-bug/</guid>
-    <pubDate>Fri, 13 Nov 2026 15:00:00 GMT</pubDate>
-    <description>一天新開了 165 張工單，其中 122 張是同一個畫面檢查工具開的，光是文字與按鈕重疊就 101 張。這篇寫待辦清單從 278 張變成 412 張那天的數字，還有我又想用一張工單去解決工單太多，判斷錯在哪裡。</description>
   </item>
 </channel>
 </rss>

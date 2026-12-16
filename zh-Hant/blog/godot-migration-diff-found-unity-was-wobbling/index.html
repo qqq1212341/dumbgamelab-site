@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 轉 Godot 時視角差了 0.3：出錯的是原版</title>
+<meta name="description" content="把史萊姆遊戲從 Unity 移植到 Godot，並用同一份腳本在兩個引擎上跑一遍做比對。視角出現 51.67 和 51.99 的落差，原因不在移植的一方，而在原版的存檔值。">
+<link rel="canonical" href="https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" type="application/rss+xml" href="/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Unity 轉 Godot 時視角差了 0.3：出錯的是原版">
+<meta property="og:description" content="把史萊姆遊戲從 Unity 移植到 Godot，並用同一份腳本在兩個引擎上跑一遍做比對。視角出現 51.67 和 51.99 的落差，原因不在移植的一方，而在原版的存檔值。">
+<meta property="og:url" content="https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Unity 轉 Godot 時，視角值分成 51.67 和 51.99","description":"把史萊姆遊戲從 Unity 移植到 Godot，並用同一份腳本在兩個引擎上跑一遍做比對。視角出現 51.67 和 51.99 的落差，原因不在移植的一方，而在原版的存檔值。","inLanguage":"zh-TW","datePublished":"2026-12-16","dateModified":"2026-12-16","image":"https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg","mainEntityOfPage":"https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"史萊姆遊戲：療癒 ASMR 捏捏樂模擬器","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://dumbgamelab.com/zh-Hant/blog/"},{"@type":"ListItem","position":3,"name":"Unity 轉 Godot 時，視角值分成 51.67 和 51.99","item":"https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"從 Unity 轉到 Godot，畫面會不一樣嗎？","acceptedAnswer":{"@type":"Answer","text":"以我的情況來說，規則的 55 個項目全部一致，測試機的幀率也相同，Unity 是 59.8fps，Godot 也是 59.8fps。不過，如果兩個引擎的起始狀態沒有對齊，攝影機這類數字可能會因為演出而出現落差。"}},{"@type":"Question","name":"換引擎時，怎麼確認結果是一樣的？","acceptedAnswer":{"@type":"Answer","text":"我讓同一份輸入腳本在兩個引擎上跑，把畫面狀態轉成數字來比對。用眼睛會漏掉的差異，轉成數字就看得出來。容許誤差抓得越窄，越能準確找出原因。"}},{"@type":"Question","name":"Godot 適合用來做手機遊戲嗎？","acceptedAnswer":{"@type":"Answer","text":"我把史萊姆模擬器移植到 Godot 並在手機上實測，幀率和 Unity 版一樣是 59.8fps。這只是在一款遊戲上量到的數值，不能說所有遊戲都一樣。"}},{"@type":"Question","name":"測試的容許誤差可以放寬嗎？","acceptedAnswer":{"@type":"Answer","text":"找到原因之後可以收緊。如果不知道原因就放寬，測試雖然會通過，卻會像這次一樣漏掉基準版隱藏的狀態。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/zh-Hant/games/">遊戲</a><a href="/zh-Hant/blog/">部落格</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/zh-Hant/blog/">部落格</a> · 開發幕後</p>
+    <p class="kicker">獨立開發失誤紀錄</p>
+    <h1>Unity 轉 Godot 時，視角值分成 51.67 和 51.99</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-16">2026-12-16</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg" alt="史萊姆模擬器的遊玩畫面。粉紅色史萊姆裡漂浮著愛心和櫻桃裝飾，下方可見 Change、Studio、Recipes 9/24 按鈕" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/slimesimulator.png" alt="史萊姆遊戲：療癒 ASMR 捏捏樂模擬器" width="52" height="52">
+  <p class="gs-title">史萊姆遊戲：療癒 ASMR 捏捏樂模擬器</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dzh-Hant%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">把史萊姆遊戲從 Unity 移植到 Godot 的過程中，我用同一份腳本在兩個引擎上跑，比對後發現攝影機視角差了 0.3，分別是 51.67 和 51.99。一開始我懷疑是 Godot 這邊的計算。結果剛好相反。被當成標準答案的 Unity 版，因為上一次測試留下的存檔值，跳過了「首次發現新品種」的演出。出問題的不是移植的一方，而是當基準的一方在晃動。</p>
+    <nav class="toc"><p>本文目錄</p><ol><li><a href="#s1">移植了什麼，又比對了什麼</a></li><li><a href="#s2">視角差了 0.3</a></li><li><a href="#s3">我最先懷疑的是 Godot</a></li><li><a href="#s4">元兇是 Unity 這邊的存檔值</a></li><li><a href="#s5">修正了什麼，收緊了什麼</a></li><li><a href="#s6">如果你也在換引擎</a></li></ol></nav>
+    <section id="s1"><h2>移植了什麼，又比對了什麼</h2>
+<p>史萊姆模擬器是一款用手按壓、拉長、扭轉史萊姆，裡面的星星和愛心就會跟著動的遊戲。把它從 Unity 移植到 Godot 的那天，目標只有一句話：給 Unity 版同樣的輸入，就必須得到同樣的數字。</p>
+<p>用眼睛比對會漏掉很多東西，所以我讓同一份腳本在兩個引擎上完全一樣地跑，再把畫面狀態轉成數字來對照。規則層的 55 個項目全部一致。新增的 30 個品種，外觀也是 30 個全部一致，商店畫面則是 58 種狀態在 5 台裝置上逐一比對。</p>
+<div class="tbl"><table><thead><tr><th>比對項目</th><th>結果</th><th>意義</th></tr></thead><tbody><tr><td>規則層（計算、狀態）</td><td>55/55 一致</td><td>輸入相同，結果相同</td></tr><tr><td>新品種 30 個外觀</td><td>30/30 一致</td><td>顏色、形狀比對</td></tr><tr><td>商店畫面</td><td>58 種狀態 × 5 台裝置</td><td>每台裝置都比對</td></tr><tr><td>測試機幀率</td><td>Godot 59.8fps · Unity 59.8fps</td><td>同一台裝置，數值相同</td></tr></tbody></table></div>
+<figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/studio.jpg" alt="Slime Studio 畫面。可選擇染料與添加物的欄位、Mix 和 Save 按鈕，下方排列著已做好的八個史萊姆基底" loading="lazy" decoding="async"><figcaption>工作室畫面也用同樣的方式做了比對。</figcaption></figure></section>
+<section id="s2"><h2>視角差了 0.3</h2>
+<p>在腳本中攝影機移動的那一段，數字對不上。Unity 版的視角是 51.989，Godot 版是 51.67。差距只有 0.3 多一點，肉眼根本看不出來，而且到那時為止這項測試把視角的容許誤差放寬到 0.5，所以其實是會通過的數字。</p>
+<p>就算容許值一直放寬，測試大概也會是綠燈。但同一份腳本跑出不同數字，原因卻說不清楚，我覺得很不舒服，所以決定在找到原因之前，不收緊容許值。</p>
+</section>
+<section id="s3"><h2>我最先懷疑的是 Godot</h2>
+<p>最先檢查的是攝影機晃動逐漸衰減的計算。只要輸入的幀時間稍有不同，衰減就會不一樣，視角也會跟著出現落差。我把 Godot 這邊的計算逐行對照 Unity，數字還是原樣。</p>
+<p>確認移植的一方沒有錯之後，我才換了個問題：被我當成標準答案的 Unity 版，真的是在乾淨的狀態下跑的嗎？</p>
+</section>
+<section id="s4"><h2>元兇是 Unity 這邊的存檔值</h2>
+<p>Unity 的標準答案，是在 Mac 上執行的 App 的實際存檔值之上跑出來的。在它之前跑的探測回合，已經把 Glossy 品種存進了圖鑑。圖鑑裡已有的品種，在測試開始的那一刻就不會出現「首次發現新品種」的演出。這段演出會把攝影機彈開 0.7，並爆出閃光。</p>
+<p>Godot 版的圖鑑是空的，同一時間點正常播出了發現演出，而那段演出彈動了攝影機，兩個版本的視角才會落在不同的值。所以沒有任何一邊算錯，只是兩個版本從不同的圖鑑狀態出發而已。</p>
+<ul><li>Unity 標準答案：前一項測試存下了 Glossy，所以沒有發現演出</li><li>Godot：從空圖鑑開始，所以出現發現演出</li><li>視角的差異不是計算錯誤，而是起始狀態不同</li></ul>
+</section>
+<section id="s5"><h2>修正了什麼，收緊了什麼</h2>
+<p>我把起始狀態寫死在腳本裡。腳本中註明這項測試的起始圖鑑已經包含 Glossy，並讓 Godot 的測試重播器把這個值放進圖鑑。現在移動段的視角，Unity 是 51.98905，Godot 也是 51.98905，完全相同。</p>
+<p>之後才把容許誤差從 0.5 收緊到 0.01，比對 504 格的測試，失敗數是 0。如果當初先放寬容許值把問題蓋過去，我大概永遠不會知道 Unity 的標準答案其實依賴存檔值。</p>
+</section>
+<section id="s6"><h2>如果你也在換引擎</h2>
+<p>如果你也是獨立開發者，正在換引擎，建議先把基準版的起始狀態記下來。存檔值、圖鑑、設定會在測試途中改變的遊戲，無法保證基準版每次都從同一個地方出發。</p>
+<ul><li>比對之前，先讓兩個版本的起始狀態（存檔值、圖鑑、設定）一致</li><li>數字對不上時，不要先放寬容許值，先找原因</li><li>在懷疑移植的一方之前，先把基準版的存檔值清空看看</li><li>把起始狀態寫進腳本，下次換引擎時也能重複使用</li></ul>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>從 Unity 轉到 Godot，畫面會不一樣嗎？</summary><p>以我的情況來說，規則的 55 個項目全部一致，測試機的幀率也相同，Unity 是 59.8fps，Godot 也是 59.8fps。不過，如果兩個引擎的起始狀態沒有對齊，攝影機這類數字可能會因為演出而出現落差。</p></details><details><summary>換引擎時，怎麼確認結果是一樣的？</summary><p>我讓同一份輸入腳本在兩個引擎上跑，把畫面狀態轉成數字來比對。用眼睛會漏掉的差異，轉成數字就看得出來。容許誤差抓得越窄，越能準確找出原因。</p></details><details><summary>Godot 適合用來做手機遊戲嗎？</summary><p>我把史萊姆模擬器移植到 Godot 並在手機上實測，幀率和 Unity 版一樣是 59.8fps。這只是在一款遊戲上量到的數值，不能說所有遊戲都一樣。</p></details><details><summary>測試的容許誤差可以放寬嗎？</summary><p>找到原因之後可以收緊。如果不知道原因就放寬，測試雖然會通過，卻會像這次一樣漏掉基準版隱藏的狀態。</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/slimesimulator.png" alt="史萊姆遊戲：療癒 ASMR 捏捏樂模擬器" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">史萊姆 ASMR 捏捏樂</p><p class="gb-title"><a href="/zh-Hant/games/slimesimulator/">史萊姆遊戲：療癒 ASMR 捏捏樂模擬器</a></p><p class="gb-hook">來親手玩玩看換了引擎的史萊姆模擬器。</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dzh-Hant%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>更多文章</h2><div class="cards"><a class="pcard" href="/zh-Hant/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>溫泉與澡堂題材的遊戲8款，用商店標示比較</b><span class="pc-desc">溫泉、澡堂題材的遊戲，依 Steam、Google Play、App Store 原文標示排成一張表。價格、評價、是否放置、有沒有韓文與日文都列出，也寫了我們自己遊戲的弱點。</span></a><a class="pcard" href="/zh-Hant/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-zh-Hant.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>離線也能玩的放置經營手遊，用商店標示篩出的8款</b><span class="pc-desc">放置經營手遊哪些能離線玩？依 Google Play 與 App Store 原文標示，把標籤、說明、價格、廣告列成一張表，也寫出我們自己遊戲的弱點。</span></a><a class="pcard" href="/zh-Hant/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-zh-Hant.jpg" alt="" loading="lazy"><span class="pc-type">類似遊戲</span><b>開羅遊戲玩完了：依喜歡的味道挑下一款，共14款</b><span class="pc-desc">玩過一輪開羅遊戲（Kairosoft）的人，下一款可以從「短時間慢慢養、經營小店照顧員工、看居民的人生、擺設搭配益智」四個方向挑。我們確認了14款遊戲的Steam定價、評價與介面語言。</span></a><a class="pcard" href="/zh-Hant/blog/best-pc-cafe-games-2026/"><img src="/blog/img/best-pc-cafe-games-2026/hero.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>網咖經營遊戲 2026,連 iPhone 也有的 17 款</b><span class="pc-desc">想找網咖模擬器?我們挑出 iPhone、Android、Steam 共 17 款網咖經營遊戲,附上直接在商店頁面讀到的價格、評分、離線標示,也寫出我們自家遊戲的缺點。</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>新遊戲與小消息，大約每月一封。</p><input type="email" name="email" required placeholder="電子郵件地址" aria-label="電子郵件地址"><input type="hidden" name="embed" value="1"><button type="submit">訂閱</button></form></section>
+<div class="langs"><div class="langs-in"><span>其他語言</span><a href="/en/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="en" lang="en">English</a><a href="/ko/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ja" lang="ja">日本語</a><b>繁體中文</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

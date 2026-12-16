@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching from Unity to Godot: My Camera FOV Was Off by 0.3, and the Original Was Wrong</title>
+<meta name="description" content="I moved my slime game from Unity to Godot and ran the same script in both engines. The FOV came out 51.67 vs 51.99, and the cause was a saved value in the original, not the port.">
+<link rel="canonical" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/">
+<link rel="alternate" type="application/rss+xml" href="/en/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Switching from Unity to Godot: My Camera FOV Was Off by 0.3, and the Original Was Wrong">
+<meta property="og:description" content="I moved my slime game from Unity to Godot and ran the same script in both engines. The FOV came out 51.67 vs 51.99, and the cause was a saved value in the original, not the port.">
+<meta property="og:url" content="https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Moving from Unity to Godot, My FOV Split into 51.67 and 51.99","description":"I moved my slime game from Unity to Godot and ran the same script in both engines. The FOV came out 51.67 vs 51.99, and the cause was a saved value in the original, not the port.","inLanguage":"en","datePublished":"2026-12-16","dateModified":"2026-12-16","image":"https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg","mainEntityOfPage":"https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Slime Making Simulator: ASMR","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/en/blog/"},{"@type":"ListItem","position":3,"name":"Moving from Unity to Godot, My FOV Split into 51.67 and 51.99","item":"https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the screen look different after moving from Unity to Godot?","acceptedAnswer":{"@type":"Answer","text":"In my case all 55 rules matched, and the work phone frame rate was the same, 59.8fps on Unity and 59.8fps on Godot. But if you don't match the starting state of both engines, an effect can make numbers like the camera drift apart."}},{"@type":"Question","name":"How do you check that the result is the same after switching engines?","acceptedAnswer":{"@type":"Answer","text":"I ran the same input script in both engines, pulled the screen state out as numbers, and compared them. Numbers show differences the eye misses. The tighter the tolerance, the more precisely you find the cause."}},{"@type":"Question","name":"Is Godot good enough for mobile games?","acceptedAnswer":{"@type":"Answer","text":"I moved Slime Simulator to Godot and ran it on a phone, and the frame rate was 59.8fps, the same as the Unity build. That is a value measured on one game, so I can't say it holds for every game."}},{"@type":"Question","name":"Is it okay to widen a test tolerance?","acceptedAnswer":{"@type":"Answer","text":"Tightening it is fine once you have found the cause. If you widen it without knowing why, the test passes but misses a hidden state on the reference side, like this time."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/en/games/">Games</a><a href="/en/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/en/blog/">Blog</a> · Behind the scenes</p>
+    <p class="kicker">Solo dev mistake log</p>
+    <h1>Moving from Unity to Godot, My FOV Split into 51.67 and 51.99</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-16">2026-12-16</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg" alt="Play screen of Slime Simulator. Heart and cherry charms float inside a pink slime, with Change, Studio and Recipes 9/24 buttons below" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/slimesimulator.png" alt="Slime Making Simulator: ASMR" width="52" height="52">
+  <p class="gs-title">Slime Making Simulator: ASMR</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Den%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">While moving my slime game from Unity to Godot, I ran the same script in both engines and compared the numbers. The camera FOV was off by 0.3, 51.67 against 51.99. I suspected my Godot math first. It was the other way around. The Unity build I treated as the answer was skipping the new-species discovery effect because of a value left over from an earlier test. The reference was wobbling, not the port.</p>
+    <nav class="toc"><p>In this post</p><ol><li><a href="#s1">What I moved and what I compared</a></li><li><a href="#s2">The FOV was off by 0.3</a></li><li><a href="#s3">I suspected Godot first</a></li><li><a href="#s4">The culprit was a saved value on the Unity side</a></li><li><a href="#s5">What I fixed and what I tightened</a></li><li><a href="#s6">If you are in the same spot</a></li></ol></nav>
+    <section id="s1"><h2>What I moved and what I compared</h2>
+<p>Slime Simulator is a game where you press, stretch and twist a slime and the stars and hearts inside follow your hand. The goal on the day I moved it from Unity to Godot fit in one line: the same input should produce the same numbers as the Unity build.</p>
+<p>Comparing by eye misses a lot, so I ran one script identically in both engines, pulled the screen state out as numbers, and matched them. All 55 items in the rules layer matched. The looks of the 30 new species I added matched 30 of 30, and I checked the shop screen across 58 states on 5 devices.</p>
+<div class="tbl"><table><thead><tr><th>What I compared</th><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td>Rules layer (math, state)</td><td>55/55 match</td><td>Same input, same result</td></tr><tr><td>Looks of 30 new species</td><td>30/30 match</td><td>Color and shape check</td></tr><tr><td>Shop screen</td><td>58 states × 5 devices</td><td>Checked per device</td></tr><tr><td>Work phone frame rate</td><td>Godot 59.8fps · Unity 59.8fps</td><td>Same value on the same device</td></tr></tbody></table></div>
+<figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/studio.jpg" alt="Slime Studio screen. A panel for picking dyes and additives, Mix and Save buttons, and eight finished slime bases below" loading="lazy" decoding="async"><figcaption>I checked the Studio screen the same way.</figcaption></figure></section>
+<section id="s2"><h2>The FOV was off by 0.3</h2>
+<p>The numbers split in the stretch where the camera moves in the script. The Unity FOV was 51.989 and the Godot FOV was 51.67. A gap of about 0.3 is invisible to the eye, and that test had a loose FOV tolerance of 0.5, so it was technically passing.</p>
+<p>If I had left the tolerance wide, the test would have stayed green. But I couldn&#39;t let go of the fact that the same script gave different numbers for no reason I could explain, so I decided not to tighten the tolerance until I found out why.</p>
+</section>
+<section id="s3"><h2>I suspected Godot first</h2>
+<p>The first thing I checked was the math that fades out camera shake. If the frame time goes in even slightly differently, the damping changes and the FOV drifts. I lined up the Godot code with Unity one line at a time, and the numbers stayed the same.</p>
+<p>Only after confirming the port had no fault did I change the question. Was the Unity build I trusted as the answer really running from a clean state?</p>
+</section>
+<section id="s4"><h2>The culprit was a saved value on the Unity side</h2>
+<p>The Unity answer was running on the real saved data of the app I launched on my Mac. An earlier probe run had already saved the Glossy species into the collection, and when a species is already in the collection, the new-species discovery effect does not play the moment the test starts. That effect kicks the camera by 0.7 and bursts sparkles.</p>
+<p>The Godot build had an empty collection, so the discovery effect played normally at that moment, and the camera kick sent the two builds to different FOV values. Nothing was wrong in either one. The two builds just started from different collection states.</p>
+<ul><li>Unity answer: Glossy saved by an earlier test, so no discovery effect</li><li>Godot: started from an empty collection, so the discovery effect played</li><li>The FOV gap was a difference in starting state, not a math error</li></ul>
+</section>
+<section id="s5"><h2>What I fixed and what I tightened</h2>
+<p>I pinned the starting state in the script. I wrote down that this test starts with Glossy already in the collection, and made Godot&#39;s test player put that value in the collection. Now the FOV in the camera-move stretch is the same in both, 51.98905 in Unity and 51.98905 in Godot.</p>
+<p>Only then did I tighten the tolerance from 0.5 to 0.01, and the test comparing 504 cells came back with 0 failures. If I had widened the tolerance first to cover it up, I would never have learned that the Unity answer was leaning on a saved value.</p>
+</section>
+<section id="s6"><h2>If you are in the same spot</h2>
+<p>If you are a solo dev moving engines, I&#39;d write down the starting state of the reference build first. In a game where saves, collections or settings change during a test, nothing guarantees the reference build starts from the same place every time.</p>
+<ul><li>Match the starting state of both builds (saves, collection, settings) before comparing</li><li>When a number drifts, find the cause before you widen the tolerance</li><li>Before suspecting the port, clear the reference build&#39;s saved data once</li><li>Write the starting state into the script and it gets reused on the next migration</li></ul>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Does the screen look different after moving from Unity to Godot?</summary><p>In my case all 55 rules matched, and the work phone frame rate was the same, 59.8fps on Unity and 59.8fps on Godot. But if you don&#39;t match the starting state of both engines, an effect can make numbers like the camera drift apart.</p></details><details><summary>How do you check that the result is the same after switching engines?</summary><p>I ran the same input script in both engines, pulled the screen state out as numbers, and compared them. Numbers show differences the eye misses. The tighter the tolerance, the more precisely you find the cause.</p></details><details><summary>Is Godot good enough for mobile games?</summary><p>I moved Slime Simulator to Godot and ran it on a phone, and the frame rate was 59.8fps, the same as the Unity build. That is a value measured on one game, so I can&#39;t say it holds for every game.</p></details><details><summary>Is it okay to widen a test tolerance?</summary><p>Tightening it is fine once you have found the cause. If you widen it without knowing why, the test passes but misses a hidden state on the reference side, like this time.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/slimesimulator.png" alt="Slime Making Simulator: ASMR" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Squishy Slime ASMR</p><p class="gb-title"><a href="/en/games/slimesimulator/">Slime Making Simulator: ASMR</a></p><p class="gb-hook">Press, stretch and swirl the slime, and the stars and hearts inside move with your fingers. Pick colors and mix-ins to make your own.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Den%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>More from the blog</h2><div class="cards"><a class="pcard" href="/en/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>We ran 9 Android ASMR games on a real phone</b><span class="pc-desc">We installed nine ASMR games on a Samsung Galaxy Z Flip5 and relaunched each in airplane mode. Install size, first screen and whether an ad blocks the game, checked on 20 November 2026.</span></a><a class="pcard" href="/en/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>Onsen and bathhouse games: 8 compared by what the store pages say</b><span class="pc-desc">Onsen and bathhouse games from Steam, Google Play and the App Store in one table: price, rating, idle or not, Korean and Japanese support, plus the weak spots of our own game.</span></a><a class="pcard" href="/en/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-en.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>Idle tycoon games that work offline: 8 picks sorted by store labels</b><span class="pc-desc">Which idle tycoon games work offline? Google Play tag, store wording, list price and ads in one table, plus our own game&#39;s weak spots.</span></a><a class="pcard" href="/en/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-en.jpg" alt="" loading="lazy"><span class="pc-type">Games like</span><b>Finished Kairosoft? 14 games to play next, sorted by what you loved</b><span class="pc-desc">If you have played through Kairosoft, here are 14 games sorted into four flavors: short grow-it sessions, running a shop, watching residents live, and layout puzzles. Steam list prices, review scores and UI languages checked by hand.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Read in</span><b>English</b><a href="/ko/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

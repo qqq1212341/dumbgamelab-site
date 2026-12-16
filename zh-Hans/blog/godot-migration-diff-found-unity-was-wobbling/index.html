@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 迁移 Godot 时视角差了 0.3：出错的是原版</title>
+<meta name="description" content="把史莱姆游戏从 Unity 迁移到 Godot，并用同一份脚本在两个引擎上跑一遍做对比。视角出现 51.67 和 51.99 的偏差，原因不在迁移的一方，而在原版的存档值。">
+<link rel="canonical" href="https://dumbgamelab.com/zh-Hans/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Unity 迁移 Godot 时视角差了 0.3：出错的是原版">
+<meta property="og:description" content="把史莱姆游戏从 Unity 迁移到 Godot，并用同一份脚本在两个引擎上跑一遍做对比。视角出现 51.67 和 51.99 的偏差，原因不在迁移的一方，而在原版的存档值。">
+<meta property="og:url" content="https://dumbgamelab.com/zh-Hans/blog/godot-migration-diff-found-unity-was-wobbling/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Unity 迁移 Godot 时，视角值分成了 51.67 和 51.99","description":"把史莱姆游戏从 Unity 迁移到 Godot，并用同一份脚本在两个引擎上跑一遍做对比。视角出现 51.67 和 51.99 的偏差，原因不在迁移的一方，而在原版的存档值。","inLanguage":"zh-CN","datePublished":"2026-12-16","dateModified":"2026-12-16","image":"https://dumbgamelab.com/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg","mainEntityOfPage":"https://dumbgamelab.com/zh-Hans/blog/godot-migration-diff-found-unity-was-wobbling/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"史莱姆游戏：治愈 ASMR 捏捏乐模拟器","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://dumbgamelab.com/zh-Hans/blog/"},{"@type":"ListItem","position":3,"name":"Unity 迁移 Godot 时，视角值分成了 51.67 和 51.99","item":"https://dumbgamelab.com/zh-Hans/blog/godot-migration-diff-found-unity-was-wobbling/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"从 Unity 迁移到 Godot，画面会不一样吗？","acceptedAnswer":{"@type":"Answer","text":"以我的情况来说，规则的 55 个项目全部一致，测试机的帧率也相同，Unity 是 59.8fps，Godot 也是 59.8fps。不过，如果两个引擎的起始状态没有对齐，摄像机这类数字可能会因为演出而出现偏差。"}},{"@type":"Question","name":"换引擎时，怎么确认结果是一样的？","acceptedAnswer":{"@type":"Answer","text":"我让同一份输入脚本在两个引擎上跑，把画面状态转成数字来对比。用眼睛会漏掉的差异，转成数字就能看出来。容差设得越窄，越能准确找出原因。"}},{"@type":"Question","name":"Godot 适合用来做手机游戏吗？","acceptedAnswer":{"@type":"Answer","text":"我把史莱姆模拟器迁移到 Godot 并在手机上实测，帧率和 Unity 版一样是 59.8fps。这只是在一款游戏上测到的数值，不能说所有游戏都一样。"}},{"@type":"Question","name":"测试的容差可以放宽吗？","acceptedAnswer":{"@type":"Answer","text":"找到原因之后可以收紧。如果不知道原因就放宽，测试虽然会通过，却会像这次一样漏掉基准版隐藏的状态。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/zh-Hans/games/">游戏</a><a href="/zh-Hans/blog/">博客</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/zh-Hans/blog/">博客</a> · 开发幕后</p>
+    <p class="kicker">独立开发踩坑记录</p>
+    <h1>Unity 迁移 Godot 时，视角值分成了 51.67 和 51.99</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-16">2026-12-16</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/play.jpg" alt="史莱姆模拟器的游玩画面。粉色史莱姆里漂浮着爱心和樱桃装饰，下方可见 Change、Studio、Recipes 9/24 按钮" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/slimesimulator.png" alt="史莱姆游戏：治愈 ASMR 捏捏乐模拟器" width="52" height="52">
+  <p class="gs-title">史莱姆游戏：治愈 ASMR 捏捏乐模拟器</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dzh-Hans%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="top" data-game="slimesimulator" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">把史莱姆游戏从 Unity 迁移到 Godot 的过程中，我用同一份脚本在两个引擎上跑，对比后发现摄像机视角差了 0.3，分别是 51.67 和 51.99。一开始我怀疑是 Godot 这边的计算。结果恰恰相反。被当作标准答案的 Unity 版，因为上一次测试留下的存档值，跳过了“首次发现新品种”的演出。出问题的不是迁移的一方，而是当基准的一方在晃动。</p>
+    <nav class="toc"><p>本文目录</p><ol><li><a href="#s1">迁移了什么，又对比了什么</a></li><li><a href="#s2">视角差了 0.3</a></li><li><a href="#s3">我最先怀疑的是 Godot</a></li><li><a href="#s4">罪魁祸首是 Unity 这边的存档值</a></li><li><a href="#s5">修好了什么，收紧了什么</a></li><li><a href="#s6">如果你也在换引擎</a></li></ol></nav>
+    <section id="s1"><h2>迁移了什么，又对比了什么</h2>
+<p>史莱姆模拟器是一款用手按压、拉长、扭转史莱姆，里面的星星和爱心就会跟着动的游戏。把它从 Unity 迁移到 Godot 的那天，目标只有一句话：给 Unity 版同样的输入，就必须得到同样的数字。</p>
+<p>用眼睛对比会漏掉很多东西，所以我让同一份脚本在两个引擎上完全一样地跑，再把画面状态转成数字来核对。规则层的 55 个项目全部一致。新增的 30 个品种，外观也是 30 个全部一致，商店界面则是 58 种状态在 5 台设备上逐一对比。</p>
+<div class="tbl"><table><thead><tr><th>对比项目</th><th>结果</th><th>含义</th></tr></thead><tbody><tr><td>规则层（计算、状态）</td><td>55/55 一致</td><td>输入相同，结果相同</td></tr><tr><td>新品种 30 个外观</td><td>30/30 一致</td><td>颜色、形状核对</td></tr><tr><td>商店界面</td><td>58 种状态 × 5 台设备</td><td>每台设备都对比</td></tr><tr><td>测试机帧率</td><td>Godot 59.8fps · Unity 59.8fps</td><td>同一台设备，数值相同</td></tr></tbody></table></div>
+<figure><img src="/blog/img/godot-migration-diff-found-unity-was-wobbling/studio.jpg" alt="Slime Studio 界面。可选择染料和添加物的栏位、Mix 和 Save 按钮，下方排列着已做好的八个史莱姆基底" loading="lazy" decoding="async"><figcaption>工作室界面也用同样的方式做了对比。</figcaption></figure></section>
+<section id="s2"><h2>视角差了 0.3</h2>
+<p>在脚本中摄像机移动的那一段，数字对不上。Unity 版的视角是 51.989，Godot 版是 51.67。差距只有 0.3 多一点，肉眼根本看不出来，而且到那时为止这项测试把视角的容差放宽到 0.5，所以其实是会通过的数字。</p>
+<p>就算容差一直放宽，测试大概也是绿灯。但同一份脚本跑出不同的数字，原因却说不清楚，我觉得很不舒服，所以决定在找到原因之前，不收紧容差。</p>
+</section>
+<section id="s3"><h2>我最先怀疑的是 Godot</h2>
+<p>最先检查的是摄像机抖动逐渐衰减的计算。只要输入的帧时间稍有不同，衰减就会不一样，视角也会跟着出现偏差。我把 Godot 这边的计算逐行对照 Unity，数字还是原样。</p>
+<p>确认迁移的一方没有错之后，我才换了个问题：被我当作标准答案的 Unity 版，真的是在干净的状态下跑的吗？</p>
+</section>
+<section id="s4"><h2>罪魁祸首是 Unity 这边的存档值</h2>
+<p>Unity 的标准答案，是在 Mac 上运行的 App 的实际存档值之上跑出来的。在它之前跑的探测回合，已经把 Glossy 品种存进了图鉴。图鉴里已有的品种，在测试开始的那一刻就不会出现“首次发现新品种”的演出。这段演出会把摄像机弹开 0.7，并爆出闪光。</p>
+<p>Godot 版的图鉴是空的，同一时间点正常播出了发现演出，而那段演出弹动了摄像机，两个版本的视角才会落在不同的值。所以没有任何一边算错，只是两个版本从不同的图鉴状态出发而已。</p>
+<ul><li>Unity 标准答案：前一项测试存下了 Glossy，所以没有发现演出</li><li>Godot：从空图鉴开始，所以出现发现演出</li><li>视角的差异不是计算错误，而是起始状态不同</li></ul>
+</section>
+<section id="s5"><h2>修好了什么，收紧了什么</h2>
+<p>我把起始状态写死在脚本里。脚本中注明这项测试的起始图鉴已经包含 Glossy，并让 Godot 的测试回放器把这个值放进图鉴。现在移动段的视角，Unity 是 51.98905，Godot 也是 51.98905，完全相同。</p>
+<p>之后才把容差从 0.5 收紧到 0.01，对比 504 格的测试，失败数是 0。如果当初先放宽容差把问题盖过去，我大概永远不会知道 Unity 的标准答案其实依赖存档值。</p>
+</section>
+<section id="s6"><h2>如果你也在换引擎</h2>
+<p>如果你也是独立开发者，正在换引擎，建议先把基准版的起始状态记下来。存档值、图鉴、设置会在测试途中改变的游戏，无法保证基准版每次都从同一个地方出发。</p>
+<ul><li>对比之前，先让两个版本的起始状态（存档值、图鉴、设置）保持一致</li><li>数字对不上时，不要先放宽容差，先找原因</li><li>在怀疑迁移的一方之前，先把基准版的存档值清空看看</li><li>把起始状态写进脚本，下次换引擎时也能重复使用</li></ul>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>从 Unity 迁移到 Godot，画面会不一样吗？</summary><p>以我的情况来说，规则的 55 个项目全部一致，测试机的帧率也相同，Unity 是 59.8fps，Godot 也是 59.8fps。不过，如果两个引擎的起始状态没有对齐，摄像机这类数字可能会因为演出而出现偏差。</p></details><details><summary>换引擎时，怎么确认结果是一样的？</summary><p>我让同一份输入脚本在两个引擎上跑，把画面状态转成数字来对比。用眼睛会漏掉的差异，转成数字就能看出来。容差设得越窄，越能准确找出原因。</p></details><details><summary>Godot 适合用来做手机游戏吗？</summary><p>我把史莱姆模拟器迁移到 Godot 并在手机上实测，帧率和 Unity 版一样是 59.8fps。这只是在一款游戏上测到的数值，不能说所有游戏都一样。</p></details><details><summary>测试的容差可以放宽吗？</summary><p>找到原因之后可以收紧。如果不知道原因就放宽，测试虽然会通过，却会像这次一样漏掉基准版隐藏的状态。</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/slimesimulator.png" alt="史莱姆游戏：治愈 ASMR 捏捏乐模拟器" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">史莱姆 ASMR 捏捏乐</p><p class="gb-title"><a href="/zh-Hans/games/slimesimulator/">史莱姆游戏：治愈 ASMR 捏捏乐模拟器</a></p><p class="gb-hook">来亲手玩玩看换了引擎的史莱姆模拟器。</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.slimesimulator&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dgodot-migration-diff-found-unity-was-wobbling%26utm_content%3Dzh-Hans%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6773779873" rel="noopener" data-cta="end" data-game="slimesimulator" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>更多文章</h2><div class="cards"><a class="pcard" href="/zh-Hans/blog/mobile-gas-station-games-compared/"><img src="/blog/img/mobile-gas-station-games-compared/road.jpg" alt="" loading="lazy"><span class="pc-type"></span><b>三款加油站模拟经营手游实测，挂机一晚能收多少钱？</b><span class="pc-desc">隔了9小时21分钟再上线，保险柜里只攒了4小时的收入。</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>其他语言</span><a href="/en/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="en" lang="en">English</a><a href="/ko/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>简体中文</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>
