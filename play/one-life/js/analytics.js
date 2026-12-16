@@ -127,8 +127,16 @@
   }
 
   // 모든 이벤트에 game/platform/session 자동 부착.
+  var openedAt = Date.now(), lastStep = 'app_open', eventCount = 0;
   function track(name, params) {
     var p = params || {};
+    if (name === 'app_close') {
+      // 기존 화면 정보가 우선이다. 입력값이나 직전 이벤트의 payload는 복사하지 않는다.
+      p = Object.assign({ where: lastStep, secs: Math.max(0, Math.round((Date.now() - openedAt) / 1000)), event_count: eventCount }, p);
+    } else if (/^[a-z][a-z0-9_]{0,39}$/.test(name)) {
+      lastStep = name;
+      eventCount++;
+    }
     p.game = GAME; p.platform = PLATFORM; p.session_id = SESSION;
     if (DEBUG) { try { console.debug('[DGL.track]', name, p); } catch (e) {} }
     _send(name, p);
