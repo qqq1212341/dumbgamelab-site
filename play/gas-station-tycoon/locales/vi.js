@@ -1158,5 +1158,9 @@ window.__DGL_STRINGS = {
 "곧 와요":"Sắp đến",
 "드물게 와요":"Hiếm khi đến",
 "차 도감 보상":"Phần thưởng Bộ sưu tập Xe",
-"희귀":"Hiếm"
+"희귀":"Hiếm",
+"주문한 건 언제 나오지?":"Đơn của tôi bao giờ xong thế?",
+"앗, 벌써 꽉 찼네!":"Ôi, đầy hết rồi!",
+"얼마나 더 기다려야 하지?":"Phải đợi bao lâu nữa đây?",
+"빈자리가 없네…":"Không còn chỗ trống…"
 };

@@ -1157,5 +1157,9 @@ window.__DGL_STRINGS = {
 "곧 와요":"Kommt bald",
 "드물게 와요":"Kommt selten",
 "차 도감 보상":"Autosammlung-Belohnung",
-"희귀":"Selten"
+"희귀":"Selten",
+"주문한 건 언제 나오지?":"Wann ist meine Bestellung fertig?",
+"앗, 벌써 꽉 찼네!":"Oh, schon voll!",
+"얼마나 더 기다려야 하지?":"Wie lange muss ich noch warten?",
+"빈자리가 없네…":"Kein Platz mehr frei…"
 };

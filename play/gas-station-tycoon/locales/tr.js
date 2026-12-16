@@ -1157,5 +1157,9 @@ window.__DGL_STRINGS = {
 "곧 와요":"Yakında geliyor",
 "드물게 와요":"Nadiren geliyor",
 "차 도감 보상":"Araba koleksiyonu ödülü",
-"희귀":"Nadir"
+"희귀":"Nadir",
+"주문한 건 언제 나오지?":"Siparişim ne zaman hazır olur?",
+"앗, 벌써 꽉 찼네!":"A, şimdiden dolmuş!",
+"얼마나 더 기다려야 하지?":"Daha ne kadar beklemem gerekecek?",
+"빈자리가 없네…":"Boş yer yok…"
 };

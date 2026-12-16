@@ -1158,5 +1158,9 @@ window.__DGL_STRINGS = {
 "곧 와요":"Segera datang",
 "드물게 와요":"Jarang datang",
 "차 도감 보상":"Hadiah Koleksi Mobil",
-"희귀":"Langka"
+"희귀":"Langka",
+"주문한 건 언제 나오지?":"Kapan pesananku jadi?",
+"앗, 벌써 꽉 찼네!":"Wah, sudah penuh!",
+"얼마나 더 기다려야 하지?":"Harus tunggu berapa lama lagi?",
+"빈자리가 없네…":"Tidak ada tempat kosong…"
 };
