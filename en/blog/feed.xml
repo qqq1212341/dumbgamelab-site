@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Even villagers who don&#39;t write picked the round shape for &#39;bouba&#39;</title>
+    <link>https://dumbgamelab.com/en/blog/bouba-kiki-himba/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/bouba-kiki-himba/</guid>
+    <pubDate>Thu, 17 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Most people call the round shape bouba. The Himba of Namibia, who don&#39;t write, did too, but matched taste to shape differently from Westerners.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/bouba-kiki-himba.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>What is an obby game? Where you land after a missed jump</title>
     <link>https://dumbgamelab.com/en/blog/what-is-an-obby-game/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/what-is-an-obby-game/</guid>
@@ -222,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/soboro-bread-explained/</guid>
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
     <description>The name comes from the Japanese word soboro, meaning crumbly, and Korea&#39;s language institute renamed it gombo-ppang. What goes into the crumb topping, how it differs from melon pan and Hong Kong pineapple bun, and the breads that share it, with screens from our game.</description>
-  </item>
-  <item>
-    <title>Most Frogs Pull Their Eyeballs Into Their Mouths When They Swallow</title>
-    <link>https://dumbgamelab.com/en/blog/frog-eyes/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/frog-eyes/</guid>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-    <description>Most frogs close their eyes when they swallow and pull them down into the mouth. The eyes seem to help push the food toward the throat.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/frog-eyes.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
