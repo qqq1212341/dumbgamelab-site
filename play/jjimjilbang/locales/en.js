@@ -1627,5 +1627,6 @@ window.__DGL_STRINGS={
 "주문한 건 언제 나오지?":"When will my order be ready?",
 "앗, 벌써 꽉 찼네!":"Oh, it's already full!",
 "얼마나 더 기다려야 하지?":"How much longer do I have to wait?",
-"빈자리가 없네…":"There's no empty spot…"
+"빈자리가 없네…":"There's no empty spot…",
+"먼저 직원을 뽑아 주세요":"Hire an employee first"
 };
