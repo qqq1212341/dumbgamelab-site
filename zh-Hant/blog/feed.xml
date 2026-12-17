@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>Obby 是什麼遊戲？跳空了，要從哪裡重來？</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/what-is-an-obby-game/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/what-is-an-obby-game/</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Obby 是靠跳躍、閃避障礙來闖關的跑酷遊戲。有些關卡失敗後會回到存檔點，有些高塔則是掉到哪裡，就從哪裡往上爬。</description>
+  </item>
+  <item>
     <title>Unity 轉 Godot 時，視角值分成 51.67 和 51.99</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/godot-migration-diff-found-unity-was-wobbling/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/galaxy-default-language-reject/</guid>
     <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
     <description>第一次把遊戲上架三星 Galaxy Store，結果收到 Test Confirmation Rejected。問題不在 App，而是預設語言欄位。賣家審核申請了四次、首次提交又踩到年齡分級欄位的坑，最後一關竟是語言。這是我的開發日誌。</description>
-  </item>
-  <item>
-    <title>Roblox ASMR 塔，用手機玩的兩種方式</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/roblox-asmr-tower-on-phone/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/roblox-asmr-tower-on-phone/</guid>
-    <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
-    <description>想在手機玩 Roblox 的 ASMR 塔嗎？整理了用 Roblox App 進入的方式，以及不需要 Roblox、只用一個 App 就能爬的 8 張地圖 ASMR 跳躍遊戲瓦普塔，兩者有什麼不同。</description>
   </item>
 </channel>
 </rss>

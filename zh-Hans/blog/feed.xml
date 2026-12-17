@@ -7,6 +7,13 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>Obby 是什么游戏？跑酷跳空了从哪儿接着玩？</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/what-is-an-obby-game/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/what-is-an-obby-game/</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Obby 是一类跳平台、躲障碍的跑酷游戏。有的关卡挑战失败后会把你送回存档点，有的塔则要看你掉在哪儿，落地后再自己往上爬。</description>
+  </item>
+  <item>
     <title>沉在海底、谁都没见过的石头，竟是一户人家的财产</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/yap-stone-money-sunken/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/yap-stone-money-sunken/</guid>
@@ -236,14 +243,6 @@
     <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
     <description>苏格兰巴拉机场把沙滩当作跑道，定期航班配合潮汐运行。机场关闭、风向袋降下后，人们还能在沙滩散步。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/barra-beach-airport.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>甜点竟然伪装成了芦笋</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/ice-cream-disguise/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/ice-cream-disguise/</guid>
-    <pubDate>Wed, 18 Nov 2026 15:00:00 GMT</pubDate>
-    <description>过去的冰淇淋模具能做出芦笋、鱼等形状。这里说的是蔬菜外形，并不是确认了蔬菜口味。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/fancy-ices.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

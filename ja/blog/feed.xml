@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>オビーとは？ ジャンプに失敗したらどこからやり直す？</title>
+    <link>https://dumbgamelab.com/ja/blog/what-is-an-obby-game/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-is-an-obby-game/</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
+    <description>オビー（obby）は足場を飛び移りながら障害物を越えるゲームです。落ちたらチェックポイントに戻るコースもあれば、着地した場所から登り直すタワーもあります。</description>
+  </item>
+  <item>
     <title>海の底で誰も見ていない石が、一家の財産だった</title>
     <link>https://dumbgamelab.com/ja/blog/yap-stone-money-sunken/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/yap-stone-money-sunken/</guid>
@@ -224,13 +231,6 @@
     <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
     <description>チョップスティックスは1877年、16歳のユーフェミア＝アレンが偽名で出した曲だ。元の題名は「チョップワルツ」で、彼女が出版した曲はこれ一つだけである。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/chopsticks-waltz.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>キーボード タワー ゲームをスマホで探して、9本起動しました</title>
-    <link>https://dumbgamelab.com/ja/blog/games-like-keyboard-asmr-tower-mobile/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/games-like-keyboard-asmr-tower-mobile/</guid>
-    <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
-    <description>キーボードタワー系のAndroidゲーム8本と自社のワクプタワーを業務用スマホに入れて起動しました。最初の画面、通信を切っても開くか、本当に登るゲームかを比べます。</description>
   </item>
 </channel>
 </rss>

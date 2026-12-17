@@ -7,6 +7,13 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>What is an obby game? Where you land after a missed jump</title>
+    <link>https://dumbgamelab.com/en/blog/what-is-an-obby-game/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/what-is-an-obby-game/</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
+    <description>An obby is an obstacle course you run and jump through. Miss a jump and you might respawn at a checkpoint or have to climb back from wherever you land.</description>
+  </item>
+  <item>
     <title>A Stone No One Had Seen on the Seabed Was Still a Family&#39;s Fortune</title>
     <link>https://dumbgamelab.com/en/blog/yap-stone-money-sunken/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/yap-stone-money-sunken/</guid>
@@ -223,13 +230,6 @@
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
     <description>Most frogs close their eyes when they swallow and pull them down into the mouth. The eyes seem to help push the food toward the throat.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/frog-eyes.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>How to Read a PC Bang Price List by the Hour</title>
-    <link>https://dumbgamelab.com/en/blog/pc-bang-price-2026/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/pc-bang-price-2026/</guid>
-    <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
-    <description>Korean PC bang (internet cafe) price lists mix time units, like &quot;2,000 won for 1 hour 10 minutes.&quot; I converted the lists I read in December 2026 to a per-hour price: how cheap a package is, what a night pass costs and how much more guests pay.</description>
   </item>
 </channel>
 </rss>

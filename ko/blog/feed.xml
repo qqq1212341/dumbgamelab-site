@@ -7,6 +7,13 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>오비 게임이란? 점프를 놓치면 어디서 다시 시작할까</title>
+    <link>https://dumbgamelab.com/ko/blog/what-is-an-obby-game/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/what-is-an-obby-game/</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
+    <description>오비(obby)는 발판을 건너고 장애물을 피하는 점프맵이에요. 같은 점프를 놓쳐도 체크포인트로 돌아가는 코스가 있고, 떨어진 곳부터 다시 오르는 탑도 있어요.</description>
+  </item>
+  <item>
     <title>바다 밑에 가라앉아 아무도 못 본 돌이 한 집안의 재산이었다</title>
     <link>https://dumbgamelab.com/ko/blog/yap-stone-money-sunken/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/yap-stone-money-sunken/</guid>
@@ -223,13 +230,6 @@
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
     <description>대부분의 개구리는 삼킬 때 눈을 감고 입 안쪽으로 당겨 넣는다. 그 눈이 먹이를 목구멍 쪽으로 미는 걸 돕는 것으로 보인다.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/frog-eyes.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>PC방 요금표, 시간당으로 바꿔 읽는 법</title>
-    <link>https://dumbgamelab.com/ko/blog/pc-bang-price-2026/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/pc-bang-price-2026/</guid>
-    <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
-    <description>PC방 가격표는 «2,000원 1시간 10분»처럼 시간 단위가 제각각입니다. 시간당으로 바꿔 보면 정액은 얼마나 싸고 야간은 얼마인지, 2026년 12월에 읽은 요금표로 계산했습니다.</description>
   </item>
 </channel>
 </rss>
