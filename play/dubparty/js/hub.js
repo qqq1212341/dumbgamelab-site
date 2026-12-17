@@ -49,18 +49,68 @@ const Hub = (() => {
       '<span class="hub-tag">'+esc(mission?w.popular:w.featured)+'</span>')+
       '<button data-act="quick" class="hub-quote">'+UI.icon("chat")+'<span>'+esc(cue)+'</span></button></div>';
   }
+  // 첫 그림이 보인 시간만 센다. 직접 듣거나 홈을 떠나면 예약과 무음 영상 모두 정리한다.
+  function silentPreview(c) {
+    const img=document.getElementById("hubShot");
+    const button=document.querySelector(".hub-listen");
+    let timer, visible=false, started=false, done=false;
+    function cancel() {
+      if(done) return;
+      done=true;
+      clearTimeout(timer);
+      observer.disconnect();
+      unsubscribe();
+      img.removeEventListener("load",schedule);
+      if(started) {
+        Scene.stop();
+        Scene.paint(img,c,-1);
+        button.innerHTML=UI.icon("play");
+      }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if(done) return;
+      if(!visible || document.hidden || (window.DGL_PAUSE && DGL_PAUSE.paused())) {
+        if(started) cancel();
+        return;
+      }
+      if(started || !img.complete || !img.naturalWidth) return;
+      timer=setTimeout(()=>{
+        if(done || !img.isConnected || document.hidden || Scene.playing()) return;
+        started=true;
+        button.innerHTML=UI.icon("speaker");
+        Scene.play(c,0,c.dur,{img,onEnd:cancel,onAbort:cancel});
+      },3000);
+    }
+    const observer=new IntersectionObserver(([entry])=>{
+      visible=entry.intersectionRatio>=0.5;
+      schedule();
+    },{threshold:0.5});
+    const unsubscribe=window.DGL_PAUSE ? DGL_PAUSE.on(schedule) : ()=>{};
+    img.addEventListener("load",schedule);
+    observer.observe(img);
+    return cancel;
+  }
   async function preview(el,c,w) {
     const here=UI.token();
-    if(el.dataset.playing) { Scene.stop(); open("home"); return; }
-    el.dataset.playing="1";
+    const img=document.getElementById("hubShot");
+    const end=()=>{
+      if(here!==UI.token()) return;
+      Scene.stop();
+      Scene.paint(img,c,-1);
+      delete el.dataset.playing;
+      el.innerHTML=UI.icon("play");
+      el.setAttribute("aria-label",w.play);
+    };
+    if(el.dataset.playing) { end(); return; }
+    const attempt=el.dataset.playing=String(performance.now());
     el.innerHTML=UI.icon("speaker");
     el.setAttribute("aria-label",w.stop);
     AudioKit.ac();
     const sounds=await Promise.all(c.lines.map(async l=>({t:l.start,buffer:await AudioKit.loadGuide(c.id,l.id)})));
-    if(here!==UI.token()) return;
-    if(sounds.some(s=>!s.buffer)) { open("home"); UI.toast(__t('원음을 불러오지 못했어요')); return; }
-    const end=()=>{ if(here===UI.token()) open("home"); };
-    Scene.play(c,0,c.dur,{sounds,img:document.getElementById("hubShot"),onEnd:end,onAbort:end});
+    if(here!==UI.token() || el.dataset.playing!==attempt) return;
+    if(sounds.some(s=>!s.buffer)) { end(); UI.toast(__t('원음을 불러오지 못했어요')); return; }
+    Scene.play(c,0,c.dur,{sounds,img,onEnd:end,onAbort:end});
   }
   function open(tab) {
     current=tabs.includes(tab)?tab:"home";
@@ -82,7 +132,7 @@ const Hub = (() => {
       daily:()=>Screens.daily(), starter:()=>Screens.shop(back,"entry"),
       dub:el=>Dubs.play(+el.dataset.id,"mine"),
       feature:el=>{Screens._feature=+el.dataset.i; open("home");},
-      preview:el=>preview(el,c,w), quick:()=>start(false), first:()=>start(true),
+      quick:()=>start(false), first:()=>start(true),
       solo:()=>Game.clips("solo"), all:()=>Game.clips("solo"),
       friends:()=>open("party"), party:()=>Game.clips("party"), room:()=>Screens.roomMenu(),
       relay:()=>Relay.open(c,"menu",back), photos:()=>Relay.open(c,"photos",back),
@@ -96,10 +146,15 @@ const Hub = (() => {
       UI.root().dataset.hub=current;
     }
     if(current==="home") {
+      let cancel;
       display(hero(w,c,mission)+button("first",w.dub,"gold","mic")+
         '<div class="hub-actions">'+button("photos",w.photo,"green")+button("relay",Relay.title(),"green","chat")+
         button("friends",w.together,"blue","share")+button("solo",w.solo,"blue","speaker")+'</div>'+
-        rail(w,clips,c)+Screens.dailyEntry());
+        rail(w,clips,c)+Screens.dailyEntry(),{
+          onLeave:()=>cancel(),
+          preview:el=>{ cancel(); preview(el,c,w); }
+        });
+      cancel=silentPreview(c);
     } else if(current==="discover") {
       Relay.discover(c,(html, handlers, best)=>{
         if(best!==undefined) topMission=best;

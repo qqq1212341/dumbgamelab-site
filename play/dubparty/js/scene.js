@@ -94,8 +94,7 @@ const Scene = (() => {
    */
   function play(clip, from, to, { sounds = [], onTick, onEnd, onAbort, img } = {}) {
     stop();
-    const c = AudioKit.ac();
-    const t0 = c.currentTime + 0.05;
+    const t0 = sounds.length ? AudioKit.ac().currentTime + 0.05 : 0;
     for (const s of sounds) {
       const rel = s.t - from;
       if (s.t + s.buffer.duration < from) continue;

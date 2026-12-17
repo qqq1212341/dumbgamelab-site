@@ -12,6 +12,7 @@ const UI = (() => {
 
   /** 화면 하나를 그린다 — handlers = { 이름: (el, ev) => … } */
   function show(name, html, handlers = {}) {
+    if (acts.onLeave) acts.onLeave();
     Scene.stop();
     if (root().dataset.screen !== name && ["booth", "settings"].includes(root().dataset.screen)) AudioKit.releaseMic();
     shown++;
