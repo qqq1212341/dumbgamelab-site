@@ -9,7 +9,7 @@ Object.assign(Screens, {
   starterEntry(place = "entry") { // @shop-starter-entry
     if (!Shop.forSale(SHOP.starter) || Shop.owned("starter") || state.plays < 1) return "";
     Shop.track("iap_view", { product: SHOP.starter, place });
-    return __t('<button class="starter-entry" data-act="starter">\n      <img class="starter-art" src="{0}" alt="">\n      <span class="starter-txt"><b>스타터</b><span class="chips"><span class="chip">{1}{2}</span><span class="chip">{3}</span></span></span>\n      <span class="btn btn-gold btn-sm">{4}</span>\n    </button>', IMG("offer-starter"), UI.icon("gem"), SHOP.starterGems, UI.esc((PACKS.find((p) => !p.free) || {}).name || ""), UI.esc(Shop.price(SHOP.starter)));
+    return __t('<button class="starter-entry" data-act="starter">\n      <img class="starter-art" src="{0}" alt="">\n      <span class="starter-txt"><b>스타터</b><span class="chips"><span class="chip">{1}{2}</span><span class="chip">{3}</span></span></span>\n      <span class="btn btn-gold btn-sm">{4}</span>\n    </button>', IMG("offer-starter"), UI.icon("gem"), SHOP.starterGems, __t('{0}다시 녹음 +1', UI.icon("retry")), UI.esc(Shop.price(SHOP.starter)));
   },
 
   clips() {
@@ -62,7 +62,7 @@ Object.assign(Screens, {
       drop: (el) => {
         P.players.splice(+el.dataset.i, 1);
         P.takes = P.players.map(() => ({}));
-        P.retries = P.players.map(() => CONFIG.retries);
+        P.retries = P.players.map(() => Shop.retries());
         Party.autoCast();
         Screens.roles();
       },
@@ -71,7 +71,7 @@ Object.assign(Screens, {
         const a = AVATARS.findIndex((_, k) => !used.includes(k));
         P.players.push({ name: AVATARS[a].name, av: a });
         P.takes = P.players.map(() => ({}));
-        P.retries = P.players.map(() => CONFIG.retries);
+        P.retries = P.players.map(() => Shop.retries());
         Party.autoCast();
         Screens.roles();
       },

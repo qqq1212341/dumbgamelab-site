@@ -90,8 +90,7 @@ Object.assign(Screens, {
     const prem = Shop.premium();
     const cards = [];
     if (sale(SHOP.starter) && !Shop.owned("starter")) {
-      const locked = PACKS.find((p) => !p.free);
-      cards.push(offer("starter", "offer-starter", __t('스타터'), [`${UI.icon("gem")}${SHOP.starterGems}`, locked ? UI.esc(locked.name) : "", __t('{0}다시 녹음 +1', UI.icon("retry"))].filter(Boolean), SHOP.starter, "first"));
+      cards.push(offer("starter", "offer-starter", __t('스타터'), [`${UI.icon("gem")}${SHOP.starterGems}`, __t('{0}다시 녹음 +1', UI.icon("retry"))], SHOP.starter, "first"));
     }
     if (sale(SHOP.premium) && !prem) cards.push(offer("premium", "offer-vip", __t('프리미엄'), [__t('광고 제거'), __t('전 팩'), __t('방 친구도 팩')], SHOP.premium));
     if (sale(SHOP.anchor) && !Shop.owned("anchor")) cards.push(offer("anchor", "offer-vip", __t('올스타 패키지'), [__t('광고 제거'), __t('전 팩'), `${UI.icon("gem")}${SHOP.anchorGems.toLocaleString("ko-KR")}`], SHOP.anchor, "best"));
@@ -121,13 +120,19 @@ Object.assign(Screens, {
       adgems: async () => { if (await ADS.gems()) UI.toast(__t('젬 +{0}', SHOP.earn.ad)); Screens.shop(null, place); },
       packgem: (el) => {
         const p = Shop.pack(el.dataset.id);
-        if (!Shop.spend(p.gems, "pack_" + p.id)) return;
-        Shop.unlockPack(p.id, "gems");
+        if (!Shop.buyPack(p.id)) return;
         UI.toast(__t('{0} 열림', p.name));
         Screens.shop(null, place);
       },
       restore: async () => { const r = await Shop.restore(); UI.toast(r === "restored" ? __t('구매를 되찾았어요') : __t('되찾을 구매가 없어요')); Screens.shop(null, place); },
     });
+
+    // 첫 팩을 살 수 있을 때는 현금 상품보다 먼저 선택지를 보여 준다.
+    const body = UI.root().querySelector(".body");
+    const rows = body.querySelectorAll(".pack-row");
+    if (body.querySelector('[data-act="packgem"]:not([aria-disabled])')) {
+      body.prepend(rows[0].previousElementSibling, ...rows);
+    }
 
     /** 그림 오퍼 카드 — 상품 하나 · 담긴 것 칩 · 현지 가격 단추 */
     function offer(key, art, name, items, id, tag) {
@@ -153,14 +158,21 @@ Object.assign(Screens, {
     }).join("");
     const adOk = ADS.ready() && !Shop.premium();
     UI.show("pack", __t('\n      {0}\n      <div class="body scroll">\n        {1}\n        <div class="sub-line" id="subLine"></div>\n        {2}\n      </div>\n      <footer class="foot foot-col pack-foot">\n        <div class="unlock-col">\n          {3}\n          <button class="btn btn-gold" data-act="gems" {4}>{5}<span>{6}으로 계속 열기</span></button>\n          {7}\n          <span class="gem-have">{8}{9}</span>\n        </div>\n        <button class="btn btn-ghost" data-act="back">뒤로</button>\n      </footer>', UI.plaque(p.name), UI.marquee(__t('<img class="scene" id="sceneImg" src="{0}" alt="">\n          <div class="scene-hud"><span class="chip">{1}잠김</span><button class="chip chip-btn" data-act="preview" id="pvBtn">{2}미리 보기</button></div>', IMG(clip.cuts[0].img), UI.icon("lock"), UI.icon("play")), "sm"), rows, adOk ? __t('<button class="btn btn-blue" data-act="ad">{0}<span>광고 보고 오늘 열기</span></button>', UI.icon("ad")) : "", state.gems >= p.gems ? "" : 'aria-disabled="true"', UI.icon("gem"), p.gems, Shop.forSale(SHOP.premium) ? __t('<button class="btn btn-ghost" data-act="vip"><img class="ic" src="{0}" alt=""><span>프리미엄 · 전 팩 {1}</span></button>', IMG("offer-vip"), UI.esc(Shop.price(SHOP.premium))) : "", UI.icon("gem"), Number(state.gems).toLocaleString("ko-KR")), {
+      topup: () => Screens.shop(() => (Shop.open(p) ? done(true) : Screens.pack(p.id)), "pack"),
       back: () => done(false),
       preview: () => preview(),
       /* 체험 1편 — 잠긴 채로 바로 한 판 */
       trial: () => { const c = CLIPS.find((x) => x.id === tid); if (typeof P === "undefined" || !P || P.mode === "room") Party.create("solo"); Game.pickClip(c); },
       ad: async () => { const here = UI.token(); if (await ADS.rewarded("pack_day")) { Shop.dayPack(p.id); UI.toast(__t('오늘 하루 열렸어요')); if (UI.token() === here) done(true); } },
-      gems: () => { if (Shop.spend(p.gems, "pack_" + p.id)) { Shop.unlockPack(p.id, "gems"); UI.toast(__t('{0} 열림', p.name)); done(true); } },
+      gems: () => { if (Shop.buyPack(p.id)) { UI.toast(__t('{0} 열림', p.name)); done(true); } },
       vip: () => Screens.shop(() => (Shop.open(p) ? done(true) : Screens.pack(p.id)), "pack"),
     });
+    const pay = UI.root().querySelector('[data-act="gems"]');
+    if (state.gems < p.gems && (SHOP.gems.some((g) => Shop.forSale(g.id)) || (ADS.ready() && ADS.gemsLeft()))) {
+      pay.dataset.act = "topup";
+      pay.removeAttribute("aria-disabled");
+      pay.innerHTML = UI.icon("gem") + "<span>" + p.gems + " · " + UI.esc(__t('상점')) + " ›</span>";
+    }
     function done() { const b = Screens._packBack; Screens._packBack = null; b(); }
     /** 원음 그대로 한 번 — 무엇이 들어 있나 */
     async function preview() {

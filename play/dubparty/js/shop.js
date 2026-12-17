@@ -72,11 +72,18 @@ const Shop = (() => {
     return true;
   }
 
-  function unlockPack(id, how) {
-    if (!state.packs.includes(id)) state.packs.push(id);
+  // 잔액과 영구 권리를 한 번에 저장한다. 광고로 오늘만 연 팩도 살 수 있다.
+  function buyPack(id) {
+    const p = pack(id);
+    if (!p || p.free || premium() || state.packs.includes(id)) return false;
+    if (!Number.isSafeInteger(p.gems) || p.gems <= 0 || !(state.gems >= p.gems)) return false;
+    state.gems -= p.gems;
+    state.packs.push(id);
     saveState();
-    track("pack_unlock", { pack: id, how });
+    track("gem_spend", { item: "pack_" + id, n: p.gems });
+    track("pack_unlock", { pack: id, how: "gems" });
     emit();
+    return true;
   }
   function dayPack(id) {
     state.packDay[id] = today();
@@ -92,8 +99,6 @@ const Shop = (() => {
       if (state.owned.starter) return;
       state.owned.starter = 1;
       state.gems += SHOP.starterGems;
-      const locked = PACKS.find((p) => !p.free);
-      if (locked && !state.packs.includes(locked.id)) state.packs.push(locked.id);
     } else if (id === SHOP.anchor) {
       if (state.owned.anchor) return;
       state.owned.anchor = 1;
@@ -211,7 +216,7 @@ const Shop = (() => {
   }
 
   return {
-    init, buy, restore, earn, spend, milestone, unlockPack, dayPack,
+    init, buy, restore, earn, spend, milestone, buyPack, dayPack,
     premium, open, dayOnly, pack, packOf, trial, clipOpen,
     /** 스토어가 가격을 줬나(=판다) · 현지 가격 글자 */
     forSale: (id) => !!(store() && price[id]),

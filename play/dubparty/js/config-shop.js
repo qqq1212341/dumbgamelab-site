@@ -8,7 +8,7 @@ const SHOP = {
   IAP_ANDROID_LIVE: true,
   IAP_IOS_LIVE: true,
   premium: "com.dumbgamelab.dubparty.premium",             // 광고 제거 + 전 팩(light ₩3,900)
-  starter: "com.dumbgamelab.dubparty.starter",             // 1회 ₩2,200 — 젬 300 + 회사 생활 팩 영구 + 다시 녹음 기본 +1
+  starter: "com.dumbgamelab.dubparty.starter",             // 1회 ₩2,200 — 젬 500 + 다시 녹음 기본 +1
   anchor: "com.dumbgamelab.dubparty.allstar",              // 1회 ₩7,700 — 광고 제거 + 전 팩 + 젬 1,000
   gems: [                                                   // 젬 사다리(소모) — 묶음마다 첫 구매 2배 한 번
     { id: "com.dumbgamelab.dubparty.gems_s", n: 100 },
@@ -17,12 +17,12 @@ const SHOP = {
     { id: "com.dumbgamelab.dubparty.gems_xl", n: 1300 },
     { id: "com.dumbgamelab.dubparty.gems_xxl", n: 3800 },
   ],
-  starterGems: 300,
+  starterGems: 500,
   anchorGems: 1000,
   /* 젬 쓰는 곳(확정 구매만) */
   cost: { retry3: 10, clean: 15 },
   /* 젬 버는 곳 — 처음 켬 · 첫 시사 · 보상형(하루 상한) · 친구 초대(성사 1명 기준 · 내 쪽은 사다리 배수 — invite.js) */
-  earn: { first: 30, firstShow: 50, ad: 20, adPerDay: 5, invite: 50 },
+  earn: { first: 200, firstShow: 50, ad: 20, adPerDay: 5, invite: 50 },
   /* AdMob 광고 단위(퍼블리셔 dgl · 2026-12-10 admob-create) — 앱 ID 는 app/admob.config.json */
   admob: {
     android: { rewarded: "ca-app-pub-6403397417096706/8910744236", interstitial: "ca-app-pub-6403397417096706/5443427463" },
