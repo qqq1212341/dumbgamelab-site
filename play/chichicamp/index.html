@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichicamp","build":"a1c60254d","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichicamp","build":"adc0f3035","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -90,9 +90,15 @@
     return origFetch(u, o).then(function (r) { if (!r.ok && r.type !== "opaque") crumb("요청 " + r.status + " " + url.split("?")[0].slice(-60)); return r; }, function (err) { crumb("요청 실패 " + url.split("?")[0].slice(-60)); throw err; });
   };
   var lastWhere = "";
+  /* 지금 화면을 네이티브 가드에도 적어 둔다 — 웹 콘텐츠 프로세스가 죽으면 JS 는 못 보내고 가드만 보낸다. 그 보고의 «화면» 이 늘 비어
+   * «판1 시작 6~8초 뒤 사망» 같은 표본이 어느 화면·몇 판인지 못 갈랐다(정리게임 1.1.8 iOS · t-261212-quir). iOS = 메시지 핸들러 · 안드로이드 = DglCrashAsk.where */
+  function tellNative(w) {
+    try { var h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.dglCrashWhere; if (h) h.postMessage(String(w).slice(0, 60)); } catch (e) { /* 그만 */ }
+    try { var A = window.DglCrashAsk; if (A && typeof A.where === "function") A.where(String(w).slice(0, 60)); } catch (e) { /* 그만 */ }
+  }
   var tick = 0;
   setInterval(function () {
-    var w = where() || location.hash; if (w !== lastWhere) { lastWhere = w; crumb("화면 " + w); }
+    var w = where() || location.hash; if (w !== lastWhere) { lastWhere = w; crumb("화면 " + w); tellNative(w); }
     if (++tick % 5 === 0 && run.fg && !leavingNow) { run.hb = Date.now(); store(run); } /* 살아 있다는 표시 — 같은 게임을 탭 두 개로 연 걸 비정상 종료로 오인하지 않게 */
   }, 1000);
   /* ── 비정상 종료 — 앞 화면이던 판이 뒤로 가거나 닫히는 신호 없이 사라졌다 ── */
@@ -465,7 +471,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"chichicamp","build":"a1c60254d","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichicamp","ios":"https://apps.apple.com/app/id6828006422","web":"https://dumbgamelab.itch.io/chichi-camp"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"chichicamp","build":"adc0f3035","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichicamp","ios":"https://apps.apple.com/app/id6828006422","web":"https://dumbgamelab.itch.io/chichi-camp"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1062,7 +1068,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"a1c60254d","game":"chichicamp"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"adc0f3035","game":"chichicamp"};</script>
 <meta name="description" content="숲속 캠핑 게임. 재료를 모아 가구를 만들고, 찾아오는 동물 친구와 캠프를 꾸며요. · A cozy camping game: craft furniture and befriend the animals who visit your forest camp.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="치치의 숲속 캠프 · Chichi Camp: Cozy Camping Game">
@@ -1077,7 +1083,7 @@ window.DGLInvite = {
   <title>치치의 숲속 캠프</title>
   <script src="./js/i18n.js"></script>
   <link rel="stylesheet" href="./css/i18n-fonts.css" />
-  <script type="module" crossorigin src="./assets/index-CJPU2Scc.js"></script>
+  <script type="module" crossorigin src="./assets/index-CrUU9Cvk.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CB4Ouxcj.css">
 </head>
 <body>
