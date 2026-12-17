@@ -823,7 +823,7 @@ window.__DGL_STRINGS = {
 "커피 자판기 놓기":"Place Coffee Machine",
 "커피 한 잔만 뽑고 갈게요.":"Just grabbing a coffee before I go.",
 "컷신 조건을 문으로 안 넣었다":"Cutscene conditions were not wired in as a gate",
-"켜기":"Turn on",
+"켜기":"On",
 "켜짐":"On",
 "켠 축이 content 에 실려 있다":"The axes that are on are carried in content",
 "큰 잔치":"Grand Feast",
