@@ -1059,7 +1059,7 @@ window.__DGL_STRINGS={
 "연결됨":"Connected",
 "연결하는 중":"Connecting",
 "채널 이름을 확인해 주세요":"Please check the channel name",
-"켜기":"Turn on",
+"켜기":"On",
 "트위치 채널":"Twitch channel",
 "꼭 필요한 기물이에요":"This equipment is essential",
 "보관":"Store",
