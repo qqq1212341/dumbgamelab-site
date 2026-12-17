@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dongnebakery","build":"6ed68524e","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dongnebakery","build":"9aad89305","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -90,9 +90,15 @@
     return origFetch(u, o).then(function (r) { if (!r.ok && r.type !== "opaque") crumb("요청 " + r.status + " " + url.split("?")[0].slice(-60)); return r; }, function (err) { crumb("요청 실패 " + url.split("?")[0].slice(-60)); throw err; });
   };
   var lastWhere = "";
+  /* 지금 화면을 네이티브 가드에도 적어 둔다 — 웹 콘텐츠 프로세스가 죽으면 JS 는 못 보내고 가드만 보낸다. 그 보고의 «화면» 이 늘 비어
+   * «판1 시작 6~8초 뒤 사망» 같은 표본이 어느 화면·몇 판인지 못 갈랐다(정리게임 1.1.8 iOS · t-261212-quir). iOS = 메시지 핸들러 · 안드로이드 = DglCrashAsk.where */
+  function tellNative(w) {
+    try { var h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.dglCrashWhere; if (h) h.postMessage(String(w).slice(0, 60)); } catch (e) { /* 그만 */ }
+    try { var A = window.DglCrashAsk; if (A && typeof A.where === "function") A.where(String(w).slice(0, 60)); } catch (e) { /* 그만 */ }
+  }
   var tick = 0;
   setInterval(function () {
-    var w = where() || location.hash; if (w !== lastWhere) { lastWhere = w; crumb("화면 " + w); }
+    var w = where() || location.hash; if (w !== lastWhere) { lastWhere = w; crumb("화면 " + w); tellNative(w); }
     if (++tick % 5 === 0 && run.fg && !leavingNow) { run.hb = Date.now(); store(run); } /* 살아 있다는 표시 — 같은 게임을 탭 두 개로 연 걸 비정상 종료로 오인하지 않게 */
   }, 1000);
   /* ── 비정상 종료 — 앞 화면이던 판이 뒤로 가거나 닫히는 신호 없이 사라졌다 ── */
@@ -465,7 +471,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"6ed68524e","game":"dongnebakery","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"9aad89305","game":"dongnebakery","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}]};</script>
 <meta name="description" content="골목 작은 빵집을 다시 열어 6단계로 키워요. 반죽·속·토핑을 골라 빵 24종을 굽고 진열대를 채워요. · Idle bakery tycoon. Bake 24 named breads, fill the shelves and grow a tiny alley bakery into a national landmark.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="동네빵집 키우기 · Bakery Simulator: Idle Tycoon">
@@ -623,7 +629,7 @@
     #dgl-boot-static i::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 4px; background: #e8a83c; animation: dgl-boot-static 1.1s ease-in-out infinite; }
     @keyframes dgl-boot-static { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-CNlfRi57.js"></script>
+  <script type="module" crossorigin src="./assets/index-bMY0NDf_.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>

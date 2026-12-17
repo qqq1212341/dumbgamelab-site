@@ -1221,5 +1221,6 @@ window.__DGL_STRINGS = {
 "주문한 건 언제 나오지?":"Kapan pesananku jadi?",
 "앗, 벌써 꽉 찼네!":"Wah, sudah penuh!",
 "얼마나 더 기다려야 하지?":"Harus tunggu berapa lama lagi?",
-"빈자리가 없네…":"Tidak ada tempat kosong…"
+"빈자리가 없네…":"Tidak ada tempat kosong…",
+"먼저 직원을 뽑아 주세요":"Rekrut staf terlebih dahulu"
 };
