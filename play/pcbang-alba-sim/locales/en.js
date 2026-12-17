@@ -1793,7 +1793,7 @@ window.__DGL_STRINGS={
 "연결됨":"Connected",
 "연결하는 중":"Connecting",
 "채널 이름을 확인해 주세요":"Please check the channel name",
-"켜기":"Turn on",
+"켜기":"On",
 "트위치 채널":"Twitch channel",
 "{0}단계부터":"From Stage {0}",
 "고르기":"Choose",
