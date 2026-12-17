@@ -160,3 +160,34 @@ Object.assign(Game, {
     Game.pickClip(clip);
   },
 });
+
+/* 커튼콜 출석 띠 — 판을 끝낸 «득 본 직후»에 오늘 출석을 그 자리에서 받고 내일 몫을 본다.
+ * 예전 입구는 홈 점 하나뿐이라 첫 시사 478명 중 83명만 받았다(GA 12-10~17 daily_claim). 스스로 뜨는 창이 아니라 화면 안 띠다. */
+Object.assign(Screens, {
+  curtainAttend(root) {
+    try {
+      if (!Daily.on() || !P || P.dub || P.mode === "room" || !root) return;
+      const foot = root.querySelector(".foot");
+      if (!foot) return;
+      const el = document.createElement("button");
+      el.className = "daily-entry curtain-attend";
+      const draw = () => {
+        const att = Daily.attendDone(), st = Daily.stamps(), L = DAILY.attend.length;
+        const today = DAILY.attend[Daily.stamps() % L], tomorrow = DAILY.attend[(att ? st : st + 1) % L];
+        el.dataset.state = att ? "done" : "ready";
+        el.innerHTML = `<span class="daily-ic"><img src="${IMG("ic-day")}" alt="">${att ? "" : '<i class="dot"></i>'}</span>`
+          + `<span class="daily-txt"><b>${att ? __t('내일 출석 +{0}', tomorrow) : __t('출석 {0}일째', Math.min(st + 1, L))}</b><span>${att ? __t('내일 오늘의 대사가 새로 나와요') : __t('판을 끝냈어요. 오늘 몫 받기')}</span></span>`
+          + (att ? `<span class="chip">${Math.min(st, L)}/${L}</span>` : `<span class="btn btn-gold btn-sm">${UI.icon("gem")}<span>+${today}</span></span>`);
+      };
+      el.addEventListener("click", () => {
+        if (Daily.attendDone()) { Screens.daily(); return; }
+        const n = Daily.claimAttend();
+        if (n) Shop.track("attend_curtain", { n, plays: state.plays });
+        if (n) UI.toast(__t('젬 +{0}', n));
+        draw();
+      });
+      draw();
+      foot.parentNode.insertBefore(el, foot);
+    } catch (e) { /* 띠가 없어도 커튼콜은 돈다 */ }
+  },
+});

@@ -120,13 +120,26 @@ const NOTIFY = (() => {
       await LocalNotifications.createChannel({ id: CHANNEL, name: __t("더빙 파티 소식"), importance: 3, visibility: 1 });
       await LocalNotifications.schedule({ notifications: notes.map((n) => ({ id: n.id, title: n.title, body: n.body, channelId: CHANNEL, extra: { kind: NOTIFY_PLAN.label(n) }, schedule: { at: new Date(n.at), allowWhileIdle: true } })) });
       track("notify_scheduled", { n: notes.length, kinds: notes.map(NOTIFY_PLAN.label).join("+") });
+      write({ ...read(), due: notes.map((n) => ({ at: n.at, kind: NOTIFY_PLAN.label(n) })) });
     } catch (e) { console.warn("[notify] 예약 실패", e); }
   }
 
   if (LocalNotifications) {
     try { LocalNotifications.addListener("localNotificationActionPerformed", (a) => track("notify_open", { kind: String((a && a.notification && a.notification.extra && a.notification.extra.kind) || "") })); } catch (e) { /* 옛 플러그인 */ }
+    /* 알림 뒤 복귀 — 탭(notify_open)은 거의 안 잡힌다(GA 12-10~17 예약 210명 · 열림 1). 탭이 아니라 «울린 뒤 3시간 안에 돌아왔나»를 센다.
+       울린 알림(at ≤ 지금)이 있으면 한 번 쏘고 지운다 — 앱을 켜면 남은 예약은 어차피 지운다 */
+    const returned = () => {
+      try {
+        const p = read(), now = Date.now(), hit = (p.due || []).filter((d) => d.at <= now);
+        if (!hit.length) return;
+        const last = hit[hit.length - 1];
+        if (now - last.at < 3 * 3600e3) track("notify_return", { kind: last.kind, hours: Math.round((now - last.at) / 360e3) / 10 });
+        write({ ...p, due: (p.due || []).filter((d) => d.at > now) });
+      } catch (e) { /* 계측 실패는 조용히 */ }
+    };
+    returned();
     void cancelAll();
-    document.addEventListener("visibilitychange", () => { if (document.hidden) void scheduleNow(); else void cancelAll(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) void scheduleNow(); else { returned(); void cancelAll(); } });
   }
   return { ask, remember, available: !!LocalNotifications };
 })();

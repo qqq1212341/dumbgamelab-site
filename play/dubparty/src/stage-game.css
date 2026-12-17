@@ -491,3 +491,6 @@ html:not([lang="ko"]) .gm .hub-tabs button { font-size:12px; }
 
 .gm .hub-party .marquee { width:min(100%,34dvh); justify-self:center; }
 .gm .hub-photo { width:29px; height:25px; object-fit:cover; border:2px solid white; border-radius:5px; transform:rotate(-7deg); }
+/* 커튼콜 출석 띠(daily.js curtainAttend) — 홈 입구와 같은 모양 · 발판 바로 위 */
+.gm .curtain-attend { width: 100%; margin: 6px 0 0; }
+.gm .curtain-attend[data-state="done"] { filter: saturate(.85); }

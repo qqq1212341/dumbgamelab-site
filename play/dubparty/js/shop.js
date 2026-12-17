@@ -79,6 +79,7 @@ const Shop = (() => {
     if (!Number.isSafeInteger(p.gems) || p.gems <= 0 || !(state.gems >= p.gems)) return false;
     state.gems -= p.gems;
     state.packs.push(id);
+    state.lastPack = id;
     saveState();
     track("gem_spend", { item: "pack_" + id, n: p.gems });
     track("pack_unlock", { pack: id, how: "gems" });
@@ -216,6 +217,7 @@ const Shop = (() => {
   }
 
   return {
+    allPacks: () => premium() || PACKS.every(p => p.free || state.packs.includes(p.id)),
     init, buy, restore, earn, spend, milestone, buyPack, dayPack,
     premium, open, dayOnly, pack, packOf, trial, clipOpen,
     /** 스토어가 가격을 줬나(=판다) · 현지 가격 글자 */

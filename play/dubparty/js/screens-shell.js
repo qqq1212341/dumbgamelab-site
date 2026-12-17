@@ -23,8 +23,8 @@ Object.assign(Screens, {
         el.classList.toggle("on", st.guide);
         el.setAttribute("aria-checked", String(st.guide));
       },
-      mic: () => micOn(),
-      feedback: () => { if (window.DGL_FEEDBACK) DGL_FEEDBACK.open(); },
+      mic: () => (meter ? micOff() : micOn()),
+      feedback: () => { micOff(); if (window.DGL_FEEDBACK) DGL_FEEDBACK.open(); },
       restore: async () => {
         const r = await Shop.restore();
         UI.toast(r === "restored" ? __t('구매를 되찾았어요') : r === "none" ? __t('되찾을 구매가 없어요') : __t('스토어에 연결하지 못했어요'));
@@ -41,17 +41,29 @@ Object.assign(Screens, {
       r.addEventListener("change", () => { saveState(); if (r.dataset.k === "sfx") Sound.sfx("tap"); });
     });
 
-    /* 마이크 입력 막대 — 이 화면에 있는 동안만 잰다(화면이 바뀌면 UI.token 이 달라져 멈춘다) */
+    /* 마이크 입력 막대 — 이 화면에 있는 동안만 잰다(화면이 바뀌면 UI.token 이 달라져 멈춘다).
+     * ★ 2026-12-17 비정상 종료(t-261217-761z · 램 2.7GB lowram 안드로이드 · 설정 화면 «듣는 중» 채로 의견 창 → 저메모리 강제 종료):
+     *   막대는 끌 길이 없었고 의견 창·앱 내림·오래 둠에도 마이크 잡음 처리 + 매 프레임 루프를 계속 돌렸다.
+     *   → 다시 누르면 끈다 · 의견 창을 열거나 앱을 내리면 끈다 · 30초 뒤 저절로 끈다 · 끌 때 마이크 트랙도 놓는다. */
     let meter = null;
+    const MIC_METER_MS = 30000;
     function micOff() {
       if (!meter) return;
       cancelAnimationFrame(meter.raf);
+      clearTimeout(meter.timer);
+      document.removeEventListener("visibilitychange", meter.onHide);
       try { meter.src.disconnect(); } catch (e) { /* 이미 끊김 */ }
+      const btn = meter.btn;
       meter = null;
+      AudioKit.releaseMic();
+      if (btn && btn.isConnected) { btn.textContent = btn.dataset.onLabel || btn.textContent; btn.removeAttribute("aria-pressed"); }
+      const fill = document.getElementById("micFill");
+      if (fill) fill.style.width = "0%";
     }
     async function micOn() {
       if (meter) return;
       const btn = document.getElementById("micBtn");
+      if (!btn.dataset.onLabel) btn.dataset.onLabel = btn.textContent;
       const here = UI.token();
       try { await AudioKit.ensureMic(); } catch (e) { UI.toast(__t('마이크를 허락해 주세요')); return; }
       if (UI.token() !== here || meter) return;
@@ -65,9 +77,12 @@ Object.assign(Screens, {
       const peakEl = document.getElementById("micPeak");
       let peak = 0;
       btn.textContent = __t('듣는 중');
-      btn.setAttribute("aria-disabled", "true");
-      meter = { src, raf: 0 };
+      btn.setAttribute("aria-pressed", "true");
+      const onHide = () => { if (document.hidden) micOff(); };
+      document.addEventListener("visibilitychange", onHide);
+      meter = { src, raf: 0, btn, onHide, timer: setTimeout(micOff, MIC_METER_MS) };
       const tick = () => {
+        if (!meter) return;
         if (UI.token() !== here) { micOff(); return; }
         an.getFloatTimeDomainData(buf);
         let s = 0;
@@ -89,11 +104,11 @@ Object.assign(Screens, {
     const sale = (id) => Shop.forSale(id);
     const prem = Shop.premium();
     const cards = [];
-    if (sale(SHOP.starter) && !Shop.owned("starter")) {
+    if (!Shop.allPacks() && sale(SHOP.starter) && !Shop.owned("starter")) {
       cards.push(offer("starter", "offer-starter", __t('스타터'), [`${UI.icon("gem")}${SHOP.starterGems}`, __t('{0}다시 녹음 +1', UI.icon("retry"))], SHOP.starter, "first"));
     }
-    if (sale(SHOP.premium) && !prem) cards.push(offer("premium", "offer-vip", __t('프리미엄'), [__t('광고 제거'), __t('전 팩'), __t('방 친구도 팩')], SHOP.premium));
-    if (sale(SHOP.anchor) && !Shop.owned("anchor")) cards.push(offer("anchor", "offer-vip", __t('올스타 패키지'), [__t('광고 제거'), __t('전 팩'), `${UI.icon("gem")}${SHOP.anchorGems.toLocaleString("ko-KR")}`], SHOP.anchor, "best"));
+    if (!Shop.allPacks() && sale(SHOP.premium) && !prem) cards.push(offer("premium", "offer-vip", __t('프리미엄'), [__t('광고 제거'), __t('전 팩'), __t('방 친구도 팩')], SHOP.premium));
+    if (!Shop.allPacks() && sale(SHOP.anchor) && !Shop.owned("anchor")) cards.push(offer("anchor", "offer-vip", __t('올스타 패키지'), [__t('광고 제거'), __t('전 팩'), `${UI.icon("gem")}${SHOP.anchorGems.toLocaleString("ko-KR")}`], SHOP.anchor, "best"));
     const gemTiles = SHOP.gems.filter((g) => sale(g.id)).map((g) => `
       <button class="gem-tile" data-act="buy" data-id="${g.id}">
         ${state.gemFirst[g.id] ? "" : __t('<span class="tag tag-x2">첫 구매 2배</span>')}
@@ -193,11 +208,16 @@ Object.assign(Screens, {
   },
 });
 
-/** 바깥 주소 — 앱은 시스템 브라우저로 */
-function openLink(url) {
-  try {
-    const B = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Browser;
-    if (B && B.open) { B.open({ url }); return; }
-  } catch (e) { /* 아래 */ }
-  window.open(url, "_blank", "noopener");
+/** 바깥 주소 — 앱은 시스템 브라우저로.
+ * ★ 2026-12-16(t-261216-bn4h · iOS): Browser.open 은 Promise 다 — 앞 창(개인정보처리방침)이 덜 닫힌 채 이용약관을 누르면
+ *   iOS 플러그인이 «Unable to display URL» 로 거절하고, 받는 곳이 없어 처리 안 된 오류로 떨어지며 약관이 안 열렸다.
+ *   → 거절되면 남은 창을 닫고 한 번 더 · 그래도 안 되면 웹 창으로. */
+async function openLink(url) {
+  const B = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Browser;
+  if (B && B.open) {
+    try { await B.open({ url }); return; } catch (e) { /* 남은 창 닫고 한 번 더 */ }
+    try { if (B.close) await B.close(); } catch (e) { /* 닫을 창이 없다 */ }
+    try { await B.open({ url }); return; } catch (e) { /* 아래 */ }
+  }
+  try { window.open(url, "_blank", "noopener"); } catch (e) { /* 열 길이 없다 */ }
 }

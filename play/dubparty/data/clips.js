@@ -2515,6 +2515,913 @@ window.CLIPS_DATA = {
           "end": 17.76
         }
       ]
+    },
+    {
+      "id": "lunch",
+      "title": "급식 마지막 한 입",
+      "gap": "접시도 씹었니?",
+      "dur": 10.7,
+      "roles": [
+        {
+          "id": "turtle",
+          "name": "담임 거북",
+          "short": "거북",
+          "voice": "aurnUodFzOtofecLd3T1",
+          "portrait": {
+            "img": "n2",
+            "x": 50,
+            "y": 30
+          }
+        },
+        {
+          "id": "dog",
+          "name": "학생 강아지",
+          "short": "강아지",
+          "voice": "s07IwTCOrCDCaETjUVjx",
+          "portrait": {
+            "img": "n3",
+            "x": 50,
+            "y": 30
+          }
+        }
+      ],
+      "cuts": [
+        {
+          "t": 0,
+          "img": "n1",
+          "vid": "n1"
+        },
+        {
+          "line": "l2",
+          "img": "n3",
+          "vid": "n3",
+          "t": 1.85
+        },
+        {
+          "line": "l3",
+          "img": "n2",
+          "vid": "n2",
+          "t": 3.41
+        },
+        {
+          "line": "l4",
+          "img": "n3",
+          "vid": "n3",
+          "t": 4.6
+        },
+        {
+          "line": "l5",
+          "img": "n2",
+          "vid": "n2",
+          "t": 6.35
+        },
+        {
+          "line": "l6",
+          "img": "n3",
+          "vid": "n3",
+          "t": 7.91
+        },
+        {
+          "line": "l7",
+          "img": "n4",
+          "vid": "n4",
+          "t": 8.96
+        }
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "role": "turtle",
+          "text": "마지막 돈가스 누구 거니?",
+          "start": 0.2,
+          "end": 1.78
+        },
+        {
+          "id": "l2",
+          "role": "dog",
+          "text": "선생님 드세요.",
+          "start": 1.9,
+          "end": 3.34
+        },
+        {
+          "id": "l3",
+          "role": "turtle",
+          "text": "참 착하구나.",
+          "start": 3.46,
+          "end": 4.53
+        },
+        {
+          "id": "l4",
+          "role": "dog",
+          "text": "대신 저도 한 입만요.",
+          "start": 4.65,
+          "end": 6.28
+        },
+        {
+          "id": "l5",
+          "role": "turtle",
+          "text": "그래, 한 입 정도야.",
+          "start": 6.4,
+          "end": 7.84
+        },
+        {
+          "id": "l6",
+          "role": "dog",
+          "text": "아아아앙!",
+          "start": 7.96,
+          "end": 8.89
+        },
+        {
+          "id": "l7",
+          "role": "turtle",
+          "text": "접시도 씹었니?",
+          "start": 9.01,
+          "end": 10.4
+        }
+      ]
+    },
+    {
+      "id": "mic",
+      "title": "방송실 마이크가 켜졌다",
+      "gap": "교장쌤이 앵콜이래요.",
+      "dur": 16.1,
+      "roles": [
+        {
+          "id": "cat",
+          "name": "시험 감독 고양이",
+          "short": "고양이",
+          "voice": "ZJCNdZEjYwkOElxugmW2",
+          "portrait": {
+            "img": "e2",
+            "x": 50,
+            "y": 30
+          }
+        },
+        {
+          "id": "hamster",
+          "name": "수험생 햄스터",
+          "short": "햄스터",
+          "voice": "m3gJBS8OofDJfycyA2Ip",
+          "portrait": {
+            "img": "e1",
+            "x": 50,
+            "y": 30
+          }
+        }
+      ],
+      "cuts": [
+        {
+          "t": 0,
+          "img": "e1",
+          "vid": "e1"
+        },
+        {
+          "line": "l2",
+          "img": "e3",
+          "vid": "e3",
+          "t": 1.66
+        },
+        {
+          "line": "l3",
+          "img": "e2",
+          "vid": "e2",
+          "t": 2.99
+        },
+        {
+          "line": "l4",
+          "img": "e3",
+          "vid": "e3",
+          "t": 5.52
+        },
+        {
+          "line": "l5",
+          "img": "e2",
+          "vid": "e2",
+          "t": 6.66
+        },
+        {
+          "line": "l6",
+          "img": "e3",
+          "vid": "e3",
+          "t": 10.5
+        },
+        {
+          "line": "l7",
+          "img": "e2",
+          "vid": "e2",
+          "t": 11.97
+        },
+        {
+          "line": "l8",
+          "img": "e3",
+          "vid": "e3",
+          "t": 14.23
+        }
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "role": "cat",
+          "text": "방송 끝났지?",
+          "start": 0.2,
+          "end": 1.59
+        },
+        {
+          "id": "l2",
+          "role": "hamster",
+          "text": "네, 선생님.",
+          "start": 1.71,
+          "end": 2.92
+        },
+        {
+          "id": "l3",
+          "role": "cat",
+          "text": "교장쌤 성대모사 해 볼까?",
+          "start": 3.04,
+          "end": 5.45
+        },
+        {
+          "id": "l4",
+          "role": "hamster",
+          "text": "잠깐만요!",
+          "start": 5.57,
+          "end": 6.59
+        },
+        {
+          "id": "l5",
+          "role": "cat",
+          "text": "에헴, 친애하는 학생 여러분.",
+          "start": 6.71,
+          "end": 10.43
+        },
+        {
+          "id": "l6",
+          "role": "hamster",
+          "text": "마이크 켜졌는데요.",
+          "start": 10.55,
+          "end": 11.9
+        },
+        {
+          "id": "l7",
+          "role": "cat",
+          "text": "이상 교장 선생님이셨습니다.",
+          "start": 12.02,
+          "end": 14.16
+        },
+        {
+          "id": "l8",
+          "role": "hamster",
+          "text": "교장쌤이 앵콜이래요.",
+          "start": 14.28,
+          "end": 15.81
+        }
+      ]
+    },
+    {
+      "id": "parcel",
+      "title": "택배가 바뀌었다",
+      "gap": "멍멍! 아, 맞네요.",
+      "dur": 12,
+      "roles": [
+        {
+          "id": "turtle",
+          "name": "주민 거북",
+          "short": "거북",
+          "voice": "aurnUodFzOtofecLd3T1",
+          "portrait": {
+            "img": "d2",
+            "x": 50,
+            "y": 30
+          }
+        },
+        {
+          "id": "dog",
+          "name": "이웃 강아지",
+          "short": "강아지",
+          "voice": "s07IwTCOrCDCaETjUVjx",
+          "portrait": {
+            "img": "d3",
+            "x": 50,
+            "y": 30
+          }
+        }
+      ],
+      "cuts": [
+        {
+          "t": 0,
+          "img": "d1",
+          "vid": "d1"
+        },
+        {
+          "line": "l2",
+          "img": "d3",
+          "vid": "d3",
+          "t": 1.8
+        },
+        {
+          "line": "l3",
+          "img": "d2",
+          "vid": "d2",
+          "t": 3.41
+        },
+        {
+          "line": "l4",
+          "img": "d3",
+          "vid": "d3",
+          "t": 4.83
+        },
+        {
+          "line": "l5",
+          "img": "d2",
+          "vid": "d2",
+          "t": 7.18
+        },
+        {
+          "line": "l6",
+          "img": "d3",
+          "vid": "d3",
+          "t": 8.46
+        },
+        {
+          "line": "l7",
+          "img": "d4",
+          "vid": "d4",
+          "t": 10.25
+        }
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "role": "turtle",
+          "text": "여보세요? 옆집인데요.",
+          "start": 0.2,
+          "end": 1.73
+        },
+        {
+          "id": "l2",
+          "role": "dog",
+          "text": "제 택배 거기 갔죠?",
+          "start": 1.85,
+          "end": 3.34
+        },
+        {
+          "id": "l3",
+          "role": "turtle",
+          "text": "네, 상자가 짖는데요?",
+          "start": 3.46,
+          "end": 4.76
+        },
+        {
+          "id": "l4",
+          "role": "dog",
+          "text": "제가 주문한 건 초인종인데요.",
+          "start": 4.88,
+          "end": 7.11
+        },
+        {
+          "id": "l5",
+          "role": "turtle",
+          "text": "눌러 봐도 돼요?",
+          "start": 7.23,
+          "end": 8.39
+        },
+        {
+          "id": "l6",
+          "role": "dog",
+          "text": "네, 눌러 보세요.",
+          "start": 8.51,
+          "end": 10.18
+        },
+        {
+          "id": "l7",
+          "role": "turtle",
+          "text": "멍멍! 아, 맞네요.",
+          "start": 10.3,
+          "end": 11.79
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "title": "엘리베이터 독창회",
+      "gap": "후렴은 듣고 내려야죠.",
+      "dur": 12,
+      "roles": [
+        {
+          "id": "alien",
+          "name": "주민 외계인",
+          "short": "외계인",
+          "voice": "jB1Cifc2UQbq1gR3wnb0",
+          "portrait": {
+            "img": "r2",
+            "x": 50,
+            "y": 30
+          }
+        },
+        {
+          "id": "rabbit",
+          "name": "이웃 토끼",
+          "short": "토끼",
+          "voice": "Lb7qkOn5hF8p7qfCDH8q",
+          "portrait": {
+            "img": "r3",
+            "x": 50,
+            "y": 30
+          }
+        }
+      ],
+      "cuts": [
+        {
+          "t": 0,
+          "img": "r1",
+          "vid": "r1"
+        },
+        {
+          "line": "l2",
+          "img": "r3",
+          "vid": "r3",
+          "t": 1.66
+        },
+        {
+          "line": "l3",
+          "img": "r2",
+          "vid": "r2",
+          "t": 2.99
+        },
+        {
+          "line": "l4",
+          "img": "r3",
+          "vid": "r3",
+          "t": 4.41
+        },
+        {
+          "line": "l5",
+          "img": "r2",
+          "vid": "r2",
+          "t": 6.39
+        },
+        {
+          "line": "l6",
+          "img": "r3",
+          "vid": "r3",
+          "t": 7.72
+        },
+        {
+          "line": "l7",
+          "img": "r2",
+          "vid": "r2",
+          "t": 8.72
+        },
+        {
+          "line": "l8",
+          "img": "r4",
+          "vid": "r4",
+          "t": 9.49
+        }
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "role": "alien",
+          "text": "혹시 몇 층 가세요?",
+          "start": 0.2,
+          "end": 1.59
+        },
+        {
+          "id": "l2",
+          "role": "rabbit",
+          "text": "끝까지요.",
+          "start": 1.71,
+          "end": 2.92
+        },
+        {
+          "id": "l3",
+          "role": "alien",
+          "text": "저 노래 들으셨죠?",
+          "start": 3.04,
+          "end": 4.34
+        },
+        {
+          "id": "l4",
+          "role": "rabbit",
+          "text": "네, 일 층부터요.",
+          "start": 4.46,
+          "end": 6.32
+        },
+        {
+          "id": "l5",
+          "role": "alien",
+          "text": "잊어 주세요.",
+          "start": 6.44,
+          "end": 7.65
+        },
+        {
+          "id": "l6",
+          "role": "rabbit",
+          "text": "안 돼요!",
+          "start": 7.77,
+          "end": 8.65
+        },
+        {
+          "id": "l7",
+          "role": "alien",
+          "text": "왜요?",
+          "start": 8.77,
+          "end": 9.42
+        },
+        {
+          "id": "l8",
+          "role": "rabbit",
+          "text": "후렴은 듣고 내려야죠.",
+          "start": 9.54,
+          "end": 11.72
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "title": "층간소음의 범인",
+      "gap": "두 그릇 시킬까요?",
+      "dur": 12.4,
+      "roles": [
+        {
+          "id": "dog",
+          "name": "주민 강아지",
+          "short": "강아지",
+          "voice": "s07IwTCOrCDCaETjUVjx",
+          "portrait": {
+            "img": "g2",
+            "x": 50,
+            "y": 30
+          }
+        },
+        {
+          "id": "penguin",
+          "name": "이웃 펭귄",
+          "short": "펭귄",
+          "voice": "jB1Cifc2UQbq1gR3wnb0",
+          "portrait": {
+            "img": "g3",
+            "x": 50,
+            "y": 30
+          }
+        }
+      ],
+      "cuts": [
+        {
+          "t": 0,
+          "img": "g1",
+          "vid": "g1"
+        },
+        {
+          "line": "l2",
+          "img": "g3",
+          "vid": "g3",
+          "t": 2.82
+        },
+        {
+          "line": "l3",
+          "img": "g2",
+          "vid": "g2",
+          "t": 4.47
+        },
+        {
+          "line": "l4",
+          "img": "g3",
+          "vid": "g3",
+          "t": 6.49
+        },
+        {
+          "line": "l5",
+          "img": "g2",
+          "vid": "g2",
+          "t": 7.91
+        },
+        {
+          "line": "l6",
+          "img": "g3",
+          "vid": "g3",
+          "t": 9.42
+        },
+        {
+          "line": "l7",
+          "img": "g4",
+          "vid": "g4",
+          "t": 10.75
+        }
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "role": "dog",
+          "text": "윗집이죠? 쿵쿵 소리가 나요.",
+          "start": 0.2,
+          "end": 2.75
+        },
+        {
+          "id": "l2",
+          "role": "penguin",
+          "text": "저는 누워 있는데요?",
+          "start": 2.87,
+          "end": 4.4
+        },
+        {
+          "id": "l3",
+          "role": "dog",
+          "text": "지금도요! 쿵! 쿵!",
+          "start": 4.52,
+          "end": 6.42
+        },
+        {
+          "id": "l4",
+          "role": "penguin",
+          "text": "혹시 밥 드셨어요?",
+          "start": 6.54,
+          "end": 7.84
+        },
+        {
+          "id": "l5",
+          "role": "dog",
+          "text": "아니요. 왜요?",
+          "start": 7.96,
+          "end": 9.35
+        },
+        {
+          "id": "l6",
+          "role": "penguin",
+          "text": "배에서 나는데요?",
+          "start": 9.47,
+          "end": 10.68
+        },
+        {
+          "id": "l7",
+          "role": "dog",
+          "text": "두 그릇 시킬까요?",
+          "start": 10.8,
+          "end": 12.15
+        }
+      ]
+    },
+    {
+      "id": "parking",
+      "title": "주차 좀 부탁해요",
+      "gap": "아드님이 딱지 끊고 있어요.",
+      "dur": 11.9,
+      "roles": [
+        {
+          "id": "penguin",
+          "name": "주민 펭귄",
+          "short": "펭귄",
+          "voice": "jB1Cifc2UQbq1gR3wnb0",
+          "portrait": {
+            "img": "y2",
+            "x": 50,
+            "y": 30
+          }
+        },
+        {
+          "id": "turtle",
+          "name": "이웃 거북",
+          "short": "거북",
+          "voice": "aurnUodFzOtofecLd3T1",
+          "portrait": {
+            "img": "y3",
+            "x": 50,
+            "y": 30
+          }
+        }
+      ],
+      "cuts": [
+        {
+          "t": 0,
+          "img": "y1",
+          "vid": "y1"
+        },
+        {
+          "line": "l2",
+          "img": "y3",
+          "vid": "y3",
+          "t": 1.85
+        },
+        {
+          "line": "l3",
+          "img": "y2",
+          "vid": "y2",
+          "t": 3.27
+        },
+        {
+          "line": "l4",
+          "img": "y3",
+          "vid": "y3",
+          "t": 4.74
+        },
+        {
+          "line": "l5",
+          "img": "y2",
+          "vid": "y2",
+          "t": 6.49
+        },
+        {
+          "line": "l6",
+          "img": "y3",
+          "vid": "y3",
+          "t": 8.19
+        },
+        {
+          "line": "l7",
+          "img": "y4",
+          "vid": "y4",
+          "t": 9.47
+        }
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "role": "penguin",
+          "text": "차 좀 빼 주세요.",
+          "start": 0.2,
+          "end": 1.78
+        },
+        {
+          "id": "l2",
+          "role": "turtle",
+          "text": "어디를 막았죠?",
+          "start": 1.9,
+          "end": 3.2
+        },
+        {
+          "id": "l3",
+          "role": "penguin",
+          "text": "저희 집 현관이요.",
+          "start": 3.32,
+          "end": 4.67
+        },
+        {
+          "id": "l4",
+          "role": "turtle",
+          "text": "제 차는 손바닥만 한데요?",
+          "start": 4.79,
+          "end": 6.42
+        },
+        {
+          "id": "l5",
+          "role": "penguin",
+          "text": "밟으면 아프잖아요.",
+          "start": 6.54,
+          "end": 8.12
+        },
+        {
+          "id": "l6",
+          "role": "turtle",
+          "text": "아, 장난감 차요?",
+          "start": 8.24,
+          "end": 9.4
+        },
+        {
+          "id": "l7",
+          "role": "penguin",
+          "text": "아드님이 딱지 끊고 있어요.",
+          "start": 9.52,
+          "end": 11.7
+        }
+      ]
+    },
+    {
+      "id": "council",
+      "title": "반상회 긴급 안건",
+      "gap": "백 장이요.",
+      "dur": 14.3,
+      "roles": [
+        {
+          "id": "cat",
+          "name": "주민 고양이",
+          "short": "고양이",
+          "voice": "ZJCNdZEjYwkOElxugmW2",
+          "portrait": {
+            "img": "y6",
+            "x": 50,
+            "y": 30
+          }
+        },
+        {
+          "id": "rabbit",
+          "name": "이웃 토끼",
+          "short": "토끼",
+          "voice": "Lb7qkOn5hF8p7qfCDH8q",
+          "portrait": {
+            "img": "y7",
+            "x": 50,
+            "y": 30
+          }
+        }
+      ],
+      "cuts": [
+        {
+          "t": 0,
+          "img": "y5",
+          "vid": "y5"
+        },
+        {
+          "line": "l2",
+          "img": "y7",
+          "vid": "y7",
+          "t": 3.38
+        },
+        {
+          "line": "l3",
+          "img": "y6",
+          "vid": "y6",
+          "t": 4.85
+        },
+        {
+          "line": "l4",
+          "img": "y7",
+          "vid": "y7",
+          "t": 5.99
+        },
+        {
+          "line": "l5",
+          "img": "y6",
+          "vid": "y6",
+          "t": 7.32
+        },
+        {
+          "line": "l6",
+          "img": "y7",
+          "vid": "y7",
+          "t": 8.46
+        },
+        {
+          "line": "l7",
+          "img": "y6",
+          "vid": "y6",
+          "t": 11.6
+        },
+        {
+          "line": "l8",
+          "img": "y8",
+          "vid": "y8",
+          "t": 12.74
+        }
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "role": "cat",
+          "text": "오늘 안건은 반상회가 너무 길다는 겁니다.",
+          "start": 0.2,
+          "end": 3.31
+        },
+        {
+          "id": "l2",
+          "role": "rabbit",
+          "text": "찬성합니다.",
+          "start": 3.43,
+          "end": 4.78
+        },
+        {
+          "id": "l3",
+          "role": "cat",
+          "text": "끝낼까요?",
+          "start": 4.9,
+          "end": 5.92
+        },
+        {
+          "id": "l4",
+          "role": "rabbit",
+          "text": "잠시만요.",
+          "start": 6.04,
+          "end": 7.25
+        },
+        {
+          "id": "l5",
+          "role": "cat",
+          "text": "또 뭔가요?",
+          "start": 7.37,
+          "end": 8.39
+        },
+        {
+          "id": "l6",
+          "role": "rabbit",
+          "text": "왜 긴지 발표를 준비했어요.",
+          "start": 8.51,
+          "end": 11.53
+        },
+        {
+          "id": "l7",
+          "role": "cat",
+          "text": "몇 장이죠?",
+          "start": 11.65,
+          "end": 12.67
+        },
+        {
+          "id": "l8",
+          "role": "rabbit",
+          "text": "백 장이요.",
+          "start": 12.79,
+          "end": 14.04
+        }
+      ]
     }
   ]
 };

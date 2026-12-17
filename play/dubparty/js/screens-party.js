@@ -7,7 +7,7 @@ Object.assign(Screens, {
 
   /** 스타터 메인 화면 입구 — 스토어가 가격을 줄 때만 · 첫 시사 뒤부터 · 사면 사라진다(shop-canon «노출 자리» 1) */
   starterEntry(place = "entry") { // @shop-starter-entry
-    if (!Shop.forSale(SHOP.starter) || Shop.owned("starter") || state.plays < 1) return "";
+    if (Shop.allPacks() || !Shop.forSale(SHOP.starter) || Shop.owned("starter") || state.plays < 1) return "";
     Shop.track("iap_view", { product: SHOP.starter, place });
     return __t('<button class="starter-entry" data-act="starter">\n      <img class="starter-art" src="{0}" alt="">\n      <span class="starter-txt"><b>스타터</b><span class="chips"><span class="chip">{1}{2}</span><span class="chip">{3}</span></span></span>\n      <span class="btn btn-gold btn-sm">{4}</span>\n    </button>', IMG("offer-starter"), UI.icon("gem"), SHOP.starterGems, __t('{0}다시 녹음 +1', UI.icon("retry")), UI.esc(Shop.price(SHOP.starter)));
   },
@@ -25,9 +25,14 @@ Object.assign(Screens, {
     const head = (pk, n) => __t('<div class="pack-head"><b>{0}</b><span>{1}편</span>{2}</div>', UI.esc(pk.name), n, Shop.dayOnly(pk) ? __t('<span class="chip chip-day">오늘</span>') : "");
     const fold = (pk) => {
       const t = CLIPS.find((c) => c.id === Shop.trial(pk));
-      return __t('<div class="pack-fold">\n        <button class="pack-fold-art" data-act="locked" data-pack="{0}" aria-label="{1}" style="background-image:linear-gradient(rgba(18,12,46,.35),rgba(18,12,46,.35)),url({2})">\n          <span class="pack-fold-cap"><img class="ic" src="{3}" alt=""><b>{4}</b><span class="chip">{5}편</span></span>\n        </button>\n        {6}\n      </div>', pk.id, UI.esc(pk.name), IMG(pk.cover || listOf(pk)[0].cuts[0].img), IMG("ic-lock"), UI.esc(pk.name), listOf(pk).length, t ? __t('<button class="pack-trial" data-act="pick" data-i="{0}">\n          <span class="clip-thumb"><img src="{1}" alt=""></span>\n          <span class="pack-trial-txt"><span class="tag tag-free">무료 체험</span><b>{2}</b></span>\n          {3}\n        </button>', CLIPS.indexOf(t), IMG(t.cuts[0].img), UI.esc(t.title), UI.icon("play", "pack-trial-go")) : "");
+      return __t('<div class="pack-fold">\n        <button class="pack-fold-art" data-act="locked" data-pack="{0}" aria-label="{1}" style="background-image:linear-gradient(rgba(18,12,46,.35),rgba(18,12,46,.35)),url({2})">\n          <span class="pack-fold-cap"><img class="ic" src="{3}" alt=""><b>{4}</b><span class="chip">{5}편</span></span>\n        </button>\n        {6}\n      </div>', pk.id, UI.esc(pk.name), IMG(pk.cover || listOf(pk)[0].cuts[0].img), IMG("ic-lock"), UI.esc(pk.name), listOf(pk).length + "편 · 추가 " + (pk.clips.length - 1), t ? __t('<button class="pack-trial" data-act="pick" data-i="{0}">\n          <span class="clip-thumb"><img src="{1}" alt=""></span>\n          <span class="pack-trial-txt"><span class="tag tag-free">무료 체험</span><b>{2}</b></span>\n          {3}\n        </button>', CLIPS.indexOf(t), IMG(t.cuts[0].img), UI.esc(t.title), UI.icon("play", "pack-trial-go")) : "");
     };
-    const cards = openPacks.map((pk) => head(pk, listOf(pk).length) + listOf(pk).map(card).join("")).join("")
+    const seats = Math.max(2, P.players.length);
+    const unseen = openPacks.flatMap(listOf).filter(c => !state.filmed[c.id] && c.roles.length <= seats);
+    const score = c => (Shop.packOf(c).id === state.lastPack ? 10 : 0) + c.roles.length;
+    const next = state.lastPack && unseen.sort((a, b) => score(b) - score(a))[0];
+    const suggestion = next ? card(next) : "";
+    const cards = (next ? '<div class="pack-head"><b>' + __t('다음 촬영 · 미촬영') + '</b></div>' + suggestion : "") + openPacks.map((pk) => head(pk, listOf(pk).length) + listOf(pk).map(card).join("")).join("")
       + (shut.length ? __t('<div class="pack-head"><b>더 많은 팩</b><span>{0}팩</span></div>{1}', shut.length, shut.map(fold).join("")) : "");
     UI.show("clips", __t('\n      {0}\n      <div class="body scroll">{1}</div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back">홈</button></footer>', UI.plaque(__t('클립 고르기')), cards), {
       pick: (el) => Game.pickClip(CLIPS[+el.dataset.i]),

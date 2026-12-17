@@ -151,6 +151,20 @@ const Game = {
     if (UI.token() !== here || P !== p) return;
     Game.pickClip(clip);
   },
+  /** 한 줄 더빙 줄 — 열린 장면을 팩 순서로 돌며 방금 장면 다음 것(이번 실행에서 한 장면은 한 번씩) */
+  nextQuickClip(cur) {
+    const open = clipOrder().map((i) => CLIPS[i]).filter((c) => Shop.clipOpen(c) && c.lines.length > 1);
+    if (open.length < 2) return null;
+    const seen = (Game._quickSeen = Game._quickSeen || new Set());
+    seen.add(cur.id);
+    const at = Math.max(0, open.indexOf(cur));
+    for (let k = 1; k <= open.length; k++) {
+      const c = open[(at + k) % open.length];
+      if (!seen.has(c.id)) return c;
+    }
+    seen.clear();
+    return open[(at + 1) % open.length];
+  },
   pickClip(clip) {
     Party.pick(clip);
     funnelTrack("clip_pick", { mode: P.mode, clip: clip.id, daily: P.daily ? 1 : 0 });
@@ -178,6 +192,14 @@ const Game = {
       return Screens.curtain();
     }
     P.completed = true;
+    if (!P.daily && !P.quick && !P.dub && P.clip) {
+      const pk = Shop.packOf(P.clip);
+      const id = P.clip.id;
+      const count = (state.filmed[id] || 0) + 1;
+      state.filmed[id] = count;
+      state.lastPack = pk.id;
+      funnelTrack("pack_film", { pack: pk.id, clip: id, count, owned: +(!!pk.free || Shop.premium() || state.packs.includes(pk.id)), mode: P.mode });
+    }
     state.plays++;
     saveState();
     funnelTrack("show_done", { mode: P.mode, clip: P.clip && P.clip.id, plays: state.plays });
@@ -197,10 +219,14 @@ const Game = {
   /** 커튼콜 → 로비(클립 고르기). 판 경계 = 전면 광고 자리(2판에 한 번 · 첫 판 제외 — ads.js) */
   async nextClip() {
     if (P.dub) { Dubs.back(); return; }   // 내 더빙 다시 보기는 판이 아니다(광고·보상 없음)
-    funnelTrack("next_clip", { mode: P.mode, plays: state.plays });
+    /* 한 줄 더빙 다음 = 다음 장면 한 줄(같은 크기의 판). 예전엔 클립 목록(7~8줄 전부 녹음)으로 튀어
+       다음 클립을 누른 사람 284명 중 63명만 둘째 장면을 골랐다(PostHog 12-10~15) — 첫날 둘째 판은 D1 5%→18%+ 갈림길 */
+    const chain = P.quick && P.mode === "solo" && !P.daily && !P.adlib ? Game.nextQuickClip(P.clip) : null;
+    funnelTrack("next_clip", { mode: P.mode, plays: state.plays, quick: chain ? 1 : 0 });
     const here = UI.token();
     await ADS.afterCurtain();
     if (UI.token() !== here) return;
+    if (chain) return Game.quick(chain, true);
     const mode = P.mode;
     const players = P.players;
     Party.create(mode);
