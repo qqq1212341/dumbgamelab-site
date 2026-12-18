@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>真有一篇物理论文，题目叫《为什么巴西坚果在最上面》</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/brazil-nuts-on-top-paper/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/brazil-nuts-on-top-paper/</guid>
+    <pubDate>Fri, 18 Dec 2026 15:00:00 GMT</pubDate>
+    <description>大小颗粒混在一起的容器一摇，大颗的就会往上升。1987年的论文显示，就算大颗的材料更重也一样；2001年的实验发现，连容器里的气压都会改变结果。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/brazil-nuts-on-top-paper.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>为什么韩国网吧的泡面比家里煮的更香？</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/why-pc-bang-ramen-tastes-better/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/why-pc-bang-ramen-tastes-better/</guid>
@@ -234,14 +242,6 @@
     <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
     <description>一种常见平板玻璃工艺让熔化的玻璃浮在熔化的锡上。玻璃铺展成平整长带，再调整厚度，缓慢冷却后切割。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/float-glass-factory.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>为了滑得顺，冰面反而要做成小疙瘩</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/curling-pebbles/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/curling-pebbles/</guid>
-    <pubDate>Sat, 21 Nov 2026 15:00:00 GMT</pubDate>
-    <description>冰壶场上的细小冰粒是赛前准备的一部分。处理得当能降低摩擦，但太多也可能让冰壶变慢。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/curling-ice-prep.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

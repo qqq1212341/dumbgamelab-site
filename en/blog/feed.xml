@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>There&#39;s a real physics paper called &quot;Why the Brazil nuts are on top&quot;</title>
+    <link>https://dumbgamelab.com/en/blog/brazil-nuts-on-top-paper/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/brazil-nuts-on-top-paper/</guid>
+    <pubDate>Fri, 18 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Shaken together, big pieces rise above small ones even if made of heavier stuff, a 1987 paper showed. A 2001 experiment found air pressure inside changes it too.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/brazil-nuts-on-top-paper.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Why does ramen taste better at a Korean PC bang?</title>
     <link>https://dumbgamelab.com/en/blog/why-pc-bang-ramen-tastes-better/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/why-pc-bang-ramen-tastes-better/</guid>
@@ -222,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/idle-bakery-tycoon-games-compared/</guid>
     <pubDate>Thu, 03 Dec 2026 15:00:00 GMT</pubDate>
     <description>We installed 10 idle bakery and cake tycoon games on a Galaxy Z Flip5 and recorded install size, first screen and an airplane-mode relaunch for each, plus which ones showed an away-earnings window.</description>
-  </item>
-  <item>
-    <title>The Unicorn Horn Throne Was Actually Made of Narwhal Tusks</title>
-    <link>https://dumbgamelab.com/en/blog/narwhal-throne/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/narwhal-throne/</guid>
-    <pubDate>Thu, 03 Dec 2026 15:00:00 GMT</pubDate>
-    <description>King Frederik 3 of Denmark had a chair made from narwhal tusks, then called unicorn horn. The tusk is a tooth that grows long from the upper jaw, and the king knew it.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/narwhal-throne.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
