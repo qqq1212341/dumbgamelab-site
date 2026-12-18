@@ -1,6 +1,6 @@
 "use strict";
 /* 화면 말 — 한국어 원문이 키다. 영어 사전(locales/en.js)에 없으면 한국어 그대로 나온다(빠져도 게임은 돈다).
-   언어 = ?lang= → 저장값(dgl.lang) → 기기 언어(ko → 한국어 · ja → 일본어 · pt → 브라질 포르투갈어 · 그 밖엔 영어).
+   언어 = ?lang= → 저장값(dgl.lang) → 기기 언어(ko → 한국어 · ja → 일본어 · pt → 브라질 포르투갈어 · tr → 터키어 · 그 밖엔 영어).
    더빙 파티(2026-12-11 기획 v2 (c)3) = 머지 스탬피드 판을 옮겨 왔다 — 영어 → 일본어·브라질 포르투갈어(열린 검색어 나라).
    쓰는 법: __t("끌어서 놓아 봐!") · 값이 낀 문장은 __t("{n}라운드 클리어!", { n }) — 사전 키도 같은 «{n}» 꼴.
    정적 HTML 글자·alt·aria-label 은 아래 DOM 층이 사전에 있는 것만 갈아 끼운다(동적으로 그린 DOM 도 따라간다). */
@@ -11,6 +11,7 @@ const LANG = (() => {
     if (/^ko/i.test(v)) return "ko";
     if (/^ja/i.test(v)) return "ja";
     if (/^pt/i.test(v)) return "pt-BR";
+    if (/^tr/i.test(v)) return "tr";
     return "en";
   };
   if (q) return pick(q[1]);
@@ -18,7 +19,7 @@ const LANG = (() => {
   return pick(navigator.language || (navigator.languages && navigator.languages[0]));
 })();
 
-/* 사전 = locales/<언어>.js(window.__DGL_STRINGS — en·ja·pt-BR) — 공장 다국어 파이프라인이 만든다(core/docs/i18n-sot.md · check-i18n-complete).
+/* 사전 = locales/<언어>.js(window.__DGL_STRINGS — en·ja·pt-BR·tr) — 공장 다국어 파이프라인이 만든다(core/docs/i18n-sot.md · check-i18n-complete).
    사전은 스크립트로 굽혀 있고 파싱 중 document.write 로 끼워 넣어, 게임 스크립트가 첫 줄을 돌리기 전에 메모리에 있다(같은 이유 = 공용 드롭인 i18n.js 머리말).
    키가 한국어 원문이라 사전에 없거나 못 불러와도 한국어가 나온다(빈칸·날 키 없음). */
 if (LANG !== "ko" && typeof document.write === "function") {

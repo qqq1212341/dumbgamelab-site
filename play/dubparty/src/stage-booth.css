@@ -25,8 +25,9 @@
   --bz-grn-lip: #137A28;
   --bz-pop: "ONE Mobile POP", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
-/* 일본어·포르투갈어 화면 = 공장 i18n 글꼴(css/i18n-fonts.css 의 --font-game) — POP 에 한자·악센트 글자가 없어 빈칸이 났다(12-11 실측) */
-html[lang="ja"], html[lang="pt-BR"] { --bz-pop: var(--font-game); }
+/* 한국어·영어 밖 화면 = 공장 i18n 글꼴(css/i18n-fonts.css 의 --font-game) — POP 에 한자·악센트 글자가 없어 빈칸이 났다(12-11 실측 ja·pt-BR)
+   · 언어 목록으로 적으면 새 언어가 빠진다(12-18 tr «Kay ı t» 폴백 글자 — t-261218-f8jn) → ko·en 만 빼고 전부 */
+html[lang]:not([lang="ko"]):not([lang="en"]) { --bz-pop: var(--font-game); }
 
 /* 부스에 들어오면 무대 그림(커튼·전구)을 걷고 남보라 + 무늬 한 장 */
 html:has(#screen[data-screen="booth"]) { background: var(--bz-bot); }

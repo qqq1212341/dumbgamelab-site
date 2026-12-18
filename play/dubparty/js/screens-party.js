@@ -20,7 +20,7 @@ Object.assign(Screens, {
       return __t('\n      <button class="clip-card {0}" data-act="{1}" data-i="{2}" data-pack="{3}">\n        <span class="clip-thumb"><img src="{4}" alt="">{5}</span>\n        <span class="clip-meta">\n          <b>{6}</b>\n          <span class="chips">\n            <span class="chip">{7}0:{8}</span>\n            <span class="chip">{9}{10}</span>\n            <span class="chip">역할 {11}인</span>\n          </span>\n        </span>\n      </button>', locked ? "locked" : "", locked ? "locked" : "pick", i, pk.id, IMG(c.cuts[0].img), locked ? __t('<img class="lock-badge" src="{0}" alt="잠김">', IMG("ic-lock")) : "", UI.esc(c.title), UI.icon("clock"), String(Math.round(c.dur)).padStart(2, "0"), UI.icon("chat"), c.lines.length, c.roles.length);
     };
     const listOf = (pk) => pk.clips.map((id) => CLIPS.find((c) => c.id === id)).filter(Boolean);
-    const openPacks = PACKS.filter((pk) => Shop.open(pk));
+    const openPacks = PACKS.filter((pk) => Shop.open(pk)).sort((a, b) => (b.id === state.lastPack) - (a.id === state.lastPack));   // 방금 연·마지막에 찍은 팩이 맨 위
     const shut = PACKS.filter((pk) => !Shop.open(pk));
     const head = (pk, n) => __t('<div class="pack-head"><b>{0}</b><span>{1}편</span>{2}</div>', UI.esc(pk.name), n, Shop.dayOnly(pk) ? __t('<span class="chip chip-day">오늘</span>') : "");
     const fold = (pk) => {

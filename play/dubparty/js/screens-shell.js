@@ -167,21 +167,23 @@ Object.assign(Screens, {
     const clips = p.clips.map((cid) => CLIPS.find((c) => c.id === cid)).filter(Boolean);
     const clip = clips[0];
     const tid = Shop.trial(p);
+    const shut = !Shop.open(p);
     const rows = clips.map((c) => {
       const free = c.id === tid;
-      return __t('<{0} class="pack-clip {1}"><span class="pack-cover"><img src="{2}" alt=""></span>\n      <span class="pack-txt">{3}<b>{4}</b><span class="chips"><span class="chip">{5}0:{6}</span><span class="chip">역할 {7}인</span></span></span>{8}</{9}>', free ? 'button data-act="trial"' : "div", free ? "pack-clip-free" : "", IMG(c.cuts[0].img), free ? __t('<span class="tag tag-free">무료 체험</span>') : "", UI.esc(c.title), UI.icon("clock"), String(Math.round(c.dur)).padStart(2, "0"), c.roles.length, free ? UI.icon("play", "pack-trial-go") : "", free ? "button" : "div");
+      return __t('<{0} class="pack-clip {1}" data-id="{10}"><span class="pack-cover"><img src="{2}" alt="">{11}</span>\n      <span class="pack-txt">{3}<b>{4}</b><span class="chips"><span class="chip">{5}0:{6}</span><span class="chip">역할 {7}인</span></span></span>{8}</{9}>', free ? 'button data-act="trial"' : "div", free ? "pack-clip-free" : "", IMG(c.cuts[0].img), free ? __t('<span class="tag tag-free">무료 체험</span>') : "", UI.esc(c.title), UI.icon("clock"), String(Math.round(c.dur)).padStart(2, "0"), c.roles.length, free ? UI.icon("play", "pack-trial-go") : "", free ? "button" : "div", c.id, shut && !free ? `<img class="lock-badge" src="${IMG("ic-lock")}" alt="">` : "");
     }).join("");
     const adOk = ADS.ready() && !Shop.premium();
-    UI.show("pack", __t('\n      {0}\n      <div class="body scroll">\n        {1}\n        <div class="sub-line" id="subLine"></div>\n        {2}\n      </div>\n      <footer class="foot foot-col pack-foot">\n        <div class="unlock-col">\n          {3}\n          <button class="btn btn-gold" data-act="gems" {4}>{5}<span>{6}으로 계속 열기</span></button>\n          {7}\n          <span class="gem-have">{8}{9}</span>\n        </div>\n        <button class="btn btn-ghost" data-act="back">뒤로</button>\n      </footer>', UI.plaque(p.name), UI.marquee(__t('<img class="scene" id="sceneImg" src="{0}" alt="">\n          <div class="scene-hud"><span class="chip">{1}잠김</span><button class="chip chip-btn" data-act="preview" id="pvBtn">{2}미리 보기</button></div>', IMG(clip.cuts[0].img), UI.icon("lock"), UI.icon("play")), "sm"), rows, adOk ? __t('<button class="btn btn-blue" data-act="ad">{0}<span>광고 보고 오늘 열기</span></button>', UI.icon("ad")) : "", state.gems >= p.gems ? "" : 'aria-disabled="true"', UI.icon("gem"), p.gems, Shop.forSale(SHOP.premium) ? __t('<button class="btn btn-ghost" data-act="vip"><img class="ic" src="{0}" alt=""><span>프리미엄 · 전 팩 {1}</span></button>', IMG("offer-vip"), UI.esc(Shop.price(SHOP.premium))) : "", UI.icon("gem"), Number(state.gems).toLocaleString("ko-KR")), {
+    const acts = {};
+    UI.show("pack", __t('\n      {0}\n      <div class="body scroll">\n        {1}\n        <div class="sub-line" id="subLine"></div>\n        {2}\n      </div>\n      <footer class="foot foot-col pack-foot">\n        <div class="unlock-col">\n          {3}\n          <button class="btn btn-gold" data-act="gems" {4}>{5}<span>{6}으로 계속 열기</span></button>\n          {7}\n          <span class="gem-have">{8}{9}</span>\n        </div>\n        <button class="btn btn-ghost" data-act="back">뒤로</button>\n      </footer>', UI.plaque(p.name), UI.marquee(__t('<img class="scene" id="sceneImg" src="{0}" alt="">\n          <div class="scene-hud"><span class="chip">{1}잠김</span><button class="chip chip-btn" data-act="preview" id="pvBtn">{2}미리 보기</button></div>', IMG(clip.cuts[0].img), UI.icon("lock"), UI.icon("play")), "sm"), rows, adOk ? __t('<button class="btn btn-blue" data-act="ad">{0}<span>광고 보고 오늘 열기</span></button>', UI.icon("ad")) : "", state.gems >= p.gems ? "" : 'aria-disabled="true"', UI.icon("gem"), p.gems, Shop.forSale(SHOP.premium) ? __t('<button class="btn btn-ghost" data-act="vip"><img class="ic" src="{0}" alt=""><span>프리미엄 · 전 팩 {1}</span></button>', IMG("offer-vip"), UI.esc(Shop.price(SHOP.premium))) : "", UI.icon("gem"), Number(state.gems).toLocaleString("ko-KR")), Object.assign(acts, {
       topup: () => Screens.shop(() => (Shop.open(p) ? done(true) : Screens.pack(p.id)), "pack"),
       back: () => done(false),
       preview: () => preview(),
       /* 체험 1편 — 잠긴 채로 바로 한 판 */
       trial: () => { const c = CLIPS.find((x) => x.id === tid); if (typeof P === "undefined" || !P || P.mode === "room") Party.create("solo"); Game.pickClip(c); },
-      ad: async () => { const here = UI.token(); if (await ADS.rewarded("pack_day")) { Shop.dayPack(p.id); UI.toast(__t('오늘 하루 열렸어요')); if (UI.token() === here) done(true); } },
-      gems: () => { if (Shop.buyPack(p.id)) { UI.toast(__t('{0} 열림', p.name)); done(true); } },
+      ad: async () => { const here = UI.token(); if (await ADS.rewarded("pack_day")) { Shop.dayPack(p.id); if (UI.token() === here) owned(true); } },
+      gems: (el) => { if (el.dataset.busy) return; el.dataset.busy = 1; if (Shop.buyPack(p.id)) owned(false); else delete el.dataset.busy; },
       vip: () => Screens.shop(() => (Shop.open(p) ? done(true) : Screens.pack(p.id)), "pack"),
-    });
+    }));
     const pay = UI.root().querySelector('[data-act="gems"]');
     if (state.gems < p.gems && (SHOP.gems.some((g) => Shop.forSale(g.id)) || (ADS.ready() && ADS.gemsLeft()))) {
       pay.dataset.act = "topup";
@@ -189,6 +191,32 @@ Object.assign(Screens, {
       pay.innerHTML = UI.icon("gem") + "<span>" + p.gems + " · " + UI.esc(__t('상점')) + " ›</span>";
     }
     function done() { const b = Screens._packBack; Screens._packBack = null; b(); }
+    /** 연 순간 — 같은 화면에서 자물쇠가 차례로 풀리고 «소장» 도장이 찍힌다 · 아래는 다음에 찍을 대본 한 편으로 바로 */
+    function owned(day) {
+      Scene.stop();
+      if (typeof Sound !== "undefined") Sound.sfx("curtain");
+      const r = UI.root();
+      r.classList.add("pack-owned");
+      const title = r.querySelector(".plaque-title");
+      if (title) title.textContent = day ? __t('{0} · 오늘 열림', p.name) : __t('{0} · 소장', p.name);
+      const hud = r.querySelector(".scene-hud .chip");
+      if (hud) hud.innerHTML = day ? __t('{0}오늘 하루', UI.icon("clock")) : __t('{0}내 대본', UI.icon("stamp"));
+      const seats = Math.max(2, typeof P !== "undefined" && P && P.players ? P.players.length : 2);
+      const nxt = clips.find((c) => !state.filmed[c.id] && c.roles.length <= seats) || clips.find((c) => !state.filmed[c.id]) || clips[0];
+      r.querySelectorAll(".pack-clip").forEach((el, i) => {
+        el.style.setProperty("--d", `${0.25 + i * 0.16}s`);
+        el.classList.add("unlocking");
+        el.classList.toggle("pack-clip-next", clips[i] === nxt);
+        el.insertAdjacentHTML("beforeend", `<span class="own-stamp">${state.filmed[clips[i].id] ? __t('찍음') : __t('소장')}</span>`);
+        el.dataset.act = "film";
+      });
+      const foot = r.querySelector(".pack-foot");
+      foot.innerHTML = `<button class="btn btn-gold btn-wide next-film" data-act="film" data-id="${nxt.id}"><span class="next-thumb"><img src="${IMG(nxt.cuts[0].img)}" alt=""></span><span class="next-txt"><small>${__t('다음 촬영')}</small><b>${UI.esc(nxt.title)}</b></span>${UI.icon("mic")}</button>
+        <button class="btn btn-ghost" data-act="list">${__t('대본 목록')}</button>`;
+      acts.film = (el) => { const c = CLIPS.find((x) => x.id === el.dataset.id); if (!c) return; if (typeof P === "undefined" || !P || P.mode === "room") Party.create("solo"); Game.pickClip(c); };
+      acts.list = () => done();
+      acts.back = () => done();
+    }
     /** 원음 그대로 한 번 — 무엇이 들어 있나 */
     async function preview() {
       const btn = document.getElementById("pvBtn");

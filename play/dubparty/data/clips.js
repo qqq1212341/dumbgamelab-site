@@ -2528,7 +2528,7 @@ window.CLIPS_DATA = {
           "short": "거북",
           "voice": "aurnUodFzOtofecLd3T1",
           "portrait": {
-            "img": "n2",
+            "img": "u2",
             "x": 50,
             "y": 30
           }
@@ -2539,7 +2539,7 @@ window.CLIPS_DATA = {
           "short": "강아지",
           "voice": "s07IwTCOrCDCaETjUVjx",
           "portrait": {
-            "img": "n3",
+            "img": "u3",
             "x": 50,
             "y": 30
           }
@@ -2548,43 +2548,43 @@ window.CLIPS_DATA = {
       "cuts": [
         {
           "t": 0,
-          "img": "n1",
-          "vid": "n1"
+          "img": "u1",
+          "vid": "u1"
         },
         {
           "line": "l2",
-          "img": "n3",
-          "vid": "n3",
+          "img": "u3",
+          "vid": "u3",
           "t": 1.85
         },
         {
           "line": "l3",
-          "img": "n2",
-          "vid": "n2",
+          "img": "u2",
+          "vid": "u2",
           "t": 3.41
         },
         {
           "line": "l4",
-          "img": "n3",
-          "vid": "n3",
+          "img": "u3",
+          "vid": "u3",
           "t": 4.6
         },
         {
           "line": "l5",
-          "img": "n2",
-          "vid": "n2",
+          "img": "u2",
+          "vid": "u2",
           "t": 6.35
         },
         {
           "line": "l6",
-          "img": "n3",
-          "vid": "n3",
+          "img": "u3",
+          "vid": "u3",
           "t": 7.91
         },
         {
           "line": "l7",
-          "img": "n4",
-          "vid": "n4",
+          "img": "u4",
+          "vid": "u4",
           "t": 8.96
         }
       ],
@@ -2652,7 +2652,7 @@ window.CLIPS_DATA = {
           "short": "고양이",
           "voice": "ZJCNdZEjYwkOElxugmW2",
           "portrait": {
-            "img": "e2",
+            "img": "o2",
             "x": 50,
             "y": 30
           }
@@ -2663,7 +2663,7 @@ window.CLIPS_DATA = {
           "short": "햄스터",
           "voice": "m3gJBS8OofDJfycyA2Ip",
           "portrait": {
-            "img": "e1",
+            "img": "o3",
             "x": 50,
             "y": 30
           }
@@ -2672,49 +2672,49 @@ window.CLIPS_DATA = {
       "cuts": [
         {
           "t": 0,
-          "img": "e1",
-          "vid": "e1"
+          "img": "o1",
+          "vid": "o1"
         },
         {
           "line": "l2",
-          "img": "e3",
-          "vid": "e3",
+          "img": "o3",
+          "vid": "o3",
           "t": 1.66
         },
         {
           "line": "l3",
-          "img": "e2",
-          "vid": "e2",
+          "img": "o2",
+          "vid": "o2",
           "t": 2.99
         },
         {
           "line": "l4",
-          "img": "e3",
-          "vid": "e3",
+          "img": "o3",
+          "vid": "o3",
           "t": 5.52
         },
         {
           "line": "l5",
-          "img": "e2",
-          "vid": "e2",
+          "img": "o2",
+          "vid": "o2",
           "t": 6.66
         },
         {
           "line": "l6",
-          "img": "e3",
-          "vid": "e3",
+          "img": "o3",
+          "vid": "o3",
           "t": 10.5
         },
         {
           "line": "l7",
-          "img": "e2",
-          "vid": "e2",
+          "img": "o2",
+          "vid": "o2",
           "t": 11.97
         },
         {
           "line": "l8",
-          "img": "e3",
-          "vid": "e3",
+          "img": "o4",
+          "vid": "o4",
           "t": 14.23
         }
       ],
@@ -2789,7 +2789,7 @@ window.CLIPS_DATA = {
           "short": "거북",
           "voice": "aurnUodFzOtofecLd3T1",
           "portrait": {
-            "img": "d2",
+            "img": "p2",
             "x": 50,
             "y": 30
           }
@@ -2800,7 +2800,7 @@ window.CLIPS_DATA = {
           "short": "강아지",
           "voice": "s07IwTCOrCDCaETjUVjx",
           "portrait": {
-            "img": "d3",
+            "img": "p3",
             "x": 50,
             "y": 30
           }
@@ -2809,43 +2809,43 @@ window.CLIPS_DATA = {
       "cuts": [
         {
           "t": 0,
-          "img": "d1",
-          "vid": "d1"
+          "img": "p1",
+          "vid": "p1"
         },
         {
           "line": "l2",
-          "img": "d3",
-          "vid": "d3",
+          "img": "p3",
+          "vid": "p3",
           "t": 1.8
         },
         {
           "line": "l3",
-          "img": "d2",
-          "vid": "d2",
+          "img": "p2",
+          "vid": "p2",
           "t": 3.41
         },
         {
           "line": "l4",
-          "img": "d3",
-          "vid": "d3",
+          "img": "p3",
+          "vid": "p3",
           "t": 4.83
         },
         {
           "line": "l5",
-          "img": "d2",
-          "vid": "d2",
+          "img": "p2",
+          "vid": "p2",
           "t": 7.18
         },
         {
           "line": "l6",
-          "img": "d3",
-          "vid": "d3",
+          "img": "p3",
+          "vid": "p3",
           "t": 8.46
         },
         {
           "line": "l7",
-          "img": "d4",
-          "vid": "d4",
+          "img": "p4",
+          "vid": "p4",
           "t": 10.25
         }
       ],
@@ -2913,7 +2913,7 @@ window.CLIPS_DATA = {
           "short": "외계인",
           "voice": "jB1Cifc2UQbq1gR3wnb0",
           "portrait": {
-            "img": "r2",
+            "img": "f2",
             "x": 50,
             "y": 30
           }
@@ -2924,7 +2924,7 @@ window.CLIPS_DATA = {
           "short": "토끼",
           "voice": "Lb7qkOn5hF8p7qfCDH8q",
           "portrait": {
-            "img": "r3",
+            "img": "f3",
             "x": 50,
             "y": 30
           }
@@ -2933,49 +2933,49 @@ window.CLIPS_DATA = {
       "cuts": [
         {
           "t": 0,
-          "img": "r1",
-          "vid": "r1"
+          "img": "f1",
+          "vid": "f1"
         },
         {
           "line": "l2",
-          "img": "r3",
-          "vid": "r3",
+          "img": "f3",
+          "vid": "f3",
           "t": 1.66
         },
         {
           "line": "l3",
-          "img": "r2",
-          "vid": "r2",
+          "img": "f2",
+          "vid": "f2",
           "t": 2.99
         },
         {
           "line": "l4",
-          "img": "r3",
-          "vid": "r3",
+          "img": "f3",
+          "vid": "f3",
           "t": 4.41
         },
         {
           "line": "l5",
-          "img": "r2",
-          "vid": "r2",
+          "img": "f2",
+          "vid": "f2",
           "t": 6.39
         },
         {
           "line": "l6",
-          "img": "r3",
-          "vid": "r3",
+          "img": "f3",
+          "vid": "f3",
           "t": 7.72
         },
         {
           "line": "l7",
-          "img": "r2",
-          "vid": "r2",
+          "img": "f2",
+          "vid": "f2",
           "t": 8.72
         },
         {
           "line": "l8",
-          "img": "r4",
-          "vid": "r4",
+          "img": "f4",
+          "vid": "f4",
           "t": 9.49
         }
       ],
@@ -3050,7 +3050,7 @@ window.CLIPS_DATA = {
           "short": "강아지",
           "voice": "s07IwTCOrCDCaETjUVjx",
           "portrait": {
-            "img": "g2",
+            "img": "z2",
             "x": 50,
             "y": 30
           }
@@ -3061,7 +3061,7 @@ window.CLIPS_DATA = {
           "short": "펭귄",
           "voice": "jB1Cifc2UQbq1gR3wnb0",
           "portrait": {
-            "img": "g3",
+            "img": "z3",
             "x": 50,
             "y": 30
           }
@@ -3070,43 +3070,43 @@ window.CLIPS_DATA = {
       "cuts": [
         {
           "t": 0,
-          "img": "g1",
-          "vid": "g1"
+          "img": "z1",
+          "vid": "z1"
         },
         {
           "line": "l2",
-          "img": "g3",
-          "vid": "g3",
+          "img": "z3",
+          "vid": "z3",
           "t": 2.82
         },
         {
           "line": "l3",
-          "img": "g2",
-          "vid": "g2",
+          "img": "z2",
+          "vid": "z2",
           "t": 4.47
         },
         {
           "line": "l4",
-          "img": "g3",
-          "vid": "g3",
+          "img": "z3",
+          "vid": "z3",
           "t": 6.49
         },
         {
           "line": "l5",
-          "img": "g2",
-          "vid": "g2",
+          "img": "z2",
+          "vid": "z2",
           "t": 7.91
         },
         {
           "line": "l6",
-          "img": "g3",
-          "vid": "g3",
+          "img": "z3",
+          "vid": "z3",
           "t": 9.42
         },
         {
           "line": "l7",
-          "img": "g4",
-          "vid": "g4",
+          "img": "z4",
+          "vid": "z4",
           "t": 10.75
         }
       ],
@@ -3174,7 +3174,7 @@ window.CLIPS_DATA = {
           "short": "펭귄",
           "voice": "jB1Cifc2UQbq1gR3wnb0",
           "portrait": {
-            "img": "y2",
+            "img": "j2",
             "x": 50,
             "y": 30
           }
@@ -3185,7 +3185,7 @@ window.CLIPS_DATA = {
           "short": "거북",
           "voice": "aurnUodFzOtofecLd3T1",
           "portrait": {
-            "img": "y3",
+            "img": "j3",
             "x": 50,
             "y": 30
           }
@@ -3194,43 +3194,43 @@ window.CLIPS_DATA = {
       "cuts": [
         {
           "t": 0,
-          "img": "y1",
-          "vid": "y1"
+          "img": "j1",
+          "vid": "j1"
         },
         {
           "line": "l2",
-          "img": "y3",
-          "vid": "y3",
+          "img": "j3",
+          "vid": "j3",
           "t": 1.85
         },
         {
           "line": "l3",
-          "img": "y2",
-          "vid": "y2",
+          "img": "j2",
+          "vid": "j2",
           "t": 3.27
         },
         {
           "line": "l4",
-          "img": "y3",
-          "vid": "y3",
+          "img": "j3",
+          "vid": "j3",
           "t": 4.74
         },
         {
           "line": "l5",
-          "img": "y2",
-          "vid": "y2",
+          "img": "j2",
+          "vid": "j2",
           "t": 6.49
         },
         {
           "line": "l6",
-          "img": "y3",
-          "vid": "y3",
+          "img": "j3",
+          "vid": "j3",
           "t": 8.19
         },
         {
           "line": "l7",
-          "img": "y4",
-          "vid": "y4",
+          "img": "j4",
+          "vid": "j4",
           "t": 9.47
         }
       ],
@@ -3298,7 +3298,7 @@ window.CLIPS_DATA = {
           "short": "고양이",
           "voice": "ZJCNdZEjYwkOElxugmW2",
           "portrait": {
-            "img": "y6",
+            "img": "q2",
             "x": 50,
             "y": 30
           }
@@ -3309,7 +3309,7 @@ window.CLIPS_DATA = {
           "short": "토끼",
           "voice": "Lb7qkOn5hF8p7qfCDH8q",
           "portrait": {
-            "img": "y7",
+            "img": "q3",
             "x": 50,
             "y": 30
           }
@@ -3318,49 +3318,49 @@ window.CLIPS_DATA = {
       "cuts": [
         {
           "t": 0,
-          "img": "y5",
-          "vid": "y5"
+          "img": "q1",
+          "vid": "q1"
         },
         {
           "line": "l2",
-          "img": "y7",
-          "vid": "y7",
+          "img": "q3",
+          "vid": "q3",
           "t": 3.38
         },
         {
           "line": "l3",
-          "img": "y6",
-          "vid": "y6",
+          "img": "q2",
+          "vid": "q2",
           "t": 4.85
         },
         {
           "line": "l4",
-          "img": "y7",
-          "vid": "y7",
+          "img": "q3",
+          "vid": "q3",
           "t": 5.99
         },
         {
           "line": "l5",
-          "img": "y6",
-          "vid": "y6",
+          "img": "q2",
+          "vid": "q2",
           "t": 7.32
         },
         {
           "line": "l6",
-          "img": "y7",
-          "vid": "y7",
+          "img": "q3",
+          "vid": "q3",
           "t": 8.46
         },
         {
           "line": "l7",
-          "img": "y6",
-          "vid": "y6",
+          "img": "q2",
+          "vid": "q2",
           "t": 11.6
         },
         {
           "line": "l8",
-          "img": "y8",
-          "vid": "y8",
+          "img": "q4",
+          "vid": "q4",
           "t": 12.74
         }
       ],
