@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "99-6c0aa967f2",
+ "version": "99-72f9e7c807",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -812,7 +812,7 @@
   {
    "id": "bouba-kiki-himba",
    "day": 68,
-   "hash": "efbbe25f74ab10a0",
+   "hash": "7f68103873a168c1",
    "ep": "episodes/bouba-kiki-himba.json",
    "i18n": {
     "en": "i18n/en/bouba-kiki-himba.json",
