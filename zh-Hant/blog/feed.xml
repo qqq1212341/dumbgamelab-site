@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>為什麼韓國網咖的泡麵總是比自己在家煮的還要香？</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/why-pc-bang-ramen-tastes-better/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/why-pc-bang-ramen-tastes-better/</guid>
+    <pubDate>Thu, 17 Dec 2026 15:00:00 GMT</pubDate>
+    <description>本來只是在想網咖泡麵為什麼這麼好吃，結果順手算起了遊戲裡出四碗麵的時間。只靠一位店員走到最角落的座位再回來，究竟還剩多少時間呢？</description>
+  </item>
+  <item>
     <title>Obby 是什麼遊戲？跳空了，要從哪裡重來？</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/what-is-an-obby-game/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/what-is-an-obby-game/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/best-slime-simulator-games-android/</guid>
     <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
     <description>8款史萊姆模擬器手遊，我們用三星 Galaxy Z Flip5 實際開啟，再切到飛航模式重開一次。安裝量區間與廣告標示是 2026年11月16日在 Google Play 商店確認的。</description>
-  </item>
-  <item>
-    <title>三星 Galaxy Store 退回我的遊戲，原因是「預設語言」欄位</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/galaxy-default-language-reject/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/galaxy-default-language-reject/</guid>
-    <pubDate>Sat, 14 Nov 2026 15:00:00 GMT</pubDate>
-    <description>第一次把遊戲上架三星 Galaxy Store，結果收到 Test Confirmation Rejected。問題不在 App，而是預設語言欄位。賣家審核申請了四次、首次提交又踩到年齡分級欄位的坑，最後一關竟是語言。這是我的開發日誌。</description>
   </item>
 </channel>
 </rss>
