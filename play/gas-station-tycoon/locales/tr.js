@@ -1161,5 +1161,10 @@ window.__DGL_STRINGS = {
 "주문한 건 언제 나오지?":"Siparişim ne zaman hazır olur?",
 "앗, 벌써 꽉 찼네!":"A, şimdiden dolmuş!",
 "얼마나 더 기다려야 하지?":"Daha ne kadar beklemem gerekecek?",
-"빈자리가 없네…":"Boş yer yok…"
+"빈자리가 없네…":"Boş yer yok…",
+"광고, 내 취향으로 볼래요?":"Reklamları zevkine göre izlemek ister misin?",
+"광고 횟수는 그대로예요.\n관심 없는 광고만 줄어들어요.":"Reklam sayısı aynı kalır.\nSadece ilgini çekmeyen reklamlar azalır.",
+"광고 3번 봐 줘서 고마워요!":"3 reklam izlediğin için teşekkürler!",
+"좋아요":"Olur",
+"지금처럼":"Şimdiki gibi"
 };

@@ -1161,5 +1161,10 @@ window.__DGL_STRINGS = {
 "주문한 건 언제 나오지?":"Wann ist meine Bestellung fertig?",
 "앗, 벌써 꽉 찼네!":"Oh, schon voll!",
 "얼마나 더 기다려야 하지?":"Wie lange muss ich noch warten?",
-"빈자리가 없네…":"Kein Platz mehr frei…"
+"빈자리가 없네…":"Kein Platz mehr frei…",
+"광고, 내 취향으로 볼래요?":"Werbung nach deinem Geschmack?",
+"광고 횟수는 그대로예요.\n관심 없는 광고만 줄어들어요.":"Die Anzahl der Anzeigen bleibt gleich.\nNur uninteressante werden weniger.",
+"광고 3번 봐 줘서 고마워요!":"Danke, dass du dir 3 Anzeigen angesehen hast!",
+"좋아요":"Gerne",
+"지금처럼":"Wie bisher"
 };
