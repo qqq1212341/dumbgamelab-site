@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "99-72f9e7c807",
+ "version": "99-28538de317",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -872,7 +872,7 @@
   {
    "id": "stalacpipe-organ-cave",
    "day": 73,
-   "hash": "2700e6ad1b91ab18",
+   "hash": "fa20e0f91c5f93db",
    "ep": "episodes/stalacpipe-organ-cave.json",
    "i18n": {
     "en": "i18n/en/stalacpipe-organ-cave.json",
@@ -884,7 +884,7 @@
   {
    "id": "silbo-gomero-whistle-language",
    "day": 74,
-   "hash": "dc1b94e3fed2d9fd",
+   "hash": "30cd4f9d29a65fac",
    "ep": "episodes/silbo-gomero-whistle-language.json",
    "i18n": {
     "en": "i18n/en/silbo-gomero-whistle-language.json",
@@ -932,7 +932,7 @@
   {
    "id": "child-mailed-parcel-post-1914",
    "day": 78,
-   "hash": "987c8053face8e97",
+   "hash": "f3729d9e55c87b3a",
    "ep": "episodes/child-mailed-parcel-post-1914.json",
    "i18n": {
     "en": "i18n/en/child-mailed-parcel-post-1914.json",
@@ -956,7 +956,7 @@
   {
    "id": "great-stink-1858",
    "day": 80,
-   "hash": "fad3cb650c1ac55c",
+   "hash": "af5d536de5251bfe",
    "ep": "episodes/great-stink-1858.json",
    "i18n": {
     "en": "i18n/en/great-stink-1858.json",
@@ -980,7 +980,7 @@
   {
    "id": "croquet-1900-olympics",
    "day": 82,
-   "hash": "26bd012671fbd4f1",
+   "hash": "abedb014c9af07bb",
    "ep": "episodes/croquet-1900-olympics.json",
    "i18n": {
     "en": "i18n/en/croquet-1900-olympics.json",
@@ -1040,7 +1040,7 @@
   {
    "id": "body-temp-wunderlich",
    "day": 87,
-   "hash": "479c3ad9f910d673",
+   "hash": "e1cc6f0d94797f2b",
    "ep": "episodes/body-temp-wunderlich.json",
    "i18n": {
     "en": "i18n/en/body-temp-wunderlich.json",
@@ -1064,7 +1064,7 @@
   {
    "id": "antikythera-planets",
    "day": 89,
-   "hash": "345d528961ab0d1d",
+   "hash": "ff1cb995b65d4b16",
    "ep": "episodes/antikythera-planets.json",
    "i18n": {
     "en": "i18n/en/antikythera-planets.json",
@@ -1076,7 +1076,7 @@
   {
    "id": "isner-mahut-11h",
    "day": 90,
-   "hash": "0ae614e3f68cfb98",
+   "hash": "5231326280184d7c",
    "ep": "episodes/isner-mahut-11h.json",
    "i18n": {
     "en": "i18n/en/isner-mahut-11h.json",
@@ -1088,7 +1088,7 @@
   {
    "id": "mars-face-2m",
    "day": 91,
-   "hash": "ea39eb780329e566",
+   "hash": "acdcccd44118eaa7",
    "ep": "episodes/mars-face-2m.json",
    "i18n": {
     "en": "i18n/en/mars-face-2m.json",
@@ -1112,7 +1112,7 @@
   {
    "id": "black-hole-bflat",
    "day": 93,
-   "hash": "bda9f945e43abe44",
+   "hash": "05bc34079f1635c5",
    "ep": "episodes/black-hole-bflat.json",
    "i18n": {
     "en": "i18n/en/black-hole-bflat.json",
@@ -1136,7 +1136,7 @@
   {
    "id": "tristan-da-cunha-return",
    "day": 95,
-   "hash": "0a5e07dbb1ae70a4",
+   "hash": "7f1f234fcfa36158",
    "ep": "episodes/tristan-da-cunha-return.json",
    "i18n": {
     "en": "i18n/en/tristan-da-cunha-return.json",
@@ -1148,7 +1148,7 @@
   {
    "id": "popsicle-frozen-sucker-war",
    "day": 96,
-   "hash": "0992054812de0e15",
+   "hash": "d0dd19a60bf6de91",
    "ep": "episodes/popsicle-frozen-sucker-war.json",
    "i18n": {
     "en": "i18n/en/popsicle-frozen-sucker-war.json",
@@ -1184,7 +1184,7 @@
   {
    "id": "oklo-natural-reactor",
    "day": 99,
-   "hash": "e1afbf714d5163de",
+   "hash": "5b1c8555406a48c3",
    "ep": "episodes/oklo-natural-reactor.json",
    "i18n": {
     "en": "i18n/en/oklo-natural-reactor.json",
