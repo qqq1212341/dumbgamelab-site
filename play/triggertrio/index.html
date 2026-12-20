@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichibrawl","build":"4acf2c4ad","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichibrawl","build":"cd1da9e3d","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -372,7 +372,7 @@
  * 실패해도 게임은 안 깨진다(모든 길이 try). 게이트 = core/tools/check-posthog-wiring.mjs */
 (function () {
   if (window.DGL_PH) return;
-  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"chichibrawl","target":"site","events":{"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","first_open","battle_start","tutorial_end","battle_end","battle_win"],"prefixes":["first_","iap_","premium","invite_"]},"noise":{"re":"^(Uncaught )?(Script error\\.?$|ResizeObserver loop|(Error: )?Object Not Found Matching Id:\\d+, MethodName:)|\\bwindow\\.ethereum\\b|\\(setting 'selectedAddress'\\)|^(Uncaught )?(\\(in promise\\) )?(NotAllowedError: )?(The play method is not allowed by the user agent|play\\(\\) failed because the user didn't interact with the document first)","flags":"i"}};
+  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"chichibrawl","target":"site","events":{"all":true,"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","gem_earn","gem_spend","gem_view","first_open","battle_start","tutorial_end","battle_end","battle_win"],"prefixes":["first_","iap_","premium","invite_"]},"noise":{"re":"^(Uncaught )?(Script error\\.?$|ResizeObserver loop|(Error: )?Object Not Found Matching Id:\\d+, MethodName:)|\\bwindow\\.ethereum\\b|\\(setting 'selectedAddress'\\)|^(Uncaught )?(\\(in promise\\) )?(NotAllowedError: )?(The play method is not allowed by the user agent|play\\(\\) failed because the user didn't interact with the document first)","flags":"i"}};
   var q = [], props = {}, ready = false;
   window.DGL_PH = {
     capture: function (n, p) { q.push(['c', n, p]); if (q.length > 200) q.shift(); },
@@ -393,6 +393,14 @@
     var debug = /[?&]dglDebug=1/.test(s);
     /* `??` 를 읽는 판(크롬 80·사파리 13.1·파폭 72↑) — 같은 판에 든 String#replaceAll(85·13.1·77)로 보수적으로 잰다. new Function 은 CSP 에 막힐 수 있어 안 쓴다 */
     var modern = typeof String.prototype.replaceAll === 'function';
+    /* rec 'ad'(posthog.recordAds) = 광고로 들어온 사람(utm_source=ad)만 녹화 · 글자는 전부 가림(maskTextSelector '*' · 입력칸도) · 캔버스 안 뜬다.
+       화면 글이 곧 사용자 글인 앱(캐릭터 대화)이 광고 착지 이탈을 눈으로 보려고(대공님 t-261213-inju · 2026-12-19). 같은 탭 안 이동은 sessionStorage 로 이어 간다 */
+    var recAd = CFG.rec === 'ad', adVisit = false;
+    if (recAd) {
+      try { adVisit = /[?&]utm_source=ad(&|$)/.test(s) || sessionStorage.getItem('dgl_ph_rec') === '1'; } catch (e) { adVisit = /[?&]utm_source=ad(&|$)/.test(s); }
+      try { if (adVisit) sessionStorage.setItem('dgl_ph_rec', '1'); } catch (e) {}
+    }
+    var recOff = eea || ios || CFG.rec === 0 || (recAd && !adVisit);
     var noise = null; try { if (CFG.noise) noise = new RegExp(CFG.noise.re, CFG.noise.flags); } catch (e) {}
 
     /* posthog-js 공식 스니펫(비동기 array.js) — 스크립트가 오기 전 부른 것은 stub 이 쌓아 둔다 */
@@ -418,8 +426,9 @@
       disable_surveys: true,
       opt_out_useragent_filter: force,   /* ?dglSend=1(검증)일 때만 헤드리스도 보낸다 */
       persistence: eea ? 'memory' : 'localStorage+cookie',
-      disable_session_recording: eea || ios || CFG.rec === 0,   /* rec 0 = 게임이 녹화를 껐다(posthog.noRecording — 화면 글이 사용자 글인 앱) */
-      session_recording: (ios || !modern || CFG.rec === 0) ? {} : { captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' } },
+      disable_session_recording: recOff,   /* rec 0 = 게임이 녹화를 껐다(posthog.noRecording — 화면 글이 사용자 글인 앱) · rec 'ad' = 광고 유입만 */
+      session_recording: recOff ? {} : recAd ? { maskAllInputs: true, maskTextSelector: CFG.mask || '*' }
+        : (!modern ? {} : { captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' } }),
       before_send: function (ev) {
         try {
           if (noise && ev && ev.event === '$exception') {
@@ -446,13 +455,14 @@
   var EV = CFG.events || null, allow = {};
   if (EV) for (var a = 0; a < (EV.always || []).length; a++) allow['$' + EV.always[a]] = true;
   function allowed(n) {
-    if (!EV || allow['$' + n]) return true;
+    if (!EV || EV.all || allow['$' + n]) return true;
     for (var j = 0; j < (EV.prefixes || []).length; j++) if (n.indexOf(EV.prefixes[j]) === 0) return true;
     return false;
   }
   var seen = {};
   function once(n, p) {
     if (!allowed(n)) return false;
+    if (EV && EV.all) return true; /* 전부 켬(config events.all) — 횟수도 그대로 보낸다 */
     if (/^(iap_|premium)/.test(n)) return true;
     var k = /^(business_start|day_complete|tutorial_step)$/.test(n) ? n + '|' + (p || {}).step + '|' + (p || {}).day : n;
     if (seen['$' + k]) return false;
@@ -471,7 +481,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"chichibrawl","build":"4acf2c4ad","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl","ios":"https://apps.apple.com/app/id6831485386"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"chichibrawl","build":"cd1da9e3d","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl","ios":"https://apps.apple.com/app/id6831485386"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1068,7 +1078,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"4acf2c4ad","game":"chichibrawl"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"cd1da9e3d","game":"chichibrawl"};</script>
 <meta name="description" content="A 2-minute 3v3 gem grab against bots. Pick a fighter, grab gems, hold ten. · 2분 3v3 보석 모으기 체험판.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trigger Trio — 3v3 gem grab prototype">
@@ -1275,7 +1285,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
 .fake-ad { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; background: #000; color: #fff; font-size: 40px; }
 .loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
 </style>
-  <script type="module" crossorigin src="./assets/index-B0PL2PgZ.js"></script>
+  <script type="module" crossorigin src="./assets/index-DzsWTI7X.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-CmsKOCeN.js">
 </head>
 <body>
