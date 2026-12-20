@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>一点をじっと見つめると、横にあるものが本当に消える</title>
+    <link>https://dumbgamelab.com/ja/blog/troxler-fading-1804/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/troxler-fading-1804/</guid>
+    <pubDate>Sun, 20 Dec 2026 15:00:00 GMT</pubDate>
+    <description>一点をじっと見ると、周りの動かないものが消えるトロクスラー効果は、1804年に初めて記録された。目は一点を見ているときも小さく跳ねていて、実験ではこの動きが、消える直前には減り、また見える直前には増えた。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/troxler-fading.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>上に引っ張っても上が見えなかった：カメラが水平より6.7度下を向いていた話</title>
     <link>https://dumbgamelab.com/ja/blog/camera-6-7-degrees-cant-look-up/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/camera-6-7-degrees-cant-look-up/</guid>
@@ -222,14 +230,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/why-jjimjilbang-sheep-head-towel/</guid>
     <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
     <description>チムジルバンで羊巻き（ヤンモリ）をするのはなぜ？医師のアドバイスで確かめられる理由、ドラマで広まったという由来、根拠が見つからなかった話、巻き方を出典つきでまとめました。</description>
-  </item>
-  <item>
-    <title>月で打ったゴルフボールは、数マイルではなく40ヤード飛んだ</title>
-    <link>https://dumbgamelab.com/ja/blog/moon-golf/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/moon-golf/</guid>
-    <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
-    <description>アポロ14号のシェパードは月でボールを二つ打ち、何マイルも飛ぶと言った。2021年の分析では約24ヤードと40ヤードだった。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/moon-golf-lm.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

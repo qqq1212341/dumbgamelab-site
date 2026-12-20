@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Stare at one spot long enough and the things beside it really do vanish</title>
+    <link>https://dumbgamelab.com/en/blog/troxler-fading-1804/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/troxler-fading-1804/</guid>
+    <pubDate>Sun, 20 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Troxler fading, where still things around a fixed gaze vanish, was first recorded in 1804. Fixed eyes still make tiny jumps. Tests found they dropped just before things faded and rose just before they returned.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/troxler-fading.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Dragging Up Didn&#39;t Look Up: Our Camera Was Aimed 6.7 Degrees Below the Horizon</title>
     <link>https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/</guid>
@@ -221,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/games-like-idle-miner-tycoon/</guid>
     <pubDate>Sun, 06 Dec 2026 15:00:00 GMT</pubDate>
     <description>11 games like Idle Miner Tycoon installed on a Galaxy Z Flip5. Install size, launch time and airplane-mode relaunch results, all on the same checklist.</description>
-  </item>
-  <item>
-    <title>People Pay More for a Box They Assembled Themselves</title>
-    <link>https://dumbgamelab.com/en/blog/ikea-effect/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/ikea-effect/</guid>
-    <pubDate>Sun, 06 Dec 2026 15:00:00 GMT</pubDate>
-    <description>People paid more for IKEA boxes they built. The effect vanished if they took the build apart or never finished.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/ikea-effect.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

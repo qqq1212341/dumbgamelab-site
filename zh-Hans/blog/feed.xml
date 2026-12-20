@@ -7,6 +7,14 @@
   <description>韩国日常场所、治愈放置经营游戏，以及首尔小型游戏工作室的记录。</description>
   <language>zh-CN</language>
   <item>
+    <title>死盯着一个点看，旁边的东西真的会消失</title>
+    <link>https://dumbgamelab.com/zh-Hans/blog/troxler-fading-1804/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/troxler-fading-1804/</guid>
+    <pubDate>Sun, 20 Dec 2026 15:00:00 GMT</pubDate>
+    <description>盯着一个点看，周围静止的东西就会消失，这就是特克斯勒消逝效应，1804年首次被记录。眼睛就算盯着一个点也会轻微跳动。实验发现，这种跳动在东西消失前变少，在重新看见前变多。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/troxler-fading.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>富兰克林发明的乐器过气了，这事和富兰克林自己也有关</title>
     <link>https://dumbgamelab.com/zh-Hans/blog/franklin-armonica-mesmer/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/franklin-armonica-mesmer/</guid>
@@ -234,14 +242,6 @@
     <pubDate>Tue, 24 Nov 2026 15:00:00 GMT</pubDate>
     <description>有人估算，在18世纪的英国，种一个菠萝的花费差不多等于一辆新马车。它更多是拿到宴会上炫耀，而不是吃。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/pineapple-status-dunmore.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>餐桌上的装饰品还会开炮？</title>
-    <link>https://dumbgamelab.com/zh-Hans/blog/table-galleon-cannon/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hans/blog/table-galleon-cannon/</guid>
-    <pubDate>Mon, 23 Nov 2026 15:00:00 GMT</pubDate>
-    <description>16世纪末的机械船装饰内有时钟、人偶、音乐装置和自动小炮。后世制作的可运行模型，还用真火药重现了炮声。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/table-galleon-full.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
