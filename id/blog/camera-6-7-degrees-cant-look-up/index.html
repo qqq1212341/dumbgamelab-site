@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamera game 3D tidak bisa melihat ke atas: titik tengah layar ternyata miring 6,7 derajat ke bawah</title>
+<meta name="description" content="Ada laporan bahwa di Wakppu Tower layar sudah ditarik mentok ke atas tapi pijakan di atas kepala tetap tidak kelihatan. Setelah diukur, titik tengah layar ada 6,7 derajat di bawah garis horizon, lalu titik pandang dinaikkan sampai 34 derajat di atas horizon. Angkanya ada di sini.">
+<link rel="canonical" href="https://dumbgamelab.com/id/blog/camera-6-7-degrees-cant-look-up/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/id/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Kamera game 3D tidak bisa melihat ke atas: titik tengah layar ternyata miring 6,7 derajat ke bawah">
+<meta property="og:description" content="Ada laporan bahwa di Wakppu Tower layar sudah ditarik mentok ke atas tapi pijakan di atas kepala tetap tidak kelihatan. Setelah diukur, titik tengah layar ada 6,7 derajat di bawah garis horizon, lalu titik pandang dinaikkan sampai 34 derajat di atas horizon. Angkanya ada di sini.">
+<meta property="og:url" content="https://dumbgamelab.com/id/blog/camera-6-7-degrees-cant-look-up/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg">
+<meta property="og:locale" content="id">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kamera game 3D tidak bisa melihat ke atas: ternyata layar menatap 6,7 derajat di bawah horizon","description":"Ada laporan bahwa di Wakppu Tower layar sudah ditarik mentok ke atas tapi pijakan di atas kepala tetap tidak kelihatan. Setelah diukur, titik tengah layar ada 6,7 derajat di bawah garis horizon, lalu titik pandang dinaikkan sampai 34 derajat di atas horizon. Angkanya ada di sini.","inLanguage":"id","datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg","mainEntityOfPage":"https://dumbgamelab.com/id/blog/camera-6-7-degrees-cant-look-up/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Wakppu Tower","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/id/blog/"},{"@type":"ListItem","position":3,"name":"Kamera game 3D tidak bisa melihat ke atas: ternyata layar menatap 6,7 derajat di bawah horizon","item":"https://dumbgamelab.com/id/blog/camera-6-7-degrees-cant-look-up/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Di game 3D third person, cukup menurunkan kamera supaya bisa melihat ke atas?","acceptedAnswer":{"@type":"Answer","text":"Tidak cukup. Posisi kamera dan titik yang dilihat kamera adalah dua nilai yang bergerak sendiri-sendiri, jadi kalau hanya posisinya yang turun, pandangan nyaris tidak naik dari horizon. Wakppu Tower menurunkan kamera sampai tinggi kepala lalu menaikkan titik pandang 6,5 meter sampai 34 derajat di atas horizon."}},{"@type":"Question","name":"Bagaimana cara melihat ke atas di Wakppu Tower?","acceptedAnswer":{"@type":"Answer","text":"Tarik layar ke atas untuk melihat ke atas dan tarik ke bawah untuk melihat ke bawah. Tarik ke kiri atau kanan untuk memutar sudut pandang."}},{"@type":"Question","name":"Kenapa kamera tidak diturunkan lebih rendah lagi?","acceptedAnswer":{"@type":"Answer","text":"Kalau lebih rendah dari tinggi kepala, kamera menembus pijakan dan menutupi layar. Karena itu besar penurunannya saya biarkan dan yang saya naikkan adalah titik pandang."}},{"@type":"Question","name":"Bagaimana bisa tahu sudut atasnya salah?","acceptedAnswer":{"@type":"Answer","text":"Setelah menerima laporan pemain, saya membuat tes yang mengukur berapa derajat titik tengah layar terhadap garis horizon. Sebelum diperbaiki hasilnya gagal di minus 6,7 derajat, setelah diperbaiki lulus di 34,4 derajat."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/id/games/">Game</a><a href="/id/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/id/blog/">Blog</a> · Di balik layar</p>
+    <p class="kicker">Catatan salah dev indie</p>
+    <h1>Kamera game 3D tidak bisa melihat ke atas: ternyata layar menatap 6,7 derajat di bawah horizon</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-20">2026-12-20</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg" alt="Adegan saat layar ditarik mentok ke atas. Bagian bawah pijakan di atas kepala memenuhi sisi atas layar, dengan petunjuk jari untuk menarik dan memutar" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/waxpputower.png" alt="Wakppu Tower" width="52" height="52">
+  <p class="gs-title">Wakppu Tower</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Did%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="top" data-game="waxpputower" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">Ada laporan berbahasa Turki bahwa di Wakppu Tower, layar yang ditarik mentok ke atas tetap tidak menampilkan pijakan di atas kepala. Saat saya buat tes untuk mengukurnya, titik tengah layar pada tarikan mentok masih menghadap 6,7 derajat di bawah horizon. Penyebabnya, kamera hanya diturunkan sedangkan titik pandang hampir tidak naik, jadi titik pandang saya naikkan 6,5 meter sampai titik tengah layar berada 34 derajat di atas horizon.</p>
+    <nav class="toc"><p>Isi artikel</p><ol><li><a href="#s1">Satu baris laporan: tolong biarkan saya melihat ke atas</a></li><li><a href="#s2">Setelah diukur, titik tengah layar ada di bawah horizon</a></li><li><a href="#s3">Penyebab: kamera diturunkan, titik pandang tidak dinaikkan</a></li><li><a href="#s4">Nilai baru: kamera turun sampai tinggi kepala, titik pandang naik 6,5 meter</a></li><li><a href="#s5">Dua hari kemudian, sisi sebaliknya kena kesalahan yang sama</a></li><li><a href="#s6">Yang saya pelajari</a></li></ol></nav>
+    <section id="s1"><h2>Satu baris laporan: tolong biarkan saya melihat ke atas</h2>
+<p>Pada 24 November 2026, seorang pemain Wakppu Tower 1.0.42 di tablet Samsung (SM-X110) meninggalkan satu baris dalam bahasa Turki yang meminta agar bisa melihat ke atas.</p>
+<p>Wakppu Tower adalah game memanjat dengan menginjak pijakan, jadi pijakan berikutnya hampir selalu ada di atas kepala. Menarik layar ke atas sudah saya buat untuk melihat ke atas, tapi laporan tetap datang, artinya kemungkinan besar sayalah yang salah karena percaya fitur itu sudah jalan.</p>
+</section>
+<section id="s2"><h2>Setelah diukur, titik tengah layar ada di bawah horizon</h2>
+<p>Saya tidak menilai dengan mata, tapi menulis tes lebih dulu. Tes itu menarik layar mentok ke atas lalu mengukur berapa derajat titik tengah layar terhadap garis horizon, dan sebelum diperbaiki hasilnya gagal di minus 6,7 derajat.</p>
+<p>Jadi walau sudah ditarik mentok ke atas, pandangan masih miring 6,7 derajat ke arah tanah. Kata melihat ke atas jadi terasa kosong.</p>
+<div class="tbl"><table><thead><tr><th>Kondisi</th><th>Sudut titik tengah layar</th><th>Hasil tes</th></tr></thead><tbody><tr><td>Sebelum diperbaiki, tarik mentok ke atas</td><td>6,7 derajat di bawah horizon</td><td>Gagal</td></tr><tr><td>Sesudah diperbaiki, tarik mentok ke atas</td><td>34,4 derajat di atas horizon</td><td>Lulus</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>Penyebab: kamera diturunkan, titik pandang tidak dinaikkan</h2>
+<p>Saat layar ditarik ke atas, satu-satunya yang saya lakukan adalah menurunkan kamera. Saya kira kamera yang lebih rendah akan otomatis melihat ke atas, padahal posisi kamera dan titik yang dilihat kamera adalah dua nilai terpisah. Kalau titik pandang nyaris tidak bergerak, kamera turun tapi pandangan tidak lepas dari horizon.</p>
+<p>Kamera juga tidak bisa diturunkan lebih jauh, karena di bawah tinggi kepala karakter kamera menembus pijakan dan layar jadi tertutup.</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/level.jpg" alt="Sudut pandang bawaan tanpa tarikan. Karakter berdiri di pijakan dan pijakan berikutnya ada di depan, lebih tinggi" loading="lazy" decoding="async"><figcaption>Sudut pandang bawaan tanpa tarikan. Tarik mentok ke atas dari sini dan garis pandang naik di atas horizon.</figcaption></figure></section>
+<section id="s4"><h2>Nilai baru: kamera turun sampai tinggi kepala, titik pandang naik 6,5 meter</h2>
+<p>Saat ditarik mentok ke atas, kamera hanya turun 0,9 sehingga berhenti di tinggi kepala, dan titik pandang saya naikkan 6,5 meter. Kombinasi ini menjaga kamera tidak menembus pijakan sementara pandangan naik jauh, sehingga titik tengah layar berada 34 derajat di atas horizon dan tes yang sama pun lulus.</p>
+<p>Sisi tarik ke bawah tidak saya sentuh, dan tesnya saya biarkan supaya kalau nilainya bergeser lagi langsung ketahuan.</p>
+</section>
+<section id="s5"><h2>Dua hari kemudian, sisi sebaliknya kena kesalahan yang sama</h2>
+<p>Pada 26 November datang laporan dari iPad 1.0.27, kali ini tidak bisa melihat ke bawah. Ditarik mentok ke bawah pun titik tengah layar hanya sampai 36 derajat di bawah horizon, sehingga kaki dan pijakan tepat di bawahnya tidak kelihatan.</p>
+<p>Saya menaikkan kamera, menarik titik pandang mendekat ke tubuh karakter, dan menurunkan titik tengah sampai sekitar 57 derajat di bawah horizon. Itu kasus kedua.</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-down.jpg" alt="Adegan di Wakppu Tower saat layar ditarik mentok ke bawah untuk melihat ke bawah. Kaki karakter dan pijakan di bawah terlihat" loading="lazy" decoding="async"><figcaption>Adegan saat ditarik mentok ke bawah. Pijakan di bawah kaki masuk ke layar.</figcaption></figure></section>
+<section id="s6"><h2>Yang saya pelajari</h2>
+<p>Sudut pandang kamera sebaiknya diukur dengan angka, jangan dilihat sekali lalu dianggap beres. Saat pengembangan saya hanya menarik layar dengan tangan dan merasa sepertinya sudah kelihatan ke atas, lalu nilai yang salah baru ketahuan setelah ada orang yang menarik sampai mentok.</p>
+<p>Kesalahan saya juga karena sisi atas dan bawah tidak sekaligus diikat dalam satu tes. Satu sisi diperbaiki, dua hari kemudian sisi lainnya meledak, itulah harganya.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Di game 3D third person, cukup menurunkan kamera supaya bisa melihat ke atas?</summary><p>Tidak cukup. Posisi kamera dan titik yang dilihat kamera adalah dua nilai yang bergerak sendiri-sendiri, jadi kalau hanya posisinya yang turun, pandangan nyaris tidak naik dari horizon. Wakppu Tower menurunkan kamera sampai tinggi kepala lalu menaikkan titik pandang 6,5 meter sampai 34 derajat di atas horizon.</p></details><details><summary>Bagaimana cara melihat ke atas di Wakppu Tower?</summary><p>Tarik layar ke atas untuk melihat ke atas dan tarik ke bawah untuk melihat ke bawah. Tarik ke kiri atau kanan untuk memutar sudut pandang.</p></details><details><summary>Kenapa kamera tidak diturunkan lebih rendah lagi?</summary><p>Kalau lebih rendah dari tinggi kepala, kamera menembus pijakan dan menutupi layar. Karena itu besar penurunannya saya biarkan dan yang saya naikkan adalah titik pandang.</p></details><details><summary>Bagaimana bisa tahu sudut atasnya salah?</summary><p>Setelah menerima laporan pemain, saya membuat tes yang mengukur berapa derajat titik tengah layar terhadap garis horizon. Sebelum diperbaiki hasilnya gagal di minus 6,7 derajat, setelah diperbaiki lulus di 34,4 derajat.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/waxpputower.png" alt="Wakppu Tower" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Keyboard ASMR</p><p class="gb-title"><a href="/id/games/waxpputower/">Wakppu Tower</a></p><p class="gb-hook">Kalau mau coba tarik layar ke atas dan lihat pijakan di atas kepala, buka Wakppu Tower.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Did%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="end" data-game="waxpputower" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>Artikel lain</h2><div class="cards"><a class="pcard" href="/id/blog/mobile-gas-station-games-compared/"><img src="/blog/img/mobile-gas-station-games-compared/road.jpg" alt="" loading="lazy"><span class="pc-type"></span><b>Mencoba 3 game pom bensin di Android, berapa hasilnya setelah ditinggal semalaman?</b><span class="pc-desc">Setelah 9 jam 21 menit, brankas saya cuma berisi penghasilan 4 jam.</span></a><a class="pcard" href="/id/blog/what-is-an-obby-game/"><img src="/blog/img/what-is-an-obby-game/course-cloud-14.png" alt="" loading="lazy"><span class="pc-type">Panduan</span><b>Apa itu game obby? Kalau gagal melompat, mulai dari mana?</b><span class="pc-desc">Obby adalah permainan melewati rintangan dengan berlari dan melompat. Kalau jatuh, kamu bisa kembali ke checkpoint terakhir atau harus memanjat lagi dari tempat mendarat, tergantung petanya.</span></a><a class="pcard" href="/id/blog/why-pc-bang-ramen-tastes-better/"><img src="/blog/img/why-pc-bang-ramen-tastes-better/carry.jpg" alt="" loading="lazy"><span class="pc-type">Budaya Korea</span><b>Kenapa mi instan warnet Korea lebih enak daripada masak di rumah?</b><span class="pc-desc">Sambil memikirkan alasan mi warnet Korea terasa enak, saya menghitung total waktu menyajikan empat mangkuk mi di dalam game. Kira-kira berapa sisa waktu bagi satu staf untuk bolak-balik ke meja paling ujung?</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Bahasa lain</span><a href="/en/blog/camera-6-7-degrees-cant-look-up/" hreflang="en" lang="en">English</a><a href="/ko/blog/camera-6-7-degrees-cant-look-up/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/camera-6-7-degrees-cant-look-up/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/camera-6-7-degrees-cant-look-up/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>Bahasa Indonesia</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

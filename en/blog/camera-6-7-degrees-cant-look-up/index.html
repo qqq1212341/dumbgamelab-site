@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third Person Camera Can&#39;t Look Up: Our Drag Pitch Was 6.7 Degrees Below the Horizon</title>
+<meta name="description" content="A player told us they couldn&#39;t look up in Wakppu Tower, even dragging all the way. We measured the camera pitch: screen center sat 6.7 degrees below the horizon. Here is the fix, with numbers.">
+<link rel="canonical" href="https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" type="application/rss+xml" href="/en/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Third Person Camera Can&#39;t Look Up: Our Drag Pitch Was 6.7 Degrees Below the Horizon">
+<meta property="og:description" content="A player told us they couldn&#39;t look up in Wakppu Tower, even dragging all the way. We measured the camera pitch: screen center sat 6.7 degrees below the horizon. Here is the fix, with numbers.">
+<meta property="og:url" content="https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Dragging Up Didn't Look Up: Our Camera Was Aimed 6.7 Degrees Below the Horizon","description":"A player told us they couldn't look up in Wakppu Tower, even dragging all the way. We measured the camera pitch: screen center sat 6.7 degrees below the horizon. Here is the fix, with numbers.","inLanguage":"en","datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg","mainEntityOfPage":"https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Wakppu Tower","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/en/blog/"},{"@type":"ListItem","position":3,"name":"Dragging Up Didn't Look Up: Our Camera Was Aimed 6.7 Degrees Below the Horizon","item":"https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"In a third person 3D game, is lowering the camera enough to look up?","acceptedAnswer":{"@type":"Answer","text":"It wasn't for us. Camera position and the point the camera looks at are separate values, so lowering only the position barely lifts the view above the horizon. In Wakppu Tower we lower the camera only to head height and raise the look-at point 6.5 meters, which gives 34 degrees above the horizon."}},{"@type":"Question","name":"How do I look up in Wakppu Tower?","acceptedAnswer":{"@type":"Answer","text":"Drag the screen up to look up and drag down to look down. Dragging left or right turns the view."}},{"@type":"Question","name":"Why not just lower the camera more?","acceptedAnswer":{"@type":"Answer","text":"Below head height the camera sits inside the platforms and blocks the screen. So we kept the lowering amount as it was and raised the look-at point instead."}},{"@type":"Question","name":"How did you find out the upward angle was wrong?","acceptedAnswer":{"@type":"Answer","text":"After a player report, we wrote a test that measures how many degrees from the horizon the screen center points. Before the fix it failed at minus 6.7 degrees, and after the fix it passed at 34.4 degrees."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/en/games/">Games</a><a href="/en/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/en/blog/">Blog</a> · Behind the scenes</p>
+    <p class="kicker">Solo dev mistake log</p>
+    <h1>Dragging Up Didn&#39;t Look Up: Our Camera Was Aimed 6.7 Degrees Below the Horizon</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-20">2026-12-20</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg" alt="The view with the screen dragged all the way up. The underside of the platform overhead fills the top of the screen, with the drag-to-turn finger hint showing" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/waxpputower.png" alt="Wakppu Tower" width="52" height="52">
+  <p class="gs-title">Wakppu Tower</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Den%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="top" data-game="waxpputower" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">A player wrote to us in Turkish that dragging the screen all the way up still didn&#39;t show the platforms above their head in Wakppu Tower. We wrote a test, and at full drag the center of the screen pointed 6.7 degrees below the horizon. The cause was that the camera got lower but the look-at point barely rose, so we raised the look-at point by 6.5 meters and got 34 degrees above the horizon.</p>
+    <nav class="toc"><p>In this post</p><ol><li><a href="#s1">The report: please let me look up</a></li><li><a href="#s2">We measured it: screen center was below the horizon</a></li><li><a href="#s3">The cause: we lowered the camera but never raised the look-at point</a></li><li><a href="#s4">The fix: camera stops at head height, look-at point goes up 6.5 meters</a></li><li><a href="#s5">Two days later, the other side had the same mistake</a></li><li><a href="#s6">What we learned</a></li></ol></nav>
+    <section id="s1"><h2>The report: please let me look up</h2>
+<p>On November 24, 2026, a player on a Samsung tablet (SM-X110) running Wakppu Tower 1.0.42 left us one line in Turkish, asking to be able to look up.</p>
+<p>Wakppu Tower is a game about climbing from platform to platform, so the next platform you need is almost always above your head. We had built drag-up to look up, so getting this report meant the person who believed the feature worked was probably us.</p>
+</section>
+<section id="s2"><h2>We measured it: screen center was below the horizon</h2>
+<p>We didn&#39;t eyeball it. We wrote a test first: drag all the way up, then measure how many degrees from the horizon the center of the screen points. Before the fix it failed at minus 6.7 degrees.</p>
+<p>So even at full drag, the view was still tilted 6.7 degrees toward the ground. Not much of a look up.</p>
+<div class="tbl"><table><thead><tr><th>State</th><th>Screen center angle</th><th>Test result</th></tr></thead><tbody><tr><td>Before the fix, dragged all the way up</td><td>6.7 degrees below the horizon</td><td>Failed</td></tr><tr><td>After the fix, dragged all the way up</td><td>34.4 degrees above the horizon</td><td>Passed</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>The cause: we lowered the camera but never raised the look-at point</h2>
+<p>All we did on drag-up was lower the camera. We assumed a lower camera meant looking up, but where the camera sits and what it looks at are two separate values. If the look-at point stays almost where it was, the camera drops and the view never leaves the horizon.</p>
+<p>We couldn&#39;t just lower it more either: below the character&#39;s head height the camera ends up inside the platforms and the screen gets blocked.</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/level.jpg" alt="Default view with no drag. The character stands on a platform and the next platform is ahead and above" loading="lazy" decoding="async"><figcaption>The default view with no drag. Drag all the way up from here and the line of sight rises above the horizon.</figcaption></figure></section>
+<section id="s4"><h2>The fix: camera stops at head height, look-at point goes up 6.5 meters</h2>
+<p>At full drag-up the camera now drops only 0.9, stopping at head height, and the look-at point rises 6.5 meters. The camera stays out of the platforms while the view swings far upward, so screen center ends up 34 degrees above the horizon and the same test passes.</p>
+<p>We left the drag-down side alone and kept the test, so if these values drift again it gets caught right away.</p>
+</section>
+<section id="s5"><h2>Two days later, the other side had the same mistake</h2>
+<p>On November 26, a report came in from an iPad running 1.0.27, this time that the player couldn&#39;t look down: at full drag-down, screen center stayed 36 degrees below the horizon, so their feet and the platform right below them were out of view.</p>
+<p>That was our second fix: we raised the camera more and pulled the look-at point toward the body, taking the center down to about 57 degrees below the horizon.</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-down.jpg" alt="Wakppu Tower with the screen dragged all the way down, showing the character&#39;s feet and the platforms below" loading="lazy" decoding="async"><figcaption>Dragged all the way down. The platform under the character&#39;s feet is now on screen.</figcaption></figure></section>
+<section id="s6"><h2>What we learned</h2>
+<p>Measure camera angles in numbers instead of eyeballing them once. During development we dragged around by hand and decided it looked like we could see up. It took someone dragging all the way to expose the wrong value.</p>
+<p>Not putting up and down under one test was also a mistake. We fixed one side and the other broke two days later.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>In a third person 3D game, is lowering the camera enough to look up?</summary><p>It wasn&#39;t for us. Camera position and the point the camera looks at are separate values, so lowering only the position barely lifts the view above the horizon. In Wakppu Tower we lower the camera only to head height and raise the look-at point 6.5 meters, which gives 34 degrees above the horizon.</p></details><details><summary>How do I look up in Wakppu Tower?</summary><p>Drag the screen up to look up and drag down to look down. Dragging left or right turns the view.</p></details><details><summary>Why not just lower the camera more?</summary><p>Below head height the camera sits inside the platforms and blocks the screen. So we kept the lowering amount as it was and raised the look-at point instead.</p></details><details><summary>How did you find out the upward angle was wrong?</summary><p>After a player report, we wrote a test that measures how many degrees from the horizon the screen center points. Before the fix it failed at minus 6.7 degrees, and after the fix it passed at 34.4 degrees.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/waxpputower.png" alt="Wakppu Tower" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Keyboard ASMR</p><p class="gb-title"><a href="/en/games/waxpputower/">Wakppu Tower</a></p><p class="gb-hook">Open Wakppu Tower and drag up to check the platforms above your head.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Den%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="end" data-game="waxpputower" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>More from the blog</h2><div class="cards"><a class="pcard" href="/en/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>We ran 9 Android ASMR games on a real phone</b><span class="pc-desc">We installed nine ASMR games on a Samsung Galaxy Z Flip5 and relaunched each in airplane mode. Install size, first screen and whether an ad blocks the game, checked on 20 November 2026.</span></a><a class="pcard" href="/en/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>Onsen and bathhouse games: 8 compared by what the store pages say</b><span class="pc-desc">Onsen and bathhouse games from Steam, Google Play and the App Store in one table: price, rating, idle or not, Korean and Japanese support, plus the weak spots of our own game.</span></a><a class="pcard" href="/en/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-en.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>Idle tycoon games that work offline: 8 picks sorted by store labels</b><span class="pc-desc">Which idle tycoon games work offline? Google Play tag, store wording, list price and ads in one table, plus our own game&#39;s weak spots.</span></a><a class="pcard" href="/en/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-en.jpg" alt="" loading="lazy"><span class="pc-type">Games like</span><b>Finished Kairosoft? 14 games to play next, sorted by what you loved</b><span class="pc-desc">If you have played through Kairosoft, here are 14 games sorted into four flavors: short grow-it sessions, running a shop, watching residents live, and layout puzzles. Steam list prices, review scores and UI languages checked by hand.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Read in</span><b>English</b><a href="/ko/blog/camera-6-7-degrees-cant-look-up/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/camera-6-7-degrees-cant-look-up/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/camera-6-7-degrees-cant-look-up/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

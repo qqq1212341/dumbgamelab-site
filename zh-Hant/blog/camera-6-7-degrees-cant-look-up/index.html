@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D遊戲鏡頭往上拉卻看不到上面：畫面中心其實在水平線下6.7度</title>
+<meta name="description" content="瓦普塔收到回報，說畫面拉到最上面還是看不到頭頂的平台。實際量了才發現畫面中心在水平線下6.7度，把注視點抬高、改成水平線上34度的過程，我用數字記下來。">
+<link rel="canonical" href="https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" type="application/rss+xml" href="/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="3D遊戲鏡頭往上拉卻看不到上面：畫面中心其實在水平線下6.7度">
+<meta property="og:description" content="瓦普塔收到回報，說畫面拉到最上面還是看不到頭頂的平台。實際量了才發現畫面中心在水平線下6.7度，把注視點抬高、改成水平線上34度的過程，我用數字記下來。">
+<meta property="og:url" content="https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"往上拉還是看不到上面：鏡頭一直盯著水平線下6.7度","description":"瓦普塔收到回報，說畫面拉到最上面還是看不到頭頂的平台。實際量了才發現畫面中心在水平線下6.7度，把注視點抬高、改成水平線上34度的過程，我用數字記下來。","inLanguage":"zh-TW","datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg","mainEntityOfPage":"https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"瓦普塔","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://dumbgamelab.com/zh-Hant/blog/"},{"@type":"ListItem","position":3,"name":"往上拉還是看不到上面：鏡頭一直盯著水平線下6.7度","item":"https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"第三人稱3D遊戲想讓玩家往上看，只要把鏡頭降低就夠了嗎？","acceptedAnswer":{"@type":"Answer","text":"不夠。鏡頭位置和鏡頭看向的點是各自獨立的值，只降低位置，視線幾乎不會離開水平。瓦普塔把鏡頭只降到頭部高度，再把注視點抬高6.5公尺，做出水平線上34度。"}},{"@type":"Question","name":"在瓦普塔要怎麼往上看？","acceptedAnswer":{"@type":"Answer","text":"把畫面往上拉就是抬頭，往下拉就是低頭。左右拉則是轉動視角。"}},{"@type":"Question","name":"鏡頭不能再降低一點嗎？","acceptedAnswer":{"@type":"Answer","text":"降到比頭部還低，鏡頭就會卡進平台裡把畫面擋住，所以降低的幅度維持不變，改成把注視點抬高。"}},{"@type":"Question","name":"你是怎麼發現往上的角度不對的？","acceptedAnswer":{"@type":"Answer","text":"收到玩家回報後，我寫了一個測試，量畫面中心相對水平線是幾度。修正前是負6.7度，沒有通過，修正後是34.4度，通過。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/zh-Hant/games/">遊戲</a><a href="/zh-Hant/blog/">部落格</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/zh-Hant/blog/">部落格</a> · 開發幕後</p>
+    <p class="kicker">獨立開發失誤紀錄</p>
+    <h1>往上拉還是看不到上面：鏡頭一直盯著水平線下6.7度</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-20">2026-12-20</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg" alt="把畫面一路往上拉、抬頭看的畫面。頭頂平台的底面佔滿畫面上方，還看得到提示拖曳轉動的手指" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/waxpputower.png" alt="瓦普塔" width="52" height="52">
+  <p class="gs-title">瓦普塔</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Dzh-Hant%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="top" data-game="waxpputower" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">有玩家用土耳其文回報，瓦普塔把畫面一路往上拉，還是看不到頭頂的平台。我寫了測試去量，拉到底時畫面中心其實朝水平線下6.7度。原因是只有鏡頭位置降低，注視點幾乎沒有升高，所以我把注視點抬高6.5公尺，改成水平線上34度。</p>
+    <nav class="toc"><p>本文目錄</p><ol><li><a href="#s1">回報只有一行：請讓我可以往上看</a></li><li><a href="#s2">量了才知道，畫面中心在水平線下面</a></li><li><a href="#s3">原因：只把鏡頭降低，沒有把注視點抬高</a></li><li><a href="#s4">修正後的值：鏡頭只降到頭部高度，注視點抬高6.5公尺</a></li><li><a href="#s5">兩天後，另一側也出現一樣的失誤</a></li><li><a href="#s6">這次學到的事</a></li></ol></nav>
+    <section id="s1"><h2>回報只有一行：請讓我可以往上看</h2>
+<p>2026年11月24日，有人在三星平板（SM-X110）上玩瓦普塔1.0.42，用土耳其文留了一句話，大意是希望可以往上看。</p>
+<p>瓦普塔是踩著平台一路往上爬的遊戲，下一個要踩的平台幾乎都在頭頂上，而我明明做了「把畫面往上拉就會抬頭」的功能，還是收到這種回報，那麼錯的多半是自以為功能沒問題的我。</p>
+</section>
+<section id="s2"><h2>量了才知道，畫面中心在水平線下面</h2>
+<p>我沒有靠眼睛判斷，而是先寫測試：把畫面拉到最上面，量畫面中心相對水平線朝幾度。修正前的結果是負6.7度，測試沒過。</p>
+<p>也就是說，明明已經往上拉到底，視線還是朝地面傾斜6.7度。這個數字跟「抬頭看」差得太遠了。</p>
+<div class="tbl"><table><thead><tr><th>狀態</th><th>畫面中心角度</th><th>測試結果</th></tr></thead><tbody><tr><td>修正前，往上拉到底</td><td>水平線下6.7度</td><td>失敗</td></tr><tr><td>修正後，往上拉到底</td><td>水平線上34.4度</td><td>通過</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>原因：只把鏡頭降低，沒有把注視點抬高</h2>
+<p>往上拉的時候，我做的只有把鏡頭降低。我以為鏡頭變低就會自然抬頭，但鏡頭在哪裡和鏡頭看向哪裡是兩個不同的值，注視點幾乎沒動的話，就只是鏡頭往下掉，視線離不開水平。</p>
+<p>那乾脆把鏡頭再降低也不行，因為降到比角色頭部還低，鏡頭就會卡進平台裡，畫面被擋住。</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/level.jpg" alt="沒有拖曳時的預設視角。角色站在平台上，下一個平台在前方上方" loading="lazy" decoding="async"><figcaption>沒有拖曳時的預設視角。從這裡一路往上拉，視線就會抬到水平線以上。</figcaption></figure></section>
+<section id="s4"><h2>修正後的值：鏡頭只降到頭部高度，注視點抬高6.5公尺</h2>
+<p>往上拉到底時，鏡頭只降低0.9，停在頭部高度，注視點則抬高6.5公尺。這個組合讓鏡頭不會卡進平台，視線又能大幅往上，畫面中心變成水平線上34度，同一個測試也通過了。</p>
+<p>往下拉的那一側我沒有動，測試也原樣留著，之後同樣的值再跑掉就會馬上被抓到。</p>
+</section>
+<section id="s5"><h2>兩天後，另一側也出現一樣的失誤</h2>
+<p>11月26日，iPad版1.0.27收到相反的回報，這次是看不到下面：往下拉到底，畫面中心還是停在水平線下36度，腳下和正下方的平台都看不到。</p>
+<p>我把鏡頭再抬高，並把注視點往身體這邊拉近，讓畫面中心降到水平線下約57度，這就是第二件事。</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-down.jpg" alt="瓦普塔把畫面一路往下拉、俯視的畫面。腳下和下方的平台都看得到" loading="lazy" decoding="async"><figcaption>往下拉到底的畫面。腳下的平台進入畫面。</figcaption></figure></section>
+<section id="s6"><h2>這次學到的事</h2>
+<p>鏡頭視角不能用眼睛看一眼就算數，要把角度量成數字。開發時我用手拉著看，覺得大概看得到上面就過關了，直到有人真的拉到底，錯的值才浮出來。</p>
+<p>沒有把上方和下方一次綁進測試，也是我的失誤。修了一邊，兩天後另一邊出事，就是這個代價。</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>第三人稱3D遊戲想讓玩家往上看，只要把鏡頭降低就夠了嗎？</summary><p>不夠。鏡頭位置和鏡頭看向的點是各自獨立的值，只降低位置，視線幾乎不會離開水平。瓦普塔把鏡頭只降到頭部高度，再把注視點抬高6.5公尺，做出水平線上34度。</p></details><details><summary>在瓦普塔要怎麼往上看？</summary><p>把畫面往上拉就是抬頭，往下拉就是低頭。左右拉則是轉動視角。</p></details><details><summary>鏡頭不能再降低一點嗎？</summary><p>降到比頭部還低，鏡頭就會卡進平台裡把畫面擋住，所以降低的幅度維持不變，改成把注視點抬高。</p></details><details><summary>你是怎麼發現往上的角度不對的？</summary><p>收到玩家回報後，我寫了一個測試，量畫面中心相對水平線是幾度。修正前是負6.7度，沒有通過，修正後是34.4度，通過。</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/waxpputower.png" alt="瓦普塔" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">鍵盤 ASMR 跳跳捏捏樂</p><p class="gb-title"><a href="/zh-Hant/games/waxpputower/">瓦普塔</a></p><p class="gb-hook">想確認頭頂上的平台，可以打開瓦普塔，把畫面往上拉看看。</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Dzh-Hant%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="end" data-game="waxpputower" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>更多文章</h2><div class="cards"><a class="pcard" href="/zh-Hant/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>溫泉與澡堂題材的遊戲8款，用商店標示比較</b><span class="pc-desc">溫泉、澡堂題材的遊戲，依 Steam、Google Play、App Store 原文標示排成一張表。價格、評價、是否放置、有沒有韓文與日文都列出，也寫了我們自己遊戲的弱點。</span></a><a class="pcard" href="/zh-Hant/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-zh-Hant.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>離線也能玩的放置經營手遊，用商店標示篩出的8款</b><span class="pc-desc">放置經營手遊哪些能離線玩？依 Google Play 與 App Store 原文標示，把標籤、說明、價格、廣告列成一張表，也寫出我們自己遊戲的弱點。</span></a><a class="pcard" href="/zh-Hant/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-zh-Hant.jpg" alt="" loading="lazy"><span class="pc-type">類似遊戲</span><b>開羅遊戲玩完了：依喜歡的味道挑下一款，共14款</b><span class="pc-desc">玩過一輪開羅遊戲（Kairosoft）的人，下一款可以從「短時間慢慢養、經營小店照顧員工、看居民的人生、擺設搭配益智」四個方向挑。我們確認了14款遊戲的Steam定價、評價與介面語言。</span></a><a class="pcard" href="/zh-Hant/blog/best-pc-cafe-games-2026/"><img src="/blog/img/best-pc-cafe-games-2026/hero.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>網咖經營遊戲 2026,連 iPhone 也有的 17 款</b><span class="pc-desc">想找網咖模擬器?我們挑出 iPhone、Android、Steam 共 17 款網咖經營遊戲,附上直接在商店頁面讀到的價格、評分、離線標示,也寫出我們自家遊戲的缺點。</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>新遊戲與小消息，大約每月一封。</p><input type="email" name="email" required placeholder="電子郵件地址" aria-label="電子郵件地址"><input type="hidden" name="embed" value="1"><button type="submit">訂閱</button></form></section>
+<div class="langs"><div class="langs-in"><span>其他語言</span><a href="/en/blog/camera-6-7-degrees-cant-look-up/" hreflang="en" lang="en">English</a><a href="/ko/blog/camera-6-7-degrees-cant-look-up/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/camera-6-7-degrees-cant-look-up/" hreflang="ja" lang="ja">日本語</a><b>繁體中文</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

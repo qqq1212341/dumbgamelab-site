@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>往上拉還是看不到上面：鏡頭一直盯著水平線下6.7度</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/</guid>
+    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
+    <description>瓦普塔收到回報，說畫面拉到最上面還是看不到頭頂的平台。實際量了才發現畫面中心在水平線下6.7度，把注視點抬高、改成水平線上34度的過程，我用數字記下來。</description>
+  </item>
+  <item>
     <title>韓國流行的蠟殼捏捏樂 왁뿌볼，從名字、價格到安全一次看懂</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/korean-wax-ppu-ball-culture/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/korean-wax-ppu-ball-culture/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/twelve-sounds-old-honey-won/</guid>
     <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
     <description>為了換掉 ASMR 爬塔遊戲裡踩蜂蜜的音效，我從 YouTube 影片擷取了 12 個候選來測試。評分表第一名是舊的音效，用耳朵重聽卻是鼓聲。這篇記錄我怎麼挑了一個不用擔心版權的 Freesound CC0 音效，不加處理切成 10 段換上去。</description>
-  </item>
-  <item>
-    <title>韓國鹽麵包的起源在日本? 日式鹽パン與韓式鹽麵包的差別</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/korean-salt-bread-vs-japanese-shiopan/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/korean-salt-bread-vs-japanese-shiopan/</guid>
-    <pubDate>Mon, 16 Nov 2026 15:00:00 GMT</pubDate>
-    <description>鹽麵包約2003年誕生在日本愛媛縣的小麵包店，2021年前後在韓國爆紅。整理做法的差別、為什麼中間是空的、和可頌不同在哪，並附出處。</description>
   </item>
 </channel>
 </rss>

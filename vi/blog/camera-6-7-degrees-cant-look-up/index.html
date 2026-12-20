@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera game 3D không nhìn lên được: tâm màn hình đang lệch xuống 6,7 độ</title>
+<meta name="description" content="Có người báo kéo màn hình lên hết cỡ trong Leo Tháp Wakppu mà vẫn không thấy bệ nhảy trên đầu. Mình đo thử thì tâm màn hình nằm dưới đường chân trời 6,7 độ, rồi nâng điểm nhìn lên 34 độ. Đây là các con số.">
+<link rel="canonical" href="https://dumbgamelab.com/vi/blog/camera-6-7-degrees-cant-look-up/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/vi/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="Camera game 3D không nhìn lên được: tâm màn hình đang lệch xuống 6,7 độ">
+<meta property="og:description" content="Có người báo kéo màn hình lên hết cỡ trong Leo Tháp Wakppu mà vẫn không thấy bệ nhảy trên đầu. Mình đo thử thì tâm màn hình nằm dưới đường chân trời 6,7 độ, rồi nâng điểm nhìn lên 34 độ. Đây là các con số.">
+<meta property="og:url" content="https://dumbgamelab.com/vi/blog/camera-6-7-degrees-cant-look-up/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg">
+<meta property="og:locale" content="vi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Camera game 3D không nhìn lên được: tâm màn hình đang chúc xuống 6,7 độ dưới đường chân trời","description":"Có người báo kéo màn hình lên hết cỡ trong Leo Tháp Wakppu mà vẫn không thấy bệ nhảy trên đầu. Mình đo thử thì tâm màn hình nằm dưới đường chân trời 6,7 độ, rồi nâng điểm nhìn lên 34 độ. Đây là các con số.","inLanguage":"vi","datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg","mainEntityOfPage":"https://dumbgamelab.com/vi/blog/camera-6-7-degrees-cant-look-up/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Wakppu Tower","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/vi/blog/"},{"@type":"ListItem","position":3,"name":"Camera game 3D không nhìn lên được: tâm màn hình đang chúc xuống 6,7 độ dưới đường chân trời","item":"https://dumbgamelab.com/vi/blog/camera-6-7-degrees-cant-look-up/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Game 3D góc nhìn thứ ba muốn nhìn lên thì chỉ cần hạ camera là đủ à?","acceptedAnswer":{"@type":"Answer","text":"Không đủ. Vị trí camera và điểm camera nhìn vào là hai giá trị chuyển động riêng, hạ mỗi vị trí thì tầm nhìn gần như không nhích lên khỏi đường chân trời. Leo Tháp Wakppu chỉ hạ camera đến ngang đầu rồi nâng điểm nhìn thêm 6,5 m, đưa tâm màn hình lên 34 độ trên đường chân trời."}},{"@type":"Question","name":"Trong Leo Tháp Wakppu muốn nhìn lên thì làm thế nào?","acceptedAnswer":{"@type":"Answer","text":"Kéo màn hình lên là nhìn lên, kéo xuống là nhìn xuống. Kéo sang trái hoặc phải thì góc nhìn xoay."}},{"@type":"Question","name":"Sao không hạ camera thấp thêm nữa?","acceptedAnswer":{"@type":"Answer","text":"Thấp hơn độ cao đầu nhân vật thì camera cắm vào bệ nhảy và che màn hình. Vì vậy mình giữ nguyên mức hạ và nâng điểm nhìn."}},{"@type":"Question","name":"Làm sao biết góc phía trên bị sai?","acceptedAnswer":{"@type":"Answer","text":"Sau khi nhận báo lỗi, mình viết bài test đo tâm màn hình lệch bao nhiêu độ so với đường chân trời. Trước khi sửa nó rớt ở âm 6,7 độ, sau khi sửa qua với 34,4 độ."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/vi/games/">Trò chơi</a><a href="/vi/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/vi/blog/">Blog</a> · Hậu trường</p>
+    <p class="kicker">Nhật ký lỗi của dev indie</p>
+    <h1>Camera game 3D không nhìn lên được: tâm màn hình đang chúc xuống 6,7 độ dưới đường chân trời</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-20">2026-12-20</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg" alt="Cảnh khi kéo màn hình lên hết cỡ để nhìn lên. Mặt dưới của bệ đỡ trên đầu chiếm phần trên màn hình, kèm hình ngón tay gợi ý kéo để xoay" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/waxpputower.png" alt="Wakppu Tower" width="52" height="52">
+  <p class="gs-title">Wakppu Tower</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Dvi%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="top" data-game="waxpputower" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">Có người báo bằng tiếng Thổ Nhĩ Kỳ rằng trong Leo Tháp Wakppu, kéo màn hình lên hết cỡ vẫn không thấy bệ nhảy trên đầu. Mình viết bài test để đo thì lúc kéo hết cỡ, tâm màn hình vẫn hướng xuống dưới đường chân trời 6,7 độ. Nguyên nhân là camera chỉ hạ thấp còn điểm nhìn gần như không nhích lên, nên mình nâng điểm nhìn thêm 6,5 m, đưa tâm màn hình lên 34 độ trên đường chân trời.</p>
+    <nav class="toc"><p>Nội dung</p><ol><li><a href="#s1">Một dòng báo lỗi: cho mình nhìn lên với</a></li><li><a href="#s2">Đo thử thì tâm màn hình nằm dưới đường chân trời</a></li><li><a href="#s3">Nguyên nhân: chỉ hạ camera, không nâng điểm nhìn</a></li><li><a href="#s4">Giá trị mới: camera chỉ hạ đến ngang đầu, điểm nhìn nâng lên 6,5 m</a></li><li><a href="#s5">Hai ngày sau, phía ngược lại cũng dính lỗi tương tự</a></li><li><a href="#s6">Bài học rút ra</a></li></ol></nav>
+    <section id="s1"><h2>Một dòng báo lỗi: cho mình nhìn lên với</h2>
+<p>Ngày 24 tháng 11 năm 2026, một người chơi Leo Tháp Wakppu 1.0.42 trên máy tính bảng Samsung (SM-X110) để lại một dòng bằng tiếng Thổ Nhĩ Kỳ, xin cho họ nhìn lên được.</p>
+<p>Leo Tháp Wakppu là game đạp bệ để leo lên, nên ô tiếp theo gần như lúc nào cũng nằm trên đầu. Mình đã làm cho kéo màn hình lên là nhìn lên, vậy mà vẫn có người báo, nghĩa là rất có thể mình mới là người sai khi tin rằng tính năng đó chạy ổn.</p>
+</section>
+<section id="s2"><h2>Đo thử thì tâm màn hình nằm dưới đường chân trời</h2>
+<p>Mình không đánh giá bằng mắt mà viết bài test trước. Bài test kéo màn hình lên hết cỡ rồi đo tâm màn hình hướng bao nhiêu độ so với đường chân trời, và trước khi sửa thì nó rớt với kết quả âm 6,7 độ.</p>
+<p>Nghĩa là kéo hết cỡ lên trên mà tầm nhìn vẫn chúc xuống đất 6,7 độ. Gọi là nhìn lên thì hơi quá.</p>
+<div class="tbl"><table><thead><tr><th>Trạng thái</th><th>Góc tâm màn hình</th><th>Kết quả test</th></tr></thead><tbody><tr><td>Trước khi sửa, kéo lên hết cỡ</td><td>Dưới đường chân trời 6,7 độ</td><td>Rớt</td></tr><tr><td>Sau khi sửa, kéo lên hết cỡ</td><td>Trên đường chân trời 34,4 độ</td><td>Qua</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>Nguyên nhân: chỉ hạ camera, không nâng điểm nhìn</h2>
+<p>Khi kéo lên, mình chỉ làm đúng một việc là hạ camera xuống. Mình nghĩ camera thấp hơn thì sẽ nhìn lên, nhưng vị trí camera và điểm camera nhìn vào là hai giá trị riêng. Điểm nhìn gần như đứng yên thì camera hạ xuống mà tầm nhìn vẫn không rời khỏi đường chân trời.</p>
+<p>Hạ camera thấp hơn nữa cũng không được, vì xuống dưới độ cao đầu nhân vật thì camera cắm vào bệ nhảy và che mất màn hình.</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/level.jpg" alt="Góc nhìn mặc định khi chưa kéo. Nhân vật đứng trên một bệ đỡ và bệ tiếp theo nằm phía trước, ở trên cao" loading="lazy" decoding="async"><figcaption>Góc nhìn mặc định khi chưa kéo. Từ đây kéo lên hết cỡ thì tầm nhìn nâng lên trên đường chân trời.</figcaption></figure></section>
+<section id="s4"><h2>Giá trị mới: camera chỉ hạ đến ngang đầu, điểm nhìn nâng lên 6,5 m</h2>
+<p>Khi kéo lên hết cỡ, camera chỉ hạ 0,9 để dừng ở ngang đầu, còn điểm nhìn được nâng lên 6,5 m. Cách này giữ camera không cắm vào bệ mà tầm nhìn vẫn hướng lên cao, nên tâm màn hình lên đến 34 độ trên đường chân trời và bài test cũ cũng qua.</p>
+<p>Phía kéo xuống mình không đụng tới, và bài test vẫn để nguyên để nếu giá trị này lại lệch thì bị bắt ngay.</p>
+</section>
+<section id="s5"><h2>Hai ngày sau, phía ngược lại cũng dính lỗi tương tự</h2>
+<p>Ngày 26 tháng 11, một báo lỗi nữa đến từ iPad 1.0.27, lần này là không nhìn xuống được. Kéo xuống hết cỡ mà tâm màn hình chỉ dừng ở dưới đường chân trời 36 độ, nên không thấy chân mình và bệ ngay bên dưới.</p>
+<p>Mình nâng camera cao hơn, kéo điểm nhìn về phía người và hạ tâm màn hình xuống khoảng 57 độ dưới đường chân trời. Đó là ca thứ hai.</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-down.jpg" alt="Cảnh trong Leo Tháp Wakppu khi kéo màn hình xuống hết cỡ để nhìn xuống. Chân nhân vật và các bệ phía dưới hiện ra" loading="lazy" decoding="async"><figcaption>Cảnh khi kéo xuống hết cỡ. Bệ dưới chân đã vào khung hình.</figcaption></figure></section>
+<section id="s6"><h2>Bài học rút ra</h2>
+<p>Góc nhìn camera nên đo bằng con số chứ đừng nhìn một lần rồi cho qua. Lúc phát triển mình cứ kéo tay thử rồi thấy hình như nhìn lên được là xong, đến khi có người kéo hết cỡ thì giá trị sai mới lộ ra.</p>
+<p>Mình cũng sai ở chỗ không gom cả phía trên lẫn phía dưới vào một bài test. Sửa một phía, hai ngày sau phía kia nổ, đó là cái giá.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Game 3D góc nhìn thứ ba muốn nhìn lên thì chỉ cần hạ camera là đủ à?</summary><p>Không đủ. Vị trí camera và điểm camera nhìn vào là hai giá trị chuyển động riêng, hạ mỗi vị trí thì tầm nhìn gần như không nhích lên khỏi đường chân trời. Leo Tháp Wakppu chỉ hạ camera đến ngang đầu rồi nâng điểm nhìn thêm 6,5 m, đưa tâm màn hình lên 34 độ trên đường chân trời.</p></details><details><summary>Trong Leo Tháp Wakppu muốn nhìn lên thì làm thế nào?</summary><p>Kéo màn hình lên là nhìn lên, kéo xuống là nhìn xuống. Kéo sang trái hoặc phải thì góc nhìn xoay.</p></details><details><summary>Sao không hạ camera thấp thêm nữa?</summary><p>Thấp hơn độ cao đầu nhân vật thì camera cắm vào bệ nhảy và che màn hình. Vì vậy mình giữ nguyên mức hạ và nâng điểm nhìn.</p></details><details><summary>Làm sao biết góc phía trên bị sai?</summary><p>Sau khi nhận báo lỗi, mình viết bài test đo tâm màn hình lệch bao nhiêu độ so với đường chân trời. Trước khi sửa nó rớt ở âm 6,7 độ, sau khi sửa qua với 34,4 độ.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/waxpputower.png" alt="Wakppu Tower" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">Keyboard ASMR</p><p class="gb-title"><a href="/vi/games/waxpputower/">Wakppu Tower</a></p><p class="gb-hook">Muốn thử kéo lên xem bệ nhảy trên đầu thì mở Leo Tháp Wakppu nhé.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Dvi%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="end" data-game="waxpputower" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>Bài viết khác</h2><div class="cards"><a class="pcard" href="/vi/blog/mobile-gas-station-games-compared/"><img src="/blog/img/mobile-gas-station-games-compared/road.jpg" alt="" loading="lazy"><span class="pc-type"></span><b>Mở lại 3 game quản lý trạm xăng trên Android, để qua đêm thì thu được bao nhiêu?</b><span class="pc-desc">Sau 9 giờ 21 phút, tôi mở két và thấy tiền chỉ tích trong 4 giờ.</span></a><a class="pcard" href="/vi/blog/what-is-an-obby-game/"><img src="/blog/img/what-is-an-obby-game/course-cloud-14.png" alt="" loading="lazy"><span class="pc-type">Hướng dẫn</span><b>Game obby là gì? Nhảy hụt thì chơi tiếp từ đâu?</b><span class="pc-desc">Obby là trò chạy nhảy vượt chướng ngại vật. Có màn đưa bạn về chốt lưu gần nhất khi trượt chân. Có tháp lại để bạn rơi đến đâu thì leo tiếp từ đó.</span></a><a class="pcard" href="/vi/blog/why-pc-bang-ramen-tastes-better/"><img src="/blog/img/why-pc-bang-ramen-tastes-better/carry.jpg" alt="" loading="lazy"><span class="pc-type">Văn hoá Hàn</span><b>Vì sao mì tôm ở quán net Hàn Quốc lại ngon hơn ở nhà?</b><span class="pc-desc">Đang nghĩ về lý do mì quán net ngon, mình cộng thử thời gian làm bốn tô mì trong game. Một mình nhân viên sẽ còn lại bao nhiêu thời gian để đi tới dãy máy cuối cùng đây?</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Ngôn ngữ khác</span><a href="/en/blog/camera-6-7-degrees-cant-look-up/" hreflang="en" lang="en">English</a><a href="/ko/blog/camera-6-7-degrees-cant-look-up/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/camera-6-7-degrees-cant-look-up/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/camera-6-7-degrees-cant-look-up/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>Tiếng Việt</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

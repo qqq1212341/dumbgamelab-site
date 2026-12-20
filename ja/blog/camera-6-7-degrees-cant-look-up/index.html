@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3Dゲームのカメラが上を向かない原因｜画面の中心が水平より6.7度下だった話</title>
+<meta name="description" content="ワクプタワーで画面を上まで引っ張っても頭上の足場が見えない、という報告をもらいました。測ってみると画面の中心は水平より6.7度下で、注視点を上げて水平より34度上に直した経緯を数字で書きます。">
+<link rel="canonical" href="https://dumbgamelab.com/ja/blog/camera-6-7-degrees-cant-look-up/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" type="application/rss+xml" href="/ja/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="3Dゲームのカメラが上を向かない原因｜画面の中心が水平より6.7度下だった話">
+<meta property="og:description" content="ワクプタワーで画面を上まで引っ張っても頭上の足場が見えない、という報告をもらいました。測ってみると画面の中心は水平より6.7度下で、注視点を上げて水平より34度上に直した経緯を数字で書きます。">
+<meta property="og:url" content="https://dumbgamelab.com/ja/blog/camera-6-7-degrees-cant-look-up/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg">
+<meta property="og:locale" content="ja">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"上に引っ張っても上が見えなかった：カメラが水平より6.7度下を向いていた話","description":"ワクプタワーで画面を上まで引っ張っても頭上の足場が見えない、という報告をもらいました。測ってみると画面の中心は水平より6.7度下で、注視点を上げて水平より34度上に直した経緯を数字で書きます。","inLanguage":"ja","datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg","mainEntityOfPage":"https://dumbgamelab.com/ja/blog/camera-6-7-degrees-cant-look-up/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"ワクプタワー","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://dumbgamelab.com/ja/blog/"},{"@type":"ListItem","position":3,"name":"上に引っ張っても上が見えなかった：カメラが水平より6.7度下を向いていた話","item":"https://dumbgamelab.com/ja/blog/camera-6-7-degrees-cant-look-up/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"三人称の3Dゲームで上を見られるようにするには、カメラを下げるだけで足りますか？","acceptedAnswer":{"@type":"Answer","text":"足りませんでした。カメラの位置と注視点は別々に動く値なので、位置だけ下げても視線はほとんど水平から上がりません。ワクプタワーではカメラを頭の高さまでだけ下げ、注視点を6.5メートル上げて水平より34度上にしました。"}},{"@type":"Question","name":"ワクプタワーで見上げるにはどうすればいいですか？","acceptedAnswer":{"@type":"Answer","text":"画面を上に引っ張ると見上げ、下に引っ張ると見下ろします。左右に引っ張ると視点が回ります。"}},{"@type":"Question","name":"カメラをもっと下げてはだめなのですか？","acceptedAnswer":{"@type":"Answer","text":"頭の高さより下げるとカメラが足場にめり込み、画面がふさがれます。そのため下げる幅は変えず、注視点のほうを上げました。"}},{"@type":"Question","name":"上側の角度が間違っているとどうやって分かりましたか？","acceptedAnswer":{"@type":"Answer","text":"ユーザーからの報告を受けて、画面の中心が水平線に対して何度かを測るテストを作りました。修正前はマイナス6.7度で失敗し、修正後は34.4度で合格しています。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ja/games/">ゲーム</a><a href="/ja/blog/">ブログ</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ja/blog/">ブログ</a> · 開発の裏側</p>
+    <p class="kicker">個人開発のミス記録</p>
+    <h1>上に引っ張っても上が見えなかった：カメラが水平より6.7度下を向いていた話</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-20">2026-12-20</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg" alt="画面を上まで引っ張って見上げた場面。頭上の足場の裏側が画面の上側を占め、引っ張って回すための指の案内が見える" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/waxpputower.png" alt="ワクプタワー" width="52" height="52">
+  <p class="gs-title">ワクプタワー</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Dja%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="top" data-game="waxpputower" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">ワクプタワーで画面を上まで引っ張っても頭上の足場が見えない、という報告がトルコ語で届きました。テストで測ると、限界まで引っ張ったときの画面の中心は水平より6.7度下を向いていたのです。原因はカメラの位置だけが下がり、注視点がほとんど上がっていなかったことで、注視点を6.5メートル上げて水平より34度上に直しました。</p>
+    <nav class="toc"><p>目次</p><ol><li><a href="#s1">報告は一行：上を見られるようにしてください</a></li><li><a href="#s2">測ってみると画面の中心が水平より下だった</a></li><li><a href="#s3">原因：カメラは下げたのに、注視点を上げていなかった</a></li><li><a href="#s4">直した値：カメラは頭の高さまで、注視点は6.5メートル上へ</a></li><li><a href="#s5">二日後に、反対側でも同じミスが見つかった</a></li><li><a href="#s6">ここで学んだこと</a></li></ol></nav>
+    <section id="s1"><h2>報告は一行：上を見られるようにしてください</h2>
+<p>2026年11月24日、Samsungのタブレット（SM-X110）でワクプタワー1.0.42を遊んでいた方から、上を見られるようにしてほしいという一行がトルコ語で届きました。</p>
+<p>ワクプタワーは足場を踏んで上へ登るゲームなので、次に踏む足場はほとんどいつも頭の上にあります。画面を上に引っ張れば見上げられるように作ったつもりだったのに報告が来たのですから、機能があると思い込んでいた私のほうが間違っている可能性が高いと考えました。</p>
+</section>
+<section id="s2"><h2>測ってみると画面の中心が水平より下だった</h2>
+<p>目で見て判断するのはやめて、先にテストを書きました。画面を上まで引っ張った状態で、画面の中心が水平線に対して何度を向いているかを測るテストで、修正前の結果はマイナス6.7度で失敗でした。</p>
+<p>上まで引っ張ったのに、視線はまだ地面のほうへ6.7度傾いていたことになります。見上げるとは言えない数字です。</p>
+<div class="tbl"><table><thead><tr><th>状態</th><th>画面の中心の角度</th><th>テスト結果</th></tr></thead><tbody><tr><td>修正前、上まで引っ張る</td><td>水平より6.7度下</td><td>失敗</td></tr><tr><td>修正後、上まで引っ張る</td><td>水平より34.4度上</td><td>合格</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>原因：カメラは下げたのに、注視点を上げていなかった</h2>
+<p>上へ引っ張ったときに私がしていたのは、カメラを下げることだけでした。カメラが下がれば見上げる形になるはずだと思っていましたが、カメラがどこにあるかと、どこを見ているかは別々の値です。注視点がほとんど動かないままだと、カメラだけが下がって視線は水平から離れられません。</p>
+<p>かといってカメラをこれ以上下げるわけにもいきませんでした。キャラクターの頭の高さより下げると、カメラが足場にめり込んで画面がふさがれてしまうからです。</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/level.jpg" alt="引っ張っていない基本の視点。キャラクターが足場に立ち、次の足場が前方の上にある" loading="lazy" decoding="async"><figcaption>引っ張っていない基本の視点。ここから上まで引っ張ると、視線が水平より上へ上がります。</figcaption></figure></section>
+<section id="s4"><h2>直した値：カメラは頭の高さまで、注視点は6.5メートル上へ</h2>
+<p>上まで引っ張ったとき、カメラは0.9だけ下げて頭の高さで止め、注視点を6.5メートル引き上げました。カメラが足場にめり込まないまま視線だけが大きく上を向く組み合わせで、画面の中心は水平より34度上になり、同じテストにも合格しました。</p>
+<p>下へ引っ張る側には手を入れていません。テストはそのまま残してあるので、同じ値がまた狂えばすぐ見つかります。</p>
+</section>
+<section id="s5"><h2>二日後に、反対側でも同じミスが見つかった</h2>
+<p>11月26日には、iPadの1.0.27から今度は下が見られないという報告が届きました。下まで引っ張っても画面の中心が水平より36度下にとどまり、足元とすぐ下の足場が見えないという内容です。</p>
+<p>カメラをさらに上げて注視点を体のほうへ寄せ、中心を水平より約57度下まで下げたのが二件目の修正になります。</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-down.jpg" alt="ワクプタワーで画面を下まで引っ張って見下ろした場面。足元と下の足場が見える" loading="lazy" decoding="async"><figcaption>下まで引っ張った場面です。足元の足場が画面に入ります。</figcaption></figure></section>
+<section id="s6"><h2>ここで学んだこと</h2>
+<p>カメラの視点は、目で一度見て済ませずに角度を数字で測るべきでした。開発中は手で引っ張って上がなんとなく見えているからいいか、で通していて、限界まで引っ張る人が現れて初めて間違った値が表に出ました。</p>
+<p>上側と下側をまとめて一つのテストにしておかなかったのもミスです。片方を直した二日後に反対側が出たのが、その代償でした。</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>三人称の3Dゲームで上を見られるようにするには、カメラを下げるだけで足りますか？</summary><p>足りませんでした。カメラの位置と注視点は別々に動く値なので、位置だけ下げても視線はほとんど水平から上がりません。ワクプタワーではカメラを頭の高さまでだけ下げ、注視点を6.5メートル上げて水平より34度上にしました。</p></details><details><summary>ワクプタワーで見上げるにはどうすればいいですか？</summary><p>画面を上に引っ張ると見上げ、下に引っ張ると見下ろします。左右に引っ張ると視点が回ります。</p></details><details><summary>カメラをもっと下げてはだめなのですか？</summary><p>頭の高さより下げるとカメラが足場にめり込み、画面がふさがれます。そのため下げる幅は変えず、注視点のほうを上げました。</p></details><details><summary>上側の角度が間違っているとどうやって分かりましたか？</summary><p>ユーザーからの報告を受けて、画面の中心が水平線に対して何度かを測るテストを作りました。修正前はマイナス6.7度で失敗し、修正後は34.4度で合格しています。</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/waxpputower.png" alt="ワクプタワー" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">キーボードASMR ジャンプ</p><p class="gb-title"><a href="/ja/games/waxpputower/">ワクプタワー</a></p><p class="gb-hook">上に引っ張って頭上の足場を確かめたい方は、ワクプタワーを起動してみてください。</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Dja%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="end" data-game="waxpputower" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>ほかの記事</h2><div class="cards"><a class="pcard" href="/ja/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>温泉・銭湯が題材のゲーム8本、ストア表記で比べました</b><span class="pc-desc">温泉や銭湯が題材のゲームを、Steam、Google Play、App Storeの表記で1つの表にまとめました。価格、評価、放置系かどうか、韓国語・日本語対応を比べ、自社ゲームの弱点も書いています。</span></a><a class="pcard" href="/ja/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ja.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>オフラインで遊べる放置系タイクーン、ストア表記で選んだ8本</b><span class="pc-desc">オフラインで遊べる放置系タイクーンを、Google Playとアプリストアの表記で選別しました。タグ、説明文、価格、広告を1つの表で比べ、自社ゲームの弱点も書いています。</span></a><a class="pcard" href="/ja/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-ja.jpg" alt="" loading="lazy"><span class="pc-type">似ているゲーム</span><b>カイロソフトの次は何を遊ぶ？好きだった要素で選ぶおすすめ14本</b><span class="pc-desc">カイロソフトを遊び尽くした人向けに、次のゲームを「短く育てる楽しさ・お店と店員を育てる楽しさ・住人の人生を眺める楽しさ・配置パズル」の4つに分けて選びました。Steamの定価と評価、対応言語を確認した14本を載せています。</span></a><a class="pcard" href="/ja/blog/best-pc-cafe-games-2026/"><img src="/blog/img/best-pc-cafe-games-2026/hero.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>ネットカフェ経営ゲーム 2026、iPhone も含めた17本</b><span class="pc-desc">ネットカフェを経営するシミュレーターを iPhone・Android・Steam で17本選びました。ストアページで直接確認した価格・評価・オフライン表記と、自作ゲームの弱点も載せています。</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>新作ゲームと小さなお知らせを、月に1回ほどお届けします。</p><input type="email" name="email" required placeholder="メールアドレス" aria-label="メールアドレス"><input type="hidden" name="embed" value="1"><button type="submit">購読する</button></form></section>
+<div class="langs"><div class="langs-in"><span>他の言語</span><a href="/en/blog/camera-6-7-degrees-cant-look-up/" hreflang="en" lang="en">English</a><a href="/ko/blog/camera-6-7-degrees-cant-look-up/" hreflang="ko" lang="ko">한국어</a><b>日本語</b><a href="/zh-Hant/blog/camera-6-7-degrees-cant-look-up/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

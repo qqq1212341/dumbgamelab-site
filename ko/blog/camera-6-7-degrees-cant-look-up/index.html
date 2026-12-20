@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 게임 카메라, 위로 끌어도 위가 안 보이던 이유: 화면 가운데가 수평 아래 6.7도</title>
+<meta name="description" content="왁뿌타워에서 화면을 위로 끝까지 끌어도 머리 위 발판이 안 보인다는 제보를 받았습니다. 재 보니 화면 가운데가 수평 아래 6.7도였고, 보는 점을 올려 수평 위 34도로 고친 과정을 숫자로 적었습니다.">
+<link rel="canonical" href="https://dumbgamelab.com/ko/blog/camera-6-7-degrees-cant-look-up/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/camera-6-7-degrees-cant-look-up/">
+<link rel="alternate" type="application/rss+xml" href="/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="3D 게임 카메라, 위로 끌어도 위가 안 보이던 이유: 화면 가운데가 수평 아래 6.7도">
+<meta property="og:description" content="왁뿌타워에서 화면을 위로 끝까지 끌어도 머리 위 발판이 안 보인다는 제보를 받았습니다. 재 보니 화면 가운데가 수평 아래 6.7도였고, 보는 점을 올려 수평 위 34도로 고친 과정을 숫자로 적었습니다.">
+<meta property="og:url" content="https://dumbgamelab.com/ko/blog/camera-6-7-degrees-cant-look-up/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"위로 끌어도 위가 안 보였다: 카메라가 수평 아래 6.7도를 보고 있던 이야기","description":"왁뿌타워에서 화면을 위로 끝까지 끌어도 머리 위 발판이 안 보인다는 제보를 받았습니다. 재 보니 화면 가운데가 수평 아래 6.7도였고, 보는 점을 올려 수평 위 34도로 고친 과정을 숫자로 적었습니다.","inLanguage":"ko","datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://dumbgamelab.com/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg","mainEntityOfPage":"https://dumbgamelab.com/ko/blog/camera-6-7-degrees-cant-look-up/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Wakppu Tower","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://dumbgamelab.com/ko/blog/"},{"@type":"ListItem","position":3,"name":"위로 끌어도 위가 안 보였다: 카메라가 수평 아래 6.7도를 보고 있던 이야기","item":"https://dumbgamelab.com/ko/blog/camera-6-7-degrees-cant-look-up/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"3인칭 3D 게임에서 위를 보게 하려면 카메라만 낮추면 되나요?","acceptedAnswer":{"@type":"Answer","text":"충분하지 않았습니다. 카메라 위치와 카메라가 보는 점은 따로 움직이는 값이라, 위치만 낮추면 시선은 수평에서 거의 안 올라갑니다. 왁뿌타워는 카메라를 머리 높이까지만 낮추고 보는 점을 6.5미터 올려 수평 위 34도를 만들었습니다."}},{"@type":"Question","name":"왁뿌타워에서 올려다보려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"화면을 위로 끌면 올려다보고 아래로 끌면 내려다봅니다. 좌우로 끌면 시점이 돌아갑니다."}},{"@type":"Question","name":"카메라를 더 낮추면 안 되나요?","acceptedAnswer":{"@type":"Answer","text":"머리 높이보다 낮추면 카메라가 발판 안에 박혀 화면이 가려집니다. 그래서 낮추는 폭은 그대로 두고 보는 점을 올렸습니다."}},{"@type":"Question","name":"어떻게 위쪽 각도가 틀렸다는 것을 알았나요?","acceptedAnswer":{"@type":"Answer","text":"사용자 제보를 받고 화면 가운데가 수평선 기준 몇 도인지 재는 시험을 만들었습니다. 고치기 전에는 마이너스 6.7도로 떨어졌고 고친 뒤에는 34.4도로 통과했습니다."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ko/games/">게임</a><a href="/ko/blog/">블로그</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ko/blog/">블로그</a> · 개발 이야기</p>
+    <p class="kicker">1인 개발 실수 기록</p>
+    <h1>위로 끌어도 위가 안 보였다: 카메라가 수평 아래 6.7도를 보고 있던 이야기</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-20">2026-12-20</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-up.jpg" alt="화면을 위로 끝까지 끌어 올려다본 장면. 머리 위 발판의 아랫면이 화면 위쪽을 채우고 끌어서 돌리라는 손가락 안내가 보인다" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/waxpputower.png" alt="왁뿌타워" width="52" height="52">
+  <p class="gs-title">왁뿌타워</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Dko%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="top" data-game="waxpputower" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">왁뿌타워에서 화면을 위로 끝까지 끌어도 머리 위 발판이 안 보인다는 제보가 터키어로 왔습니다. 시험으로 재 보니 끝까지 끌었을 때 화면 가운데는 수평 아래 6.7도를 향하고 있었던 것입니다. 원인은 카메라만 낮아지고 보는 점이 거의 안 올라간 것이어서, 보는 점을 6.5미터 올려 수평 위 34도로 고쳤습니다.</p>
+    <nav class="toc"><p>이 글의 순서</p><ol><li><a href="#s1">제보 한 줄: 위를 볼 수 있게 해 주세요</a></li><li><a href="#s2">재 보니 화면 가운데가 수평 아래</a></li><li><a href="#s3">원인: 카메라만 낮추고 보는 점은 안 올렸다</a></li><li><a href="#s4">고친 값: 카메라는 머리 높이까지만, 보는 점은 6.5미터 위로</a></li><li><a href="#s5">이틀 뒤 반대편도 같은 실수가 나왔다</a></li><li><a href="#s6">여기서 배운 것</a></li></ol></nav>
+    <section id="s1"><h2>제보 한 줄: 위를 볼 수 있게 해 주세요</h2>
+<p>2026년 11월 24일, 삼성 태블릿(SM-X110)에서 왁뿌타워 1.0.42를 하던 분이 터키어로 한 줄을 남겼는데, 위를 볼 수 있게 해 달라는 내용이었습니다.</p>
+<p>왁뿌타워는 발판을 밟고 위로 올라가는 게임이라 다음에 밟을 칸이 거의 항상 머리 위에 있는데, 화면을 위로 끌면 올려다보게 만들어 두었는데도 그런 제보가 왔으니 기능이 있다고 믿은 제 쪽이 틀렸을 가능성이 컸죠.</p>
+</section>
+<section id="s2"><h2>재 보니 화면 가운데가 수평 아래</h2>
+<p>눈으로 보고 판단하지 않고 시험부터 짰습니다. 화면을 위로 끝까지 끈 상태에서 화면 가운데가 수평선 기준 몇 도를 향하는지 재는 시험이었고, 고치기 전에는 마이너스 6.7도로 떨어졌습니다.</p>
+<p>위로 끝까지 끌었는데도 시선은 여전히 땅 쪽으로 6.7도 기울어 있었던 셈입니다. 올려다본다는 말이 무색한 숫자죠.</p>
+<div class="tbl"><table><thead><tr><th>상태</th><th>화면 가운데 각도</th><th>시험 결과</th></tr></thead><tbody><tr><td>고치기 전, 위로 끝까지 끌기</td><td>수평 아래 6.7도</td><td>떨어짐</td></tr><tr><td>고친 뒤, 위로 끝까지 끌기</td><td>수평 위 34.4도</td><td>통과</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>원인: 카메라만 낮추고 보는 점은 안 올렸다</h2>
+<p>위로 끌 때 제가 한 일은 카메라를 낮추는 것이 전부였습니다. 카메라가 낮아지면 올려다보게 되리라고 생각했지만 카메라가 어디에 있느냐와 어디를 보느냐는 별개의 값이라서, 보는 점이 거의 그대로면 카메라만 내려가고 시선은 수평에서 벗어나지 못하는 것입니다.</p>
+<p>그렇다고 카메라를 더 낮출 수도 없었는데, 캐릭터 머리 높이보다 아래로 내리면 카메라가 발판 안에 박혀 화면이 가려지기 때문입니다.</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/level.jpg" alt="끌지 않은 기본 시점. 캐릭터가 발판 위에 서 있고 다음 발판이 앞쪽 위에 있다" loading="lazy" decoding="async"><figcaption>끌지 않은 기본 시점. 여기서 위로 끝까지 끌면 시선이 수평 위로 올라갑니다.</figcaption></figure></section>
+<section id="s4"><h2>고친 값: 카메라는 머리 높이까지만, 보는 점은 6.5미터 위로</h2>
+<p>위로 끝까지 끌 때 카메라는 0.9만 낮춰 머리 높이에서 멈추게 하고 보는 점을 6.5미터 끌어올렸습니다. 카메라가 발판에 박히지 않으면서 시선만 크게 위로 가는 조합이라서, 화면 가운데는 수평 위 34도가 되었고 같은 시험도 통과했죠.</p>
+<p>아래로 끄는 쪽은 건드리지 않았고, 시험은 그대로 남겨 같은 값이 다시 틀어지면 바로 잡히게 했습니다.</p>
+</section>
+<section id="s5"><h2>이틀 뒤 반대편도 같은 실수가 나왔다</h2>
+<p>11월 26일에는 아이패드 1.0.27에서 이번엔 아래를 볼 수 없다는 제보가 들어왔는데, 아래로 끝까지 끌어도 화면 가운데가 수평 아래 36도에 머물러서 발밑과 바로 아래 발판이 안 보인다는 내용이었습니다.</p>
+<p>카메라를 더 올리고 보는 점을 몸 쪽으로 당겨 가운데를 수평 아래 약 57도까지 내린 것이 두 번째 건입니다.</p>
+<figure><img src="/blog/img/camera-6-7-degrees-cant-look-up/look-down.jpg" alt="왁뿌타워에서 화면을 아래로 끝까지 끌어 내려다본 장면. 발밑과 아래 발판이 보인다" loading="lazy" decoding="async"><figcaption>아래로 끝까지 끈 장면. 발밑 발판이 화면에 들어옵니다.</figcaption></figure></section>
+<section id="s6"><h2>여기서 배운 것</h2>
+<p>카메라 시점은 눈으로 한 번 보고 넘기지 말고 각도를 숫자로 재야 합니다. 개발 중에는 손으로 끌어 보며 대충 위가 보이는 것 같다고 넘어갔는데, 끝까지 끌어 보는 사람이 나오자 틀린 값이 그제야 드러났습니다.</p>
+<p>위쪽과 아래쪽을 한 번에 시험으로 묶어 두지 않은 것도 실수였죠. 한쪽을 고치고 이틀 뒤 반대쪽이 터진 것이 그 값입니다.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>3인칭 3D 게임에서 위를 보게 하려면 카메라만 낮추면 되나요?</summary><p>충분하지 않았습니다. 카메라 위치와 카메라가 보는 점은 따로 움직이는 값이라, 위치만 낮추면 시선은 수평에서 거의 안 올라갑니다. 왁뿌타워는 카메라를 머리 높이까지만 낮추고 보는 점을 6.5미터 올려 수평 위 34도를 만들었습니다.</p></details><details><summary>왁뿌타워에서 올려다보려면 어떻게 하나요?</summary><p>화면을 위로 끌면 올려다보고 아래로 끌면 내려다봅니다. 좌우로 끌면 시점이 돌아갑니다.</p></details><details><summary>카메라를 더 낮추면 안 되나요?</summary><p>머리 높이보다 낮추면 카메라가 발판 안에 박혀 화면이 가려집니다. 그래서 낮추는 폭은 그대로 두고 보는 점을 올렸습니다.</p></details><details><summary>어떻게 위쪽 각도가 틀렸다는 것을 알았나요?</summary><p>사용자 제보를 받고 화면 가운데가 수평선 기준 몇 도인지 재는 시험을 만들었습니다. 고치기 전에는 마이너스 6.7도로 떨어졌고 고친 뒤에는 34.4도로 통과했습니다.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/waxpputower.png" alt="왁뿌타워" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">점프 말랑이 키보드 ASMR</p><p class="gb-title"><a href="/ko/games/waxpputower/">왁뿌타워</a></p><p class="gb-hook">위로 끌어 머리 위 발판을 확인하고 싶다면 왁뿌타워를 켜 보세요.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.waxpputower&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dcamera-6-7-degrees-cant-look-up%26utm_content%3Dko%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="waxpputower" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6816299544" rel="noopener" data-cta="end" data-game="waxpputower" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>다른 글</h2><div class="cards"><a class="pcard" href="/ko/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>안드로이드 ASMR 게임 9개를 폰에서 켜 봤습니다</b><span class="pc-desc">안드로이드 ASMR 게임 9개를 삼성 갤럭시 Z플립5에 깔아 비행기 모드로 다시 켰습니다. 설치 크기와 첫 화면, 광고가 앞을 막는지를 2026년 11월 20일 기준으로 비교했습니다.</span></a><a class="pcard" href="/ko/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>온천과 목욕탕이 소재인 게임 8종, 스토어 표기로 비교했습니다</b><span class="pc-desc">온천과 목욕탕이 소재인 게임을 Steam, 구글 플레이, 앱스토어 원문 표기로 한 표에 모았습니다. 가격, 평점, 방치형 여부, 한국어·일본어 지원을 비교하고 우리 게임의 약점도 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>오프라인으로 되는 방치형 타이쿤 게임, 스토어 표기로 가린 8종</b><span class="pc-desc">방치형 타이쿤 중 오프라인으로 되는 게임을 구글 플레이와 앱스토어 원문 표기로 가렸습니다. 태그, 스토어 문구, 가격, 광고를 한 표로 비교하고 우리 게임의 약점도 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-ko.jpg" alt="" loading="lazy"><span class="pc-type">비슷한 게임</span><b>카이로소프트 다 깼다면: 어떤 맛이 좋았는지로 고르는 다음 게임 14개</b><span class="pc-desc">카이로소프트를 다 해 본 사람이 다음에 할 게임을 «짧게 키우는 맛·가게 돌보는 맛·주민 인생 구경·배치 퍼즐» 네 갈래로 나눴습니다. Steam 정가와 평가, 한국어 지원 여부를 확인한 14개를 적었습니다.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>새 게임과 작은 소식을 한 달에 한 번쯤 보냅니다.</p><input type="email" name="email" required placeholder="이메일 주소" aria-label="이메일 주소"><input type="hidden" name="embed" value="1"><button type="submit">구독</button></form></section>
+<div class="langs"><div class="langs-in"><span>다른 언어</span><a href="/en/blog/camera-6-7-degrees-cant-look-up/" hreflang="en" lang="en">English</a><b>한국어</b><a href="/ja/blog/camera-6-7-degrees-cant-look-up/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/camera-6-7-degrees-cant-look-up/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>
