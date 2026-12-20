@@ -1222,5 +1222,10 @@ window.__DGL_STRINGS = {
 "앗, 벌써 꽉 찼네!":"Wah, sudah penuh!",
 "얼마나 더 기다려야 하지?":"Harus tunggu berapa lama lagi?",
 "빈자리가 없네…":"Tidak ada tempat kosong…",
-"먼저 직원을 뽑아 주세요":"Rekrut staf terlebih dahulu"
+"먼저 직원을 뽑아 주세요":"Rekrut staf terlebih dahulu",
+"광고, 내 취향으로 볼래요?":"Mau iklan sesuai seleramu?",
+"광고 횟수는 그대로예요.\n관심 없는 광고만 줄어들어요.":"Jumlah iklan tetap sama.\nHanya iklan yang tidak menarik yang berkurang.",
+"광고 3번 봐 줘서 고마워요!":"Terima kasih sudah menonton 3 iklan!",
+"좋아요":"Boleh",
+"지금처럼":"Seperti sekarang"
 };
