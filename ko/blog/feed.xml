@@ -14,6 +14,13 @@
     <description>왁뿌타워에서 화면을 위로 끝까지 끌어도 머리 위 발판이 안 보인다는 제보를 받았습니다. 재 보니 화면 가운데가 수평 아래 6.7도였고, 보는 점을 올려 수평 위 34도로 고친 과정을 숫자로 적었습니다.</description>
   </item>
   <item>
+    <title>켜 두면 쌓이는 모바일 힐링게임, 네 칸으로 비교하기</title>
+    <link>https://dumbgamelab.com/ko/blog/healing-games-mobile-idle-camp-compared/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/healing-games-mobile-idle-camp-compared/</guid>
+    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
+    <description>켜 두면 쌓이는 모바일 힐링게임 4종을 같은 칸으로 비교했습니다. 꺼 둔 사이 무엇이 쌓이는지는 스토어 설명에서, 오프라인 실행과 설치 용량은 갤럭시 Z플립5 실측에서 가져왔고 광고가 붙는 자리도 함께 적었습니다.</description>
+  </item>
+  <item>
     <title>프랭클린이 발명한 악기, 유행이 꺾인 데엔 프랭클린도 얽혀 있다</title>
     <link>https://dumbgamelab.com/ko/blog/franklin-armonica-mesmer/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/franklin-armonica-mesmer/</guid>
@@ -222,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/why-jjimjilbang-sheep-head-towel/</guid>
     <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
     <description>찜질방 양머리는 왜 할까요. 의사 도움말이 말하는 두피와 머리카락 보호, 드라마로 퍼졌다는 유래, 근거를 못 찾은 이야기와 접는 법을 출처와 함께 정리했습니다.</description>
-  </item>
-  <item>
-    <title>달에서 친 골프공은 몇 마일이 아니라 40야드 날아갔다</title>
-    <link>https://dumbgamelab.com/ko/blog/moon-golf/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/moon-golf/</guid>
-    <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
-    <description>아폴로 14호 셰퍼드는 달에서 골프공 두 개를 치고 몇 마일이나 날아간다고 했다. 2021년 분석으로는 약 24야드와 40야드였다.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/moon-golf-lm.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
