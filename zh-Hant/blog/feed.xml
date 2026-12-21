@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>日本 Google Play 的 11款捏捏樂遊戲 App，我們裝進手機實際開了一遍</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/squishy-games-japan-apps/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/squishy-games-japan-apps/</guid>
+    <pubDate>Sun, 20 Dec 2026 15:00:00 GMT</pubDate>
+    <description>把日本 Google Play 的 11款捏捏樂遊戲 App，分成鎖定畫面、製作拆封、蠟球三種類型比較。用三星 Galaxy Z Flip5 實際開啟，計算全螢幕廣告次數，並確認飛航模式下的狀況。標示以 2026年12月21日的日本 Google Play 為準。</description>
+  </item>
+  <item>
     <title>往上拉還是看不到上面：鏡頭一直盯著水平線下6.7度</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/camera-6-7-degrees-cant-look-up/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/what-is-a-korean-neighborhood-bakery/</guid>
     <pubDate>Wed, 18 Nov 2026 15:00:00 GMT</pubDate>
     <description>韓國社區麵包店架上最常見的麵包，依紅豆麵包、酥粒麵包（소보로빵）、卡士達麵包、鹽麵包、麻花甜甜圈的順序介紹。外觀、內餡、名稱由來，還有麵包店一路長大的階段，搭配遊戲畫面一起看。</description>
-  </item>
-  <item>
-    <title>一天的 token 浪費了 25%，其中 14.4% 是快取重新預熱</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/diary-cache-rewarm-25pct/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/diary-cache-rewarm-25pct/</guid>
-    <pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate>
-    <description>一個人用 AI agent 做遊戲的開發者，記下一天的 token 帳本。90.6M 裡有 22.7M（25%）浪費掉，最大的一欄是快取重新預熱 13.0M（14.4%）。這篇寫下原因、prompt caching 的計價方式，以及後來改掉的做法。</description>
   </item>
 </channel>
 </rss>
