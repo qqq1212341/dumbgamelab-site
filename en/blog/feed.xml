@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>There&#39;s an organ in a cave that plays by hitting stalactites with rubber mallets</title>
+    <link>https://dumbgamelab.com/en/blog/stalacpipe-organ-cave/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/stalacpipe-organ-cave/</guid>
+    <pubDate>Tue, 22 Dec 2026 15:00:00 GMT</pubDate>
+    <description>In Luray Caverns, Virginia, an organ key makes a rubber mallet strike a stalactite. Guinness calls it the largest instrument.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/stalacpipe-organ-cave.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Short games for a break: pick one you can stop without losing anything</title>
     <link>https://dumbgamelab.com/en/blog/short-games-to-play-on-a-break/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/short-games-to-play-on-a-break/</guid>
@@ -220,14 +228,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/jjimjilbang-price-by-area-2026/</guid>
     <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
     <description>Jjimjilbang price and Sparex price for 2026, compared across Seoul, Incheon Airport, Gyeonggi, Busan, Daegu and Jeju using official fee tables. Includes night rates, uniforms sold separately and overtime charges, as read on 2026-12-10.</description>
-  </item>
-  <item>
-    <title>Three Thousand Tons of Syrup Vanished From a Maple Syrup Warehouse</title>
-    <link>https://dumbgamelab.com/en/blog/maple-heist/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/maple-heist/</guid>
-    <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
-    <description>From 2011 to 2012, nearly three thousand tons of syrup were secretly drained from a maple syrup reserve warehouse in Quebec. Some barrels held water instead of syrup.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/maple-heist.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

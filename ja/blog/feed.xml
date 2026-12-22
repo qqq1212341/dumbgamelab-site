@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>洞窟の鍾乳石をゴムのハンマーでたたいて弾くオルガンがある</title>
+    <link>https://dumbgamelab.com/ja/blog/stalacpipe-organ-cave/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/stalacpipe-organ-cave/</guid>
+    <pubDate>Tue, 22 Dec 2026 15:00:00 GMT</pubDate>
+    <description>バージニアのルーレイ洞窟のオルガンは、鍵盤を押すとゴムのハンマーが鍾乳石をたたく。ギネスが世界最大の楽器と認めた。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/stalacpipe-organ-cave.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>ローグライクのオーグメントとは？ 66種のカードで解説</title>
     <link>https://dumbgamelab.com/ja/blog/what-are-augments-in-roguelike-games/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-are-augments-in-roguelike-games/</guid>
@@ -222,14 +230,6 @@
     <pubDate>Tue, 08 Dec 2026 15:00:00 GMT</pubDate>
     <description>緯度0度、経度0度は島が一つもない海だが、座標が抜けたデータが集まり、ヌルアイランドという名前がついた。その場所にはソウルという観測ブイもつながれていた。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/null-island-map.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>エッフェル塔のてっぺんは、日ざしを避けて一日に小さな円を描く</title>
-    <link>https://dumbgamelab.com/ja/blog/eiffel-sun/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/eiffel-sun/</guid>
-    <pubDate>Mon, 07 Dec 2026 15:00:00 GMT</pubDate>
-    <description>エッフェル塔は、日が当たる面だけが伸びて、てっぺんが太陽と反対側へ傾く。晴れた日には、てっぺんが直径約15cmの円を描く。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/eiffel-sun.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
