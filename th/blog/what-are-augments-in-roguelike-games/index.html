@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ออกเมนต์ในเกมโรกไลก์คืออะไร? ความหายาก การวิวัฒนาการ และเซ็ตแท็ก จาก 66 การ์ด</title>
+<meta name="description" content="ออกเมนต์ในเกมโรกไลก์คืออะไร? อธิบายด้วยการ์ดจริง 66 ใบจากเกมโรกไลก์ชูตเตอร์บนมือถือ Trigger Trio ทั้งความหายาก คู่วิวัฒนาการ และเซ็ตแท็ก">
+<link rel="canonical" href="https://dumbgamelab.com/th/blog/what-are-augments-in-roguelike-games/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/th/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="ออกเมนต์ในเกมโรกไลก์คืออะไร? ความหายาก การวิวัฒนาการ และเซ็ตแท็ก จาก 66 การ์ด">
+<meta property="og:description" content="ออกเมนต์ในเกมโรกไลก์คืออะไร? อธิบายด้วยการ์ดจริง 66 ใบจากเกมโรกไลก์ชูตเตอร์บนมือถือ Trigger Trio ทั้งความหายาก คู่วิวัฒนาการ และเซ็ตแท็ก">
+<meta property="og:url" content="https://dumbgamelab.com/th/blog/what-are-augments-in-roguelike-games/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/what-are-augments-in-roguelike-games/hero.jpg">
+<meta property="og:locale" content="th">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ออกเมนต์ในเกมโรกไลก์คืออะไร? อธิบายด้วยการ์ด 66 ใบ","description":"ออกเมนต์ในเกมโรกไลก์คืออะไร? อธิบายด้วยการ์ดจริง 66 ใบจากเกมโรกไลก์ชูตเตอร์บนมือถือ Trigger Trio ทั้งความหายาก คู่วิวัฒนาการ และเซ็ตแท็ก","inLanguage":"th","datePublished":"2026-12-22","dateModified":"2026-12-22","image":"https://dumbgamelab.com/blog/img/what-are-augments-in-roguelike-games/hero.jpg","mainEntityOfPage":"https://dumbgamelab.com/th/blog/what-are-augments-in-roguelike-games/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Trigger Trio","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"บล็อก","item":"https://dumbgamelab.com/th/blog/"},{"@type":"ListItem","position":3,"name":"ออกเมนต์ในเกมโรกไลก์คืออะไร? อธิบายด้วยการ์ด 66 ใบ","item":"https://dumbgamelab.com/th/blog/what-are-augments-in-roguelike-games/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ออกเมนต์ในเกมโรกไลก์คืออะไร?","acceptedAnswer":{"@type":"Answer","text":"การ์ดความสามารถที่เลือก 1 จาก 3 ระหว่างรอบ หายไปเมื่อจบรอบและเลือกใหม่ในรอบถัดไป Trigger Trio มี 66 แบบ"}},{"@type":"Question","name":"ออกเมนต์ต่างจากการอัปเกรดถาวรอย่างไร?","acceptedAnswer":{"@type":"Answer","text":"ออกเมนต์ใช้ได้แค่รอบนั้น ส่วนอัปเกรดถาวรคือค่าสถานะที่อัปด้วยน็อตที่สะสมไว้และคงอยู่ในรอบถัดไป อัปเกรดถาวรของ Trigger Trio มี 7 ช่อง"}},{"@type":"Question","name":"ปลดล็อกออกเมนต์วิวัฒนาการอย่างไร?","acceptedAnswer":{"@type":"Answer","text":"เก็บการ์ดที่เป็นคู่กันครบสองใบในรอบเดียวกัน เช่น กระสุนดอกไม้ไฟคู่กับกระสุนชิ่งและกระสุนแตกตัว"}},{"@type":"Question","name":"ตอนเลือกออกเมนต์ต้องระวังอะไรมากที่สุด?","acceptedAnswer":{"@type":"Answer","text":"การ์ดคำสาป เพราะให้ข้อดีมากแลกกับเลือดที่ลดลงหรือต้องจ่ายเลือดตอนใช้อัลติ ในรอบที่มีชีวิตเดียวจึงต้องรับอย่างระมัดระวัง"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/th/games/">เกม</a><a href="/th/blog/">บล็อก</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/th/blog/">บล็อก</a> · คู่มือ</p>
+    <p class="kicker">พื้นฐานออกเมนต์โรกไลก์</p>
+    <h1>ออกเมนต์ในเกมโรกไลก์คืออะไร? อธิบายด้วยการ์ด 66 ใบ</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-22">2026-12-22</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/what-are-augments-in-roguelike-games/hero.jpg" alt="หน้าจอเลือกออกเมนต์ 1 ใน 3 ของ Trigger Trio: พลังยามจนตรอก กระสุนทะลุกำแพง กำจัดระเบิด" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio" width="52" height="52">
+  <p class="gs-title">Trigger Trio</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dwhat-are-augments-in-roguelike-games%26utm_content%3Dth%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">ออกเมนต์คือการ์ดความสามารถที่เลือก 1 จาก 3 ระหว่างรอบ มีทั้งการ์ดที่แค่เพิ่มค่าสถานะ การ์ดที่เปลี่ยนกฎการโจมตี และการ์ดคำสาปที่ให้ทั้งข้อดีและข้อเสียในใบเดียว เก็บการ์ดที่เป็นคู่กันครบสองใบก็ปลดล็อกการ์ดวิวัฒนาการได้ Trigger Trio มีออกเมนต์ 66 แบบ คู่วิวัฒนาการ 10 คู่ และโบนัสเซ็ตเมื่อสะสมแท็กเดียวกัน</p>
+    <nav class="toc"><p>สารบัญ</p><ol><li><a href="#s1">ออกเมนต์คือการ์ดความสามารถที่สะสมได้แค่ในรอบเดียว</a></li><li><a href="#s2">การ์ดมีสามประเภท และการ์ดกฎคือสิ่งที่เปลี่ยนทั้งรอบ</a></li><li><a href="#s3">ความหายากมีสามระดับ: เงิน ทอง และปริซึม</a></li><li><a href="#s4">วิวัฒนาการ: การ์ดคู่กันสองใบรวมเป็นใบเดียว</a></li><li><a href="#s5">เซ็ตแท็ก: สะสมแท็กเดียวกัน 2 หรือ 4 ใบเพื่อรับโบนัส</a></li><li><a href="#s6">ลำดับการเลือกครั้งแรก 3 ข้อ</a></li></ol></nav>
+    <section id="s1"><h2>ออกเมนต์คือการ์ดความสามารถที่สะสมได้แค่ในรอบเดียว</h2>
+<p>ทุกครั้งที่จบด่านจะมีการ์ดขึ้นมาสามใบ และเลือกได้แค่หนึ่งใบ การ์ดที่เลือกจะอยู่จนจบรอบนั้น แล้วหายไปในรอบถัดไป</p>
+<p>ดังนั้นเล่นสิบรอบด้วยฮีโร่คนเดิม ถ้าการ์ดในมือต่างกันก็กลายเป็นสิบรอบที่ไม่เหมือนกัน ความสนุกของโรกไลก์ชูตเตอร์จึงใกล้เคียงกับการเลือกว่าจะเอาอะไรและทิ้งอะไร มากกว่าฝีมือการควบคุม ก็เพราะโครงสร้างนี้</p>
+<p>ถ้าไม่มีการ์ดที่ถูกใจให้ใช้สุ่มใหม่ เลข 3 ใต้การ์ดคือจำนวนครั้งที่เหลือ และหนึ่งรอบสุ่มใหม่ได้ 3 ครั้งเพื่อรับการ์ดชุดใหม่สามใบ</p>
+<figure><img src="/blog/img/what-are-augments-in-roguelike-games/hero.jpg" alt="หน้าจอด่าน 2 เลือกออกเมนต์หนึ่งจากสามใบ" loading="lazy" decoding="async"><figcaption>เลือกออกเมนต์ที่ด่าน 2/8 ใต้การ์ดแต่ละใบแสดงว่าเหลือสุ่มใหม่ 3 ครั้ง</figcaption></figure></section>
+<section id="s2"><h2>การ์ดมีสามประเภท และการ์ดกฎคือสิ่งที่เปลี่ยนทั้งรอบ</h2>
+<p>Trigger Trio มีออกเมนต์ทั้งหมด 66 แบบ แบ่งเป็นการ์ดทั่วไป 56 ใบกับการ์ดวิวัฒนาการ 10 ใบ และการ์ดทั่วไป 56 ใบแบ่งออกเป็นสามสาย</p>
+<p>การ์ดค่าสถานะมี 8 ใบ เพิ่มแค่ตัวเลข เช่น ความเสียหายเพิ่ม 15% หรือช่องแม็กกาซีนเพิ่มหนึ่งช่อง การ์ดกฎมี 45 ใบ เปลี่ยนวิธีโจมตีโดยตรง เช่น กระสุนเด้งออกจากกำแพง หรือศัตรูที่ถูกกำจัดระเบิดออก การ์ดคำสาปมี 3 ใบ</p>
+<p>การ์ดคำสาปใส่ข้อดีและข้อเสียไว้ในใบเดียว เช่น ปืนใหญ่แก้วเพิ่มความเสียหาย 45% แต่ลดเลือดสูงสุด 25% อัลติโลหิตจ่ายเลือด 5% เพื่อใช้อัลติทุก 3 วินาที ในรอบที่มีชีวิตเดียว การตัดสินใจรับข้อแลกเปลี่ยนนี้คือการเลือกที่หนักที่สุด</p>
+<div class="tbl"><table><thead><tr><th>ประเภท</th><th>จำนวน</th><th>ตัวอย่าง</th></tr></thead><tbody><tr><td>การ์ดค่าสถานะ</td><td>8</td><td>กระสุนหนัก · ความเสียหายโจมตีปกติเพิ่ม 15%</td></tr><tr><td>การ์ดกฎ</td><td>45</td><td>กระสุนชิ่ง · กระสุนชนกำแพงแล้วเด้งหนึ่งครั้ง</td></tr><tr><td>การ์ดคำสาป</td><td>3</td><td>ปืนใหญ่แก้ว · ความเสียหายเพิ่ม 45% เลือดสูงสุดลด 25%</td></tr><tr><td>การ์ดวิวัฒนาการ</td><td>10</td><td>ปลดล็อกเมื่อเก็บการ์ดคู่ครบสองใบ</td></tr></tbody></table></div>
+<figure><img src="/blog/img/what-are-augments-in-roguelike-games/card-closeup.jpg" alt="ภาพขยายการ์ดพลังยามจนตรอก เมื่อเลือดต่ำกว่าครึ่ง ความเสียหายเพิ่ม 25%" loading="lazy" decoding="async"><figcaption>องค์ประกอบของการ์ดหนึ่งใบ: ชื่อ ผลหนึ่งบรรทัด และตัวเลขที่เน้นด้วยสีเหลือง</figcaption></figure></section>
+<section id="s3"><h2>ความหายากมีสามระดับ: เงิน ทอง และปริซึม</h2>
+<p>การ์ดทั่วไป 56 ใบมีความหายากสามระดับ: เงิน 17 ใบ ทอง 28 ใบ ปริซึม 11 ใบ และการ์ดค่าสถานะทั้ง 8 ใบเป็นระดับเงิน</p>
+<p>ความหายากสูงไม่ได้แปลว่าแค่ตัวเลขใหญ่กว่า ระดับเงินมีการ์ดช่วยเบา ๆ เยอะ เช่น กระสุนแตกตัว ส่วนปริซึมรวมการ์ดที่ใบเดียวก็เปลี่ยนหน้าตาของรอบ เช่น ชีวิตเพิ่มอีกหนึ่ง หรือเมฆสายฟ้า</p>
+<p>ขอบการ์ดสีทองในหน้าจอด้านบนก็เพราะเป็นการ์ดระดับทอง ดูสีขอบก็แยกความหายากได้ทันที</p>
+</section>
+<section id="s4"><h2>วิวัฒนาการ: การ์ดคู่กันสองใบรวมเป็นใบเดียว</h2>
+<p>การ์ดวิวัฒนาการ 10 ใบไม่ได้ซื้อจากร้าน แต่ต้องเก็บสองใบเองเพื่อปลดล็อก คำอธิบายการ์ดไม่บอกว่าต้องเป็นสองใบไหน จำตารางด้านล่างไว้จะทำให้เล่นเร็วขึ้น</p>
+<p>ถือกระสุนชิ่งกับกระสุนแตกตัวพร้อมกันจะกลายเป็นกระสุนดอกไม้ไฟ กระสุนเด้งออกจากกำแพง 2 ครั้งและแตกออกทุกครั้งที่เด้ง ถือเมฆสายฟ้ากับโอเวอร์ชาร์จพร้อมกันจะกลายเป็นใจกลางพายุ สร้างความเสียหาย 600 ทุก 2.5 วินาที และเมื่อใช้อัลติ ฟ้าผ่าศัตรูที่ใกล้สุด 3 คนด้วย</p>
+<div class="tbl"><table><thead><tr><th>การ์ดวิวัฒนาการ</th><th>สองใบที่ต้องมี</th><th>ผลที่ได้</th></tr></thead><tbody><tr><td>กระสุนดอกไม้ไฟ</td><td>กระสุนชิ่ง + กระสุนแตกตัว</td><td>เด้งออกจากกำแพง 2 ครั้ง และแตกออกทุกครั้งที่เด้ง</td></tr><tr><td>ตัวจุดชนวน</td><td>กำจัดระเบิด + สายฟ้าลูกโซ่</td><td>ศัตรูที่ตายเพราะฟ้าผ่าระเบิดใหญ่ขึ้น</td></tr><tr><td>จานสายฟ้า</td><td>ใบมีดหมุน + ก้าวสายฟ้า</td><td>ใบมีด 3 ใบ ยิ่งเดินมากยิ่งหมุนเร็ว</td></tr><tr><td>ใบเลื่อยหมุน</td><td>กระสุนย้อนกลับ + กระสุนแตกแขนง</td><td>ใบเลื่อยใหญ่พุ่งออกไป ย้อนกลับมา และแตกออก</td></tr><tr><td>ปลิดชีพทันที</td><td>ปิดฉาก + ยิงชิงจังหวะ</td><td>เพิ่มความเสียหาย 50% กับศัตรูที่เลือดเต็ม เพิ่ม 70% กับศัตรูที่เลือดต่ำกว่า 40%</td></tr><tr><td>หนามกำแพงเหล็ก</td><td>เกราะหนาม + ยืนหยัด</td><td>สะท้อน 45% ของความเสียหายที่ได้รับ ยืนนิ่ง 0.75 วินาทีลดความเสียหาย 45%</td></tr><tr><td>ใจกลางพายุ</td><td>เมฆสายฟ้า + โอเวอร์ชาร์จ</td><td>ความเสียหาย 600 ทุก 2.5 วินาที อัลติก็มีฟ้าผ่า</td></tr><tr><td>ยมทูตแห่งสมรภูมิ</td><td>ยมทูต + เสียงคำรามกำจัด</td><td>กำจัดศัตรูแล้วเพื่อนร่วมทีมทุกคนฟื้นเลือด 20% และวิ่งเร็วขึ้น 4 วินาที</td></tr><tr><td>เจ้าแห่งระยะ</td><td>ยิงระยะประชิด + ยิงระยะไกล</td><td>ในระยะ 3.2 ช่องเพิ่ม 40% ศัตรูที่อยู่ไกลเกิน 5 ช่องเพิ่ม 50%</td></tr><tr><td>แบ่งปันชีวิต</td><td>กระสุนแยกส่วน + กระสุนดูดเลือด</td><td>ฟื้นเลือดให้ตัวเองและเพื่อนร่วมทีม 30% ของความเสียหายที่ทำ</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>เซ็ตแท็ก: สะสมแท็กเดียวกัน 2 หรือ 4 ใบเพื่อรับโบนัส</h2>
+<p>ออกเมนต์ทุกใบมีแท็ก มีหกแบบ: กระสุน ระเบิด ไฟฟ้า เงา อัลติ เลือด และการ์ดวิวัฒนาการนับแท็กของทั้งสองใบที่เป็นส่วนประกอบ</p>
+<p>แท็กเดียวกัน 2 ใบจะได้โบนัสเล็ก 4 ใบจะได้โบนัสที่ใหญ่ขึ้นอีกขั้น เช่น แท็กกระสุน 2 ใบทำให้พื้นที่โดนกว้างขึ้น 15% และ 4 ใบจะได้กระสุนเพิ่มทุกการโจมตีครั้งที่ 3</p>
+<p>โบนัสเซ็ตถูกปรับให้เล็กกว่าผลของการ์ดใบเดียว จึงไม่ต้องเลือกการ์ดเพื่อเซ็ตอย่างเดียว คิดว่าเป็นตาชั่งที่ช่วยเอียงไปข้างใดข้างหนึ่งตอนลังเลระหว่างการ์ดที่คล้ายกันสองใบก็พอ</p>
+<div class="tbl"><table><thead><tr><th>แท็ก</th><th>เมื่อมี 2 ใบ</th><th>เมื่อมี 4 ใบ</th></tr></thead><tbody><tr><td>กระสุน</td><td>พื้นที่โดน +15%</td><td>การโจมตีครั้งที่ 3 ได้กระสุนเพิ่ม</td></tr><tr><td>ระเบิด</td><td>รัศมีระเบิด +20%</td><td>ผลักถอยและความเสียหาย +20%</td></tr><tr><td>ไฟฟ้า</td><td>ฟ้าผ่า +0.5 ช่อง</td><td>ฟ้าผ่าศัตรูเพิ่ม 1 คน</td></tr><tr><td>เงา</td><td>เข้าพุ่มไม้แล้ววิ่งเร็วขึ้น</td><td>หลบกระสุนหนึ่งนัดทุก 30 วินาที</td></tr><tr><td>อัลติ</td><td>ชาร์จอัลติ +6%</td><td>ใช้อัลติแล้วมีโล่ 0.6 วินาที</td></tr><tr><td>เลือด</td><td>เลือด +4%</td><td>เลือดต่ำแล้วฟื้นฟู</td></tr></tbody></table></div>
+<figure><img src="/blog/img/what-are-augments-in-roguelike-games/fight.jpg" alt="หน้าจอต่อสู้ด่าน 2/8 ทีม 3 ต่อ 3 ต่อสู้กันระหว่างพุ่มไม้" loading="lazy" decoding="async"><figcaption>บิลด์ที่สร้างจากออกเมนต์ทำงานจริงในการต่อสู้ด่าน 2/8</figcaption></figure></section>
+<section id="s6"><h2>ลำดับการเลือกครั้งแรก 3 ข้อ</h2>
+<ul><li>สองด่านแรกใช้การ์ดค่าสถานะรองพื้น ส่วนการ์ดกฎให้เล็งใบที่น่าจะจับคู่กันได้</li><li>รับการ์ดคำสาปเฉพาะตอนเริ่มรอบด้วยฮีโร่ที่เลือดเหลือเฟือ เพราะมีชีวิตเดียว พังครั้งเดียวก็ต้องเริ่ม 8 ด่านใหม่ตั้งแต่ต้น</li><li>ถ้าถือการ์ดหนึ่งใบจากตารางวิวัฒนาการอยู่แล้ว ให้ความสำคัญกับใบที่เป็นคู่ก่อน และใช้สุ่มใหม่ตรงนั้น สุ่มใหม่มีแค่ 3 ครั้ง</li></ul>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>ออกเมนต์ในเกมโรกไลก์คืออะไร?</summary><p>การ์ดความสามารถที่เลือก 1 จาก 3 ระหว่างรอบ หายไปเมื่อจบรอบและเลือกใหม่ในรอบถัดไป Trigger Trio มี 66 แบบ</p></details><details><summary>ออกเมนต์ต่างจากการอัปเกรดถาวรอย่างไร?</summary><p>ออกเมนต์ใช้ได้แค่รอบนั้น ส่วนอัปเกรดถาวรคือค่าสถานะที่อัปด้วยน็อตที่สะสมไว้และคงอยู่ในรอบถัดไป อัปเกรดถาวรของ Trigger Trio มี 7 ช่อง</p></details><details><summary>ปลดล็อกออกเมนต์วิวัฒนาการอย่างไร?</summary><p>เก็บการ์ดที่เป็นคู่กันครบสองใบในรอบเดียวกัน เช่น กระสุนดอกไม้ไฟคู่กับกระสุนชิ่งและกระสุนแตกตัว</p></details><details><summary>ตอนเลือกออกเมนต์ต้องระวังอะไรมากที่สุด?</summary><p>การ์ดคำสาป เพราะให้ข้อดีมากแลกกับเลือดที่ลดลงหรือต้องจ่ายเลือดตอนใช้อัลติ ในรอบที่มีชีวิตเดียวจึงต้องรับอย่างระมัดระวัง</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/chichibrawl.png" alt="Trigger Trio" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">ยิง 3v3 เลือกพลัง 1 ใน 3</p><p class="gb-title">Trigger Trio</p><p class="gb-hook">ลองเลือกออกเมนต์หนึ่งใน 3 ใบด้วยตัวเองใน Trigger Trio</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dwhat-are-augments-in-roguelike-games%26utm_content%3Dth%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>บทความอื่น</h2><div class="cards"><a class="pcard" href="/th/blog/mobile-gas-station-games-compared/"><img src="/blog/img/mobile-gas-station-games-compared/road.jpg" alt="" loading="lazy"><span class="pc-type"></span><b>ลองเปิดเกมปั๊มน้ำมัน 3 เกมบน Android อีกครั้ง ทิ้งไว้ข้ามคืนได้เงินกี่ชั่วโมง</b><span class="pc-desc">กลับมาเปิดเกมหลังผ่านไป 9 ชั่วโมง 21 นาที แต่ในตู้เซฟมีรายได้แค่ 4 ชั่วโมง พอเปลี่ยนเกมแล้วปัดไปทางขวา ช่างก็เดินไปหากองยางเก่า</span></a><a class="pcard" href="/th/blog/what-is-an-obby-game/"><img src="/blog/img/what-is-an-obby-game/course-cloud-14.png" alt="" loading="lazy"><span class="pc-type">คู่มือ</span><b>เกม Obby คืออะไร ถ้ากระโดดพลาดต้องเริ่มตรงไหน</b><span class="pc-desc">Obby เป็นเกมวิ่งกระโดดข้ามสิ่งกีดขวาง บางด่านพอพลาดก็กลับไปที่จุดเช็กพอยต์ล่าสุด ส่วนบางหอคอยตกถึงตรงไหนก็ต้องปีนต่อจากตรงนั้น</span></a><a class="pcard" href="/th/blog/why-pc-bang-ramen-tastes-better/"><img src="/blog/img/why-pc-bang-ramen-tastes-better/carry.jpg" alt="" loading="lazy"><span class="pc-type">วัฒนธรรมเกาหลี</span><b>ทำไมมาม่าในร้านเกมเกาหลีถึงอร่อยกว่าต้มกินเองที่บ้าน</b><span class="pc-desc">พอนึกถึงเหตุผลที่มาม่าในร้านเกมเกาหลีอร่อย ฉันเลยลองบวกเวลาทำมาม่าสี่ชามในเกมดู พนักงานคนเดียวจะเหลือเวลาเดินไปกลับถึงโต๊ะไกลสุดอีกกี่วินาทีกันนะ</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>ภาษาอื่น</span><a href="/en/blog/what-are-augments-in-roguelike-games/" hreflang="en" lang="en">English</a><a href="/ko/blog/what-are-augments-in-roguelike-games/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/what-are-augments-in-roguelike-games/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/what-are-augments-in-roguelike-games/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>ไทย</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

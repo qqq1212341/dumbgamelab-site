@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그라이크 증강이란? 등급·진화 조합·태그 세트까지 66종으로 풀이</title>
+<meta name="description" content="로그라이크 슈팅게임의 증강이 무엇인지, 등급과 진화 조합이 어떻게 돌아가는지 모바일 게임 트리거 트리오의 실제 데이터 66종으로 풀었습니다.">
+<link rel="canonical" href="https://dumbgamelab.com/ko/blog/what-are-augments-in-roguelike-games/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/what-are-augments-in-roguelike-games/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/what-are-augments-in-roguelike-games/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/what-are-augments-in-roguelike-games/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/what-are-augments-in-roguelike-games/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/what-are-augments-in-roguelike-games/">
+<link rel="alternate" type="application/rss+xml" href="/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="로그라이크 증강이란? 등급·진화 조합·태그 세트까지 66종으로 풀이">
+<meta property="og:description" content="로그라이크 슈팅게임의 증강이 무엇인지, 등급과 진화 조합이 어떻게 돌아가는지 모바일 게임 트리거 트리오의 실제 데이터 66종으로 풀었습니다.">
+<meta property="og:url" content="https://dumbgamelab.com/ko/blog/what-are-augments-in-roguelike-games/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/what-are-augments-in-roguelike-games/hero.jpg">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"로그라이크 증강이 뭔지, 카드 66종으로 설명합니다","description":"로그라이크 슈팅게임의 증강이 무엇인지, 등급과 진화 조합이 어떻게 돌아가는지 모바일 게임 트리거 트리오의 실제 데이터 66종으로 풀었습니다.","inLanguage":"ko","datePublished":"2026-12-22","dateModified":"2026-12-22","image":"https://dumbgamelab.com/blog/img/what-are-augments-in-roguelike-games/hero.jpg","mainEntityOfPage":"https://dumbgamelab.com/ko/blog/what-are-augments-in-roguelike-games/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Trigger Trio Roguelike Shooter","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://dumbgamelab.com/ko/blog/"},{"@type":"ListItem","position":3,"name":"로그라이크 증강이 뭔지, 카드 66종으로 설명합니다","item":"https://dumbgamelab.com/ko/blog/what-are-augments-in-roguelike-games/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"로그라이크에서 증강이 뭔가요?","acceptedAnswer":{"@type":"Answer","text":"한 판 도중에 세 장 중 하나를 골라 얻는 능력 카드입니다. 판이 끝나면 사라지고 다음 판에는 새로 고릅니다. 트리거 트리오에는 66종이 있습니다."}},{"@type":"Question","name":"증강과 영구 강화는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"증강은 그 판 한 번만 가져가는 카드이고, 영구 강화는 모은 너트로 올려 다음 판에도 남는 능력치입니다. 트리거 트리오의 영구 강화는 7칸입니다."}},{"@type":"Question","name":"진화 증강은 어떻게 여나요?","acceptedAnswer":{"@type":"Answer","text":"짝이 되는 카드 두 장을 같은 판에서 모으면 열립니다. 폭죽 탄은 튕기는 탄과 분열 탄이 짝입니다."}},{"@type":"Question","name":"증강을 고를 때 가장 조심할 것은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"저주 카드입니다. 큰 이득을 주는 대신 체력이 줄거나 궁을 쓸 때 체력을 내야 하니 목숨이 하나뿐인 판에서는 신중히 받아야 합니다."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ko/games/">게임</a><a href="/ko/blog/">블로그</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ko/blog/">블로그</a> · 공략</p>
+    <p class="kicker">로그라이크 증강 입문</p>
+    <h1>로그라이크 증강이 뭔지, 카드 66종으로 설명합니다</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-22">2026-12-22</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/what-are-augments-in-roguelike-games/hero.jpg" alt="트리거 트리오의 증강 3택1 화면. 궁지의 힘, 벽 뚫는 탄, 처치 폭발 세 장" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/chichibrawl.png" alt="트리거 트리오" width="52" height="52">
+  <p class="gs-title">트리거 트리오</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dwhat-are-augments-in-roguelike-games%26utm_content%3Dko%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="top" data-game="chichibrawl" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">증강은 한 판 도중에 세 장 중 하나를 골라 얻는 능력 카드입니다. 능력치만 올리는 카드, 공격 규칙을 바꾸는 카드, 이득과 손해를 같이 주는 저주 카드가 있고 짝이 맞는 두 장을 모으면 진화 카드가 열립니다. 트리거 트리오는 증강 66종에 진화 조합 10가지, 같은 태그를 모으면 켜지는 세트 보너스까지 갖추고 있습니다.</p>
+    <nav class="toc"><p>이 글의 순서</p><ol><li><a href="#s1">증강은 한 판 동안만 쌓는 능력 카드입니다</a></li><li><a href="#s2">카드는 세 종류, 판을 바꾸는 건 규칙 카드입니다</a></li><li><a href="#s3">등급은 실버·골드·프리즘 세 단계입니다</a></li><li><a href="#s4">진화: 짝이 맞는 두 장이 한 장으로 합쳐집니다</a></li><li><a href="#s5">태그 세트: 같은 태그를 2개, 4개 모으면 보너스</a></li><li><a href="#s6">처음 고를 때의 순서 세 가지</a></li></ol></nav>
+    <section id="s1"><h2>증강은 한 판 동안만 쌓는 능력 카드입니다</h2>
+<p>스테이지가 끝날 때마다 카드 세 장이 나오고 하나만 가져갑니다. 고른 카드는 그 판이 끝날 때까지 남고 다음 판에는 사라집니다.</p>
+<p>그래서 같은 영웅으로 열 판을 해도 손에 든 카드가 달라서 열 가지 다른 판이 되고, 로그라이크 슈팅의 재미가 조작 실력보다 무엇을 고르고 무엇을 버리느냐에 더 가까운 것도 이 구조 때문입니다.</p>
+<p>마음에 드는 카드가 없으면 다시 뽑기를 씁니다. 화면 카드 아래에 보이는 숫자 3이 남은 횟수이고, 한 판에 3번까지 세 장을 새로 받습니다.</p>
+<figure><img src="/blog/img/what-are-augments-in-roguelike-games/hero.jpg" alt="스테이지 2에서 증강 세 장 중 하나를 고르는 화면" loading="lazy" decoding="async"><figcaption>스테이지 2/8의 증강 고르기. 카드마다 아래에 다시 뽑기 3번이 표시됩니다.</figcaption></figure></section>
+<section id="s2"><h2>카드는 세 종류, 판을 바꾸는 건 규칙 카드입니다</h2>
+<p>트리거 트리오의 증강은 모두 66종입니다. 일반 56종과 진화 10종으로 나뉘고, 일반 56종은 다시 세 갈래입니다.</p>
+<p>능력치 카드는 8종으로 피해 15% 증가나 탄창 한 칸 추가처럼 숫자만 올립니다. 규칙 카드는 45종으로 탄이 벽에서 튕기거나 처치한 적이 터지는 식으로 공격 방식 자체를 바꿉니다. 저주 카드는 3종입니다.</p>
+<p>저주 카드는 이득과 손해가 한 장에 같이 들어 있어서, 예를 들어 유리 대포는 주는 피해가 45% 늘어나는 대신 최대 체력이 25% 줄어드는 거래를 받아들여야 합니다. 피의 궁은 체력 5%를 내고 3초마다 궁을 씁니다. 목숨이 하나뿐인 판에서는 이 거래를 받을지가 가장 무거운 선택입니다.</p>
+<div class="tbl"><table><thead><tr><th>종류</th><th>개수</th><th>예시</th></tr></thead><tbody><tr><td>능력치 카드</td><td>8종</td><td>묵직한 탄 · 일반 공격 피해 15% 증가</td></tr><tr><td>규칙 카드</td><td>45종</td><td>튕기는 탄 · 탄이 벽에 닿으면 한 번 튕김</td></tr><tr><td>저주 카드</td><td>3종</td><td>유리 대포 · 피해 45% 증가, 최대 체력 25% 감소</td></tr><tr><td>진화 카드</td><td>10종</td><td>짝이 되는 카드 두 장을 모으면 열림</td></tr></tbody></table></div>
+<figure><img src="/blog/img/what-are-augments-in-roguelike-games/card-closeup.jpg" alt="궁지의 힘 카드 확대. 내 체력이 절반 아래면 주는 피해가 25% 늘어난다" loading="lazy" decoding="async"><figcaption>카드 한 장의 구성. 이름, 효과 한 줄, 숫자가 노란색으로 강조됩니다.</figcaption></figure></section>
+<section id="s3"><h2>등급은 실버·골드·프리즘 세 단계입니다</h2>
+<p>일반 56종은 등급이 셋입니다. 실버 17종, 골드 28종, 프리즘 11종이고 능력치 카드 8종은 전부 실버입니다.</p>
+<p>등급이 높다고 숫자만 큰 것은 아닙니다. 실버는 분열 탄처럼 가볍게 판을 거드는 카드가 많고, 프리즘에는 목숨 하나 더나 번개 구름처럼 한 장으로 판의 모양이 바뀌는 카드가 모여 있습니다.</p>
+<p>위 화면의 카드 테두리가 금색인 것도 골드 등급이기 때문입니다. 등급은 테두리 색으로 한눈에 구분됩니다.</p>
+</section>
+<section id="s4"><h2>진화: 짝이 맞는 두 장이 한 장으로 합쳐집니다</h2>
+<p>진화 카드 10종은 상점에서 사는 것이 아니라 두 장을 직접 모아서 엽니다. 어떤 두 장인지는 카드 설명에 나오지 않으므로 아래 표를 기억해 두면 판이 빨라집니다.</p>
+<p>튕기는 탄과 분열 탄을 같이 들면 폭죽 탄이 됩니다. 탄이 벽에서 2번 튕기고 튕길 때마다 갈라집니다. 번개 구름과 과충전을 같이 들면 폭풍의 눈이 되어 2.5초마다 600 피해를 주고 궁을 쓰면 가까운 적 3명에게도 번개가 떨어집니다.</p>
+<div class="tbl"><table><thead><tr><th>진화 카드</th><th>필요한 두 장</th><th>하는 일</th></tr></thead><tbody><tr><td>폭죽 탄</td><td>튕기는 탄 + 분열 탄</td><td>벽에서 2번 튕기고 튕길 때마다 갈라짐</td></tr><tr><td>뇌관</td><td>처치 폭발 + 찌릿 연쇄</td><td>번개 맞고 죽은 적이 더 크게 터짐</td></tr><tr><td>번개 원판</td><td>회전 칼날 + 찌릿 걸음</td><td>칼날 3개, 걸을수록 빨리 돎</td></tr><tr><td>회전 톱날</td><td>돌아오는 탄 + 갈래 탄</td><td>큰 톱날이 갔다 돌아오며 갈라짐</td></tr><tr><td>일격 처형</td><td>마무리 + 선제 사격</td><td>체력 가득한 적에게 피해 50%, 체력 40% 밑인 적에게 70% 증가</td></tr><tr><td>철벽 가시</td><td>가시 갑옷 + 버티기</td><td>받은 피해의 45%를 돌려주고 0.75초만 서 있어도 피해 45% 감소</td></tr><tr><td>폭풍의 눈</td><td>번개 구름 + 과충전</td><td>2.5초마다 600 피해, 궁에도 번개</td></tr><tr><td>전장의 사신</td><td>사신 + 처치 함성</td><td>처치하면 우리 편 모두 체력 20% 회복, 4초 가속</td></tr><tr><td>거리 장인</td><td>코앞 사격 + 먼 거리 사격</td><td>3.2칸 안은 40%, 5칸 넘게 먼 적은 50% 증가</td></tr><tr><td>생명 나눔</td><td>나눔 탄 + 흡혈 탄</td><td>준 피해의 30%로 나와 동료 회복</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>태그 세트: 같은 태그를 2개, 4개 모으면 보너스</h2>
+<p>모든 증강에는 태그가 붙어 있습니다. 탄, 폭발, 전기, 그림자, 궁, 피 여섯 가지이고 진화 카드는 두 조각의 태그를 모두 셉니다.</p>
+<p>같은 태그가 2개면 작은 보너스가, 4개면 한 단계 큰 보너스가 켜집니다. 예를 들어 탄 태그는 2개에서 맞는 판정이 15% 넓어지고 4개에서 3번째 공격마다 덤 탄이 나갑니다.</p>
+<p>세트 보너스는 카드 한 장의 효과보다 작게 맞춰져 있어서 세트만 보고 카드를 고를 필요는 없고, 비슷한 카드 둘 중에 망설일 때 마지막으로 한쪽으로 기울이는 저울 정도로 생각하면 됩니다.</p>
+<div class="tbl"><table><thead><tr><th>태그</th><th>2개일 때</th><th>4개일 때</th></tr></thead><tbody><tr><td>탄</td><td>맞는 판정 +15%</td><td>3번째 공격마다 덤 탄</td></tr><tr><td>폭발</td><td>폭발 반경 +20%</td><td>밀어내고 피해 +20%</td></tr><tr><td>전기</td><td>번개 +0.5칸</td><td>번개 1명 더</td></tr><tr><td>그림자</td><td>덤불 들어가면 빨라짐</td><td>30초마다 탄 하나 피함</td></tr><tr><td>궁</td><td>궁 충전 +6%</td><td>궁 쓰면 0.6초 방어</td></tr><tr><td>피</td><td>체력 +4%</td><td>체력 낮으면 회복</td></tr></tbody></table></div>
+<figure><img src="/blog/img/what-are-augments-in-roguelike-games/fight.jpg" alt="스테이지 2/8 전투 화면. 3대3 팀이 덤불 사이에서 싸운다" loading="lazy" decoding="async"><figcaption>증강으로 만든 빌드가 실제로 돌아가는 스테이지 2/8 전투.</figcaption></figure></section>
+<section id="s6"><h2>처음 고를 때의 순서 세 가지</h2>
+<ul><li>첫 두 스테이지에는 능력치 카드로 기본을 받쳐 두고, 규칙 카드는 짝이 맞을 만한 것을 노립니다.</li><li>저주 카드는 체력이 넉넉한 영웅으로 판을 시작했을 때만 받습니다. 목숨이 하나라서 한 번 무너지면 8스테이지가 처음부터입니다.</li><li>진화 표에서 한 장을 이미 들고 있다면 짝을 우선으로 고르고 다시 뽑기를 거기에 씁니다. 다시 뽑기는 3번뿐입니다.</li></ul>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>로그라이크에서 증강이 뭔가요?</summary><p>한 판 도중에 세 장 중 하나를 골라 얻는 능력 카드입니다. 판이 끝나면 사라지고 다음 판에는 새로 고릅니다. 트리거 트리오에는 66종이 있습니다.</p></details><details><summary>증강과 영구 강화는 어떻게 다른가요?</summary><p>증강은 그 판 한 번만 가져가는 카드이고, 영구 강화는 모은 너트로 올려 다음 판에도 남는 능력치입니다. 트리거 트리오의 영구 강화는 7칸입니다.</p></details><details><summary>진화 증강은 어떻게 여나요?</summary><p>짝이 되는 카드 두 장을 같은 판에서 모으면 열립니다. 폭죽 탄은 튕기는 탄과 분열 탄이 짝입니다.</p></details><details><summary>증강을 고를 때 가장 조심할 것은 무엇인가요?</summary><p>저주 카드입니다. 큰 이득을 주는 대신 체력이 줄거나 궁을 쓸 때 체력을 내야 하니 목숨이 하나뿐인 판에서는 신중히 받아야 합니다.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/chichibrawl.png" alt="트리거 트리오" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">3대3 슈팅, 3장 중 1장 선택</p><p class="gb-title">트리거 트리오</p><p class="gb-hook">트리거 트리오에서 증강 세 장 중 하나를 직접 골라 보세요.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Dwhat-are-augments-in-roguelike-games%26utm_content%3Dko%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6831485386" rel="noopener" data-cta="end" data-game="chichibrawl" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>다른 글</h2><div class="cards"><a class="pcard" href="/ko/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>안드로이드 ASMR 게임 9개를 폰에서 켜 봤습니다</b><span class="pc-desc">안드로이드 ASMR 게임 9개를 삼성 갤럭시 Z플립5에 깔아 비행기 모드로 다시 켰습니다. 설치 크기와 첫 화면, 광고가 앞을 막는지를 2026년 11월 20일 기준으로 비교했습니다.</span></a><a class="pcard" href="/ko/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>온천과 목욕탕이 소재인 게임 8종, 스토어 표기로 비교했습니다</b><span class="pc-desc">온천과 목욕탕이 소재인 게임을 Steam, 구글 플레이, 앱스토어 원문 표기로 한 표에 모았습니다. 가격, 평점, 방치형 여부, 한국어·일본어 지원을 비교하고 우리 게임의 약점도 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>오프라인으로 되는 방치형 타이쿤 게임, 스토어 표기로 가린 8종</b><span class="pc-desc">방치형 타이쿤 중 오프라인으로 되는 게임을 구글 플레이와 앱스토어 원문 표기로 가렸습니다. 태그, 스토어 문구, 가격, 광고를 한 표로 비교하고 우리 게임의 약점도 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-ko.jpg" alt="" loading="lazy"><span class="pc-type">비슷한 게임</span><b>카이로소프트 다 깼다면: 어떤 맛이 좋았는지로 고르는 다음 게임 14개</b><span class="pc-desc">카이로소프트를 다 해 본 사람이 다음에 할 게임을 «짧게 키우는 맛·가게 돌보는 맛·주민 인생 구경·배치 퍼즐» 네 갈래로 나눴습니다. Steam 정가와 평가, 한국어 지원 여부를 확인한 14개를 적었습니다.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>새 게임과 작은 소식을 한 달에 한 번쯤 보냅니다.</p><input type="email" name="email" required placeholder="이메일 주소" aria-label="이메일 주소"><input type="hidden" name="embed" value="1"><button type="submit">구독</button></form></section>
+<div class="langs"><div class="langs-in"><span>다른 언어</span><a href="/en/blog/what-are-augments-in-roguelike-games/" hreflang="en" lang="en">English</a><b>한국어</b><a href="/ja/blog/what-are-augments-in-roguelike-games/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/what-are-augments-in-roguelike-games/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>
