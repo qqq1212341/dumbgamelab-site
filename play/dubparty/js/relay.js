@@ -35,7 +35,7 @@ const Relay = (() => {
     '<button class="btn btn-'+color+'" data-act="'+act+'">'+(icon ? UI.icon(icon) : '')+'<span>'+esc(label)+'</span></button>';
   const pair = (a,b) => '<div class="relay-pair">'+a+b+'</div>';
   const hint = text => '<div class="relay-note">'+esc(text)+'</div>';
-  const shot = side => UI.marquee('<img class="scene" id="relayShot" src="'+src(side)+'" alt="">');
+  const shot = side => UI.marquee('<img class="scene ph-no-capture" id="relayShot" src="'+src(side)+'" alt="">');
   const cut = side => clip.cuts[clip.cuts.length - 2 + side];
   const src = side => photos ? photos[side] : IMG(cut(side).img);
   const caption = () => missions()[mission]+" · "+styles()[style];
