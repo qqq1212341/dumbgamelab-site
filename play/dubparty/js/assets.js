@@ -7,9 +7,11 @@ const ASSET_NAMES = [
   "ic-gear", "ic-gem", "ic-lock", "ic-ad", "ic-day", "ic-stamp", "offer-starter", "offer-vip",
   "rec-key", "gl-mic", "gl-speaker", "gl-retry", "gl-play", "gl-next",
 ];
-const IMG = (name) => `assets/img/${name}.webp`;
+/** 손님 영상으로 만든 장면(js/myclips.js)의 그림·영상 — 이름 → 이 폰 안의 주소 */
+const LOCAL_MEDIA = {};
+const IMG = (name) => LOCAL_MEDIA[name] || `assets/img/${name}.webp`;
 /** 움직이는 컷(구운 짧은 영상 · 소리 없음) — 컷에 vid 가 있으면 그림 위에 튼다 */
-const VID = (name) => `assets/vid/${name}.mp4`;
+const VID = (name) => LOCAL_MEDIA["v:" + name] || `assets/vid/${name}.mp4`;
 const _imgs = {};
 /** 클립 컷 — 첫 컷(목록 썸네일)만 부팅 때 · 나머지 컷은 부팅 뒤 한 장씩(첫 로딩을 클립 수에 묶지 않는다) */
 const _cuts = (first) => {

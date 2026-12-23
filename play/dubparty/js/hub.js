@@ -136,6 +136,8 @@ const Hub = (() => {
       solo:()=>Game.clips("solo"), all:()=>Game.clips("solo"),
       friends:()=>open("party"), party:()=>Game.clips("party"), room:()=>Screens.roomMenu(),
       relay:()=>Relay.open(c,"menu",back), photos:()=>Relay.open(c,"photos",back),
+      mynew:()=>Maker.pick(current,back), myscene:el=>Maker.shelf(el.dataset.id),
+      ...Scenes.acts,
       send:()=>Relay.open(c,"send",back), inbox:()=>Relay.open(c,"inbox",back),
       adlib:()=>Adlib.menu(c,back)
     };
@@ -147,7 +149,7 @@ const Hub = (() => {
     }
     if(current==="home") {
       let cancel;
-      display(hero(w,c,mission)+button("first",w.dub,"gold","mic")+
+      display(hero(w,c,mission)+button("first",w.dub,"gold","mic")+(fresh?"":Maker.entry()+Scenes.rail())+
         '<div class="hub-actions">'+button("photos",w.photo,"green")+button("relay",Relay.title(),"green","chat")+
         button("friends",w.together,"blue","share")+button("solo",w.solo,"blue","speaker")+'</div>'+
         rail(w,clips,c)+Screens.dailyEntry(),{
@@ -158,10 +160,10 @@ const Hub = (() => {
     } else if(current==="discover") {
       Relay.discover(c,(html, handlers, best)=>{
         if(best!==undefined) topMission=best;
-        display('<div class="hub-board">'+html+'</div>'+rail(w,clips,c),handlers);
+        display(Scenes.board()+'<div class="hub-board">'+html+'</div>'+rail(w,clips,c),handlers);
       },back);
     } else if(current==="create") {
-      display(card("photos","cut4",w.photo,w.pick)+card("relay","d2",Relay.title(),w.chain)+
+      display(Maker.entry()+card("photos","cut4",w.photo,w.pick)+card("relay","d2",Relay.title(),w.chain)+
         card("send","b2",w.send,w.write)+card("inbox","v2",__t('받은 미션'),w.answer)+rail(w,clips,c));
     } else if(current==="party") {
       display(UI.marquee('<img class="scene" src="'+IMG(c.cuts[0].img)+'" alt=""><div class="scene-cap"><b>'+
@@ -169,11 +171,11 @@ const Hub = (() => {
         card("adlib","cut2",Adlib.title(),w.battle)+card("relay","d2",Relay.title(),w.chain));
     } else {
       const dubs=Dubs.row(3);
-      display((dubs || card("solo","cut1",w.replay,w.empty))+
+      display((MyClips.list.length?Maker.entry():"")+(dubs || card("solo","cut1",w.replay,w.empty))+
         (Daily.on()?Screens.dailyEntry():card("first","b2",w.show,w.unlock))+
         button("shop",__t('상점'),"gold","gem")+button("settings",__t('설정'),"blue","gear")+Screens.starterEntry());
     }
     funnelTrack("hub_view",{tab:current});
   }
-  return {open,back};
+  return {open,back,get tab(){return current;}};
 })();

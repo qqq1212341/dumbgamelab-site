@@ -16,15 +16,20 @@ const Sound = (() => {
     greenroom: ["lobby", 0.9], popcorn: ["lobby", 0.9],
     "room-menu": ["lobby", 1], "room-lobby": ["lobby", 1], "room-wait": ["lobby", 0.9], "room-vote": ["show", 1],
     booth: [null, 0],
+    "my-cut": [null, 0], "my-mark": [null, 0], "my-lines": [null, 0], "my-scene": ["lobby", 0.7],   // 손님 영상 소리를 듣는 화면
     adlib: ["show", DUCK], premiere: ["show", DUCK], vote: ["show", 1], curtain: ["show", 1],
     settings: ["lobby", 0.6], shop: ["lobby", 1], pack: ["lobby", 1], save: ["show", 0.5],
   };
   const FILES = { lobby: "bgm_lobby", show: "bgm_show", tap: "sfx_tap", vote: "sfx_vote", curtain: "sfx_curtain",
     laugh: "sfx_laugh", ovation: "sfx_ovation", awkward: "sfx_awkward" };   // 객석(실제 관객 녹음 · Freesound CC0)
+  /* 곡 하나를 풀면 PCM 약 42MB(111초·48kHz·스테레오) — 두 곡을 내내 들고 있으면 85MB 라 램 적은 폰이 웹뷰를 끈다(t-261216-d8hy).
+   * 그래서 **지금 화면의 곡 하나만** 든다. 녹음실은 0. 효과음은 짧아서 계속 든다. 안드로이드 14+ 는 앞 화면 메모리 경고를 안 줘 «경고 오면 놓기»로는 못 막는다. */
+  const TRACKS = ["lobby", "show"];
   const buf = {};
   let bus = null, sfxBus = null;
   let cur = null;   // { name, src }
   let screen = null;
+  let wanted = null;   // 지금 화면이 트는 곡(없으면 null)
   let target = 0;
   let unlocked = false;
 
@@ -34,12 +39,16 @@ const Sound = (() => {
 
   function load(name) {
     if (!buf[name]) {
-      buf[name] = fetch(`assets/audio/${FILES[name]}.mp3`)
+      const p = buf[name] = fetch(`assets/audio/${FILES[name]}.mp3`)
         .then((r) => r.arrayBuffer())
         .then((ab) => new Promise((ok, no) => AudioKit.ac().decodeAudioData(ab, ok, no)))
         .catch(() => null);
+      if (TRACKS.includes(name)) p.then(() => { if (wanted !== name && buf[name] === p) delete buf[name]; });   // 잠깐 빌려 쓴 곡(내 장면 배경음)·푸는 사이 떠난 화면의 곡
     }
     return buf[name];
+  }
+  function dropTracks() {
+    for (const n of TRACKS) if (n !== wanted) delete buf[n];
   }
 
   function buses() {
@@ -67,22 +76,22 @@ const Sound = (() => {
   function stopTrack() {
     if (!cur) return;
     try { cur.src.stop(); } catch (e) { /* 이미 멈춤 */ }
+    cur.src.disconnect();
     cur = null;
   }
 
   async function startTrack(name, delay = 0) {
     if (cur && cur.name === name) return;
     stopTrack();
-    const want = name;
+    if (muted()) return;
+    const c = AudioKit.ac(), due = c.currentTime + delay;
     const b = await load(name);
-    const m = MOOD[screen] || [null];
-    if (!b || m[0] !== want || (cur && cur.name === want) || muted()) return;
-    const c = AudioKit.ac();
+    if (!b || wanted !== name || (cur && cur.name === name) || muted()) return;
     const src = c.createBufferSource();
     src.buffer = b;
     src.loop = true;
     src.connect(bus);
-    src.start(c.currentTime + delay);
+    src.start(Math.max(c.currentTime, due));
     cur = { name, src };
   }
 
@@ -90,7 +99,10 @@ const Sound = (() => {
   function onScreen(name) {
     const prev = screen;
     screen = name;
-    const [track, mul] = MOOD[name] || ["lobby", 1];
+    const own = name === "premiere" && P && P.clip && P.clip.my;   // 내 장면 시사 = 영상의 제 소리만(배경음은 켠 장면만 clip.bed 에 들어 있다)
+    const [track, mul] = own ? [null, 0] : MOOD[name] || ["lobby", 1];
+    wanted = track;
+    dropTracks();
     if (!track) { level(0, true); stopTrack(); return; }   // 녹음실 — 소스째 끊는다
     if (!unlocked) { target = BGM * mul; return; }
     buses();
@@ -135,7 +147,7 @@ const Sound = (() => {
     unlocked = true;
     AudioKit.ac();
     buses();
-    ["lobby", "show", "tap"].forEach(load);
+    load("tap");
     if (screen) onScreen(screen);
   }
   // Capacitor Android WebView는 터치 전에도 재생 가능하다. 막힌 환경은 첫 터치에 재개.

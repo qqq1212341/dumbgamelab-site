@@ -9,7 +9,7 @@ const Export = (() => {
     return typeof MediaRecorder !== "undefined" && !!HTMLCanvasElement.prototype.captureStream;
   }
   function mime() {
-    for (const m of ["video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"]) {
+    for (const m of ["video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"]) {
       if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
     }
     return "";
@@ -46,7 +46,9 @@ const Export = (() => {
       v.muted = true; v.playsInline = true; v.preload = "auto";
       v.oncanplaythrough = () => ok(); v.onerror = () => { delete films[n]; ok(); };
       films[n] = v; v.src = VID(n); v.load();
+      if (clip.my) setTimeout(ok, 6000);   // 손님 영상은 «끝까지 받음» 신호가 안 올 수 있다 — 아래 roll 이 실제로 도는지 본다
     })));
+    if (clip.my && films[clip.id] && !films[clip.id].videoWidth) delete films[clip.id];
     let filmKey = "";
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
@@ -64,7 +66,8 @@ const Export = (() => {
     const last = clip.lines[clip.lines.length - 1], lastTake = recording(last);
     const laugh = !adlib && lastTake && AudioKit.voiceSpan(lastTake.buffer) ? await Sound.load("laugh") : null;
     const TAIL = laugh ? 2.2 : 0.3;
-    const t0 = c.currentTime + 0.15;
+    const early = clip.my ? await ExportMy.roll(films[clip.id], clip.cuts[0].from) : 0;
+    const t0 = clip.my ? c.currentTime - early : c.currentTime + 0.15, wall = performance.now();
     const srcs = [];
     for (const line of clip.lines) {
       const tk = recording(line);
@@ -73,15 +76,23 @@ const Export = (() => {
       s.buffer = tk.buffer;
       s.connect(dest);
       const at = tk.recAt - CONFIG.latency;
-      if (at >= 0) s.start(t0 + at); else s.start(t0, -at);
+      begin(s, at);
       srcs.push(s);
+    }
+    if (clip.my) { const s = c.createBufferSource(); s.buffer = clip.bed; s.connect(dest); begin(s, 0); srcs.push(s); }   // 대사 구간만 지운 원래 소리
+    /** 장면 시각 at 에 소리 시작 — 앞이 이미 지났으면 그만큼 잘라 낸다 */
+    function begin(s, at) {
+      const when = t0 + Math.max(0, at), late = Math.max(0, c.currentTime - when);
+      s.start(when + late, Math.max(0, -at) + late);
     }
     if (laugh) { const s = c.createBufferSource(); s.buffer = laugh; s.connect(dest); s.start(Math.max(c.currentTime, t0 + clip.dur - 0.15)); srcs.push(s); }
     rec.start(200);
 
     const sw = W - 120, sh = Math.round(sw * 2 / 3), sx = 60, sy = 340;
     let puff = 0;
+    const own = clip.my && ExportMy.painter({ g, W, H, clip, film: films[clip.id], faceOf: (p) => pics[faceOf(p)], pop, wrap, recording, act });
     const paintAt = (t, over = 0) => {
+      if (own) { own(t); laughing(over); stamp(); return; }
       const bg = pics["bg-stage"];
       if (bg) { const s = Math.max(W / bg.width, H / bg.height); g.drawImage(bg, (W - bg.width * s) / 2, 0, bg.width * s, bg.height * s); }
       const line = over > 0.15 && laugh ? null : clip.lines.filter((l) => t >= l.start - 0.1 && t <= l.end + 0.2).pop();   // 겹치면 다음 대사가 이긴다
@@ -141,6 +152,10 @@ const Export = (() => {
         g.font = pop(66);
         wrap(g, line.text, W - 150).forEach((row, i) => g.fillText(row, W / 2, sy + sh + 235 + i * 84));
       }
+      laughing(over);
+      stamp();
+    };
+    function laughing(over) {
       if (laugh && over > 0) {
         const pic = pics["aud-" + Audience.laughs[Math.floor(over / 0.17) % 2]], aw = W - 88, ah = aw / 3, ay = sy + sh + 100;
         if (pic) {
@@ -151,6 +166,8 @@ const Export = (() => {
           g.lineWidth = 7; g.strokeStyle = "#141038"; g.stroke(); // shape-ok: 객석 칸 테
         }
       }
+    }
+    function stamp() {
       if (watermark && pics.plaque) {
         const ww = 300, wh = ww * 339 / 1134;
         g.globalAlpha = 0.9;
@@ -165,10 +182,10 @@ const Export = (() => {
         g.textAlign = "center";
         g.globalAlpha = 1;
       }
-    };
+    }
 
     await new Promise((ok) => {
-      const start = performance.now() + 150;
+      const start = clip.my ? wall - early * 1000 : performance.now() + 150;
       const tick = () => {
         const t = Math.max(0, (performance.now() - start) / 1000);
         paintAt(Math.min(t, clip.dur), t - clip.dur);
@@ -196,7 +213,7 @@ const Export = (() => {
       if (plugins && plugins.Share && plugins.Filesystem) {
         const data = await new Promise((resolve, reject) => {
           const reader = new FileReader();
-          reader.onload = () => resolve(reader.result.split(",")[1]);
+          reader.onload = () => resolve(reader.result.slice(reader.result.indexOf(";base64,") + 8));   // 형식 이름에도 쉼표가 있다(codecs=avc1,opus) — 쉼표로 자르면 8바이트짜리 깨진 파일이 나갔다(12-23 실기기)
           reader.onerror = reject;
           reader.readAsDataURL(blob);
         });
@@ -217,7 +234,7 @@ const Export = (() => {
     return "saved";
   }
 
-  return { supported, render, deliver };
+  return { supported, mime, render, deliver };
 })();
 
 /* 저장 화면 — 무료(워터마크) · 워터마크 없이(광고·젬·프리미엄) → 굽기 막대 → 공유 */
@@ -259,6 +276,7 @@ Object.assign(Screens, {
       const r = await Export.deliver(blob, clip);
       if (P.adlib) funnelTrack("adlib_share", { result:r, mode:P.mode });
       if (UI.token() !== here) return;
+      if (clip.my) funnelTrack("myclip_save", { result: r });
       UI.toast(r === "shared" ? __t('공유했어요') : r === "saved" ? __t('저장했어요') : __t('저장을 멈췄어요'));
       P.relay ? P.relay() : P.adlib ? Adlib.result() : Screens.curtain();
     }

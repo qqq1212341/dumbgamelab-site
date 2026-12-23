@@ -9,7 +9,8 @@ const Scene = (() => {
     for (const c of clip.cuts) if (t >= c.t) cut = c;
     return cut;
   }
-  const cutAt = (clip, t) => cutOf(clip, t).img;
+  /** 그 시각의 정지 그림 — 내 장면은 컷이 하나(영상 통째)라 대사마다 뽑아 둔 한 장을 쓴다 */
+  const cutAt = (clip, t) => (clip.stills && clip.stills.length ? clip.stills.reduce((a, s) => (s.t <= t + 0.05 ? s : a)).img : cutOf(clip, t).img);
 
   /* 말하는 컷의 입 — 컷 그림 → [다문 그림, 벌린 그림]. 여기 없는 컷은 입이 안 움직인다 */
   const LIPS = {
@@ -74,11 +75,20 @@ const Scene = (() => {
     if (v.dataset.cut !== key) {
       v.dataset.cut = key;
       if (!v.src.endsWith(VID(cut.vid))) v.src = VID(cut.vid);
-      v.currentTime = Math.max(0, t - cut.t);
+      v.currentTime = (cut.from || 0) + Math.max(0, t - cut.t);
       v.play().catch(() => {});
-    }
+    } else if (cut.sync && run && !run.wait) follow(v, cut.from + t - cut.t);
     v.hidden = false;
     filmEl = v;
+  }
+
+  /** 손님 영상은 입과 소리가 맞아야 한다 — 조금 밀리면 빠르기로 따라잡고, 많이 밀리면 감는다 */
+  function follow(v, want) {
+    const late = want - v.currentTime;
+    if (v.seeking) return;
+    if (Math.abs(late) > 0.6 && want < (v.duration || Infinity) - 0.1) { v.currentTime = want; return; }
+    const rate = Math.abs(late) < 0.05 ? 1 : 1 + Math.max(-0.2, Math.min(0.2, late));
+    if (Math.abs(v.playbackRate - rate) > 0.02) v.playbackRate = rate;
   }
 
   function stop() {
@@ -88,6 +98,14 @@ const Scene = (() => {
     run = null;
   }
 
+  /** 화면이 바뀌어 떨어져 나간 영상 — 쓰레기 수거를 기다리지 않고 디코더·버퍼를 바로 놓는다(t-261216-d8hy) */
+  function drop() {
+    if (!filmEl || filmEl.isConnected) return;
+    filmEl.removeAttribute("src");
+    filmEl.load();
+    filmEl = null;
+  }
+
   /**
    * from→to 를 돈다. sounds = [{ buffer, t }] (t = 장면 시각, 그 순간 소리 시작 · 음수면 앞을 자르고 시작)
    * onTick(t) 매 프레임 · onEnd() 끝.
@@ -95,16 +113,30 @@ const Scene = (() => {
   function play(clip, from, to, { sounds = [], onTick, onEnd, onAbort, img, mute = false } = {}) {
     stop();
     /* mute = 소리는 안 내고 입 모양만 맞춘다(커튼콜 되풀이) */
-    const t0 = sounds.length && !mute ? AudioKit.ac().currentTime + 0.05 : 0;
-    if (!mute) for (const s of sounds) {
-      const rel = s.t - from;
-      if (s.t + s.buffer.duration < from) continue;
-      if (rel >= 0) AudioKit.play(s.buffer, t0 + rel);
-      else AudioKit.play(s.buffer, t0, -rel);
-    }
-    run = { clip, t: from, to, onTick, onEnd, onAbort, img, last: performance.now() };
+    const launch = (from) => {
+      const t0 = sounds.length && !mute ? AudioKit.ac().currentTime + 0.05 : 0;
+      if (!mute) for (const s of sounds) {
+        const rel = s.t - from;
+        if (s.t + s.buffer.duration < from) continue;
+        if (rel >= 0) AudioKit.play(s.buffer, t0 + rel);
+        else AudioKit.play(s.buffer, t0, -rel);
+      }
+    };
+    /* 내 장면 = 영상이 실제로 돌기 시작한 순간에 시계와 소리를 같이 연다(길어도 4초) */
+    const film0 = clip.my && from >= 0 && img ? clip.cuts[0].from + from - clip.cuts[0].t : -1;
+    run = { clip, t: from, to, onTick, onEnd, onAbort, img, last: performance.now(), wait: film0 >= 0 ? performance.now() + 4000 : 0 };
+    if (!run.wait) launch(from);
     const tick = (now) => {
       if (!run) return;
+      if (run.wait) {
+        const v = filmEl, gone = v && !v.seeking && !v.paused ? v.currentTime - film0 : 0;
+        if (gone > 0.01 && gone < 1 || now > run.wait) {
+          run.wait = 0;
+          run.t = from + Math.max(0, Math.min(0.5, gone));
+          run.last = now;
+          launch(run.t);
+        } else { run.raf = requestAnimationFrame(tick); return; }
+      }
       const dt = window.DGL_PAUSE ? DGL_PAUSE.step((now - run.last) / 1000, 0.1) : (now - run.last) / 1000;
       run.last = now;
       run.t = Math.min(run.to, run.t + dt);
@@ -112,6 +144,7 @@ const Scene = (() => {
       if (run.onTick) run.onTick(run.t);
       if (run.t >= run.to) {
         const end = run.onEnd;
+        if (clip.my && filmEl) filmEl.pause();   // 영상은 고른 구간 뒤로도 이어진다
         run = null;
         if (end) end();
         return;
@@ -128,7 +161,8 @@ const Scene = (() => {
   /** 대사 하나만 다시 볼 때의 장면 — 그 대사의 컷 하나로 처음부터 끝까지(일찍 말한 녹음이 앞 컷을 끌고 오지 않게) */
   function only(clip, line, from) {
     const mid = (line.start + line.end) / 2;
-    return { ...clip, cuts: [{ ...cutOf(clip, mid), t: from }] };
+    const cut = cutOf(clip, mid);
+    return { ...clip, cuts: [{ ...cut, t: from, from: (cut.from || 0) + (cut.sync ? from - cut.t : 0) }] };
   }
 
   const now = () => (run ? run.t : 0);
@@ -142,5 +176,5 @@ const Scene = (() => {
       if (abort) abort();
     });
   }
-  return { play, only, stop, paint, cutAt, cutOf, mouthAt, lipImages, loud, now, playing: () => !!run };
+  return { play, only, stop, drop, paint, cutAt, cutOf, mouthAt, lipImages, loud, now, playing: () => !!run };
 })();

@@ -174,14 +174,14 @@ const Game = {
   },
   pickClip(clip) {
     Party.pick(clip);
-    funnelTrack("clip_pick", { mode: P.mode, clip: clip.id, daily: P.daily ? 1 : 0 });
+    funnelTrack("clip_pick", { mode: P.mode, clip: clipTag(clip), daily: P.daily ? 1 : 0 });
     if (P.mode === "solo") Screens.booth(0, 0);
     else Screens.roles();
   },
   startRecording() { P.turn = 0; Screens.handoff(0); },
   /** 사람 i 가 녹음을 마쳤다 */
   doneTurn(i) {
-    funnelTrack("take_done", { mode: P.mode, clip: P.clip && P.clip.id, turn: i, daily: P.daily ? 1 : 0 });
+    funnelTrack("take_done", { mode: P.mode, clip: clipTag(P.clip), turn: i, daily: P.daily ? 1 : 0 });
     if (P.quick) return Game.premiere();
     if (P.daily) {
       const take = P.takes[0][P.daily.lineId];
@@ -189,8 +189,9 @@ const Game = {
       return;
     }
     if (P.mode === "room") { const current = P; Net.flush().then(() => { if (P === current) Screens.roomWait(); }); return; }
-    if (i + 1 < P.players.length && P.mode !== "solo") Screens.handoff(i + 1);
-    else Screens.greenroom();
+    if (i + 1 < P.players.length && P.mode !== "solo") return Screens.handoff(i + 1);
+    if (P.clip.my) funnelTrack("myclip_take", { mode: P.mode, n: P.clip.lines.length });
+    Screens.greenroom();
   },
   premiere() { Screens.premiere(0); },
   afterPremiere() {
@@ -199,7 +200,7 @@ const Game = {
       return Screens.curtain();
     }
     P.completed = true;
-    if (!P.daily && !P.quick && !P.dub && P.clip) {
+    if (!P.daily && !P.quick && !P.dub && P.clip && !P.clip.my) {
       const pk = Shop.packOf(P.clip);
       const id = P.clip.id;
       const count = (state.filmed[id] || 0) + 1;
@@ -207,9 +208,10 @@ const Game = {
       state.lastPack = pk.id;
       funnelTrack("pack_film", { pack: pk.id, clip: id, count, owned: +(!!pk.free || Shop.premium() || state.packs.includes(pk.id)), mode: P.mode });
     }
+    if (P.clip.pub) Scenes.dubbed(P.clip.pub);
     state.plays++;
     saveState();
-    funnelTrack("show_done", { mode: P.mode, clip: P.clip && P.clip.id, plays: state.plays });
+    funnelTrack("show_done", { mode: P.mode, clip: clipTag(P.clip), plays: state.plays });
     Shop.milestone("firstShow", SHOP.earn.firstShow);   // 첫 시사 = 젬 이정표(«쓰는 맛»)
     Daily.bump("show");
     if (P.mode === "room") { Daily.bump("room"); Invite.qualify(); }   // 친구 초대 «진짜 플레이» 문턱 = 방 한 판 시사 끝
@@ -234,6 +236,7 @@ const Game = {
     await ADS.afterCurtain();
     if (UI.token() !== here) return;
     if (chain) return Game.quick(chain, true);
+    if (P.clip.pub) return Hub.open("discover");   // 손님 장면 다음 = 손님 장면 목록
     const mode = P.mode;
     const players = P.players;
     Party.create(mode);
@@ -246,8 +249,9 @@ async function boot() {
   UI.bind();
   await loadClips();
   loadAssets();
-  await Promise.race([Dubs.load(), new Promise((ok) => setTimeout(ok, 800))]);   // 내 더빙 — 저장소가 늦어도 첫 화면은 뜬다
+  await Promise.race([Promise.all([Dubs.load(), MyClips.load()]), new Promise((ok) => setTimeout(ok, 800))]);   // 내 더빙 — 저장소가 늦어도 첫 화면은 뜬다
   Shop.init();
+  Scenes.init();   // 손님 장면 — 서버가 켜져 있을 때만 보인다
   Invite.init();   // 친구 초대 보상 → 젬(키트가 있는 빌드만)
   Shop.on(() => {
   const g = document.getElementById("gemCount"); if (g) g.textContent = Number(state.gems).toLocaleString("ko-KR");
@@ -255,7 +259,7 @@ async function boot() {
   const scr = document.querySelector("#screen");
   if (scr && scr.dataset.screen === "home" && scr.dataset.hub === "mine" && !document.querySelector(".starter-entry") && Shop.forSale(SHOP.starter) && !Shop.owned("starter") && state.plays >= 1) Hub.back();
 });
-  window.DGL && (window.DGL.ctx = () => ({ screen: UI.root().dataset.screen, mode: P && P.mode, clip: P && P.clip && P.clip.id, plays: state.plays }));
+  window.DGL && (window.DGL.ctx = () => ({ screen: UI.root().dataset.screen, mode: P && P.mode, clip: clipTag(P && P.clip), plays: state.plays }));
   const room = (new URLSearchParams(location.search).get("room") || "").toUpperCase().replace(/[^A-Z]/g, "");
   if (room.length === 4) {
     RoomPlay.linkCode = room;

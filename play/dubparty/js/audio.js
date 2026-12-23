@@ -15,11 +15,12 @@ const AudioKit = (() => {
 
   async function decode(ab) {
     const c = ac();
-    return await new Promise((ok, no) => c.decodeAudioData(ab, ok, no));
+    return await new Promise((ok, no) => { const p = c.decodeAudioData(ab, ok, no); if (p && p.catch) p.catch(() => {}); });   // 콜백과 약속이 둘 다 거절한다 — 약속 쪽을 안 받으면 «처리 안 된 오류»로 샌다(소리 없는 영상)
   }
 
   /** 원음 한 줄 — assets/clips/<clip>/[<lang>/]<line>.mp3 (화면 언어 · js/clip-locale.js) */
   async function loadGuide(clipId, lineId) {
+    if (MyClips.get(clipId) || clipId.startsWith("pub")) return MyClips.guide(clipId, lineId);   // 내 장면 = 영상에서 떼어 낸 그 대사의 원래 소리
     const key = clipId + "/" + lineId;
     if (!guide[key]) {
       guide[key] = fetch(ClipLocale.guideUrl(clipId, lineId))

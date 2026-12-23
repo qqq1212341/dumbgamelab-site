@@ -28,7 +28,7 @@ const Dubs = (() => {
 
   /** 지금 판을 남긴다 — 시사를 마친 혼자·파티 판만 */
   async function keep() {
-    if (!P || P.dub || P.daily || P.mode === "room") return;
+    if (!P || P.dub || P.clip.pub || P.daily || P.mode === "room") return;
     const p = P;
     try {
       const takes = await Promise.all(p.takes.map(async (t) => Object.fromEntries(await Promise.all(
@@ -46,9 +46,11 @@ const Dubs = (() => {
   }
   /** 다시 보기 */
   async function play(id, from) {
-    const d = list.find((x) => x.id === id), clip = d && CLIPS.find((c) => c.id === d.clip);
-    if (!clip) return;
+    const d = list.find((x) => x.id === id), found = d && clipById(d.clip);
+    if (!found) return;
     const here = UI.token();
+    const clip = found.my ? await MyClips.open(found.id) : found;
+    if (!clip || UI.token() !== here) return;
     const takes = await Promise.all(d.takes.map(async (t) => Object.fromEntries(await Promise.all(
       Object.entries(t).map(async ([k, v]) => [k, { buffer: AudioKit.voice(await AudioKit.decodeBlob(new Blob([v.data], { type: v.type })), v.effect), recAt: v.recAt, score: v.score }])))));
     const partner = { clip };
@@ -65,10 +67,10 @@ const Dubs = (() => {
 
   /** 카드 n장(최신부터) — 없으면 빈 글자 */
   function row(n) {
-    const own = list.filter((d) => CLIPS.some((c) => c.id === d.clip)).slice(0, n);
+    const own = list.filter((d) => clipById(d.clip)).slice(0, n);
     if (!own.length) return "";
     return __t('<section class="dubs"><div class="week-head"><b>내 더빙</b></div><div class="dub-row n{0}">{1}</div></section>', own.length, own.map((d) => {
-      const c = CLIPS.find((x) => x.id === d.clip);
+      const c = clipById(d.clip);
       const s = d.takes.flatMap((t) => Object.values(t).map((k) => k.score));
       const day = new Date(d.id);
       return __t('<button class="dub-card" data-act="dub" data-id="{0}" aria-label="{1} 다시 보기">\n        <span class="dub-thumb"><img src="{2}" alt=""><img class="dub-play" src="{3}" alt=""></span>\n        <span class="dub-txt"><b>{4}</b><span>{5}/{6} · {7}%</span></span>\n      </button>', d.id, UI.esc(c.title), IMG(c.cuts[c.cuts.length - 1].img), IMG("ic-play"), UI.esc(c.title), day.getMonth() + 1, day.getDate(), Math.round((s.reduce((a, b) => a + b, 0) / s.length) * 100));

@@ -41,6 +41,7 @@ Object.assign(Screens, {
       const tk = Party.take(line, k);
       if (tk && tk.buffer) sounds.push({ buffer: tk.buffer, t: tk.recAt - CONFIG.latency });
     }
+    if (clip.my) sounds.push({ buffer: clip.bed, t: 0 });   // 대사 구간만 지운 원래 소리
     let shown = null, spoke = null;   // spoke = 방금 끝난 대사(객석이 한 번만 반응한다)
     const mine = (l) => !(P.partners && P.partners[l.id]);
     const own = clip.lines.filter(mine), punch = own[own.length - 1];
@@ -60,7 +61,7 @@ Object.assign(Screens, {
             const p = P.players[Party.speaker(line, k)];
             speaker.innerHTML = (P.partners && P.partners[line.id]) ? `<b>${UI.esc(Party.role(line.role).name)}</b>` : `${UI.av(p, "sm")}<b>${UI.esc(p.name)}</b>`;
             speaker.hidden = false;
-            sub.classList.toggle("mine", mine(line));
+            sub.classList.toggle("mine", mine(line) && !!line.text);
             if (mine(line)) sub.innerHTML = Caption.words(__t(line.text)); else sub.textContent = line.text;
             castRow.querySelectorAll(".cast").forEach((c) => c.classList.toggle("on", !(P.partners && P.partners[line.id]) && c.dataset.role === line.role));
           } else {
@@ -113,7 +114,7 @@ Object.assign(Screens, {
         tag.className = "once-more";
         tag.textContent = __t('한 번 더!');
         box.append(tag);
-        sub.classList.add("mine");
+        sub.classList.toggle("mine", !!punch.text);
         sub.innerHTML = Caption.words(__t(punch.text));
         Audience.set("idle");
         const span = takeSpan(tk);

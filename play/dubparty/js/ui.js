@@ -8,7 +8,7 @@ const UI = (() => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /** 게임 UI 문법(docs/UI-DIRECTION.md · src/stage-game.css)으로 옮긴 화면 — 한 회차에 한 화면씩 늘린다 */
-  const GAME_UI = new Set(["relay", "adlib", "booth", "premiere", "curtain", "save", "home", "clips", "roles", "handoff", "greenroom", "popcorn", "vote", "room-vote", "room-wait", "shop", "settings", "pack", "daily", "daily-done", "room-menu", "room-lobby"]);
+  const GAME_UI = new Set(["relay", "adlib", "booth", "premiere", "curtain", "save", "home", "clips", "roles", "handoff", "greenroom", "popcorn", "vote", "room-vote", "room-wait", "shop", "settings", "pack", "daily", "daily-done", "room-menu", "room-lobby", "my-cut", "my-mark", "my-lines", "my-scene", "scene-menu", "scene-share"]);
 
   /** 화면 하나를 그린다 — handlers = { 이름: (el, ev) => … } */
   function show(name, html, handlers = {}) {
@@ -22,7 +22,10 @@ const UI = (() => {
     delete r.dataset.hub;
     r.classList.remove("bz-on", "quick-result");
     r.classList.toggle("gm", GAME_UI.has(name));   // 녹음 부스의 «녹음 중» 표시는 화면을 바꾸면 걷는다
+    r.classList.toggle("own", !!(P && P.clip && P.clip.my));
+    r.classList.toggle("tall", !!(P && P.clip && P.clip.tall));   // 손님 영상 장면 — 화면 칸이 영상을 잘라내지 않는다(stage-my.css)
     r.innerHTML = html;
+    Scene.drop();
     r.scrollTop = 0;
     /* 가로로 흐르는 클립 줄 — 다시 그려도 고른 클립이 보이는 자리에 */
     const on = r.querySelector(".week-row .on");
