@@ -1,0 +1,85 @@
+{
+  "id": "west-ford-space-needles",
+  "contentNotice": null,
+  "day": 102,
+  "category": "우주",
+  "title": "1963년 사람들은 통신을 위해 지구 둘레에 바늘 수억 개로 고리를 만들려 했다",
+  "hook": "지구 둘레에 가는 전선 조각을 띠처럼 뿌리는 실험이 실제로 있었다",
+  "open": {
+    "title": "우주에 바늘 수억 개를 뿌린 이유",
+    "cover": "m1",
+    "line": "1960년대 로켓 한 대가 우주에서 아주 작은 바늘들을 풀어놓았다."
+  },
+  "summary": "웨스트 포드 계획은 바늘 띠에 전파를 튕겨 통신했고, 덩어리 일부는 남았다.",
+  "cover": "west-ford-space-needles",
+  "sources": [
+    {
+      "title": "NASA Orbital Debris Quarterly News 17-4",
+      "url": "https://orbitaldebris.jsc.nasa.gov/quarterly-news/pdfs/odqnv17i4.pdf"
+    },
+    {
+      "title": "MIT Lincoln Laboratory: Space needles",
+      "url": "https://archive.ll.mit.edu/publications/labnotes/Looking_Back_3.pdf"
+    },
+    {
+      "title": "Wired: Project West Ford",
+      "url": "https://www.wired.com/2013/08/project-west-ford/"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "west-ford-space-needles",
+      "text": [
+        "바늘 하나는 길이 1.8센티미터, 지름 0.018밀리미터였다.",
+        "이걸 4억 8천만 개 뿌릴 계획이었다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "우주에 바늘을? 왜?"
+    },
+    {
+      "type": "image",
+      "img": "west-ford-space-needles-dish",
+      "text": [
+        "지구 둘레에 전파를 튕겨 줄 인공 전리층을 만들 생각이었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "1961년 첫 시도에서는 장치가 제대로 작동하지 않아 바늘이 퍼지지 않았다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "1963년에 다시 보냈지만 제대로 퍼진 건 25에서 45퍼센트였다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "약 3,500킬로미터 높이의 띠를 통해 음성과 데이터가 실제로 오갔다.",
+        "천문학자들은 거세게 반대했다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "west-ford-space-needles-haystack",
+      "text": [
+        "나중에 근처에 세운 큰 안테나 이름은 «건초더미»였다.",
+        "언덕 이름을 땄다는 기록도, 바늘 찾기에서 왔다는 설명도 있다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "바늘은 햇빛에 밀려 내려오게 설계했다.",
+        "그런데 2013년에도 덩어리 46개가 돌고 있었다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

@@ -1,0 +1,54 @@
+{
+  "category": "Space",
+  "title": "In 1963, people tried to build a ring of hundreds of millions of needles around Earth for communication",
+  "hook": "There really was an experiment that scattered thin wire pieces in a belt around Earth",
+  "open": {
+    "title": "Why hundreds of millions of needles were scattered in space",
+    "line": "In the 1960s, a rocket released tiny needles into space."
+  },
+  "summary": "Project West Ford bounced radio waves off a belt of needles to communicate, and some clumps remained.",
+  "panels": [
+    {
+      "text": [
+        "One needle was 1.8 centimeters long and 0.018 millimeters wide.",
+        "The plan was to scatter 480 million of them."
+      ]
+    },
+    {
+      "text": "Needles in space? Why?"
+    },
+    {
+      "text": [
+        "The idea was to create an artificial ionosphere around Earth to bounce radio waves."
+      ]
+    },
+    {
+      "text": [
+        "In the first attempt in 1961, the dispenser failed and the needles did not spread."
+      ]
+    },
+    {
+      "text": [
+        "They launched again in 1963, but only 25 to 45 percent spread properly."
+      ]
+    },
+    {
+      "text": [
+        "Voice and data actually traveled through the belt at about 3,500 kilometers up.",
+        "Astronomers strongly opposed it."
+      ]
+    },
+    {
+      "text": [
+        "A large antenna built nearby later was named \"Haystack.\"",
+        "Some records say it was named after a hill, while others say it refers to searching for needles."
+      ]
+    },
+    {
+      "text": [
+        "The needles were designed to be pushed down by sunlight.",
+        "Yet in 2013, 46 clumps were still orbiting."
+      ]
+    }
+  ]
+}

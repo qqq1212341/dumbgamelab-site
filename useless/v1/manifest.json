@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "99-28538de317",
+ "version": "106-0497992dab",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -1191,6 +1191,90 @@
     "ja": "i18n/ja/oklo-natural-reactor.json",
     "id": "i18n/id/oklo-natural-reactor.json",
     "zh": "i18n/zh/oklo-natural-reactor.json"
+   }
+  },
+  {
+   "id": "tironian-et-seven",
+   "day": 100,
+   "hash": "658fa273c3f6afe4",
+   "ep": "episodes/tironian-et-seven.json",
+   "i18n": {
+    "en": "i18n/en/tironian-et-seven.json",
+    "ja": "i18n/ja/tironian-et-seven.json",
+    "id": "i18n/id/tironian-et-seven.json",
+    "zh": "i18n/zh/tironian-et-seven.json"
+   }
+  },
+  {
+   "id": "santorio-weighing-chair",
+   "day": 101,
+   "hash": "92d9d04b181d5ecf",
+   "ep": "episodes/santorio-weighing-chair.json",
+   "i18n": {
+    "en": "i18n/en/santorio-weighing-chair.json",
+    "ja": "i18n/ja/santorio-weighing-chair.json",
+    "id": "i18n/id/santorio-weighing-chair.json",
+    "zh": "i18n/zh/santorio-weighing-chair.json"
+   }
+  },
+  {
+   "id": "west-ford-space-needles",
+   "day": 102,
+   "hash": "8a6cf7b389e4e25e",
+   "ep": "episodes/west-ford-space-needles.json",
+   "i18n": {
+    "en": "i18n/en/west-ford-space-needles.json",
+    "ja": "i18n/ja/west-ford-space-needles.json",
+    "id": "i18n/id/west-ford-space-needles.json",
+    "zh": "i18n/zh/west-ford-space-needles.json"
+   }
+  },
+  {
+   "id": "clever-hans-pfungst-horse",
+   "day": 103,
+   "hash": "e54296bde09b847f",
+   "ep": "episodes/clever-hans-pfungst-horse.json",
+   "i18n": {
+    "en": "i18n/en/clever-hans-pfungst-horse.json",
+    "ja": "i18n/ja/clever-hans-pfungst-horse.json",
+    "id": "i18n/id/clever-hans-pfungst-horse.json",
+    "zh": "i18n/zh/clever-hans-pfungst-horse.json"
+   }
+  },
+  {
+   "id": "siege-paris-pigeon-microfilm",
+   "day": 104,
+   "hash": "731139de330ea206",
+   "ep": "episodes/siege-paris-pigeon-microfilm.json",
+   "i18n": {
+    "en": "i18n/en/siege-paris-pigeon-microfilm.json",
+    "ja": "i18n/ja/siege-paris-pigeon-microfilm.json",
+    "id": "i18n/id/siege-paris-pigeon-microfilm.json",
+    "zh": "i18n/zh/siege-paris-pigeon-microfilm.json"
+   }
+  },
+  {
+   "id": "gomboc-self-righting",
+   "day": 105,
+   "hash": "23a758b17056665b",
+   "ep": "episodes/gomboc-self-righting.json",
+   "i18n": {
+    "en": "i18n/en/gomboc-self-righting.json",
+    "ja": "i18n/ja/gomboc-self-righting.json",
+    "id": "i18n/id/gomboc-self-righting.json",
+    "zh": "i18n/zh/gomboc-self-righting.json"
+   }
+  },
+  {
+   "id": "six-day-walking-craze",
+   "day": 106,
+   "hash": "ec98d2c0c975bbc1",
+   "ep": "episodes/six-day-walking-craze.json",
+   "i18n": {
+    "en": "i18n/en/six-day-walking-craze.json",
+    "ja": "i18n/ja/six-day-walking-craze.json",
+    "id": "i18n/id/six-day-walking-craze.json",
+    "zh": "i18n/zh/six-day-walking-craze.json"
    }
   }
  ]

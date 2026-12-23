@@ -1,0 +1,88 @@
+{
+  "id": "santorio-weighing-chair",
+  "contentNotice": null,
+  "day": 101,
+  "category": "몸",
+  "title": "400년 전 의사는 저울에 매단 의자에 앉아 30년 동안 몸무게를 쟀다",
+  "hook": "하루에 8파운드를 먹고 마셔도 눈에 보이게 나온 건 3파운드뿐이었다",
+  "open": {
+    "title": "의사가 저울에 매단 의자에서 밥을 먹은 이유",
+    "cover": "m1",
+    "line": "400년 전 이탈리아의 한 의사는 거대한 저울 위에서 식사를 했다."
+  },
+  "summary": "산토리오는 30년 동안 먹고 내보낸 것을 달아 사라진 무게를 찾아냈다.",
+  "cover": "santorio-weighing-chair",
+  "sources": [
+    {
+      "title": "Wikipedia: Santorio Santorio",
+      "url": "https://en.wikipedia.org/wiki/Santorio_Santorio"
+    },
+    {
+      "title": "The Galileo Project: Santorio",
+      "url": "https://galileo.library.rice.edu/sci/santorio.html"
+    },
+    {
+      "title": "Medicina Statica (Quincy, 1728)",
+      "url": "https://archive.org/details/medicinastaticab00sant"
+    },
+    {
+      "title": "de Grijs & Vuillermin, arXiv",
+      "url": "https://arxiv.org/pdf/1702.05211"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "santorio-weighing-chair",
+      "text": [
+        "의사 산토리오는 거대한 저울대에 매단 의자에 앉았다.",
+        "그 위에서 일하고 먹고 자며 많은 시간을 보냈다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "30년 동안 자기 몸과 먹고 마신 것, 몸에서 나온 것까지 달았다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "그걸 다 쟀다고?"
+    },
+    {
+      "type": "image",
+      "img": "santorio-weighing-chair-meal",
+      "text": [
+        "하루에 8파운드를 먹고 마시면 눈에 보이게 나오는 건 3파운드쯤이었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그는 남은 5파운드가 느끼지도 못하는 사이에 몸 밖으로 날아간다고 적었다.",
+        "땀처럼 보이지 않게 빠져나가는 이 몫이 가장 컸다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "santorio-weighing-chair-book",
+      "text": [
+        "입으로도 하루 반 파운드쯤 빠져나가는데, 유리에 입김을 불면 알 수 있다고 적었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "갈릴레오가 속해 있던 학자 모임의 일원이기도 했다.",
+        "온도를 재는 도구에 처음으로 숫자 눈금을 붙였다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "이 끈질긴 저울질에서 몸의 대사 연구가 시작됐다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

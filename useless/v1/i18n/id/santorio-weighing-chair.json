@@ -1,0 +1,53 @@
+{
+  "category": "Tubuh",
+  "title": "400 tahun lalu, seorang dokter duduk di kursi yang digantung pada timbangan dan menimbang berat badannya selama 30 tahun",
+  "hook": "Meski makan dan minum 8 pon sehari, yang keluar secara kasatmata hanya 3 pon",
+  "open": {
+    "title": "Alasan seorang dokter makan di kursi yang digantung pada timbangan",
+    "line": "400 tahun lalu, seorang dokter di Italia makan di atas timbangan raksasa."
+  },
+  "summary": "Santorio menimbang apa yang dimakan dan dikeluarkan selama 30 tahun untuk menemukan berat yang hilang.",
+  "panels": [
+    {
+      "text": [
+        "Dokter Santorio duduk di kursi yang digantung pada palang timbangan raksasa.",
+        "Di atasnya ia bekerja, makan, tidur, dan menghabiskan banyak waktu."
+      ]
+    },
+    {
+      "text": [
+        "Selama 30 tahun ia menimbang tubuhnya sendiri, apa yang dimakan dan diminum, hingga apa yang keluar dari tubuhnya."
+      ]
+    },
+    {
+      "text": "Semua itu ditimbang?"
+    },
+    {
+      "text": [
+        "Jika makan dan minum 8 pon sehari, yang keluar secara kasatmata hanya sekitar 3 pon."
+      ]
+    },
+    {
+      "text": [
+        "Ia menulis bahwa sisa 5 pon menguap keluar dari tubuh tanpa terasa.",
+        "Bagian yang keluar tanpa terlihat seperti keringat ini adalah yang terbesar."
+      ]
+    },
+    {
+      "text": [
+        "Ia juga menulis bahwa sekitar setengah pon sehari keluar lewat mulut, dan itu bisa terlihat jika mengembuskan napas ke kaca."
+      ]
+    },
+    {
+      "text": [
+        "Ia juga anggota perkumpulan ilmuwan yang diikuti Galileo.",
+        "Ia orang pertama yang memasang skala angka pada alat pengukur suhu."
+      ]
+    },
+    {
+      "text": [
+        "Dari penimbangan yang gigih inilah penelitian metabolisme tubuh dimulai."
+      ]
+    }
+  ]
+}

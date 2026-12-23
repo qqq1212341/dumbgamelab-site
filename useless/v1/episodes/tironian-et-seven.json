@@ -1,0 +1,88 @@
+{
+  "id": "tironian-et-seven",
+  "contentNotice": null,
+  "day": 100,
+  "category": "말",
+  "title": "아일랜드 표지판의 7처럼 생긴 글자는 로마 속기의 «그리고»였다",
+  "hook": "아일랜드 표지판에는 숫자 7처럼 생긴 기호가 지금도 쓰인다",
+  "open": {
+    "title": "아일랜드 표지판에 7처럼 생긴 게 끼어 있는 이유",
+    "cover": "m1",
+    "line": "아일랜드 표지판에는 글자 사이에 7 비슷한 게 끼어 있다."
+  },
+  "summary": "⁊는 로마 속기에서 온 «그리고» 기호다.",
+  "cover": "tironian-et-seven",
+  "sources": [
+    {
+      "title": "Wikipedia: Tironian notes",
+      "url": "https://en.wikipedia.org/wiki/Tironian_notes"
+    },
+    {
+      "title": "Open Culture: Ancient Roman shorthand",
+      "url": "https://www.openculture.com/2026/08/discover-the-ancient-roman-shorthand-writing-system-with-4000-symbols-commissioned-by-cicero.html"
+    },
+    {
+      "title": "Unicode: General Punctuation",
+      "url": "https://www.unicode.org/charts/PDF/U2000.pdf"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "tironian-et-seven",
+      "text": [
+        "아일랜드 표지판에는 7처럼 생긴 ⁊가 끼어 있다.",
+        "아일랜드어로 agus, 우리말로 «그리고»라는 뜻이다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "오타 아니었어?"
+    },
+    {
+      "type": "image",
+      "img": "tironian-et-seven-notes",
+      "text": [
+        "로마 정치가 키케로에게는 티로라는 비서가 있었다.",
+        "원래 노예였고 풀려난 뒤에도 비서로 남았다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "티로가 만들었다고 전해지는 속기에는 기호가 4,000개쯤 있었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "중세에는 1만 개를 훌쩍 넘게 불어났다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "tironian-et-seven-sign",
+      "text": [
+        "지금도 흔히 쓰이는 건 «그리고»를 뜻하는 ⁊ 하나뿐이다.",
+        "컴퓨터 글자 표에도 정식으로 올라 있다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "고대 영어에서는 l 뒤에 ⁊를 붙여 land라고 읽기도 했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "독일 옛 인쇄물에서는 ⁊c라고 써서 «등등»을 나타냈다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "인터넷 게시판 같은 데선 그냥 숫자 7로 쓰기도 한대."
+    }
+  ],
+  "status": "approved"
+}

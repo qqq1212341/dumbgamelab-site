@@ -1,0 +1,52 @@
+{
+  "category": "Sains",
+  "title": "Ada benda yang bisa berdiri sendiri bagaimanapun diletakkan, tanpa satu pun pemberat",
+  "hook": "Saat matematikawan membuat bentuk yang ia yakini ada, bentuknya malah mirip tempurung kura-kura",
+  "open": {
+    "title": "Alasan seorang matematikawan memeriksa 2.000 batu saat bulan madu",
+    "line": "Seorang matematikawan mencoba menegakkan kerikil satu per satu di pantai pulau tempat ia berbulan madu."
+  },
+  "summary": "Gömböc hanya memiliki dua titik keseimbangan, sehingga bagaimanapun diletakkan ia akan berdiri sendiri.",
+  "panels": [
+    {
+      "text": [
+        "Gömböc akan menggelinding dan berdiri pada posisi yang sama meski diletakkan sembarangan di permukaan datar.",
+        "Ia melakukannya hanya dengan bentuknya, tanpa memasukkan pemberat di dalamnya."
+      ]
+    },
+    {
+      "text": "Apa bedanya dengan boneka yang bisa berdiri lagi?"
+    },
+    {
+      "text": [
+        "Pada tahun 1995, matematikawan Arnold menduga bentuk seperti ini pasti ada."
+      ]
+    },
+    {
+      "text": [
+        "Domokos memeriksa 2.000 kerikil saat bulan madunya, tetapi tidak menemukan satu pun."
+      ]
+    },
+    {
+      "text": [
+        "Baru pada tahun 2006 ia membuktikan keberadaannya bersama rekannya, Várkonyi."
+      ]
+    },
+    {
+      "text": [
+        "Jika ukurannya 10 sentimeter, bentuknya harus dipahat dengan ketelitian dalam batas 0,1 milimeter."
+      ]
+    },
+    {
+      "text": [
+        "Kura-kura bertempurung tinggi seperti kura-kura bintang India bisa berdiri kembali meski terbalik berkat bentuk yang serupa."
+      ]
+    },
+    {
+      "text": [
+        "Namanya berasal dari bahasa Hungaria yang berarti \"bola kecil\".",
+        "Gömböc terbesar dipamerkan di Shanghai Expo tahun 2010."
+      ]
+    }
+  ]
+}

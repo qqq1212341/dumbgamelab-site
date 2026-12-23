@@ -1,0 +1,97 @@
+{
+  "id": "six-day-walking-craze",
+  "contentNotice": null,
+  "day": 106,
+  "category": "스포츠",
+  "title": "사람이 6일 동안 빙빙 걷는 경기에 미국 관중이 몰렸다",
+  "hook": "1870년대 미국에서는 걷기 구경이 가장 인기 있는 관전 스포츠였다",
+  "open": {
+    "title": "선수에게 샴페인을 먹이며 6일을 걷게 한 이유",
+    "cover": "m10",
+    "line": "1870년대 미국 실내 트랙에서는 남자들이 밤낮으로 걸었다."
+  },
+  "summary": "남북전쟁 뒤 미국에서는 6일 걷기 경기가 큰 인기였다.",
+  "cover": "six-day-walking-craze",
+  "sources": [
+    {
+      "title": "WAMC: Being a pedestrian in the 1870s",
+      "url": "https://www.wamc.org/2014-04-03/in-the-1870s-and-80s-being-a-pedestrian-was-anything-but"
+    },
+    {
+      "title": "Library of Congress: The celebrated pedestrian",
+      "url": "https://blogs.loc.gov/picturethis/2026/04/the-celebrated-pedestrian/"
+    },
+    {
+      "title": "Wikipedia: Pedestrianism",
+      "url": "https://en.wikipedia.org/wiki/Pedestrianism"
+    },
+    {
+      "title": "Ultrarunning History: Edward Payson Weston",
+      "url": "https://ultrarunninghistory.com/edward-payson-weston"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "six-day-walking-craze",
+      "text": [
+        "선수들은 6일 동안 실내 트랙을 돌며 600마일, 약 965킬로미터까지 걸었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "잠은 트랙 안 간이침대에서 하루 3시간쯤 잤다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "샴페인은 왜 마셔?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "샴페인이 힘을 돋운다고 믿어 트레이너들이 경기 중에 많이 마시라고 권했다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "six-day-walking-craze-crowd",
+      "text": [
+        "관중석에서는 관악대가 연주하고 절인 달걀과 군밤을 팔았다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "7일이 아니라 6일인 건 일요일에 공공 오락이 금지였기 때문이다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "six-day-walking-craze-weston",
+      "text": [
+        "유행을 연 웨스턴은 대선 내기에 져서 보스턴에서 워싱턴까지 걸은 사람이다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그는 70세에도 뉴욕에서 샌프란시스코까지 걸었고, 쉬는 일요일을 빼고도 100일 넘게 걸렸다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "1879년에는 로웰이라는 선수가 6일도 안 돼 500마일을 넘겼다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "이 열기는 자전거 경주에 밀려 식었다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

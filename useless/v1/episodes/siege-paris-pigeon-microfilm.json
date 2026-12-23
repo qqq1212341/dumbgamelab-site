@@ -1,0 +1,90 @@
+{
+  "id": "siege-paris-pigeon-microfilm",
+  "contentNotice": null,
+  "day": 104,
+  "category": "역사",
+  "title": "포위된 파리에는 비둘기 꼬리에 매단 작은 필름으로 편지가 들어갔다",
+  "hook": "벽에 비춘 필름을 사람이 손으로 받아 적어 편지를 전했다",
+  "open": {
+    "title": "포위된 파리에서 비둘기를 기구에 태운 이유",
+    "cover": "m10",
+    "line": "1870년 포위된 파리에서 비둘기들이 기구를 타고 도시를 빠져나갔다."
+  },
+  "summary": "밖에서 편지를 아주 작게 찍은 필름을 비둘기가 파리로 가져왔다.",
+  "cover": "siege-paris-pigeon-microfilm",
+  "sources": [
+    {
+      "title": "Hayhurst: The Pigeon Post into Paris",
+      "url": "http://coppoweb.free.fr/pigeon/pigeon.html"
+    },
+    {
+      "title": "Wikipedia: Pigeon post",
+      "url": "https://en.wikipedia.org/wiki/Pigeon_post"
+    },
+    {
+      "title": "Wikipedia: René Dagron",
+      "url": "https://en.wikipedia.org/wiki/Ren%C3%A9_Dagron"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "siege-paris-pigeon-microfilm",
+      "text": [
+        "파리가 포위되자 비둘기를 기구에 실어 도시 밖으로 내보냈다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "비둘기가 날아서 나가면 되잖아?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "비둘기는 자기 집으로 돌아오는 새다.",
+        "그래서 밖에서 편지를 매달아 파리로 날려 보냈다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "siege-paris-pigeon-microfilm-film",
+      "text": [
+        "12월부터는 편지를 40배 넘게 줄여 필름에 찍었다.",
+        "이 필름은 한 장에 0.05그램쯤이라 한 마리가 20장까지 날랐다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "필름은 작은 대롱에 넣어 꼬리깃에 달았다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "siege-paris-pigeon-microfilm-lantern",
+      "text": [
+        "도착한 필름은 환등기로 벽에 비춰 손으로 받아 적었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "궂은 날씨와 매, 사냥꾼 때문에 나중의 사적 편지 묶음은 평균 22번씩 거듭 보냈다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그렇게 들어간 개인 메시지가 약 95,000통으로 추정된다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "비둘기가 돌아오면 비둘기장의 종이 울렸다.",
+        "전쟁 뒤 살아남은 비둘기들은 평균 1.5프랑에 팔렸다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

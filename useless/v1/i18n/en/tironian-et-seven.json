@@ -1,0 +1,56 @@
+{
+  "category": "Language",
+  "title": "The 7-like letter on Irish signs was \"and\" in Roman shorthand",
+  "hook": "A symbol that looks like the number 7 is still used on Irish signs",
+  "open": {
+    "title": "Why something like a 7 is wedged into Irish signs",
+    "line": "On Irish signs, something like a 7 is wedged between the letters."
+  },
+  "summary": "⁊ is an \"and\" symbol from Roman shorthand.",
+  "panels": [
+    {
+      "text": [
+        "On Irish signs, a 7-like ⁊ is wedged in.",
+        "In Irish it is agus, meaning \"and\"."
+      ]
+    },
+    {
+      "text": "Wasn't that a typo?"
+    },
+    {
+      "text": [
+        "Roman politician Cicero had a secretary named Tiro.",
+        "He was originally enslaved and stayed on as secretary after being freed."
+      ]
+    },
+    {
+      "text": [
+        "The shorthand said to be created by Tiro had about 4,000 symbols."
+      ]
+    },
+    {
+      "text": [
+        "In the Middle Ages, it grew to well over 10,000."
+      ]
+    },
+    {
+      "text": [
+        "Only one is still commonly used today: ⁊, meaning \"and\".",
+        "It is also officially listed in computer character tables."
+      ]
+    },
+    {
+      "text": [
+        "In Old English, l followed by ⁊ could also be read as land."
+      ]
+    },
+    {
+      "text": [
+        "In old German print, ⁊c was written to mean \"etc.\""
+      ]
+    },
+    {
+      "text": "On internet boards and such, people reportedly just type the number 7."
+    }
+  ]
+}

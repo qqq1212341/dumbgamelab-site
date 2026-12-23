@@ -1,0 +1,83 @@
+{
+  "id": "gomboc-self-righting",
+  "contentNotice": null,
+  "day": 105,
+  "category": "과학",
+  "title": "추 하나 없이 어떻게 놓아도 혼자 일어서는 덩어리가 있다",
+  "hook": "수학자가 있을 거라던 모양을 만들었더니 거북 등딱지와 닮았다",
+  "open": {
+    "title": "수학자가 신혼여행에서 돌 2,000개를 뒤진 이유",
+    "cover": "m2",
+    "line": "한 수학자는 신혼여행 간 섬 해변에서 조약돌을 하나씩 세워 봤다."
+  },
+  "summary": "곰복은 균형점이 둘뿐이라 어떻게 놓아도 혼자 일어난다.",
+  "cover": "gomboc-self-righting",
+  "sources": [
+    {
+      "title": "Plus Magazine: The story of the Gömböc",
+      "url": "https://plus.maths.org/content/story-gomboc"
+    },
+    {
+      "title": "Proc. R. Soc. B: self-righting turtles",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2562404/"
+    },
+    {
+      "title": "Wikipedia: Gömböc",
+      "url": "https://en.wikipedia.org/wiki/G%C3%B6mb%C3%B6c"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "gomboc-self-righting",
+      "text": [
+        "곰복은 평평한 곳에 아무렇게나 놓아도 굴러서 같은 자세로 선다.",
+        "속에 추를 넣지 않고 모양만으로 해낸다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "오뚝이랑 뭐가 달라?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "1995년 수학자 아르놀트가 이런 모양이 있을 거라고 추측했다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "gomboc-self-righting-pebbles",
+      "text": [
+        "도모코시는 신혼여행에서 조약돌 2,000개를 살폈지만 하나도 찾지 못했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "2006년에야 동료 바르코니와 함께 존재를 증명했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "10센티미터 크기라면 0.1밀리미터 이내로 정확하게 깎아야 한다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "gomboc-self-righting-tortoise",
+      "text": [
+        "인도별거북처럼 등이 높은 거북은 비슷한 모양 덕에 뒤집혀도 다시 선다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "이름은 «작은 공»을 뜻하는 헝가리어에서 왔다.",
+        "2010년 상하이 엑스포에는 가장 큰 곰복이 나갔다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

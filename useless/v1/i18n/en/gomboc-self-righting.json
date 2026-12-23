@@ -1,0 +1,52 @@
+{
+  "category": "Science",
+  "title": "There is a lump that stands up by itself no matter how you place it, without a single weight",
+  "hook": "When they made the shape a mathematician said would exist, it resembled a turtle shell",
+  "open": {
+    "title": "Why a mathematician searched through 2,000 stones on his honeymoon",
+    "line": "A mathematician tried standing pebbles up one by one on an island beach during his honeymoon."
+  },
+  "summary": "The Gömböc has only two balance points, so it stands up by itself no matter how you place it.",
+  "panels": [
+    {
+      "text": [
+        "The Gömböc rolls and stands in the same position no matter how you place it on a flat surface.",
+        "It does this by shape alone, without putting a weight inside."
+      ]
+    },
+    {
+      "text": "How is it different from a roly-poly toy?"
+    },
+    {
+      "text": [
+        "In 1995, mathematician Arnold conjectured that such a shape would exist."
+      ]
+    },
+    {
+      "text": [
+        "Domokos examined 2,000 pebbles on his honeymoon, but did not find a single one."
+      ]
+    },
+    {
+      "text": [
+        "Only in 2006 did he prove its existence together with his colleague Varkonyi."
+      ]
+    },
+    {
+      "text": [
+        "If it is 10 centimeters in size, it must be carved accurately within 0.1 millimeters."
+      ]
+    },
+    {
+      "text": [
+        "High-domed turtles like the Indian star tortoise can right themselves when flipped over thanks to a similar shape."
+      ]
+    },
+    {
+      "text": [
+        "The name comes from a Hungarian word meaning \"little sphere.\"",
+        "The largest Gömböc went to the 2010 Shanghai Expo."
+      ]
+    }
+  ]
+}

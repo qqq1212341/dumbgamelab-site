@@ -1,0 +1,54 @@
+{
+  "category": "Antariksa",
+  "title": "Tahun 1963, orang-orang mencoba membuat cincin dari ratusan juta jarum di sekeliling Bumi untuk komunikasi",
+  "hook": "Pernah ada eksperimen nyata yang menyebarkan potongan kawat tipis seperti pita mengelilingi Bumi",
+  "open": {
+    "title": "Alasan ratusan juta jarum disebar ke luar angkasa",
+    "line": "Pada tahun 1960-an, sebuah roket melepaskan jarum-jarum sangat kecil di luar angkasa."
+  },
+  "summary": "Proyek West Ford memantulkan gelombang radio pada pita jarum untuk berkomunikasi, dan sebagian gumpalannya masih tersisa.",
+  "panels": [
+    {
+      "text": [
+        "Satu jarum panjangnya 1,8 sentimeter dan diameternya 0,018 milimeter.",
+        "Rencananya 480 juta jarum ini akan disebarkan."
+      ]
+    },
+    {
+      "text": "Jarum di luar angkasa? Untuk apa?"
+    },
+    {
+      "text": [
+        "Tujuannya membuat ionosfer buatan di sekeliling Bumi untuk memantulkan gelombang radio."
+      ]
+    },
+    {
+      "text": [
+        "Pada percobaan pertama tahun 1961, alatnya tidak bekerja dengan baik sehingga jarum tidak menyebar."
+      ]
+    },
+    {
+      "text": [
+        "Tahun 1963 dikirim lagi, tetapi yang menyebar dengan baik hanya 25 sampai 45 persen."
+      ]
+    },
+    {
+      "text": [
+        "Suara dan data benar-benar terkirim melalui pita di ketinggian sekitar 3.500 kilometer.",
+        "Para astronom menentang keras."
+      ]
+    },
+    {
+      "text": [
+        "Antena besar yang kemudian dibangun di dekatnya diberi nama \"Tumpukan Jerami\".",
+        "Ada catatan yang menyebut namanya diambil dari nama bukit, ada juga penjelasan bahwa itu berasal dari ungkapan mencari jarum."
+      ]
+    },
+    {
+      "text": [
+        "Jarum-jarum itu dirancang agar terdorong turun oleh sinar matahari.",
+        "Namun pada tahun 2013, masih ada 46 gumpalan yang mengorbit."
+      ]
+    }
+  ]
+}

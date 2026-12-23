@@ -1,0 +1,79 @@
+{
+  "id": "clever-hans-pfungst-horse",
+  "contentNotice": null,
+  "day": 103,
+  "category": "심리",
+  "title": "계산하는 말의 비밀을 파헤친 심리학자는 직접 말이 되어 사람들의 생각을 맞혔다",
+  "hook": "발굽으로 계산하던 말의 정답은 질문하는 사람에게서 나왔다",
+  "open": {
+    "title": "심리학자가 말인 척 손을 두드린 이유",
+    "cover": "m3",
+    "line": "한 심리학자가 말 대신 나서 곁에 선 사람 앞에서 오른손을 두드리기 시작했다."
+  },
+  "summary": "말 한스는 질문자의 머리 움직임을 읽었고 사람도 같은 신호를 흘렸다.",
+  "cover": "clever-hans-pfungst-horse",
+  "sources": [
+    {
+      "title": "Oskar Pfungst, Clever Hans (Gutenberg)",
+      "url": "https://www.gutenberg.org/files/33936/33936-h/33936-h.htm"
+    },
+    {
+      "title": "Wikipedia: Clever Hans",
+      "url": "https://en.wikipedia.org/wiki/Clever_Hans"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "clever-hans-pfungst-horse",
+      "text": [
+        "베를린의 말 한스는 앞발굽을 두드려 덧셈과 분수 문제에 답했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "1904년 수의사와 서커스 관리자까지 낀 위원회도 속임수는 없다고 결론 냈다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "진짜 천재 말이었어?"
+    },
+    {
+      "type": "image",
+      "img": "clever-hans-pfungst-horse-blinders",
+      "text": [
+        "심리학자 풍스트는 아무도 답을 모르는 문제를 내 봤다.",
+        "답을 알 때 98퍼센트였던 정답률이 모를 때는 8퍼센트였다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "발굽 횟수가 정답에 닿는 순간 질문한 사람의 머리가 저도 모르게 살짝 들렸다.",
+        "한스는 그걸 보고 발굽을 멈췄다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "풍스트는 직접 말 역할을 맡아 오른손을 두드렸다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "clever-hans-pfungst-horse-osten",
+      "text": [
+        "아이를 포함해 25명 중 23명이 똑같이 몸을 움직여 생각한 숫자를 들켰다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "주인은 끝까지 믿지 않고 한스를 데리고 순회를 다녔다."
+      ]
+    }
+  ],
+  "status": "approved"
+}
