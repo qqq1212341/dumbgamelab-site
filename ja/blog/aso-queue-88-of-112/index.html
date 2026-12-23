@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASO対策の実験112枠のうち88枠が、すでに好調な4本に偏っていた話</title>
+<meta name="description" content="個人開発のゲームでASO対策の文言実験を自動で回したら、112枠中88枠が上位4本に集中していました。順番を逆にして1か月で1,164枠を回した結果と、その実験を止めた理由を数字で書きます。">
+<link rel="canonical" href="https://dumbgamelab.com/ja/blog/aso-queue-88-of-112/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/aso-queue-88-of-112/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/aso-queue-88-of-112/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/aso-queue-88-of-112/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/aso-queue-88-of-112/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/aso-queue-88-of-112/">
+<link rel="alternate" type="application/rss+xml" href="/ja/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="ASO対策の実験112枠のうち88枠が、すでに好調な4本に偏っていた話">
+<meta property="og:description" content="個人開発のゲームでASO対策の文言実験を自動で回したら、112枠中88枠が上位4本に集中していました。順番を逆にして1か月で1,164枠を回した結果と、その実験を止めた理由を数字で書きます。">
+<meta property="og:url" content="https://dumbgamelab.com/ja/blog/aso-queue-88-of-112/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/aso-queue-88-of-112/ppijuk-coaster.jpg">
+<meta property="og:locale" content="ja">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"アプリのASO対策はずっと回っていたのに、必要なゲームには1枠もなかった","description":"個人開発のゲームでASO対策の文言実験を自動で回したら、112枠中88枠が上位4本に集中していました。順番を逆にして1か月で1,164枠を回した結果と、その実験を止めた理由を数字で書きます。","inLanguage":"ja","datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://dumbgamelab.com/blog/img/aso-queue-88-of-112/ppijuk-coaster.jpg","mainEntityOfPage":"https://dumbgamelab.com/ja/blog/aso-queue-88-of-112/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://dumbgamelab.com/ja/blog/"},{"@type":"ListItem","position":3,"name":"アプリのASO対策はずっと回っていたのに、必要なゲームには1枠もなかった","item":"https://dumbgamelab.com/ja/blog/aso-queue-88-of-112/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"アプリのASO対策とは何ですか?","acceptedAnswer":{"@type":"Answer","text":"アプリストア最適化のことです。この記事では、ストアのタイトル、短い説明、長い説明を変えて検索順位を上げる作業を指しています。"}},{"@type":"Question","name":"ASO対策で順位が上がればインストールも増えますか?","acceptedAnswer":{"@type":"Answer","text":"私の台帳からは、増えるとは言えません。判定した916枠のうち110枠が順位で勝ちましたが、文言実験でインストールが増えたと確認できたものはありませんでした。"}},{"@type":"Question","name":"ASO対策の効果は何日で判定しますか?","acceptedAnswer":{"@type":"Answer","text":"Google Playでは14日から7日に縮めました。過去の28枠のうち20枠で7日目と14日目の判定が一致し、7日目に勝っていた15枠中13枠が最後まで勝ったからです。自分のゲームで測った値なので、ほかのアプリにも当てはまるとは言えません。"}},{"@type":"Question","name":"アクセスの少ないアプリのASO対策は、やり方を変えるべきですか?","acceptedAnswer":{"@type":"Answer","text":"私は判定方法を変えました。訪問がたまるのを待たず、狙った検索語で何位かを直接測ります。以前はストア訪問が200未満だと、28日後に結果なしで閉じていました。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ja/games/">ゲーム</a><a href="/ja/blog/">ブログ</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ja/blog/">ブログ</a> · 開発の裏側</p>
+    <p class="kicker">個人開発の失敗記録</p>
+    <h1>アプリのASO対策はずっと回っていたのに、必要なゲームには1枠もなかった</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-23">2026-12-23</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/aso-queue-88-of-112/ppijuk-coaster.jpg" alt="クリッターパークの遊園地。動物のお客を乗せたジェットコースターの横に観覧車、バイキング、気球が並ぶ" fetchpriority="high" decoding="async"></figure>
+    
+    <p class="tldr">11月26日にASO対策の実験台帳を開くと、112枠のうち88枠が、すでに検索で見つかっている4本のゲームに集まっていました。検索にほとんど出てこない3本は0枠です。次の枠を選ぶルールが、好調なゲームを先頭に並べていたせいでした。順番を逆にすると実験は行き渡りましたが、インストールが増えたと確認できた文言はなく、12月22日に毎日の文言実験を4週間止めました。</p>
+    <nav class="toc"><p>目次</p><ol><li><a href="#s1">88枠はどこにあったのか</a></li><li><a href="#s2">偏りを生んだ2つのルール</a></li><li><a href="#s3">その日に変えた4つのこと</a></li><li><a href="#s4">7日で足りるのか、先に確かめた</a></li><li><a href="#s5">1か月後の台帳</a></li><li><a href="#s6">順位は上がったが、インストール増は確認できなかった</a></li><li><a href="#s7">自動で回しているものがあるなら</a></li></ol></nav>
+    <section id="s1"><h2>88枠はどこにあったのか</h2>
+<p>この記事でいうASOは、ストアのタイトル、短い説明、長い説明を書き換えて検索順位を上げる作業のことです。私は一人で複数のゲームを運営しているので、ゲームとストアと国の組み合わせを1枠と数え、枠ごとに文言の実験を自動で回していました。</p>
+<p>11月26日に数えてみると、ネットカフェ育成が32枠、ワクプタワーが29枠、スライムシミュレーターが17枠、チムジルバン育成が10枠。合わせて88枠です。「一度きりの人生」とチーチーの森のキャンプ、クリッターパークには1枠もありませんでした。</p>
+<p>この4本は、もともと検索から人が来ていたゲームです。当時、28日間の新規ユーザーの70〜90%がストア検索経由で、実際に検索されている言葉(人気スコア20以上)で10位以内に入っているものが1本あたり40〜70個ありました。残りのゲームは0〜12個。しかも人気スコア5ほどの、ほとんど誰も検索しない言葉ばかりでした。</p>
+<figure><img src="/blog/img/aso-queue-88-of-112/slime-mix.jpg" alt="スライムシミュレーターで、ラメ入りの紫のスライムをたらいで混ぜている画面。下に透明のり、白のり、雲のり、バター粘土が並ぶ" loading="lazy" decoding="async"><figcaption>スライムシミュレーターは17枠を受け取った上位4本のひとつ。のりを選んで自分で混ぜます。</figcaption></figure></section>
+<section id="s2"><h2>偏りを生んだ2つのルール</h2>
+<p>1つ目は順番です。次の枠を選ぶルールが、主力のゲーム、つまり好調なゲームを先頭に置いていました。自動なので毎回同じ列の前から取っていき、後ろのゲームには順番が回ってきません。</p>
+<p>2つ目は判定のしかたでした。ストア訪問が200に届かないゲームは、28日待ったあげく結果なしの「保留」で閉じられていたのです。訪問が少ないから手を入れたいのに、訪問が少ないせいで何も学べないまま1か月が過ぎていました。</p>
+<p>ログだけ見れば正常です。実験は始まり、終わっていましたから。私は動いていることだけを確かめて、どこで動いているかは数えていませんでした。</p>
+<figure><img src="/blog/img/aso-queue-88-of-112/onelife-room.jpg" alt="「一度きりの人生」の9歳の画面。夕焼けの見える部屋に、子どもといろいろな年齢の人物が並んでいる" loading="lazy" decoding="async"><figcaption>「一度きりの人生」。生まれた国で1年ずつ生きていくゲームで、この日まで実験は0枠でした。</figcaption></figure></section>
+<section id="s3"><h2>その日に変えた4つのこと</h2>
+<p>まず順番を逆にし、待つ時間を短くしました。人気スコア20以上の検索語で10位以内に入っている数を、私は「足場」と呼んでいます。今はこの足場が少ないゲームから枠を受け取ります。</p>
+<ul><li>順番: 好調なゲームから → 足場が少ないゲームから</li><li>頻度: 3日ごと → 毎日、枠数の上限なし</li><li>訪問が少ないゲーム: 28日後に保留 → 検索結果を直接測り、順位で判定</li><li>Google Playの判定: 14日 → 7日</li></ul>
+</section>
+<section id="s4"><h2>7日で足りるのか、先に確かめた</h2>
+<p>判定までの日数を半分にするのは不安でした。そこで、終わっていたGoogle Playの実験28枠を引っぱり出し、7日目の途中経過と14日目の判定を並べてみたところ、20枠で一致し、7日目に勝っていた15枠のうち13枠は最後まで勝っていました。</p>
+<p>完璧ではありません。8枠は結果が変わっています。それでも勝ちの大半はそのまま残ったので、浮いた1週間をまだ手をつけていないゲームに使うことにしました。</p>
+</section>
+<section id="s5"><h2>1か月後の台帳</h2>
+<p>12月23日に数え直しました。11月26日以降に始めた実験は1,164枠、そのうち上位4本の分は181枠です。0枠だったクリッターパークが71枠、チーチーの森のキャンプが37枠、「一度きりの人生」が18枠を受け取りました。表の真ん中の列はその日の台帳にあった枠、右の列は1か月で積み上がった枠なので、数より割合で見てください。</p>
+<div class="tbl"><table><thead><tr><th>ゲーム</th><th>11月26日の台帳</th><th>以降に始めた実験</th></tr></thead><tbody><tr><td>上位4本の合計</td><td>88枠 (79%)</td><td>181枠 (16%)</td></tr><tr><td>クリッターパーク</td><td>0枠</td><td>71枠</td></tr><tr><td>チーチーの森のキャンプ</td><td>0枠</td><td>37枠</td></tr><tr><td>一度きりの人生</td><td>0枠</td><td>18枠</td></tr><tr><td>全体</td><td>112枠</td><td>1,164枠</td></tr></tbody></table></div>
+<figure><img src="/blog/img/aso-queue-88-of-112/camp-morning.jpg" alt="チーチーの森のキャンプの朝。テントとたき火のそばでクマとキツネが魚を頼み、手前ににんじん畑がある" loading="lazy" decoding="async"><figcaption>チーチーの森のキャンプの朝。動物のお客が来て、魚やにんじんを頼んできます。</figcaption></figure></section>
+<section id="s6"><h2>順位は上がったが、インストール増は確認できなかった</h2>
+<p>判定まで進んだ916枠を検索順位で分けると、勝ち110、変化なし609、保留143、負け54でした。3回に2回は、文言を変えても順位が動いていません。</p>
+<p>もっとこたえたのはその先です。110枠の勝ちは順位の勝ちで、文言実験のおかげでインストールが増えたと確認できたものは1件もありませんでした。実験を必要なゲームまで届けることと、そのゲームを入れる人が増えることは別の問題だったのに、前者を解けば後者もついてくると期待していたのです。</p>
+<p>そこで12月22日、毎日回していた文言実験を4週間止めました。代わりに毎週月曜と木曜、1枚目のスクリーンショットと星評価と国別の検索語を似たゲームと比べ、大きく負けているところを抜き出してまとめて直します。2027年1月19日に、止めた4週間とその前を比べる予定です。止めても何も変わらなければ、それも答えになります。</p>
+</section>
+<section id="s7"><h2>自動で回しているものがあるなら</h2>
+<p>今は3つを分けて確かめています。動いているか。必要な場所で動いているか。それで、欲しかった数字は動いたか。1つ目にはいつも「はい」と言えました。2つ目を数えたのは11月26日が最初で、3つ目にはまだ「はい」と答えられません。</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>アプリのASO対策とは何ですか?</summary><p>アプリストア最適化のことです。この記事では、ストアのタイトル、短い説明、長い説明を変えて検索順位を上げる作業を指しています。</p></details><details><summary>ASO対策で順位が上がればインストールも増えますか?</summary><p>私の台帳からは、増えるとは言えません。判定した916枠のうち110枠が順位で勝ちましたが、文言実験でインストールが増えたと確認できたものはありませんでした。</p></details><details><summary>ASO対策の効果は何日で判定しますか?</summary><p>Google Playでは14日から7日に縮めました。過去の28枠のうち20枠で7日目と14日目の判定が一致し、7日目に勝っていた15枠中13枠が最後まで勝ったからです。自分のゲームで測った値なので、ほかのアプリにも当てはまるとは言えません。</p></details><details><summary>アクセスの少ないアプリのASO対策は、やり方を変えるべきですか?</summary><p>私は判定方法を変えました。訪問がたまるのを待たず、狙った検索語で何位かを直接測ります。以前はストア訪問が200未満だと、28日後に結果なしで閉じていました。</p></details></section>
+    
+    
+    
+    <section class="more"><h2>ほかの記事</h2><div class="cards"><a class="pcard" href="/ja/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>温泉・銭湯が題材のゲーム8本、ストア表記で比べました</b><span class="pc-desc">温泉や銭湯が題材のゲームを、Steam、Google Play、App Storeの表記で1つの表にまとめました。価格、評価、放置系かどうか、韓国語・日本語対応を比べ、自社ゲームの弱点も書いています。</span></a><a class="pcard" href="/ja/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ja.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>オフラインで遊べる放置系タイクーン、ストア表記で選んだ8本</b><span class="pc-desc">オフラインで遊べる放置系タイクーンを、Google Playとアプリストアの表記で選別しました。タグ、説明文、価格、広告を1つの表で比べ、自社ゲームの弱点も書いています。</span></a><a class="pcard" href="/ja/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-ja.jpg" alt="" loading="lazy"><span class="pc-type">似ているゲーム</span><b>カイロソフトの次は何を遊ぶ？好きだった要素で選ぶおすすめ14本</b><span class="pc-desc">カイロソフトを遊び尽くした人向けに、次のゲームを「短く育てる楽しさ・お店と店員を育てる楽しさ・住人の人生を眺める楽しさ・配置パズル」の4つに分けて選びました。Steamの定価と評価、対応言語を確認した14本を載せています。</span></a><a class="pcard" href="/ja/blog/best-pc-cafe-games-2026/"><img src="/blog/img/best-pc-cafe-games-2026/hero.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>ネットカフェ経営ゲーム 2026、iPhone も含めた17本</b><span class="pc-desc">ネットカフェを経営するシミュレーターを iPhone・Android・Steam で17本選びました。ストアページで直接確認した価格・評価・オフライン表記と、自作ゲームの弱点も載せています。</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>新作ゲームと小さなお知らせを、月に1回ほどお届けします。</p><input type="email" name="email" required placeholder="メールアドレス" aria-label="メールアドレス"><input type="hidden" name="embed" value="1"><button type="submit">購読する</button></form></section>
+<div class="langs"><div class="langs-in"><span>他の言語</span><a href="/en/blog/aso-queue-88-of-112/" hreflang="en" lang="en">English</a><a href="/ko/blog/aso-queue-88-of-112/" hreflang="ko" lang="ko">한국어</a><b>日本語</b><a href="/zh-Hant/blog/aso-queue-88-of-112/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>アプリのASO対策はずっと回っていたのに、必要なゲームには1枠もなかった</title>
+    <link>https://dumbgamelab.com/ja/blog/aso-queue-88-of-112/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/aso-queue-88-of-112/</guid>
+    <pubDate>Tue, 22 Dec 2026 15:00:00 GMT</pubDate>
+    <description>個人開発のゲームでASO対策の文言実験を自動で回したら、112枠中88枠が上位4本に集中していました。順番を逆にして1か月で1,164枠を回した結果と、その実験を止めた理由を数字で書きます。</description>
+  </item>
+  <item>
     <title>洞窟の鍾乳石をゴムのハンマーでたたいて弾くオルガンがある</title>
     <link>https://dumbgamelab.com/ja/blog/stalacpipe-organ-cave/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/stalacpipe-organ-cave/</guid>
@@ -222,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/slime-touch-sites-and-free-games/</guid>
     <pubDate>Tue, 08 Dec 2026 15:00:00 GMT</pubDate>
     <description>スライムを触るサイトと、無料でダウンロードなしのスクイーズゲーム系サイト7つをGalaxy Z Flip5のChromeで開き、こすって機内モードでも開き直しました。無料アプリ3本の最初の画面も記録しています。</description>
-  </item>
-  <item>
-    <title>地図には、迷子のデータが集まる偽の島がある</title>
-    <link>https://dumbgamelab.com/ja/blog/null-island/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/null-island/</guid>
-    <pubDate>Tue, 08 Dec 2026 15:00:00 GMT</pubDate>
-    <description>緯度0度、経度0度は島が一つもない海だが、座標が抜けたデータが集まり、ヌルアイランドという名前がついた。その場所にはソウルという観測ブイもつながれていた。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/null-island-map.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
