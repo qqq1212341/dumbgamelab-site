@@ -37,7 +37,7 @@ const Export = (() => {
   async function render({ clip, act = 0, watermark = true, onProgress }) {
     const adlib = P.adlib;
     const recording = line => adlib ? adlib.audio[line.id] : Party.take(line, act);
-    const names = [...new Set(clip.cuts.flatMap((c) => Scene.lipImages(c.img))), "plaque", "frame", "bg-stage", ...P.players.map(faceOf)];
+    const names = [...new Set(clip.cuts.flatMap((c) => Scene.lipImages(c.img))), "plaque", "frame", "bg-stage", ...P.players.map(faceOf), ...Audience.laughs.map((n) => "aud-" + n)];
     const pics = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await img(n)])));
     /* 움직이는 컷 영상 — 실시간으로 굽기 때문에 컷이 바뀔 때 감고 틀어 두면 그대로 그려진다 */
     const films = {};
@@ -60,6 +60,10 @@ const Export = (() => {
     rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
     const done = new Promise((ok) => { rec.onstop = () => ok(new Blob(chunks, { type: rec.mimeType || type || "video/webm" })); });
 
+    /* 끝에 객석 웃음 2.2초 — 영상만 퍼져도 «여기서 웃는 거다»가 남는다. 말이 없는 판·이어 더빙은 없이 끝난다 */
+    const last = clip.lines[clip.lines.length - 1], lastTake = recording(last);
+    const laugh = !adlib && lastTake && AudioKit.voiceSpan(lastTake.buffer) ? await Sound.load("laugh") : null;
+    const TAIL = laugh ? 2.2 : 0.3;
     const t0 = c.currentTime + 0.15;
     const srcs = [];
     for (const line of clip.lines) {
@@ -72,14 +76,15 @@ const Export = (() => {
       if (at >= 0) s.start(t0 + at); else s.start(t0, -at);
       srcs.push(s);
     }
+    if (laugh) { const s = c.createBufferSource(); s.buffer = laugh; s.connect(dest); s.start(Math.max(c.currentTime, t0 + clip.dur - 0.15)); srcs.push(s); }
     rec.start(200);
 
     const sw = W - 120, sh = Math.round(sw * 2 / 3), sx = 60, sy = 340;
     let puff = 0;
-    const paintAt = (t) => {
+    const paintAt = (t, over = 0) => {
       const bg = pics["bg-stage"];
       if (bg) { const s = Math.max(W / bg.width, H / bg.height); g.drawImage(bg, (W - bg.width * s) / 2, 0, bg.width * s, bg.height * s); }
-      const line = clip.lines.filter((l) => t >= l.start - 0.1 && t <= l.end + 0.2).pop();   // 겹치면 다음 대사가 이긴다
+      const line = over > 0.15 && laugh ? null : clip.lines.filter((l) => t >= l.start - 0.1 && t <= l.end + 0.2).pop();   // 겹치면 다음 대사가 이긴다
       const tk = line && recording(line);
       const v = tk && tk.buffer ? Scene.loud(tk.buffer, t - (tk.recAt - CONFIG.latency)) : 0;
       const now = Scene.cutOf(clip, t), fv = now.vid && films[now.vid];
@@ -136,6 +141,16 @@ const Export = (() => {
         g.font = pop(66);
         wrap(g, line.text, W - 150).forEach((row, i) => g.fillText(row, W / 2, sy + sh + 235 + i * 84));
       }
+      if (laugh && over > 0) {
+        const pic = pics["aud-" + Audience.laughs[Math.floor(over / 0.17) % 2]], aw = W - 88, ah = aw / 3, ay = sy + sh + 100;
+        if (pic) {
+          g.save();
+          g.beginPath(); g.roundRect(44, ay, aw, ah, 30); g.clip(); // shape-ok: 객석 그림 칸 자르기
+          g.drawImage(pic, 44, ay, aw, ah);
+          g.restore();
+          g.lineWidth = 7; g.strokeStyle = "#141038"; g.stroke(); // shape-ok: 객석 칸 테
+        }
+      }
       if (watermark && pics.plaque) {
         const ww = 300, wh = ww * 339 / 1134;
         g.globalAlpha = 0.9;
@@ -156,9 +171,9 @@ const Export = (() => {
       const start = performance.now() + 150;
       const tick = () => {
         const t = Math.max(0, (performance.now() - start) / 1000);
-        paintAt(Math.min(t, clip.dur));
-        if (onProgress) onProgress(Math.min(1, t / clip.dur));
-        if (t >= clip.dur + 0.3) { ok(); return; }
+        paintAt(Math.min(t, clip.dur), t - clip.dur);
+        if (onProgress) onProgress(Math.min(1, t / (clip.dur + TAIL)));
+        if (t >= clip.dur + TAIL) { ok(); return; }
         requestAnimationFrame(tick);
       };
       tick();

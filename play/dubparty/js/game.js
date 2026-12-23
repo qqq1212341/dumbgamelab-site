@@ -85,6 +85,8 @@ const Party = {
   },
 
   role(id) { return P.clip.roles.find((r) => r.id === id); },
+  /** 아직 안 연 장면의 배역 */
+  roleIn(clip, id) { return clip.roles.find((r) => r.id === id); },
 
   /** 시사 막 수 = 한 배역에 붙은 사람 수의 최댓값(VS 면 2막) */
   acts() {
@@ -144,11 +146,16 @@ const Game = {
   clips(mode) { Party.create(mode); Screens.clips(); },
   async quick(clip, auto = false) {
     const here = UI.token();
+    /* 상대 원음을 받는 동안엔 판(P)을 안 바꾼다 — 그 사이 커튼콜 «목소리 바꾸기»가 빈 배역 판으로 녹음실을 열어
+       linesOf(0)[0] 이 undefined → screens-booth «reading 'role'»(지문 c784572687aa8968). 다 받은 뒤 한 번에 갈아 끼운다 */
+    const got = { clip };
+    const quick = await Party.partners(got);
+    if (UI.token() !== here) return;
     const p = Party.create("solo");
     p.clip = clip;
-    p.quick = await Party.partners(p);
-    p.auto = p.quick && auto;
-    if (UI.token() !== here || P !== p) return;
+    p.partners = got.partners;
+    p.quick = quick;
+    p.auto = quick && auto;
     Game.pickClip(clip);
   },
   /** 한 줄 더빙 줄 — 열린 장면을 팩 순서로 돌며 방금 장면 다음 것(이번 실행에서 한 장면은 한 번씩) */

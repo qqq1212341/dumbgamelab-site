@@ -1,5 +1,5 @@
 "use strict";
-/* Dumb Game Lab — 트래킹/애널리틱스 (web-capacitor 게임 공용 / 드롭인)
+/* 트래킹/애널리틱스 (web-capacitor 공용 / 찍어내기 틀 core/templates/app-factory 사본)
  *
  * 플레이어 *행동* 데이터(세션·진행도·이탈·수익·리텐션)를 수집한다.
  * 그로스(9단계) '진단 렌즈' — 손님(플레이어)이 어디서 이탈하나? — 의 데이터 소스.
@@ -30,7 +30,7 @@
         측정 ID 는 DGL 공용이고 게임 구분은 오직 이 값이다 — 에러도 경고도 없이
         새 게임의 first_open·플레이 이벤트가 통째로 다른 게임 버킷에 들어간다.
         (엔진 템플릿에 실제 출시 게임 슬러그가 박혀 있던 것을 2026-08-10 검증에서 잡았다.) */
-  var GAME = 'dubparty';                        // 게임 슬러그 — 모든 이벤트에 game= 로 부착
+  var GAME = 'dubparty';                  // 게임 슬러그 — 모든 이벤트에 game= 로 부착
   // ▲▲▲ ────────────────────────────────────────────────────────
 
   // placeholder('G-XXXX…') 이면 미설정으로 간주 → 네트워크 태그 미주입, 콘솔 로그만.
@@ -40,7 +40,7 @@
      "이 게임 지표가 왜 없지"로 발견된다(그때는 이미 데이터가 섞여 있다). */
   if (GAME === 'CHANGEME') {
     console.error(
-      '[DGL.analytics] ★ GAME 슬러그를 안 바꿨다 — prototype/js/analytics.js 의 GAME 을 ' +
+      '[DGL.analytics] ★ GAME 슬러그를 안 바꿨다 — public/js/analytics.js 의 GAME 을 ' +
       '이 게임 슬러그로 교체해라. 지금 상태로 출시하면 지표를 구분할 수 없다.'
     );
   }

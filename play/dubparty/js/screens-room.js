@@ -123,6 +123,14 @@ const RoomPlay = {
     }
   },
 
+  /** 방이 서버에서 사라졌다 — 녹음·시사·결과를 보는 중이면 끊지 않고, 방 답을 기다리는 화면이면 홈으로 */
+  onGone(byMe) {
+    const scr = UI.root().dataset.screen;
+    if (!["room-lobby", "room-wait", "popcorn", "room-vote"].includes(scr) && !(byMe && scr === "curtain")) return;
+    RoomPlay.leave();
+    UI.toast(__t('그런 방이 없어요'));
+  },
+
   leave() { Net.leave(); clearTimeout(RoomPlay.startTimer); RoomPlay.startTimer = null; P = null; Game.home(); },
 
   async share() {
@@ -140,6 +148,7 @@ const RoomPlay = {
   },
 };
 Net.onState(RoomPlay.onState);
+Net.onGone(RoomPlay.onGone);
 
 Object.assign(Screens, {
   /** 방 입구 — 내 얼굴·이름 + 방 만들기 · 코드 넣기 */
@@ -220,6 +229,7 @@ Object.assign(Screens, {
   /** 대기실(방) — 사람별 진행 막대는 서버가 센 녹음 수 · 다 끝나면 완성본을 받고 방장이 시사를 튼다 */
   roomWait() {
     const s = Net.state;
+    if (Net.gone) { RoomPlay.leave(); UI.toast(__t('그런 방이 없어요')); return; }
     const all = s.progress.every((p) => p.done);
     const done = s.progress.filter((p) => p.done).length;
     const host = Net.me === 0;

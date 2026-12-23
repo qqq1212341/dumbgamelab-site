@@ -8,13 +8,14 @@ Object.assign(Screens, {
     const acts = Party.acts();
     UI.show("premiere", `
       ${UI.plaque(__t('시사'))}
-      ${UI.steps(3)}
+      ${P.auto ? "" : UI.steps(3)}
       <div class="body">
         ${UI.marquee(`<img class="scene" id="sceneImg" src="${IMG(clip.cuts[0].img)}" alt="">
           <div class="scene-hud"><span class="chip">${acts > 1 ? __t('{0}막 VS', k + 1) : UI.esc(clip.title)}</span><span class="speaker" id="speaker" hidden></span></div>`)}
         <div class="playbar">${UI.icon("play")}<span id="timeTag">${UI.fmt(0)} / ${UI.fmt(clip.dur)}</span><div class="bar"><i id="playFill" style="width:0%"></i></div></div>
         <div class="sub-line gm-card" id="subLine"></div>
-        <div class="cast-row" id="castRow">${(P.quick ? [Party.role(clip.lines[clip.lines.length - 1].role)] : clip.roles).map((r) => { const p = P.players[Party.speaker({ role: r.id }, k)]; return `<span class="cast" data-role="${r.id}">${UI.av(p, "sm")}${UI.esc(p.name)}<span>${UI.esc(r.short)}</span></span>`; }).join("")}</div>
+        ${Audience.html()}
+        <div class="cast-row" id="castRow">${P.auto ? "" : (P.quick ? [Party.role(clip.lines[clip.lines.length - 1].role)] : clip.roles).map((r) => { const p = P.players[Party.speaker({ role: r.id }, k)]; return `<span class="cast" data-role="${r.id}">${UI.av(p, "sm")}${UI.esc(p.name)}<span>${UI.esc(r.short)}</span></span>`; }).join("")}</div>
       </div>
       <footer class="foot">
         ${room ? "" : __t('<button class="btn btn-blue" data-act="again">다시 보기</button>')}
@@ -40,7 +41,11 @@ Object.assign(Screens, {
       const tk = Party.take(line, k);
       if (tk && tk.buffer) sounds.push({ buffer: tk.buffer, t: tk.recAt - CONFIG.latency });
     }
-    let shown = null;
+    let shown = null, spoke = null;   // spoke = 방금 끝난 대사(객석이 한 번만 반응한다)
+    const mine = (l) => !(P.partners && P.partners[l.id]);
+    const own = clip.lines.filter(mine), punch = own[own.length - 1];
+    let cue = null;
+    if (punch) cueOf(clip, punch).then((c) => { cue = c; });
     const next = () => (k + 1 < acts ? Screens.premiere(k + 1, replay) : replay ? Screens.curtain() : Game.afterPremiere());
     const here = UI.token();
     Scene.play(clip, from, clip.dur, {
@@ -55,21 +60,72 @@ Object.assign(Screens, {
             const p = P.players[Party.speaker(line, k)];
             speaker.innerHTML = (P.partners && P.partners[line.id]) ? `<b>${UI.esc(Party.role(line.role).name)}</b>` : `${UI.av(p, "sm")}<b>${UI.esc(p.name)}</b>`;
             speaker.hidden = false;
-            sub.textContent = line.text;
+            sub.classList.toggle("mine", mine(line));
+            if (mine(line)) sub.innerHTML = Caption.words(__t(line.text)); else sub.textContent = line.text;
             castRow.querySelectorAll(".cast").forEach((c) => c.classList.toggle("on", !(P.partners && P.partners[line.id]) && c.dataset.role === line.role));
           } else {
             speaker.hidden = true;
-            sub.textContent = "";
+            if (!punch || t < punch.end) { sub.textContent = ""; sub.classList.remove("mine"); }   // 마지막 내 대사는 객석이 웃는 동안 그대로 둔다
           }
+        }
+        if (line && mine(line)) speak(line, t);
+        /* 객석 — 앞 배우가 판을 깔면 놀라고, 내 대사가 끝나면 웃는다(마지막 대사는 finale 가 받는다) */
+        const over = clip.lines.filter((l) => t > l.end).pop();
+        if (over && over !== spoke) {
+          spoke = over;
+          const after = clip.lines[clip.lines.indexOf(over) + 1];
+          if (over !== punch && mine(over)) Audience.set("laugh", 900);
+          else if (after && mine(after)) Audience.set("gasp", 900);
         }
       },
       onEnd: () => {
         document.getElementById("goBtn").removeAttribute("aria-disabled");
-        if (P.auto && !replay) return next();
+        if (!room && !replay && punch) return finale();
+        if (punch) Audience.set("clap");
         if (room) setTimeout(() => { if (UI.token() === here) next(); }, 1200);
       },
       onAbort: () => document.getElementById("goBtn").removeAttribute("aria-disabled"),
     });
+
+    /** 내 대사 자막 — 녹음에서 말이 난 구간에 맞춰 낱말이 나온다 */
+    function speak(line, t) {
+      const tk = Party.take(line, k), span = tk && tk.span ? takeSpan(tk) : { on: line.start, off: line.end };
+      Caption.reveal(sub, (t - span.on) / Math.max(0.3, (span.off - span.on) * 0.85));
+    }
+
+    /** 끝 — 객석이 터진다 → «한 번 더!»(내 대사만 얼굴을 당겨 다시) → 박수 → 커튼콜. 말이 없었으면 객석이 머쓱해하고 바로 넘어간다 */
+    function finale() {
+      const tk = Party.take(punch, k);
+      const wait = (ms, fn) => setTimeout(() => { if (UI.token() === here) fn(); }, ms);
+      const done = () => { if (P.mode === "solo") next(); };   // 파티는 «투표하기»를 사람이 누른다
+      if (!tk || !tk.span) {
+        Audience.set("flat"); Sound.sfx("awkward");
+        return wait(1700, done);
+      }
+      Audience.set("laugh"); Sound.sfx("laugh");
+      wait(1150, () => {
+        const box = img.parentElement, face = Party.role(punch.role).portrait, at = Scene.cutOf(clip, (punch.start + punch.end) / 2).img;
+        /* 얼굴 자리는 그 그림이 지금 컷일 때만 안다 — 아니면 위쪽 가운데로 당긴다 */
+        box.style.setProperty("--px", (face && face.img === at ? face.x : 50) + "%");
+        box.style.setProperty("--py", (face && face.img === at ? face.y : 32) + "%");
+        box.classList.add("punch");
+        const tag = document.createElement("b");
+        tag.className = "once-more";
+        tag.textContent = __t('한 번 더!');
+        box.append(tag);
+        sub.classList.add("mine");
+        sub.innerHTML = Caption.words(__t(punch.text));
+        Audience.set("idle");
+        const span = takeSpan(tk);
+        const from = Math.max(0, Math.min(punch.start, span.on) - 0.25);
+        Scene.play(Scene.only(clip, punch, from), from, Math.min(clip.dur, Math.max(punch.end, span.off) + 0.15), {
+          img, sounds: [{ buffer: tk.buffer, t: tk.recAt - CONFIG.latency }],
+          onTick: (t) => speak(punch, t),
+          onEnd: () => { Audience.set("clap"); Sound.sfx("ovation"); wait(1500, done); },
+          onAbort: done,
+        });
+      });
+    }
   },
 
   /** 투표 — 한 폰을 돌린다. 남이 뭘 골랐는지는 끝까지 가린다 */
@@ -106,20 +162,7 @@ Object.assign(Screens, {
       drop: async (el) => { if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = __t('정말 지우기'); return; } await Dubs.remove(P.dub.id); Dubs.back(); },
       again2: () => Net.act("again").catch(() => {}),
     });
-    if (P.auto && !P.dub) {
-      const edit = document.createElement("button");
-      edit.className = "btn btn-blue";
-      edit.dataset.act = "edit";
-      edit.textContent = __t('목소리 바꾸기');
-      const root = UI.root();
-      root.classList.add("quick-result");
-      root.querySelector(".plaque-title").textContent = __t('내 더빙 완성!');
-      const caption = document.createElement("div");
-      caption.className = "sub-line gm-card";
-      caption.textContent = P.clip.lines[P.clip.lines.length - 1].text;
-      root.querySelector(".best-title").replaceWith(caption);
-      root.querySelector(".podiums").replaceWith(edit);
-    }
+    if (P.auto && !P.dub) Screens.quickResult();
     Screens.curtainAttend(UI.root());   // 출석 띠(daily.js) — 오늘 몫·내일 몫
     /* 복귀 알림 — 이 판을 «내 기록»으로 남기고, 첫 시사를 끝낸 이 자리에서 허락을 한 번 묻는다(notify.js) */
     if (!P.dub && typeof NOTIFY !== "undefined" && NOTIFY) { NOTIFY.remember(); const here = UI.token(); setTimeout(() => { if (UI.token() === here) NOTIFY.ask("show_done"); }, 1200); }

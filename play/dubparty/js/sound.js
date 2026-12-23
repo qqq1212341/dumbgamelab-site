@@ -19,7 +19,8 @@ const Sound = (() => {
     adlib: ["show", DUCK], premiere: ["show", DUCK], vote: ["show", 1], curtain: ["show", 1],
     settings: ["lobby", 0.6], shop: ["lobby", 1], pack: ["lobby", 1], save: ["show", 0.5],
   };
-  const FILES = { lobby: "bgm_lobby", show: "bgm_show", tap: "sfx_tap", vote: "sfx_vote", curtain: "sfx_curtain" };
+  const FILES = { lobby: "bgm_lobby", show: "bgm_show", tap: "sfx_tap", vote: "sfx_vote", curtain: "sfx_curtain",
+    laugh: "sfx_laugh", ovation: "sfx_ovation", awkward: "sfx_awkward" };   // 객석(실제 관객 녹음 · Freesound CC0)
   const buf = {};
   let bus = null, sfxBus = null;
   let cur = null;   // { name, src }
@@ -114,7 +115,11 @@ const Sound = (() => {
     const c = AudioKit.ac();
     const src = c.createBufferSource();
     src.buffer = b;
-    src.connect(sfxBus);
+    /* 객석 소리는 되풀이되는 내 목소리·팡파르와 겹친다 — 목소리를 덮지 않게 낮춘다 */
+    const g = c.createGain();
+    g.gain.value = { laugh: 0.6, ovation: 0.55, awkward: 0.7 }[name] || 1;
+    src.connect(g);
+    g.connect(sfxBus);
     src.start();
   }
 
@@ -149,5 +154,5 @@ const Sound = (() => {
     if (track && unlocked) level(BGM * mul);
   }
 
-  return { onScreen, tap, sfx, state: snapshot, volumes };
+  return { onScreen, tap, sfx, load, state: snapshot, volumes };
 })();

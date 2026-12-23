@@ -1,9 +1,10 @@
 "use strict";
-/* 더빙 파티 — «친구 폰으로» 방 서버 통로(server/worker.js). 방 상태는 1초마다 읽는다(폴링) · 녹음은 줄마다 올린다.
+/* 더빙 파티 — «친구 폰으로» 방 서버 통로(server/worker.js). 방 상태는 1초마다 읽고(폴링) 조용하면 뜸하게 · 안 보이면 멈춘다 · 녹음은 줄마다 올린다.
  * 주소 = CONFIG.roomApi · 시험은 ?api=<주소> 로 바꾼다. 서버 시각(state.now)으로 시계 차이를 재 시사를 같이 튼다. */
 const Net = (() => {
   const API = ((["localhost", "127.0.0.1"].includes(location.hostname) && new URLSearchParams(location.search).get("api")) || CONFIG.roomApi).replace(/\/$/, "");
   let code = null, token = null, me = -1, st = null, skew = 0, timer = null, listener = null;
+  let beat = 0, quiet = 0, gone = false, goneListener = null;
   const pending = new Set();
   const stats = { uploads: 0, uploadFails: 0, downloads: 0, downloadFails: 0, polls: 0 };
   window.__dpNet = stats;   // 자율 QA(qa/room-flow.mjs)가 읽는다
@@ -35,6 +36,7 @@ const Net = (() => {
     const [res, j] = await ask(API + path, { method, headers, body: raw ? body : body ? JSON.stringify(body) : undefined }, raw ? DEADLINE.media : DEADLINE.act,
       async (r) => { const t = await r.text(); try { return [r, JSON.parse(t)]; } catch (e) { return [r, { ok: false, err: "net" }]; } });
     if (j.state) take(j.state, t0);
+    if (token && j.err === "no-room") lost(true);
     mark("res", { path: method + " " + path.replace(/^\/v1\/room\/\w+/, ""), status: res.status, ok: !!j.ok, err: j.err, v: j.state && j.state.v, ms: Date.now() - t0 });
     if (!res.ok || !j.ok) { const e = new Error(j.err || "net"); e.code = j.err; throw e; }
     return j;
@@ -46,6 +48,7 @@ const Net = (() => {
     const changed = !st || st.v !== s.v || st.round !== s.round;
     if (changed) mark("state", { v: s.v, phase: s.phase, voted: s.voted });
     st = s;
+    quiet = changed ? 0 : quiet + 1;
     if (changed && listener) listener(st);
   }
 
@@ -55,19 +58,41 @@ const Net = (() => {
     code = j.code || code;
     token = j.token;
     me = j.me;
+    gone = false; quiet = 0;
     poll(true);
     return j;
   }
 
-  function poll(on) {
+  /* 다음 읽기까지(ms) — 10번 내리 그대로면 0.25초씩 늘린다. 상한은 시사 신호(+3초)를 놓치지 않는 선 */
+  const gap = () => Math.min(st && st.phase === "rec" ? 2000 : 3000, 1000 + Math.max(0, quiet - 10) * 250);
+
+  /** 폴링 켜기·끄기 — beat 가 바뀌면 날아가 있던 옛 요청은 다음 줄을 못 건다(고리 하나) */
+  function poll(on, wait = 1000) {
     clearTimeout(timer);
-    if (!on || !code) return;
+    const my = ++beat;
+    if (!on || !code || !token || gone || document.hidden) return;
     const tick = async () => {
       const t0 = Date.now();
-      try { stats.polls++; const j = await ask(`${API}/v1/room/${code}`, {}, DEADLINE.poll, (r) => r.json()); if (code && j.ok) take(j.state, t0); mark("poll", { v: j.state && j.state.v, ms: Date.now() - t0 }); } catch (e) { mark("poll", { err: String(e).slice(0, 60), ms: Date.now() - t0 }); }
-      if (code) timer = setTimeout(tick, 1000);
+      try {
+        stats.polls++;
+        const j = await ask(`${API}/v1/room/${code}`, {}, DEADLINE.poll, (r) => r.json());
+        if (my !== beat) return;
+        mark("poll", { v: j.state && j.state.v, err: j.err, ms: Date.now() - t0 });
+        if (j.ok) take(j.state, t0);
+        else if (j.err === "no-room") return lost(false);
+      } catch (e) { mark("poll", { err: String(e).slice(0, 60), ms: Date.now() - t0 }); }
+      if (my === beat) timer = setTimeout(tick, gap());
     };
-    timer = setTimeout(tick, 1000);
+    timer = setTimeout(tick, wait);
+  }
+  /* 화면이 안 보이면 멈추고, 돌아오면 바로 한 번 읽는다 */
+  document.addEventListener("visibilitychange", () => { quiet = 0; poll(!document.hidden, 0); });
+
+  /** 서버에 방이 없다(24시간 뒤 지움) — 폴링을 끝내고 화면에 알린다. byMe = 내가 누른 일의 답 */
+  function lost(byMe) {
+    gone = true;
+    poll(false);
+    if (goneListener) goneListener(byMe);
   }
 
   /** 녹음 한 줄 올리기 — 실패하면 1초 쉬고 두 번 더 */
@@ -111,8 +136,10 @@ const Net = (() => {
     setClip: (clip) => call("POST", `/v1/room/${code}/clip`, { clip: clipBody(clip) }),
     upload, getTake,
     flush: () => Promise.all([...pending]),
-    leave() { poll(false); joinKey = joinCode = null; code = token = st = null; me = -1; },
+    leave() { poll(false); joinKey = joinCode = null; code = token = st = null; me = -1; gone = false; },
     onState(fn) { listener = fn; },
+    onGone(fn) { goneListener = fn; },
+    get gone() { return gone; },
     serverNow: () => Date.now() + skew,
     get code() { return code; },
     get me() { return me; },

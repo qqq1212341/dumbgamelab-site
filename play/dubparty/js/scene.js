@@ -92,10 +92,11 @@ const Scene = (() => {
    * from→to 를 돈다. sounds = [{ buffer, t }] (t = 장면 시각, 그 순간 소리 시작 · 음수면 앞을 자르고 시작)
    * onTick(t) 매 프레임 · onEnd() 끝.
    */
-  function play(clip, from, to, { sounds = [], onTick, onEnd, onAbort, img } = {}) {
+  function play(clip, from, to, { sounds = [], onTick, onEnd, onAbort, img, mute = false } = {}) {
     stop();
-    const t0 = sounds.length ? AudioKit.ac().currentTime + 0.05 : 0;
-    for (const s of sounds) {
+    /* mute = 소리는 안 내고 입 모양만 맞춘다(커튼콜 되풀이) */
+    const t0 = sounds.length && !mute ? AudioKit.ac().currentTime + 0.05 : 0;
+    if (!mute) for (const s of sounds) {
       const rel = s.t - from;
       if (s.t + s.buffer.duration < from) continue;
       if (rel >= 0) AudioKit.play(s.buffer, t0 + rel);
@@ -124,6 +125,12 @@ const Scene = (() => {
     return run;
   }
 
+  /** 대사 하나만 다시 볼 때의 장면 — 그 대사의 컷 하나로 처음부터 끝까지(일찍 말한 녹음이 앞 컷을 끌고 오지 않게) */
+  function only(clip, line, from) {
+    const mid = (line.start + line.end) / 2;
+    return { ...clip, cuts: [{ ...cutOf(clip, mid), t: from }] };
+  }
+
   const now = () => (run ? run.t : 0);
   if (window.DGL_PAUSE) {
     DGL_PAUSE.clock(now);
@@ -135,5 +142,5 @@ const Scene = (() => {
       if (abort) abort();
     });
   }
-  return { play, stop, paint, cutAt, cutOf, mouthAt, lipImages, loud, now, playing: () => !!run };
+  return { play, only, stop, paint, cutAt, cutOf, mouthAt, lipImages, loud, now, playing: () => !!run };
 })();
