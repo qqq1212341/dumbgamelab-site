@@ -2343,5 +2343,11 @@ window.__DGL_STRINGS={
 "주문한 건 언제 나오지?":"Đơn của tôi bao giờ xong thế?",
 "앗, 벌써 꽉 찼네!":"Ôi, đầy hết rồi!",
 "얼마나 더 기다려야 하지?":"Phải đợi bao lâu nữa đây?",
-"빈자리가 없네…":"Không còn chỗ trống…"
+"빈자리가 없네…":"Không còn chỗ trống…",
+"먼저 직원을 뽑아 주세요":"Hãy thuê nhân viên trước",
+"광고, 내 취향으로 볼래요?":"Xem quảng cáo theo sở thích nhé?",
+"광고 횟수는 그대로예요.\n관심 없는 광고만 줄어들어요.":"Số lần quảng cáo vẫn giữ nguyên.\nChỉ giảm bớt quảng cáo không phù hợp.",
+"광고 3번 봐 줘서 고마워요!":"Cảm ơn bạn đã xem 3 quảng cáo!",
+"좋아요":"Đồng ý",
+"지금처럼":"Như hiện tại"
 };
