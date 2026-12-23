@@ -9,6 +9,16 @@
   var svg = function (k) { return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">' + ICON[k] + '</svg>'; };
   var lang = d.documentElement.lang || 'en';
 
+  /* ── 게임 한 장: 화면 종류 고르기 ── */
+  var gk = $('[data-rf-gkind]');
+  if (gk) {
+    gk.hidden = false;
+    $('select', gk).addEventListener('change', function (e) {
+      var v = e.target.value;
+      $$('.rf-gshots .rf-tile').forEach(function (el) { el.hidden = !!v && el.getAttribute('data-kind') !== v; });
+    });
+  }
+
   /* ── 허브·화면 모음: 탭(화면·게임) · 필터(종류·장르·게임 체크) · 검색 · 정렬 · 모바일 시트 ── */
   var lay = $('.rf-lay');
   if (lay) {

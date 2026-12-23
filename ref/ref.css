@@ -149,6 +149,9 @@ body.rf.rf-lock{overflow:hidden}
 .rf-gh h1{margin-top:4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
 .rf-gh-sub{margin-top:2px;color:var(--ink2);font-size:13px}
 .rf-gshots{margin-top:16px}
+.rf-gkind{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--mute);font-size:14px;font-weight:600}
+.rf-gkind[hidden]{display:none}
+.rf-gkind select{min-height:44px;min-width:180px;padding:0 12px;border:1px solid #26262b;border-radius:10px;background:#17171a;color:var(--ink);font:inherit}
 .rf-facts{margin-bottom:8px;font-variant-numeric:tabular-nums}
 .rf-facts div{display:flex;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .rf-facts div:last-child{border-bottom:0}
