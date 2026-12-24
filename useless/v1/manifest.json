@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "106-0497992dab",
+ "version": "106-78242f2c01",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -1196,7 +1196,7 @@
   {
    "id": "tironian-et-seven",
    "day": 100,
-   "hash": "658fa273c3f6afe4",
+   "hash": "b76fce36cc16b35b",
    "ep": "episodes/tironian-et-seven.json",
    "i18n": {
     "en": "i18n/en/tironian-et-seven.json",
@@ -1208,7 +1208,7 @@
   {
    "id": "santorio-weighing-chair",
    "day": 101,
-   "hash": "92d9d04b181d5ecf",
+   "hash": "f0f405670ccc2a73",
    "ep": "episodes/santorio-weighing-chair.json",
    "i18n": {
     "en": "i18n/en/santorio-weighing-chair.json",
@@ -1220,7 +1220,7 @@
   {
    "id": "west-ford-space-needles",
    "day": 102,
-   "hash": "8a6cf7b389e4e25e",
+   "hash": "ca612716939fbc9e",
    "ep": "episodes/west-ford-space-needles.json",
    "i18n": {
     "en": "i18n/en/west-ford-space-needles.json",
@@ -1232,7 +1232,7 @@
   {
    "id": "clever-hans-pfungst-horse",
    "day": 103,
-   "hash": "e54296bde09b847f",
+   "hash": "0045a88593f7a794",
    "ep": "episodes/clever-hans-pfungst-horse.json",
    "i18n": {
     "en": "i18n/en/clever-hans-pfungst-horse.json",
@@ -1244,7 +1244,7 @@
   {
    "id": "siege-paris-pigeon-microfilm",
    "day": 104,
-   "hash": "731139de330ea206",
+   "hash": "5dfcbd24647f59e5",
    "ep": "episodes/siege-paris-pigeon-microfilm.json",
    "i18n": {
     "en": "i18n/en/siege-paris-pigeon-microfilm.json",
@@ -1256,7 +1256,7 @@
   {
    "id": "gomboc-self-righting",
    "day": 105,
-   "hash": "23a758b17056665b",
+   "hash": "841c06b231e0ee65",
    "ep": "episodes/gomboc-self-righting.json",
    "i18n": {
     "en": "i18n/en/gomboc-self-righting.json",
@@ -1268,7 +1268,7 @@
   {
    "id": "six-day-walking-craze",
    "day": 106,
-   "hash": "ec98d2c0c975bbc1",
+   "hash": "bc6fbc77d4672e46",
    "ep": "episodes/six-day-walking-craze.json",
    "i18n": {
     "en": "i18n/en/six-day-walking-craze.json",
