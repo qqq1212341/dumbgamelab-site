@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>A bell has been ringing since 1840. You can barely hear it</title>
+    <link>https://dumbgamelab.com/en/blog/oxford-electric-bell-1840/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/oxford-electric-bell-1840/</guid>
+    <pubDate>Thu, 24 Dec 2026 15:00:00 GMT</pubDate>
+    <description>A bell in Oxford&#39;s Clarendon Laboratory has run on two batteries since 1840. It has rung about 10 billion times.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/oxford-electric-bell-1840.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Idle games you can leave alone while you work</title>
     <link>https://dumbgamelab.com/en/blog/idle-games-to-play-while-working/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/idle-games-to-play-while-working/</guid>
@@ -219,14 +227,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/joystick-circle-not-following/</guid>
     <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
     <description>My mobile shooter&#39;s virtual joystick felt sluggish, so I tweaked deceleration first. Wrong suspect. The outer circle never followed the thumb. Here are the numbers I measured on a phone and the fix.</description>
-  </item>
-  <item>
-    <title>A Tiny Snail&#39;s Teeth on a Rock Are Stronger Than Spider Silk</title>
-    <link>https://dumbgamelab.com/en/blog/limpet-teeth/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/limpet-teeth/</guid>
-    <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
-    <description>Limpets scrape algae off rocks with iron mineral fiber teeth. A 2015 study measured them stronger than spider silk.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/limpet-teeth-rock.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

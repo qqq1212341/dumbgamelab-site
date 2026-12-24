@@ -7,6 +7,14 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>1840년부터 울린 종이 아직도 울린다. 소리는 거의 안 들린다</title>
+    <link>https://dumbgamelab.com/ko/blog/oxford-electric-bell-1840/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/oxford-electric-bell-1840/</guid>
+    <pubDate>Thu, 24 Dec 2026 15:00:00 GMT</pubDate>
+    <description>옥스퍼드 클래런던 연구소의 종은 1840년부터 건전지 두 개로 울리고 있다. 지금까지 약 100억 번 울렸다.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/oxford-electric-bell-1840.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>PC 주유소 시뮬레이터, 폰으로 이어 할 수 있을까</title>
     <link>https://dumbgamelab.com/ko/blog/is-there-a-mobile-gas-station-sim-pc-fans/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/is-there-a-mobile-gas-station-sim-pc-fans/</guid>
@@ -222,13 +230,6 @@
     <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
     <description>알코올은 눈화장 가루를 뜻하는 아랍어 알 쿠흘에서 왔다. 고운 가루를 가리키던 말이 증류한 물질로 넓어졌다가 술의 성분 에탄올을 가리키는 말로 좁아졌다.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/alcohol-kohl.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>2026 찜질방 요금, 지역마다 얼마일까</title>
-    <link>https://dumbgamelab.com/ko/blog/jjimjilbang-price-by-area-2026/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/jjimjilbang-price-by-area-2026/</guid>
-    <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
-    <description>2026년 찜질방 요금을 서울, 인천공항, 경기, 부산, 대구, 제주로 나눠 공식 요금표로 비교했습니다. 야간 요금이 붙는 시각, 따로 받는 찜질복, 시간 초과 요금처럼 표에 잘 안 보이는 돈까지 2026-12-10 기준으로 적었습니다.</description>
   </item>
 </channel>
 </rss>
