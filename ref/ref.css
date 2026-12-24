@@ -219,3 +219,5 @@ body.rf.rf-lock{overflow:hidden}
 @media(hover:hover){.rf-lb-b:hover{background:rgba(255,255,255,.22)}}
 @media(max-width:719px){.rf-lb-p,.rf-lb-nx{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 폰 상세: 화면 설명이 한 줄에서 잘리지 않게 두 줄 */
+@media (max-width:600px){.rf-gshots .rf-tile[data-o=l]{grid-row:span calc(var(--rs) + 1)}.rf-gshots .rf-tile figcaption{height:calc(var(--cap) + 16px)}.rf-gshots .rf-tile figcaption span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}
