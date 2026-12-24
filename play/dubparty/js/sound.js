@@ -16,7 +16,7 @@ const Sound = (() => {
     greenroom: ["lobby", 0.9], popcorn: ["lobby", 0.9],
     "room-menu": ["lobby", 1], "room-lobby": ["lobby", 1], "room-wait": ["lobby", 0.9], "room-vote": ["show", 1],
     booth: [null, 0],
-    "my-cut": [null, 0], "my-mark": [null, 0], "my-lines": [null, 0], "my-scene": ["lobby", 0.7],   // 손님 영상 소리를 듣는 화면
+    "my-intro": [null, 0], "my-cut": [null, 0], "my-mark": [null, 0], "my-lines": [null, 0], "my-scene": ["lobby", 0.7],   // 손님 영상 소리를 듣는 화면
     adlib: ["show", DUCK], premiere: ["show", DUCK], vote: ["show", 1], curtain: ["show", 1],
     settings: ["lobby", 0.6], shop: ["lobby", 1], pack: ["lobby", 1], save: ["show", 0.5],
   };

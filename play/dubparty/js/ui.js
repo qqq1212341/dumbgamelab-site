@@ -8,7 +8,7 @@ const UI = (() => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /** 게임 UI 문법(docs/UI-DIRECTION.md · src/stage-game.css)으로 옮긴 화면 — 한 회차에 한 화면씩 늘린다 */
-  const GAME_UI = new Set(["relay", "adlib", "booth", "premiere", "curtain", "save", "home", "clips", "roles", "handoff", "greenroom", "popcorn", "vote", "room-vote", "room-wait", "shop", "settings", "pack", "daily", "daily-done", "room-menu", "room-lobby", "my-cut", "my-mark", "my-lines", "my-scene", "scene-menu", "scene-share"]);
+  const GAME_UI = new Set(["relay", "adlib", "booth", "premiere", "curtain", "save", "home", "clips", "roles", "handoff", "greenroom", "popcorn", "vote", "room-vote", "room-wait", "shop", "settings", "pack", "daily", "daily-done", "room-menu", "room-lobby", "my-intro", "my-cut", "my-mark", "my-lines", "my-scene", "scene-menu", "scene-share"]);
 
   /** 화면 하나를 그린다 — handlers = { 이름: (el, ev) => … } */
   function show(name, html, handlers = {}) {

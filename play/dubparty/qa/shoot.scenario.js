@@ -48,6 +48,7 @@ window.__dglShoot = {
     { name: 'premiere', setup: async () => { party3(); fakeTakes(); Screens.premiere(0); }, settle: 3200 },
     { name: 'vote', setup: async () => { party3(); fakeTakes(); Screens.vote(1); }, settle: 400 },
     { name: 'curtain', setup: async () => { party3(); fakeTakes(); P.votes = [1, 0, 0]; Screens.curtain(); }, settle: 600 },
+    { name: 'my-intro', setup: async () => { state.plays = 1; Maker.pick('create'); }, settle: 2200 },
     { name: 'my-cut', setup: async () => { await myScene('cut'); }, settle: 900 },
     { name: 'my-mark', setup: async () => { await myScene('mark'); }, settle: 300 },
     { name: 'my-lines', setup: async () => { await myScene('lines'); }, settle: 500 },

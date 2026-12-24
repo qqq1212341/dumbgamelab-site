@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dubparty","build":"7951258c3c","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dubparty","build":"54bfb0e579","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -71,6 +71,8 @@
   window.addEventListener("error", function (e) { var t = e && e.target; if (t && t !== window && (t.src || t.href)) crumb("못 불러옴 " + String(t.src || t.href).split("/").pop()); }, true);
   window.addEventListener("unhandledrejection", function (e) {
     var r = e && e.reason;
+    /* 화면 전환 애니메이션이 취소된 것뿐 — 페이지는 그대로 넘어간다. 게임이 삼켜도 수집기가 <head> 맨 앞이라 먼저 받는다 → 여기서 거른다(합사주 · t-261223-jz3u) */
+    if (r && /^(Abort|InvalidState)Error$/.test(r.name) && /^(Transition was (skipped|aborted because of invalid state)|Skipping view transition because )/.test(r.message)) return;
     report("promise", (r && (r.message || r)) || "unhandled rejection", r && r.stack, "", 0, 0);
   });
   /* ── 브레드크럼 ── */
@@ -407,10 +409,28 @@
     }
     var recPriv = CFG.rec === 'mask' || (recAd && !adVisit && CFG.priv);
     var recOff = eea || CFG.rec === 0 || (recAd && !adVisit && !recPriv);
+    var beh = !!CFG.beh && !eea && (force || !navigator.webdriver); /* 우리 점검 로봇이 열지도에 섞이지 않게(시험은 ?dglSend=1) */
     function bareUrl(u) { return String(u || '').replace(/[?#].*$/, ''); }
     var noise = null; try { if (CFG.noise) noise = new RegExp(CFG.noise.re, CFG.noise.flags); } catch (e) {}
     /* 웹(앱 아님)에서만 남의 것인 오류 — 인스타·페북 인앱 브라우저의 자바 다리 끊김(crash/severity.mjs WEB_FOREIGN_MSG) */
     var webNoise = null; try { if (CFG.webNoise && !native) webNoise = new RegExp(CFG.webNoise.re, CFG.webNoise.flags); } catch (e) {}
+
+    /* 주소 꼬리에 생일·이름·메일이 붙는 앱(recordPrivate) — 이벤트에 실리는 모든 주소에서 광고 꼬리표만 남긴다(열지도는 주소가 «키»다) */
+    var KEEP = /^(utm_\w+|fbclid|gclid|gbraid|wbraid|cr|svc|test|qa)$/;
+    function tidyUrl(u) {
+      var m = /^(https?:\/\/[^?#]*)(\?[^#]*)?(#.*)?$/.exec(u); if (!m) return u;
+      var keep = (m[2] || '').slice(1).split('&').filter(function (x) { return KEEP.test(x.split('=')[0]); }).join('&');
+      var hash = (m[3] || '').split('?')[0].split('/').map(function (x) { return /^#?[a-z_-]{0,12}$|^(\d{1,2}|202\d)$/.test(x) ? x : ':id'; }).join('/');
+      return m[1] + (keep ? '?' + keep : '') + (hash.length > 2 ? hash : '');
+    }
+    function tidy(v, n) {
+      n = n || 0;
+      if (typeof v === 'string') return /^https?:\/\//.test(v) ? tidyUrl(v) : v;
+      if (!v || typeof v !== 'object' || n > 6 || v instanceof Date) return v;
+      if (Array.isArray(v)) return v.map(function (x) { return tidy(x, n + 1); });
+      if (v.event === '$snapshot') return v;
+      var o = {}; for (var k in v) o[tidyUrl(k)] = tidy(v[k], n + 1); return o;
+    }
 
     /* posthog-js 공식 스니펫(비동기 array.js) — 스크립트가 오기 전 부른 것은 stub 이 쌓아 둔다 */
     !function (t, e) {
@@ -429,9 +449,15 @@
     window.posthog.init(CFG.token, {
       api_host: CFG.host,
       person_profiles: 'identified_only',
-      autocapture: false,
-      capture_pageview: false,
-      capture_pageleave: false,
+      /* posthog.behavior(dgl.game.json) = 열지도·누름·헛누름·연타·내린 깊이·속도까지 — 글자와 이름표 속성은 안 싣는다. 유럽은 끔 */
+      autocapture: beh ? { dom_event_allowlist: ['click', 'submit'], capture_copied_text: false, element_attribute_ignorelist: ['href', 'value', 'title', 'alt', 'placeholder', 'aria-label', 'content', 'src', 'style'] } : false,
+      mask_all_text: beh,
+      capture_heatmaps: beh,
+      rageclick: beh,
+      capture_dead_clicks: beh,
+      capture_performance: beh ? { web_vitals: true } : undefined,
+      capture_pageview: beh ? 'history_change' : false,
+      capture_pageleave: beh,
       disable_surveys: true,
       opt_out_useragent_filter: force,   /* ?dglSend=1(검증)일 때만 헤드리스도 보낸다 */
       persistence: eea ? 'memory' : 'localStorage+cookie',
@@ -451,7 +477,8 @@
             var m = String(vals[0] || (list[0] && list[0].value) || pr.$exception_message || '');
             if (m && ((noise && noise.test(m)) || (webNoise && webNoise.test(m)))) return null;
           }
-        } catch (e) {}
+          if (beh && ev) ev = tidy(ev);
+        } catch (e) { if (beh) return null; /* 못 거른 건은 안 보낸다 */ }
         return ev;
       },
     });
@@ -499,7 +526,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"dubparty","build":"7951258c3c","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.dubparty","ios":"https://apps.apple.com/app/id6845386659"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"dubparty","build":"54bfb0e579","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.dubparty","ios":"https://apps.apple.com/app/id6845386659"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1096,7 +1123,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"7951258c3c","game":"dubparty"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"54bfb0e579","game":"dubparty"};</script>
 <meta name="description" content="undefined">
 <meta property="og:type" content="website">
 <meta property="og:title" content="undefined">

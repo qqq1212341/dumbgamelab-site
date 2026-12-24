@@ -8,7 +8,7 @@ const Maker = (() => {
   const track = (n, p) => funnelTrack("myclip_" + n, p);
   const $ = (s) => UI.root().querySelector(s);
   const muted = () => !!(window.DGL_AUDIO && DGL_AUDIO.muted(false));
-  let M = null, input = null, leave = null, picks = 0;
+  let M = null, input = null, leave = null, picks = 0, wake = null;
 
   const btn = (act, text, color, icon = "", extra = "") => `<button class="btn btn-${color}" data-act="${act}" ${extra}>${icon ? UI.icon(icon) : ""}<span>${UI.esc(text)}</span></button>`;
   const view = (inner = "") => `<div class="my-view gm-panel"><div class="my-screen" id="myScreen"></div>${inner}</div>`;
@@ -38,14 +38,60 @@ const Maker = (() => {
   }
   const quit = (ok) => { drop(); (leave || Hub.back)(ok); };
 
-  /** 홈·만들기에서 눌렀다 — 선택기는 누른 손길 안에서 바로 연다 */
+  /** 홈·만들기에서 눌렀다 — 만든 장면이 아직 없으면 완성 예시부터(12-24 실측: 곧장 선택기를 열면 24명 중 10명이 안 고르고 닫았다) */
   function pick(place, back) {
     leave = back || Hub.back;
+    if (MyClips.list.length) return choose(place);
+    track("intro", { place });
+    intro(place);
+  }
+
+  /* ── 예시 — 우리 장면 앞 세 마디를 두 번: ① 말하는 동안 막대가 차오른다 ② 같은 장면이 다른 목소리로 나온다. 소리는 첫 바퀴만 ── */
+  function intro(place) {
+    const clip = CLIPS[0], lines = clip.lines.slice(0, 3), to = lines[lines.length - 1].end + 0.1;
+    const roles = clip.roles.map((r) => r.id);
+    let dead = false, held = false, round = 0, timer = 0, voices = null;
+    UI.show("my-intro", `${UI.plaque(__t("내 영상으로 장면 만들기"))}
+      <div class="my-body"><div class="my-view gm-panel"><div class="my-screen"><img class="scene" id="demo" src="${IMG(clip.cuts[0].img)}" alt=""></div><span class="chip my-time">${__t("미리 듣기")}</span></div>
+        <p class="my-say" id="demoSay"></p>
+        <div class="my-track" id="track"></div>
+        <p class="my-step" id="demoStep"></p>
+      </div>
+      <footer class="foot">${btn("back", __t("뒤로"), "ghost")}${btn("choose", __t("영상 고르기"), "gold", "next")}</footer>`, {
+      back: () => quit(), choose: () => { rest(); choose(place); },
+      onLeave: () => { dead = true; wake = null; rest(); if (off) off(); },
+    });
+    const rest = () => { held = true; clearTimeout(timer); Scene.stop(); };
+    const seg = (l, end) => `<i class="my-seg r${roles.indexOf(l.role) + 1}" style="margin-left:${l.start / to * 100}%;width:${(end - l.start) / to * 100}%"></i>`;
+    function pass(dub) {
+      if (dead || held) return;
+      $("#demoStep").innerHTML = `${UI.icon(dub ? "mic" : "play")}<b>${dub ? __t("내 폰 영상에 목소리를 입혀요") : __t("말하는 동안 꾹 누르세요")}</b>`;
+      const next = () => { if (dub) round++; timer = setTimeout(() => pass(!dub), 700); };
+      Scene.play(clip, 0, to, {
+        img: $("#demo"), mute: round > 0 || muted(), onEnd: next, onAbort: () => {},
+        sounds: lines.map((l, i) => ({ t: l.start, buffer: voices && voices[i] && voices[i][dub ? 1 : 0] })).filter((x) => x.buffer),
+        onTick: (t) => {
+          const on = lines.find((l) => t >= l.start && t <= l.end);
+          $("#demoSay").textContent = on ? __t(on.text) : "";
+          $("#track").innerHTML = lines.filter((l) => dub || t > l.start).map((l) => seg(l, dub ? l.end : Math.min(t, l.end))).join("") + `<i class="my-head" style="margin-left:${Math.min(99, t / to * 100)}%"></i>`;
+        },
+      });
+    }
+    wake = () => { if (dead) return; held = false; clearTimeout(timer); pass(false); };
+    const off = window.DGL_PAUSE && DGL_PAUSE.on((p) => { if (p) rest(); else if (wake) wake(); });
+    AudioKit.ac();   // 누른 손길 안에서 소리를 연다
+    /* 원음을 못 받아도 그림·막대는 돈다 */
+    Promise.all(lines.map((l) => AudioKit.loadGuide(clip.id, l.id).then((b) => b && [b, AudioKit.voice(b, "hamster")]).catch(() => null)))
+      .then((v) => { voices = v; if (!held) pass(false); });
+  }
+
+  /** 선택기는 누른 손길 안에서 바로 연다 */
+  function choose(place) {
     if (!input) {
       input = document.createElement("input");
       input.type = "file"; input.accept = "video/*"; input.hidden = true; input.id = "myFile";
       input.addEventListener("change", () => { const f = input.files[0]; input.value = ""; if (f) take(f); });
-      input.addEventListener("cancel", () => track("pick", { result: "cancel" }));
+      input.addEventListener("cancel", () => { track("pick", { result: "cancel" }); if (wake) wake(); });
       document.body.append(input);
     }
     track("start", { place });
@@ -60,7 +106,7 @@ const Maker = (() => {
     const info = await MyMedia.probe(v);
     if (turn !== picks || UI.root().dataset.screen !== screen || !info) {   // 화면 번호로 재면 홈이 혼자 다시 그려질 때 고른 영상을 버린다
       v.removeAttribute("src"); URL.revokeObjectURL(url);
-      if (!info) { track("pick", { result: "fail", reason: "open" }); UI.toast(__t("이 영상은 열 수 없어요. 다른 영상을 골라 주세요")); }
+      if (!info) { track("pick", { result: "fail", reason: "open" }); UI.toast(__t("이 영상은 열 수 없어요. 다른 영상을 골라 주세요")); if (wake) wake(); }
       return;
     }
     track("pick", { result: "ok" });
