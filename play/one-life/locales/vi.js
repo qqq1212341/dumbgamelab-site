@@ -1282,7 +1282,7 @@ window.__DGL_STRINGS = {
 "씨앗값과 약값이 겹쳐 이웃에게 빌린 돈이 늘었고, 공책 맨 아래 숫자를 불 켜진 마루에서 오래 들여다봤다":"Tiền hạt giống và tiền thuốc chồng chất khiến nợ hàng xóm tăng lên, tôi nhìn thật lâu con số cuối trang vở dưới ánh đèn ngoài hiên.",
 "아기 100명 중 85명만 DTP 3차 접종을 마친다":"Trong 100 trẻ sơ sinh, chỉ có 85 trẻ hoàn thành mũi tiêm DTP thứ 3.",
 "아들":"Con trai",
-"아랍에미리트":"Các Tiểu vương quốc Ả Rập Thống nhất",
+"아랍에미리트":"UAE",
 "아르헨티나":"Argentina",
 "아무도 모르게 밤마다 이불 속에서 했다. 눈이 따가웠다":"Đêm nào tôi cũng lén làm trong chăn. Mắt cay xè",
 "아무도 없었다":"Không có ai cả",
