@@ -7,6 +7,13 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>PC 주유소 시뮬레이터, 폰으로 이어 할 수 있을까</title>
+    <link>https://dumbgamelab.com/ko/blog/is-there-a-mobile-gas-station-sim-pc-fans/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/is-there-a-mobile-gas-station-sim-pc-fans/</guid>
+    <pubDate>Wed, 23 Dec 2026 15:00:00 GMT</pubDate>
+    <description>PC에서 주유소를 운영하던 사람이 폰 주유소 게임으로 옮기면 무엇이 남고 무엇이 사라질까요. 스토어 확인 결과와 직접 만든 게임의 규칙으로 비교해 봤습니다.</description>
+  </item>
+  <item>
     <title>스페인의 한 섬에서는 휘파람으로 문장을 통째로 주고받는다</title>
     <link>https://dumbgamelab.com/ko/blog/silbo-gomero-whistle-language/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/silbo-gomero-whistle-language/</guid>
@@ -222,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/jjimjilbang-price-by-area-2026/</guid>
     <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
     <description>2026년 찜질방 요금을 서울, 인천공항, 경기, 부산, 대구, 제주로 나눠 공식 요금표로 비교했습니다. 야간 요금이 붙는 시각, 따로 받는 찜질복, 시간 초과 요금처럼 표에 잘 안 보이는 돈까지 2026-12-10 기준으로 적었습니다.</description>
-  </item>
-  <item>
-    <title>메이플 시럽 창고에서 시럽 3천 톤이 사라졌다</title>
-    <link>https://dumbgamelab.com/ko/blog/maple-heist/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/maple-heist/</guid>
-    <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
-    <description>2011년부터 2012년까지 퀘벡의 메이플 시럽 비축 창고에서 3천 톤 가까운 시럽이 몰래 빠져나갔다. 어떤 통에는 시럽 대신 물이 들어 있었다.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/maple-heist.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
