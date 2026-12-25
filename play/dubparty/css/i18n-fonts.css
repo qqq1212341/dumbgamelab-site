@@ -7,6 +7,8 @@
 @font-face{font-family:'DGL en body';src:url('../assets/fonts/i18n/en-body.woff2') format('woff2');font-display:swap;}
 @font-face{font-family:'DGL tr display';src:url('../assets/fonts/i18n/tr-display.woff2') format('woff2');font-display:swap;}
 @font-face{font-family:'DGL tr body';src:url('../assets/fonts/i18n/tr-body.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'DGL es display';src:url('../assets/fonts/i18n/es-display.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'DGL es body';src:url('../assets/fonts/i18n/es-body.woff2') format('woff2');font-display:swap;}
 @font-face{font-family:'DGL pt-BR display';src:url('../assets/fonts/i18n/pt-BR-display.woff2') format('woff2');font-display:swap;}
 @font-face{font-family:'DGL pt-BR body';src:url('../assets/fonts/i18n/pt-BR-body.woff2') format('woff2');font-display:swap;}
 @font-face{font-family:'DGL ja display';src:url('../assets/fonts/i18n/ja-display.woff2') format('woff2');font-display:swap;}
@@ -18,5 +20,6 @@
 
 html[lang="en"]{--font-game:'DGL en display','DGL Symbols',sans-serif;--font-body:'DGL en body','DGL en display','DGL Symbols',sans-serif;}
 html[lang="tr"]{--font-game:'DGL tr display','DGL Symbols',sans-serif;--font-body:'DGL tr body','DGL tr display','DGL Symbols',sans-serif;}
+html[lang="es"]{--font-game:'DGL es display','DGL Symbols',sans-serif;--font-body:'DGL es body','DGL es display','DGL Symbols',sans-serif;}
 html[lang="pt-BR"]{--font-game:'DGL pt-BR display','DGL Symbols',sans-serif;--font-body:'DGL pt-BR body','DGL pt-BR display','DGL Symbols',sans-serif;}
 html[lang="ja"]{--font-game:'DGL ja display','DGL Symbols',sans-serif;--font-body:'DGL ja body','DGL ja display','DGL Symbols',sans-serif;}

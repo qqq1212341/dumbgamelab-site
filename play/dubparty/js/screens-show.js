@@ -2,7 +2,9 @@
 /* 더빙 파티 — 시사 · 투표 · 커튼콜. 시사 = 원음 목소리 없이 장면 + 녹음들을 대사 시작 시각에 맞춰 Web Audio 로. */
 Object.assign(Screens, {
   /** 막 k(VS 면 2막까지) */
-  premiere(k, replay = false, from = 0) {
+  premiere(k, replay = false, from = null) {
+    /* 첫 시사는 상대의 마지막 말부터 — 처음부터 틀면 내 목소리가 10초 뒤에야 나와 녹음한 958명 중 249명이 못 듣고 나갔다(PostHog 12-20~24) */
+    if (from === null) from = P.quick && P.partners && !replay && state.plays < 1 ? Math.max(0, P.clip.lines[P.clip.lines.length - 2].start - 0.1) : 0;
     const room = P.mode === "room" && !replay;   // 친구 폰 — 모든 폰이 같이 돌고 막이 끝나면 저절로 넘어간다
     const clip = P.clip;
     const acts = Party.acts();
@@ -27,7 +29,7 @@ Object.assign(Screens, {
         if (P.quick) return Screens.booth(0, 0);
         Screens.greenroom();
       },
-      again: () => Screens.premiere(k, replay),
+      again: () => Screens.premiere(k, replay, 0),
       go: () => next(),
     });
     const img = document.getElementById("sceneImg");
@@ -53,7 +55,7 @@ Object.assign(Screens, {
       img, sounds,
       onTick: (t) => {
         timeTag.textContent = `${UI.fmt(t)} / ${UI.fmt(clip.dur)}`;
-        fill.style.width = `${(t / clip.dur) * 100}%`;
+        fill.style.width = `${((t - from) / (clip.dur - from)) * 100}%`;
         const line = clip.lines.find((l) => t >= l.start - 0.1 && t <= l.end + 0.2);
         if (line !== shown) {
           shown = line;
@@ -141,6 +143,7 @@ Object.assign(Screens, {
   },
 
   curtain() {
+    Screens._loop = null;
     const rank = Party.ranking();
     const order = rank.length >= 3 ? [rank[1], rank[0], rank[2]] : rank.length === 2 ? [rank[1], rank[0]] : [rank[0]];
     const medal = (r) => rank.indexOf(r) + 1;
@@ -166,6 +169,6 @@ Object.assign(Screens, {
     if (P.auto && !P.dub) Screens.quickResult();
     Screens.curtainAttend(UI.root());   // 출석 띠(daily.js) — 오늘 몫·내일 몫
     /* 복귀 알림 — 이 판을 «내 기록»으로 남기고, 첫 시사를 끝낸 이 자리에서 허락을 한 번 묻는다(notify.js) */
-    if (!P.dub && typeof NOTIFY !== "undefined" && NOTIFY) { NOTIFY.remember(); const here = UI.token(); setTimeout(() => { if (UI.token() === here) NOTIFY.ask("show_done"); }, 1200); }
+    if (!P.dub && typeof NOTIFY !== "undefined" && NOTIFY) { NOTIFY.remember(); const here = UI.token(); setTimeout(() => { if (UI.token() === here) NOTIFY.ask("show_done").then(() => { if (UI.token() === here) Screens.autoNext(); }); }, 1200); }
   },
 });

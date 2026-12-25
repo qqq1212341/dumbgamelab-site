@@ -42,6 +42,11 @@
 }
 .gm .switch.on { background: linear-gradient(180deg, var(--bz-grn), var(--bz-grn-2)); }
 .gm .switch.on i { background: #fff; transform: translateX(26px); }
+.gm .lang-opt { --c1: #8E83FF; --c2: #6A5CF0; --lip: #4434B8; padding: 0 4px 3px; font-size: 14px; }
+.gm .chip.lang-opt.on { text-shadow: none; -webkit-text-stroke: 0; }
+.gm .lang-opt.on { --c1: var(--bz-yel); --c2: var(--bz-yel-2); --lip: var(--bz-yel-lip); color: var(--bz-ink); -webkit-text-stroke-width: 0; }
+/* 화면 언어 글꼴(서브셋)에 없는 글자 — 이름은 시스템 글꼴로 */
+.gm .lang-opt[lang="ja"], .gm .lang-opt[lang="tr"], .gm .lang-opt[lang="pt-BR"] { font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; font-weight: 700; -webkit-text-stroke-width: 0; }
 .gm .set-links .btn { min-height: 52px; font-size: 18px; }
 .gm .set-legal .chip-btn { min-height: 42px; font-size: 13px; }
 

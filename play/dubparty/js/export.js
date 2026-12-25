@@ -66,6 +66,10 @@ const Export = (() => {
     const last = clip.lines[clip.lines.length - 1], lastTake = recording(last);
     const laugh = !adlib && lastTake && AudioKit.voiceSpan(lastTake.buffer) ? await Sound.load("laugh") : null;
     const TAIL = laugh ? 2.2 : 0.3;
+    /* 앱을 내리면 그리기만 멈추고 녹화 시계는 간다 — 그림이 얼어붙은 영상이 된다. 그런 판은 버리고(null) 다시 굽는다 */
+    let broke = document.hidden;
+    const onHide = () => { if (document.hidden) broke = true; };
+    document.addEventListener("visibilitychange", onHide);
     const early = clip.my ? await ExportMy.roll(films[clip.id], clip.cuts[0].from) : 0;
     const t0 = clip.my ? c.currentTime - early : c.currentTime + 0.15, wall = performance.now();
     const srcs = [];
@@ -196,10 +200,23 @@ const Export = (() => {
       tick();
     });
     rec.stop();
+    document.removeEventListener("visibilitychange", onHide);
     Object.values(films).forEach((f) => f.pause());
     srcs.forEach((s) => { try { s.stop(); } catch (e) { /* 끝남 */ } });
-    return done;
+    const blob = await done;
+    if (broke) return null;
+    if (!blob.size) throw new Error("empty");
+    return blob;
   }
+
+  /* 워터마크 없이 — 한 번 낸 판은 공유 창을 닫거나 굽기가 실패해도 다시 받지 않는다. 열쇠 = 마지막 대사의 녹음(다시 녹음하면 새 판) */
+  const cleaned = new WeakSet();
+  function takeKey(clip) {
+    const last = clip.lines[clip.lines.length - 1], tk = P.adlib ? P.adlib.audio[last.id] : Party.take(last, 0);
+    return tk && (tk.original || tk.buffer) || null;
+  }
+  const paid = (clip) => { const k = takeKey(clip); return !!k && cleaned.has(k); };
+  const pay = (clip) => { const k = takeKey(clip); if (k) cleaned.add(k); };
 
   /** 폰 공유 시트(파일) → 안 되면 내려받기 */
   async function deliver(blob, clip) {
@@ -218,10 +235,16 @@ const Export = (() => {
           reader.readAsDataURL(blob);
         });
         const { uri } = await plugins.Filesystem.writeFile({ path:name, directory:"CACHE", data });
+        /* «영상 저장» = 사진첩에 넣는다 — 예전엔 임시 폴더에 쓰고 공유 창만 띄워, 창을 닫으면 폰에 아무것도 안 남았다. 넣은 뒤 공유 창도 이어서 띄운다 */
+        let kept = false;
+        if (plugins.DglGallery) {
+          try { await plugins.DglGallery.saveVideo({ uri, name, album: "Dubbing Party" }); kept = true; UI.toast(__t('사진첩에 저장했어요'), 2600); }
+          catch (e) { Shop.track("result_fail", { how: "gallery", why: String((e && (e.code || e.message)) || e).slice(0, 40) }); }   // 옛 폰·권한 거절 = 공유 창으로
+        }
         try {
           await plugins.Share.share({ title:__t('더빙 파티'), text, files:[uri] });
-          return "shared";
-        } catch (e) { return "cancelled"; }
+          return kept ? "saved" : "shared";
+        } catch (e) { return kept ? "saved" : "cancelled"; }
       }
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: __t('더빙 파티'), text }); return "shared"; }
     } catch (e) { if (e && e.name === "AbortError") return "cancelled"; }
@@ -234,43 +257,58 @@ const Export = (() => {
     return "saved";
   }
 
-  return { supported, mime, render, deliver };
+  return { supported, mime, render, deliver, paid, pay };
 })();
 
 /* 저장 화면 — 무료(워터마크) · 워터마크 없이(광고·젬·프리미엄) → 굽기 막대 → 공유 */
 Object.assign(Screens, {
   save() {
     const clip = P.adlib ? P.adlib.movie : P.clip;
-    const prem = Shop.premium();
+    const own = Export.paid(clip), prem = Shop.premium() || own;
     const adOk = ADS.ready() && !prem;
     let busy = false;   // 광고 기다림·굽기 중
     UI.show("save", __t('\n      {0}\n      <div class="body center">\n        {1}\n        <div class="save-col" id="saveCol">\n          {2}\n        </div>\n        <div class="save-prog" id="saveProg" hidden><div class="bar"><i id="saveFill" style="width:0%"></i></div><b id="savePct">0%</b></div>\n      </div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back" id="saveBack">커튼콜</button></footer>', UI.plaque(__t('결과 저장')), UI.marquee(`<img class="scene" src="${IMG(clip.cuts[0].img)}" alt="">
           <div class="scene-cap"><b>${UI.esc(clip.title)}</b><span class="chip">${UI.icon("clock")}0:${String(Math.round(clip.dur)).padStart(2, "0")}</span></div>`, "sm"), prem ? __t('<button class="btn btn-gold" data-act="clean">{0}<span>워터마크 없이 저장</span></button>', UI.icon("share"))
-            : __t('{0}\n               <button class="btn btn-blue" data-act="cleanGem" {1}>{2}<span>{3} · 워터마크 없이</span></button>\n               <button class="btn btn-ghost" data-act="free">{4}<span>워터마크 넣고 저장</span></button>', adOk ? __t('<button class="btn btn-gold" data-act="cleanAd">{0}<span>광고 보고 워터마크 없이</span></button>', UI.icon("ad")) : "", state.gems >= SHOP.cost.clean ? "" : 'aria-disabled="true"', UI.icon("gem"), SHOP.cost.clean, UI.icon("share"))), {
+            : __t('{0}\n               <button class="btn btn-blue" data-act="cleanGem" {1}>{2}<span>{3} · 워터마크 없이</span></button>\n               <button class="btn btn-ghost" data-act="free">{4}<span>워터마크 넣고 저장</span></button>', adOk ? __t('<button class="btn btn-gold" data-act="cleanAd">{0}<span>광고 보고 워터마크 없이</span></button>', UI.icon("ad")) : "", state.gems >= SHOP.cost.clean ? "" : 'aria-disabled="true" data-why="gems"', UI.icon("gem"), SHOP.cost.clean, UI.icon("share"))), {
       back: () => { if (!busy) P.relay ? P.relay() : P.adlib ? Adlib.result() : Screens.curtain(); },
-      clean: () => go(false, "premium"),
+      clean: () => go(false, own ? "paid" : "premium"),
       /* 광고는 늦게 뜰 수 있다 — 기다리는 동안 다른 단추는 안 먹고, 그새 화면을 떠났으면 굽지 않는다(2026-12-13 오류 f2d3bbbd) */
       cleanAd: async () => {
-        if (busy) return;
+        if (busy || !can()) return;
         busy = true;
         const ok = await ADS.rewarded("clean_save");
         busy = false;
-        if (ok) go(false, "ad");
+        if (ok) { Export.pay(clip); go(false, "ad"); }
       },
-      cleanGem: () => { if (!busy && Shop.spend(SHOP.cost.clean, "clean_save")) go(false, "gems"); },
+      cleanGem: () => { if (!busy && can() && Shop.spend(SHOP.cost.clean, "clean_save")) { Export.pay(clip); go(false, "gems"); } },
       free: () => go(true, "free"),
     });
     const screen0 = UI.token();
+    /** 못 만드는 기기면 값을 받기 전에 말한다 */
+    function can() { if (Export.supported()) return true; UI.toast(__t('이 기기에선 영상을 못 만들어요')); return false; }
     async function go(watermark, how) {
       if (busy || UI.token() !== screen0 || !document.getElementById("saveCol")) return;
-      if (!Export.supported()) { UI.toast(__t('이 기기에선 영상을 못 만들어요')); return; }
+      if (!can()) return;
       busy = true;
       const here = UI.token();
       document.getElementById("saveCol").hidden = true;
       document.getElementById("saveProg").hidden = false;
       document.getElementById("saveBack").setAttribute("aria-disabled", "true");
       const fill = document.getElementById("saveFill"), pct = document.getElementById("savePct");
-      const blob = await Export.render({ clip, watermark, onProgress: (v) => { if (UI.token() === here) { fill.style.width = `${Math.round(v * 100)}%`; pct.textContent = `${Math.round(v * 100)}%`; } } });
+      const onProgress = (v) => { if (UI.token() === here) { fill.style.width = `${Math.round(v * 100)}%`; pct.textContent = `${Math.round(v * 100)}%`; } };
+      let blob = null;
+      try {
+        for (let k = 0; k < 3 && !blob; k++) {
+          while (document.hidden) await new Promise((ok) => document.addEventListener("visibilitychange", ok, { once: true }));
+          blob = await Export.render({ clip, watermark, onProgress });
+        }
+      } catch (e) { Shop.track("result_fail", { how, why: String((e && (e.name || e.message)) || e).slice(0, 40) }); }
+      if (!blob) {   // 못 구웠다 — 잠긴 화면에 가두지 않고 같은 자리에서 다시(낸 값은 그대로 산다)
+        if (UI.token() !== here) return;
+        Screens.save();
+        UI.toast(__t('영상을 못 만들었어요. 다시 눌러 주세요'), 2600);
+        return;
+      }
       Shop.track("result_save", { how, watermark: watermark ? 1 : 0, bytes: blob.size });
       window.__dpExport = { size: blob.size, type: blob.type, watermark };   // 자율 QA 가 읽는다
       const r = await Export.deliver(blob, clip);
@@ -278,6 +316,7 @@ Object.assign(Screens, {
       if (UI.token() !== here) return;
       if (clip.my) funnelTrack("myclip_save", { result: r });
       UI.toast(r === "shared" ? __t('공유했어요') : r === "saved" ? __t('저장했어요') : __t('저장을 멈췄어요'));
+      if (r === "cancelled" && !watermark) return Screens.save();   // 값을 낸 영상 — 바로 다시 보낼 수 있게 이 화면에 남는다
       P.relay ? P.relay() : P.adlib ? Adlib.result() : Screens.curtain();
     }
   },

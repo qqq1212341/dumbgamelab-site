@@ -46,7 +46,7 @@ const Hub = (() => {
     return '<div class="hub-hero">'+UI.marquee('<img class="scene" id="hubShot" src="'+IMG(c.cuts[0].img)+'" alt="">'+
       '<div class="scene-cap"><b>'+esc(__t(c.title))+'</b><span class="chip">'+UI.icon("clock")+UI.fmt(c.dur)+'</span></div>'+
       '<button class="hub-listen" data-act="preview" aria-label="'+esc(w.play)+'">'+UI.icon("play")+'</button>'+
-      '<span class="hub-tag">'+esc(mission?w.popular:w.featured)+'</span>')+
+      '<span class="hub-tag">'+esc(mission?w.popular:c===Guest.fresh()?__t('오늘 무료 개봉'):w.featured)+'</span>')+
       '<button data-act="quick" class="hub-quote">'+UI.icon("chat")+'<span>'+esc(cue)+'</span></button></div>';
   }
   // 첫 그림이 보인 시간만 센다. 직접 듣거나 홈을 떠나면 예약과 무음 영상 모두 정리한다.
@@ -122,8 +122,9 @@ const Hub = (() => {
     });
     if(first>0) clips.unshift(clips.splice(first,1)[0]);
     const picked=CLIPS[Screens._feature];
-    const mission=!clips.includes(picked) && topMission && clips.includes(topMission.clip)?topMission:null;
-    const c=clips.includes(picked)?picked:mission?mission.clip:fresh?clips[0]:Daily.line().clip;
+    const mission=!clips.includes(picked) && !Guest.fresh() && topMission && clips.includes(topMission.clip)?topMission:null;
+    const opened=Guest.fresh();
+    const c=clips.includes(picked)?picked:opened?opened:mission?mission.clip:fresh?clips[0]:Daily.line().clip;
     const start=auto=>mission?Relay.remix(mission.id,back):Game.quick(c,auto);
     const actions={
       tab:el=>open(el.dataset.tab),
@@ -150,8 +151,9 @@ const Hub = (() => {
     if(current==="home") {
       let cancel;
       display(hero(w,c,mission)+button("first",w.dub,"gold","mic")+(fresh?"":Maker.entry()+Scenes.rail())+
-        '<div class="hub-actions">'+button("photos",w.photo,"green")+button("relay",Relay.title(),"green","chat")+
-        button("friends",w.together,"blue","share")+button("solo",w.solo,"blue","speaker")+'</div>'+
+        /* 처음 온 사람 = 할 일 하나 — 단추 넷이 붙은 12-16 뒤 첫 고르기가 한국 86→74%·터키 95→83% */
+        (fresh?button("friends",w.together,"blue","share"):'<div class="hub-actions">'+button("photos",w.photo,"green")+button("relay",Relay.title(),"green","chat")+
+        button("friends",w.together,"blue","share")+button("solo",w.solo,"blue","speaker")+'</div>')+
         rail(w,clips,c)+Screens.dailyEntry(),{
           onLeave:()=>cancel(),
           preview:el=>{ cancel(); preview(el,c,w); }

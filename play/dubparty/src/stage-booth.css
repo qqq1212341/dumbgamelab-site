@@ -236,3 +236,11 @@ body:has(#screen[data-screen="booth"]) .toast { background: var(--bz-ink); box-s
   .bz-rec-cap { width: 90px; }
   .bz-next { min-height: 52px; }
 }
+
+/* 마이크가 안 켜질 때 — 까닭과 할 일 두 줄(js/ui.js micHelp) */
+.mic-help { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; text-align: left; }
+.mic-help .ic { width: 34px; height: 34px; flex: none; }
+.mic-help span { display: grid; gap: 2px; min-width: 0; }
+.mic-help b { font: 400 17px var(--bz-pop); }
+.mic-help small { font: 400 14px/1.35 var(--bz-pop); }
+.mic-help + .bz-signal[hidden] + .bz-wave, .mic-help + .bz-wave { display: none; }

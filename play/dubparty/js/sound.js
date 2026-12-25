@@ -4,6 +4,7 @@
  *    녹음실 효과음도 안 낸다(녹음 단추 소리가 테이크에 들어간다).
  * 시사(premiere)는 클립 목소리·녹음 목소리가 주인공 — 배경음을 DUCK 배율로 깐다.
  * 재생 = Web Audio AudioBufferSourceNode.loop(<audio loop> 는 mp3 패딩으로 틈) · 컨텍스트는 AudioKit.ac() 하나.
+ *   안드로이드 앱만 곡을 <audio> 하나로 흘려 듣는다(아래 STREAM).
  * 로컬 무음·배포 유음 = DGL_AUDIO.muted · 앱 밖으로 나가면 audio-env.js 가 컨텍스트째 재운다(DGL_PAUSE 'app').
  * QA 가 읽는 자 = Sound.state() — { screen, track, target, gain(버스 실제 값), playing } */
 const Sound = (() => {
@@ -25,6 +26,11 @@ const Sound = (() => {
   /* 곡 하나를 풀면 PCM 약 42MB(111초·48kHz·스테레오) — 두 곡을 내내 들고 있으면 85MB 라 램 적은 폰이 웹뷰를 끈다(t-261216-d8hy).
    * 그래서 **지금 화면의 곡 하나만** 든다. 녹음실은 0. 효과음은 짧아서 계속 든다. 안드로이드 14+ 는 앞 화면 메모리 경고를 안 줘 «경고 오면 놓기»로는 못 막는다. */
   const TRACKS = ["lobby", "show"];
+  /* ★ 안드로이드 앱 = 곡을 풀지 않고 <audio> 로 흘린다(t-261216-d8hy 재발 · 1.0.18 녹음실 · 켠 지 16초).
+   * 버퍼는 놓아도 수거 전까지 남는다 — 홈에서 녹음실로 넘어간 순간 렌더러 131MB 중 41MB 가 이미 안 트는 로비 곡이었다(헤드리스 실측).
+   * iOS 는 <audio> 크기를 못 바꾸니(배경음 배율이 안 먹는다) 버퍼 그대로. */
+  const STREAM = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android");
+  let el = null, fade = 0;
   const buf = {};
   let bus = null, sfxBus = null;
   let cur = null;   // { name, src }
@@ -43,7 +49,7 @@ const Sound = (() => {
         .then((r) => r.arrayBuffer())
         .then((ab) => new Promise((ok, no) => AudioKit.ac().decodeAudioData(ab, ok, no)))
         .catch(() => null);
-      if (TRACKS.includes(name)) p.then(() => { if (wanted !== name && buf[name] === p) delete buf[name]; });   // 잠깐 빌려 쓴 곡(내 장면 배경음)·푸는 사이 떠난 화면의 곡
+      if (TRACKS.includes(name)) p.then(() => { if ((STREAM || wanted !== name) && buf[name] === p) delete buf[name]; });   // 잠깐 빌려 쓴 곡(내 장면 배경음)·푸는 사이 떠난 화면의 곡
     }
     return buf[name];
   }
@@ -66,6 +72,7 @@ const Sound = (() => {
   function level(v, hard) {
     v *= vol("bgm");
     target = v;
+    if (STREAM) return slide(v, hard);
     if (!bus) return;
     const g = bus.gain, t = AudioKit.ac().currentTime;
     g.cancelScheduledValues(t);
@@ -73,17 +80,52 @@ const Sound = (() => {
     else { g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + 0.6); }
   }
 
+  /** <audio> 크기를 v 로 — 버스 게인과 같은 0.6초 */
+  function slide(v, hard) {
+    clearInterval(fade);
+    if (!el) return;
+    if (hard) { el.volume = v; return; }
+    const from = el.volume, t0 = performance.now();
+    fade = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / 600);
+      el.volume = from + (v - from) * k;
+      if (k === 1) clearInterval(fade);
+    }, 40);
+  }
+
+  /** 곡을 흘려 튼다 — 요소는 하나만 만들어 주소만 바꾼다 */
+  function streamTrack(name, delay) {
+    const mine = cur = { name };
+    if (!el) { el = new Audio(); el.loop = true; el.volume = 0; }
+    setTimeout(() => {
+      if (cur !== mine) return;
+      el.src = `assets/audio/${FILES[name]}.mp3`;
+      el.play().catch(() => {});   // 막히면 다음 화면에서 다시(startTrack)
+    }, delay * 1000);
+  }
+
   function stopTrack() {
     if (!cur) return;
+    if (STREAM) {
+      cur = null;
+      el.pause();
+      el.removeAttribute("src");   // 디코더까지 놓는다
+      el.load();
+      return;
+    }
     try { cur.src.stop(); } catch (e) { /* 이미 멈춤 */ }
     cur.src.disconnect();
     cur = null;
   }
 
   async function startTrack(name, delay = 0) {
-    if (cur && cur.name === name) return;
+    if (cur && cur.name === name) {
+      if (STREAM && el.paused && el.src && !muted()) el.play().catch(() => {});   // 전화·다른 앱이 멈춘 곡
+      return;
+    }
     stopTrack();
     if (muted()) return;
+    if (STREAM) return streamTrack(name, delay);
     const c = AudioKit.ac(), due = c.currentTime + delay;
     const b = await load(name);
     if (!b || wanted !== name || (cur && cur.name === name) || muted()) return;
@@ -156,7 +198,7 @@ const Sound = (() => {
   window.addEventListener("keydown", unlock, { capture: true, once: true });
 
   function snapshot() {
-    return { screen, track: cur ? cur.name : null, target: +target.toFixed(3), gain: bus ? +bus.gain.value.toFixed(3) : 0, playing: !!cur };
+    return { screen, track: cur ? cur.name : null, target: +target.toFixed(3), gain: STREAM ? (el ? +el.volume.toFixed(3) : 0) : bus ? +bus.gain.value.toFixed(3) : 0, playing: STREAM ? !!(cur && !el.paused) : !!cur };
   }
 
   /** 설정에서 크기를 바꿨다 — 지금 화면 배율로 다시 건다 */

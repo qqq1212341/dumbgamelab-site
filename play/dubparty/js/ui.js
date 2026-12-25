@@ -60,7 +60,8 @@ const UI = (() => {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.repeat) back(); });
     root().addEventListener("click", (ev) => {
       const el = ev.target.closest("[data-act]");
-      if (!el || el.disabled || el.getAttribute("aria-disabled") === "true") return;
+      if (!el || el.disabled) return;
+      if (el.getAttribute("aria-disabled") === "true") { if (el.dataset.why === "gems") toast(__t('젬이 모자라요')); return; }   // 젬이 모자란 단추는 까닭을 말한다
       if (typeof Sound !== "undefined") Sound.tap(el.dataset.act);
       const fn = acts[el.dataset.act] || common[el.dataset.act];
       if (fn) fn(el, ev);
@@ -106,13 +107,34 @@ const UI = (() => {
     return `00:${String(s).padStart(2, "0")}`;
   };
 
-  function toast(text) {
+  /** ms = 떠 있는 시간(0 = 돌려준 함수를 부를 때까지) */
+  function toast(text, ms = 1400) {
     const el = document.createElement("div");
     el.className = "toast";
     el.textContent = text;
     document.getElementById("toasts").appendChild(el);
-    setTimeout(() => el.remove(), 1400);
+    if (ms !== 1400) el.style.animation = ms ? `toast ${ms}ms ease-out forwards` : "none";
+    if (ms) setTimeout(() => el.remove(), ms);
+    return () => el.remove();
   }
 
-  return { token: () => shown, show, bind, plaque, topbar, steps, av, icon, marquee, castLine, fmt, esc, toast, root };
+  /** 마이크가 안 켜질 때 — 까닭마다 다른 말을 카드로 세워 둔다(1.4초 글은 못 읽고 지나갔다). at 앞에 놓고 다음 화면에서 사라진다 */
+  function micHelp(e, at) {
+    const name = String((e && e.name) || "");
+    const app = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+    const [head, how] = /NotAllowed|Permission|Security/i.test(name)
+      ? [__t('마이크가 꺼져 있어요'), app ? __t('폰 설정에서 더빙 파티의 마이크를 켜고 다시 눌러 주세요') : __t('주소창 옆 설정에서 마이크를 켜고 다시 눌러 주세요')]
+      : /NotReadable|Abort/i.test(name)
+        ? [__t('다른 앱이 마이크를 쓰고 있어요'), __t('통화나 녹음을 끄고 다시 눌러 주세요')]
+        : [__t('마이크를 찾지 못했어요'), __t('이어폰을 뺐다 꽂거나 다른 폰으로 해 보세요')];
+    root().querySelectorAll(".mic-help").forEach((x) => x.remove());
+    if (!at || !at.isConnected) { toast(head, 2600); return; }
+    const card = document.createElement("div");
+    card.className = "mic-help gm-card";
+    card.setAttribute("role", "alert");
+    card.innerHTML = `${icon("mic")}<span><b>${esc(head)}</b><small>${esc(how)}</small></span>`;
+    at.before(card);
+  }
+
+  return { micHelp, token: () => shown, show, bind, plaque, topbar, steps, av, icon, marquee, castLine, fmt, esc, toast, root };
 })();

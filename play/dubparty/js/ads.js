@@ -16,7 +16,7 @@ const ADS = (() => {
    *   GA 12-10~12-13 안드로이드 보상형 78번 중 35번 실패 · 전면 174번 중 약 40번만 떴다. 이제 켜자마자 둘 다 받아 두고,
    *   실패하면 10·20·40·60초 사다리로 다시 받고, 보여 준 뒤 바로 다음 것을 받는다. 보상형은 55분 지나면 갈아 둔다. */
   const retryMs = (n) => (n <= 1 ? 10e3 : n === 2 ? 20e3 : n === 3 ? 40e3 : 60e3);
-  const MAX_AGE = 55 * 60e3, LOAD_WAIT = 12e3;
+  const MAX_AGE = 55 * 60e3, LOAD_WAIT = 12e3, INTER_WAIT = 2500;
   function admob() {
     if (native !== undefined) return native;
     native = null;
@@ -53,17 +53,18 @@ const ADS = (() => {
       }
       function ensureRewarded() { if (!rFresh() && !rLoading) ready().then((ok) => { if (ok) loadRewarded(); }); }
       /* 전면 */
-      let iReady = false, iLoading = false, iFails = 0;
+      let iReady = false, iLoading = null, iFails = 0;
       function preloadInter() {
-        if (!units.interstitial || iReady || iLoading) return;
-        iLoading = true;
-        ready().then((ok) => {
-          if (!ok) { iLoading = false; return; }
+        if (!units.interstitial || iReady) return Promise.resolve();
+        if (iLoading) return iLoading;
+        iLoading = ready().then((ok) => {
+          if (!ok) return;
           return Promise.resolve(sdk.prepareInterstitial({ adId: units.interstitial, npa: true })).then(() => { iReady = true; iFails = 0; }, (e) => {
             iFails++; t("ad_load_fail", { format: "interstitial", tries: iFails, code: code(e) });
             setTimeout(preloadInter, retryMs(iFails));
-          }).finally(() => { iLoading = false; });
-        });
+          });
+        }).finally(() => { iLoading = null; });
+        return iLoading;
       }
       function warm() { ensureRewarded(); preloadInter(); }
       document.addEventListener("visibilitychange", () => { if (!document.hidden) warm(); });
@@ -71,12 +72,11 @@ const ADS = (() => {
         isRewardedReady: () => rFresh() || rFails === 0,
         warm,
         async showRewarded() {
-          if (!(await ready())) return false;
-          if (!rFresh()) {
-            const ok = await Promise.race([loadRewarded().then(() => true, () => false), new Promise((r) => setTimeout(() => r(false), LOAD_WAIT))]);
-            if (!ok) return false;
-          }
+          native.why = "load";
+          const ok = await Promise.race([ready().then((on) => on && (rFresh() || loadRewarded().then(() => true, () => false))), new Promise((r) => setTimeout(() => r(false), LOAD_WAIT))]);
+          if (!ok) return false;
           rAt = 0;
+          native.why = "closed";
           /* 플러그인 show 약속은 «보상이 났을 때만» 풀린다(엔진 rewardedShow.ts 머리말) — 닫힘·표시 실패 이벤트로도 끝낸다.
            * 닫힘이 보상보다 먼저 올 수 있어 1초 더 기다린다 */
           let got = false;
@@ -87,8 +87,9 @@ const ADS = (() => {
               const on = (ev, f) => { try { hs.push(sdk.addListener(ev, f)); } catch (e) { /* 귀 없이도 약속으로 풀린다 */ } };
               on("onRewardedVideoAdReward", win);
               on("onRewardedVideoAdDismissed", () => setTimeout(resolve, 1000));
-              on("onRewardedVideoAdFailedToShow", () => resolve());
-              Promise.resolve().then(() => sdk.showRewardVideoAd()).then(win, () => resolve());
+              const miss = () => { native.why = "load"; resolve(); };
+              on("onRewardedVideoAdFailedToShow", miss);
+              Promise.resolve().then(() => sdk.showRewardVideoAd()).then(win, miss);
             });
           } catch (e) { /* 실패 = 보상 없음 */ }
           hs.forEach((h) => Promise.resolve(h).then((x) => x && x.remove && x.remove()).catch(() => {}));
@@ -96,9 +97,11 @@ const ADS = (() => {
           return got;
         },
         async showInterstitial() {
-          if (!units.interstitial || !(await ready())) return false;
+          if (!units.interstitial) return false;
           try {
-            if (!iReady) await sdk.prepareInterstitial({ adId: units.interstitial, npa: true });
+            /* 아직 못 받았으면 잠깐만 기다린다 — 시한이 없어 «다음 클립»이 받을 때까지 멈춰 있었다. 늦게 온 것은 다음 커튼콜이 쓴다 */
+            if (!iReady) await Promise.race([preloadInter(), new Promise((r) => setTimeout(r, INTER_WAIT))]);
+            if (!iReady) return false;
             iReady = false;
             await sdk.showInterstitial();
             return true;
@@ -126,11 +129,23 @@ const ADS = (() => {
     busy = true;
     track("ad_rewarded_request", { place });
     if (window.DGL_PAUSE) DGL_PAUSE.set("ad", true);
+    const hide = waiting();
     const ok = !!(await a.showRewarded(place).catch(() => false));
+    hide();
     if (window.DGL_PAUSE) DGL_PAUSE.set("ad", false);
     busy = false;
-    track(ok ? "ad_rewarded_done" : "ad_rewarded_fail", { place });
+    track(ok ? "ad_rewarded_done" : "ad_rewarded_fail", { place, ...(ok ? {} : { why: a.why || "" }) });
+    if (!ok) say(a.why === "closed" ? __t('광고를 끝까지 보면 받을 수 있어요') : __t('지금은 광고가 없어요. 잠시 뒤 다시 눌러 주세요'));
     return ok;
+  }
+
+  /* 광고가 안 떠도 말없이 끝나지 않는다 — 네 자리(다시 녹음·팩·저장·젬)가 모두 여기를 거친다 */
+  const say = (text) => { if (typeof UI !== "undefined") UI.toast(text, 2600); };
+  /** 0.4초 안에 안 뜨면 «광고 여는 중»을 세워 둔다 → 걷는 함수 */
+  function waiting() {
+    let drop = null;
+    const timer = setTimeout(() => { if (typeof UI !== "undefined") drop = UI.toast(__t('광고 여는 중'), 0); }, 400);
+    return () => { clearTimeout(timer); if (drop) drop(); };
   }
 
   /** 커튼콜 → 로비. 첫 판이 아니고, 마지막 전면 뒤 2판째일 때 한 번 */
@@ -139,6 +154,7 @@ const ADS = (() => {
     saveState();
     const a = portal();
     if (Shop.premium() || !a || busy || state.plays <= 1 || state.sinceInter < SHOP.interstitialEvery) return false;
+    const due = state.sinceInter;
     state.sinceInter = 0;
     saveState();
     busy = true;
@@ -147,12 +163,13 @@ const ADS = (() => {
     const shown = !!(await a.showInterstitial("curtain").catch(() => false));
     if (window.DGL_PAUSE) DGL_PAUSE.set("ad", false);
     busy = false;
+    if (!shown) { state.sinceInter = due; saveState(); }   // 못 띄웠으면 다음 커튼콜에서 다시
     return shown;
   }
 
   /** 젬 +20 — 하루 5번 */
   function gemsLeft() {
-    const d = new Date().toISOString().slice(0, 10);
+    const d = Shop.today();
     if (state.adDay.date !== d) state.adDay = { date: d, n: 0 };
     return Math.max(0, SHOP.earn.adPerDay - state.adDay.n);
   }

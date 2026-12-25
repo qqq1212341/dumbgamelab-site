@@ -168,7 +168,7 @@ Object.assign(Screens, {
     try {
       if (!Daily.on() || !P || P.dub || P.mode === "room" || !root) return;
       const foot = root.querySelector(".foot");
-      if (!foot) return;
+      if (!foot || Screens.tomorrowCard(root)) return;   // 잠긴 장면이 남았으면 «내일의 장면»이 이 자리를 쓴다
       const el = document.createElement("button");
       el.className = "daily-entry curtain-attend";
       const draw = () => {

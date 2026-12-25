@@ -14,7 +14,9 @@ Object.assign(Screens, {
     const solo = P.mode === "solo";
     /* 게임 UI 문법(docs/UI-DIRECTION.md) — 사물 장식 없음 · 두꺼운 게임 글꼴(테+그림자) · 채도 높은 두툼한 단추 · 녹음 중엔 장면·대사·키만 */
     const gl = (n) => `<i class="gw"><span class="gl gl-${n}" aria-hidden="true"></span></i>`;
-    const moreLabel = Shop.premium() ? __t('다시 녹음 +3') : ADS.ready() ? __t('광고 보고 +3') : __t('젬 {0} · +3', SHOP.cost.retry3);
+    /* 값을 치르는 길은 그릴 때 정하고 누를 때 그대로 따른다 — 따로 물으면 «광고 보고 +3»을 눌렀는데 젬이 나갔다 */
+    const moreBy = Shop.premium() ? "free" : ADS.ready() ? "ad" : "gems";
+    const moreLabel = moreBy === "free" ? __t('다시 녹음 +3') : moreBy === "ad" ? __t('광고 보고 +3') : __t('젬 {0} · +3', SHOP.cost.retry3);
     UI.show("booth", __t('\n      <header class="bz-head">\n        <div class="bz-who">{0}<b class="bz-name">{1}</b></div>\n        <span class="bz-count" aria-label="대사 {2}/{3}">{4}<b>{5}</b>/{6}</span>\n      </header>\n      <div class="bz-body">\n        <div class="bz-vf"><div class="bz-vf-in">\n          <img class="scene" id="sceneImg" src="{7}" alt="">\n          <div class="bz-hud"><span class="rec" id="recTag" hidden>REC</span><span class="time" id="timeTag">{8} / {9}</span></div>\n        </div></div>\n        <div class="bz-card">\n          <div class="bz-line" id="lineText"><span class="lt-base">{10}</span><span class="lt-fill" id="lineFill">{11}</span></div>\n          <canvas class="bz-wave" id="wave" width="684" height="96"></canvas>\n        </div>\n      </div>\n      <div class="bz-deck">\n        <button class="bz-key blue" data-act="guide" aria-label="원음 듣기"><span class="bz-btn">{12}</span><span class="bz-lab">원음 듣기</span></button>\n        <button class="bz-rec" data-act="rec" id="recBtn"><span class="bz-rec-cap"><img src="{13}" alt="">{14}</span><span class="bz-lab" id="recLabel">{15}</span></button>\n        {16}\n      </div>\n      <footer class="bz-foot">\n        {17}\n        <span class="bz-score {18}" id="scoreChip"><i>타이밍</i><b>{19}</b></span>\n        <button class="bz-next" data-act="next" {20}>{21}{22}</button>\n      </footer>', UI.av(p), solo ? UI.esc(role.name) : UI.esc(p.name), k + 1, lines.length, P.daily ? __t('오늘의 대사 ') : "", k + 1, lines.length, IMG(Scene.cutAt(clip, line.start)), UI.fmt(line.start), UI.fmt(clip.dur), UI.esc(line.text || __t("마음대로 말해 보세요")), UI.esc(line.text || __t("마음대로 말해 보세요")), gl("speaker"), IMG("rec-key"), gl(take ? "play" : "mic"), take ? __t('다시 듣기') : __t('녹음'), take && left <= 0
           ? `<button class="bz-key green" data-act="more"><span class="bz-btn">${gl("retry")}</span><span class="bz-lab">${moreLabel}</span></button>`
           : __t('<button class="bz-key orange" data-act="retry" {0}><span class="bz-btn">{1}<b class="bz-badge">{2}</b></span><span class="bz-lab">다시 찍기</span></button>', !take || left <= 0 ? 'aria-disabled="true"' : "", gl("retry"), left), __t('<button class="bz-back" data-act="quit">뒤로</button>'), take ? "" : "dim", take ? Math.round(take.score * 100) + "%" : "--", take ? "" : 'aria-disabled="true"', P.quick ? __t('시사 시작') : last ? __t('완료') : __t('다음 대사'), gl("next")), {
@@ -39,11 +41,12 @@ Object.assign(Screens, {
       /* 다시 녹음을 다 썼다 — 보상형 +3(프리미엄은 광고 없이) · 광고가 없으면 젬 */
       more: async () => {
         if (busy) return;
-        let ok = false;
-        if (Shop.premium() || ADS.ready()) ok = await ADS.rewarded("retry3");
-        else if (Shop.spend(SHOP.cost.retry3, "retry3")) ok = true;
-        else { UI.toast(__t('젬이 모자라요')); return; }
-        if (!ok || UI.token() !== here0) return;
+        if (moreBy === "gems") { if (!Shop.spend(SHOP.cost.retry3, "retry3")) { UI.toast(__t('젬이 모자라요')); return; } }
+        else {
+          const ok = await ADS.rewarded("retry3");
+          if (UI.token() !== here0) return;
+          if (!ok) { if (!ADS.ready()) Screens.booth(i, k); return; }   // 광고가 없다 — 단추가 젬으로 바뀐다
+        }
         P.retries[i] += 3;
         Screens.booth(i, k);
         UI.toast(__t('다시 녹음 +3'));
@@ -215,10 +218,11 @@ Object.assign(Screens, {
         } catch (e) {
           if (UI.token() !== here0) return;
           recording = busy = false;
-          UI.toast(__t('마이크를 허락해 주세요'));
+          UI.micHelp(e, wave);
           return;
         }
         if (UI.token() !== here0) return;
+        UI.root().querySelectorAll(".mic-help").forEach((x) => x.remove());
         showSignal("ready", ready);
         recTag.hidden = false;
         document.getElementById("recBtn").classList.add("on");
@@ -233,7 +237,7 @@ Object.assign(Screens, {
           rec.stop();
           busy = false;
           Screens.booth(i, k);
-          UI.toast(__t('마이크가 아직 안 켜졌어요 — 다시 눌러 주세요'));
+          UI.toast(__t('마이크가 아직 안 켜졌어요. 다시 눌러 주세요'), 2600);
           return;
         }
         Scene.play(clip, pre, end, {
@@ -255,7 +259,7 @@ Object.assign(Screens, {
             const first = !P.takes[i][line.id];
             if (!first) P.retries[i]--;   // 취소·마이크 오류는 횟수를 쓰지 않는다
             P.takes[i][line.id] = tk;
-            if (P.mode === "room") Net.upload(line.id, blob, recAt, tk.score).then((ok) => { if (!ok) UI.toast(__t('녹음을 못 올렸어요 — 다시 녹음해 주세요')); });
+            if (P.mode === "room") RoomPlay.send(line.id, tk);
             if (first) { state.lines++; Daily.bump("lines"); }
             if (!P.adlib) state.bestTiming = Math.max(state.bestTiming, Math.round(tk.score * 100));
             saveState();

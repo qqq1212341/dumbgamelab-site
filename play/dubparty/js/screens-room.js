@@ -47,6 +47,39 @@ const RoomPlay = {
     }
   },
 
+  /** 내 녹음 올리기 — 실패한 줄은 표를 달아 둔다. 안 그러면 서버 수가 안 차 방 전체가 «모두 녹음하면 시사»에서 멈춘다 */
+  send(lineId, tk) {
+    const current = P;
+    tk.unsent = true;
+    return Net.upload(lineId, tk.blob, tk.recAt, tk.score).then((ok) => {
+      if (ok) tk.unsent = false;
+      else if (ok === null) tk.bad = true;
+      else if (P === current && !RoomPlay.resending) UI.toast(__t('연결이 끊겼어요. 이어지면 녹음을 다시 올릴게요'), 2600);
+      return ok;
+    });
+  },
+  resending: false,
+  /** 대기실에서 못 올린 줄만 다시 — 다 올라갈 때까지 4초마다(방을 떠나거나 새 판이면 그만) */
+  async resend() {
+    if (RoomPlay.resending) return;
+    RoomPlay.resending = true;
+    try {
+      const left = () => (P && P.mode === "room" && !Net.gone ? Object.entries(P.takes[Net.me] || {}).filter(([, tk]) => tk.unsent) : []);
+      for (let todo = left(); todo.length; todo = left()) {
+        const bad = todo.find(([, tk]) => tk.bad);
+        if (bad) {   // 서버가 못 쓰는 녹음이라 했다 — 그 줄 녹음실로 되돌린다(횟수는 돌려준다)
+          const k = Party.linesOf(Net.me).findIndex((l) => l.id === bad[0]);
+          delete P.takes[Net.me][bad[0]];
+          Screens.booth(Net.me, Math.max(0, k));
+          UI.toast(__t('녹음이 비어 있어요. 한 번 더 녹음해 주세요'), 2600);
+          return;
+        }
+        for (const [id, tk] of todo) await RoomPlay.send(id, tk);
+        if (left().length) await new Promise((r) => setTimeout(r, 4000));
+      }
+    } finally { RoomPlay.resending = false; }
+  },
+
   /** 남 녹음 받기 — 모두 끝난 뒤 한 번 */
   async fetchAll() {
     if (RoomPlay.ready || RoomPlay.fetching) return;
@@ -93,7 +126,7 @@ const RoomPlay = {
       catch (e) { if (e.code === "off") break; }
     }
     RoomPlay.opening = false;
-    UI.toast(__t('방을 못 열었어요 — 인터넷을 확인해 주세요'));
+    UI.toast(__t('방을 못 열었어요. 인터넷을 확인해 주세요'));
   },
 
   joining: false,
@@ -139,12 +172,13 @@ const RoomPlay = {
     // 코드만 넘긴다. 앱에서 보낸 초대도 설치 없이 참여할 수 있다.
     const base = web ? location.origin + location.pathname : "https://dumbgamelab.com/play/dubparty/";
     const url = base + "?room=" + encodeURIComponent(code);
-    const text = __t('더빙 파티 방 코드 {0} — 같이 더빙하자', code);
-    try {
-      if (navigator.share) { await navigator.share({ title: __t('더빙 파티'), text, url: url || undefined }); return; }
-      await navigator.clipboard.writeText(url ? `${text}\n${url}` : text);
-      UI.toast(__t('초대 글을 복사했어요'));
-    } catch (e) { /* 공유 창을 닫음 */ }
+    const text = __t('더빙 파티 방 코드 {0}, 같이 더빙하자', code);
+    /* 앱 = 공유 플러그인(안드로이드 웹뷰엔 navigator.share 가 없어 복사만 됐다) */
+    const plugin = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.Share;
+    if (plugin) { try { await plugin.share({ title: __t('더빙 파티'), text, url }); return; } catch (e) { if (/cancel/i.test(String(e && e.message))) return; } }
+    else if (navigator.share) { try { await navigator.share({ title: __t('더빙 파티'), text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); UI.toast(__t('초대 글을 복사했어요')); }
+    catch (e) { UI.toast(__t('방 코드 {0}, 친구에게 불러 주세요', code), 4000); }
   },
 };
 Net.onState(RoomPlay.onState);
@@ -218,7 +252,7 @@ Object.assign(Screens, {
       },
       role: (el) => Net.act("role", { player: +el.dataset.i }).catch(() => {}),
       /* 방장이 연 팩이면 친구 폰은 잠김을 묻지 않는다(방장 프리미엄 = 방 친구도 팩) — 잠긴 건 방장 폰에서만 막는다 */
-      clip: (el) => { const c = CLIPS[+el.dataset.i]; if (!Shop.clipOpen(c)) { UI.toast(__t('{0} — 상점에서 열어요', Shop.packOf(c).name)); return; } Net.setClip(c).catch(() => {}); },
+      clip: (el) => { const c = CLIPS[+el.dataset.i]; if (!Shop.clipOpen(c)) { UI.toast(__t('{0}, 상점에서 열어요', Shop.packOf(c).name)); return; } Net.setClip(c).catch(() => {}); },
       leave: () => RoomPlay.leave(),
       go: () => Net.act("start").catch((e) => UI.toast(e.code === "slow" || !e.code ? __t('연결이 늦어요') : e.code === "need-players" ? __t('2명부터 시작해요') : __t('아직 못 시작해요'))),
     });
@@ -261,7 +295,7 @@ Object.assign(Screens, {
     Net.mark("vote-ui", { sent, voted, v: s.v, mine: RoomPlay.voted, round: s.round });
     const cards = cands.map(({ p, i }) => `
       <button class="vote-card ${retry && !voted ? "retry" : ""}" data-act="pick" data-i="${i}" ${voted ? 'aria-disabled="true"' : ""}>${UI.av(p, "lg")}<b>${UI.esc(p.name)}</b><span class="chip">${Party.rolesOf(i).map((r) => UI.esc(Party.role(r).name)).join(" · ")}</span></button>`).join("");
-    UI.show("room-vote", __t('\n      {0}\n      {1}\n      <div class="body center">\n        <div class="voter">{2}<b>{3}</b></div>\n        <div class="vote-count"><b>{4}/{5}</b><span>투표 · 끝까지 가림</span></div>\n        <div class="vote-grid">{6}</div>\n      </div>', UI.plaque(__t('BEST VOICE 투표')), UI.steps(4), UI.av(me), voted ? __t('한 표 접수 · 다른 배우를 기다려요') : retry ? __t('다시 시도') : __t('{0} 배우님 한 표', UI.esc(me.name)), s.voted, P.players.length, cards), {
+    UI.show("room-vote", __t('\n      {0}\n      {1}\n      <div class="body center">\n        <div class="voter">{2}<b>{3}</b></div>\n        <div class="vote-count"><b>{4}/{5}</b><span>투표 · 끝까지 가림</span></div>\n        <div class="vote-grid">{6}</div>\n      </div>', UI.plaque(__t('BEST VOICE 투표')), UI.steps(4), UI.av(me), voted ? __t('한 표 접수! 다른 배우를 기다려요') : retry ? __t('다시 시도') : __t('{0} 배우님 한 표', UI.esc(me.name)), s.voted, P.players.length, cards), {
       pick: (el) => {
         RoomPlay.voted = s.round;
         UI.toast(__t('한 표 접수'));

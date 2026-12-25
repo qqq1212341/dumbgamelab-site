@@ -317,7 +317,8 @@ const Relay = (() => {
     } catch(e) {
       if(active!==session) return;
       cancel();
-      UI.toast(e.name==="NotAllowedError"?__t('마이크를 허락해 주세요'):__t('마이크가 아직 안 켜졌어요 — 다시 눌러 주세요'));
+      if(e.message==="mic" || e.message==="empty") UI.toast(__t('마이크가 아직 안 켜졌어요. 다시 눌러 주세요'), 2600);
+      else UI.micHelp(e, $('[data-act="record"]'));
     }
   }
   function play(takes,done) {

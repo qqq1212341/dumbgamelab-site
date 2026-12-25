@@ -26,7 +26,7 @@ const AudioKit = (() => {
       guide[key] = fetch(ClipLocale.guideUrl(clipId, lineId))
         .then((r) => r.arrayBuffer())
         .then(decode)
-        .catch(() => null);
+        .catch(() => { delete guide[key]; return null; });   // 못 받은 것은 들고 있지 않는다 — 다음에 다시 받는다
     }
     return guide[key];
   }

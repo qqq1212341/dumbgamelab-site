@@ -31,7 +31,8 @@ const Shop = (() => {
     return plugin;
   }
   const emit = () => subs.forEach((fn) => { try { fn(); } catch (e) { /* 화면 쪽 실패 */ } });
-  const today = () => new Date().toISOString().slice(0, 10);
+  /** «오늘» = 이 폰의 날짜(daily.js 와 같은 자) — 세계 표준시로 재면 한국은 아침 9시, 브라질은 밤 9시에 하루가 끝난다 */
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
   /* ── 권리 ── */
   const premium = () => !!(state.owned.premium || state.owned.anchor);
@@ -44,8 +45,8 @@ const Shop = (() => {
   }
   /** 잠긴 팩의 무료 체험 1편 */
   const trial = (p) => (p && !p.free ? p.trial || p.clips[0] : null);
-  /** 이 클립을 지금 할 수 있나 — 팩이 열렸거나 체험 편 */
-  const clipOpen = (c) => { const p = packOf(c); return open(p) || trial(p) === c.id; };
+  /** 이 클립을 지금 할 수 있나 — 팩이 열렸거나 체험 편 · 오늘 무료로 열린 장면(guest.js) */
+  const clipOpen = (c) => { const p = packOf(c); return open(p) || trial(p) === c.id || Guest.open() === c; };
   /** 오늘만 열린 팩인가(«오늘» 딱지) */
   const dayOnly = (p) => !p.free && !premium() && !state.packs.includes(p.id) && state.packDay[p.id] === today();
 
@@ -149,18 +150,35 @@ const Shop = (() => {
         for (const tx of (r && r.txs) || []) { grant(tx.productId, tx); finishTx(sp, tx); }
       } catch (e) { /* 다음 부팅에 다시 */ }
     }
-    const miss = [];
+    const miss = await readPrices(sp);
+    /* 가격을 하나도 못 받으면 상품 칸이 통째로 안 선다 — 조용히 넘기지 않고 남긴다 */
+    if (miss.length) track("iap_fail", { why: "no_price", step: "product", n: miss.length, of: ALL().length, reason: miss.join(",").slice(0, 90) });
+    /* 켤 때 스토어가 덜 깨어 있었으면 상점이 하루 내내 비었다 — 20초·90초 뒤 못 받은 것만 다시 묻는다(상점을 열 때도 묻는다) */
+    if (miss.length) for (const ms of [20e3, 90e3]) setTimeout(() => { refresh(); }, ms);
+  }
+  let reading = null;
+  /** 못 받은 가격만 다시 — 새로 받은 게 있으면 true */
+  function refresh() {
+    const sp = store();
+    if (!sp || !ALL().some((id) => !price[id] && (!isGem(id) || canConsume(sp)))) return Promise.resolve(false);
+    if (!reading) {
+      const had = Object.keys(price).length;
+      reading = readPrices(sp).then(() => Object.keys(price).length > had).finally(() => { reading = null; });
+    }
+    return reading;
+  }
+  async function readPrices(sp) {
+    const miss = [], had = Object.keys(price).length;
     for (const id of ALL()) {
-      if (isGem(id) && !canConsume(sp)) continue;   // 끝낼 수 없는 소모성은 팔지 않는다
+      if (price[id] || (isGem(id) && !canConsume(sp))) continue;   // 끝낼 수 없는 소모성은 팔지 않는다
       try {
         const p = await sp.product({ id });
         if (p && p.displayPrice) price[id] = p.displayPrice;   // @shop-price — 스토어 현지 가격 글자만 찍는다
         else miss.push(id.split(".").pop());
       } catch (e) { miss.push(id.split(".").pop() + ":" + why(e).slice(0, 30)); }
     }
-    /* 가격을 하나도 못 받으면 상품 칸이 통째로 안 선다 — 조용히 넘기지 않고 남긴다 */
-    if (miss.length) track("iap_fail", { why: "no_price", step: "product", n: miss.length, of: ALL().length, reason: miss.join(",").slice(0, 90) });
-    emit();
+    if (Object.keys(price).length > had) emit();
+    return miss;
   }
   function revoke(id) {
     const key = id === SHOP.premium ? "premium" : id === SHOP.anchor ? "anchor" : id === SHOP.starter ? "starter" : null;
@@ -218,7 +236,7 @@ const Shop = (() => {
 
   return {
     allPacks: () => premium() || PACKS.every(p => p.free || state.packs.includes(p.id)),
-    init, buy, restore, earn, spend, milestone, buyPack, dayPack,
+    init, refresh, today, buy, restore, earn, spend, milestone, buyPack, dayPack,
     premium, open, dayOnly, pack, packOf, trial, clipOpen,
     /** 스토어가 가격을 줬나(=판다) · 현지 가격 글자 */
     forSale: (id) => !!(store() && price[id]),

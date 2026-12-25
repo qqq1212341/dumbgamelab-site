@@ -188,7 +188,7 @@ const Game = {
       Screens.dailyDone(Daily.finishLine(P.daily.day, Math.round(take.score * 100)));
       return;
     }
-    if (P.mode === "room") { const current = P; Net.flush().then(() => { if (P === current) Screens.roomWait(); }); return; }
+    if (P.mode === "room") { const current = P; Net.flush().then(() => { if (P === current) { Screens.roomWait(); RoomPlay.resend(); } }); return; }
     if (i + 1 < P.players.length && P.mode !== "solo") return Screens.handoff(i + 1);
     if (P.clip.my) funnelTrack("myclip_take", { mode: P.mode, n: P.clip.lines.length });
     Screens.greenroom();
@@ -211,6 +211,7 @@ const Game = {
     if (P.clip.pub) Scenes.dubbed(P.clip.pub);
     state.plays++;
     saveState();
+    Guest.played(P.clip);
     funnelTrack("show_done", { mode: P.mode, clip: clipTag(P.clip), plays: state.plays });
     Shop.milestone("firstShow", SHOP.earn.firstShow);   // 첫 시사 = 젬 이정표(«쓰는 맛»)
     Daily.bump("show");

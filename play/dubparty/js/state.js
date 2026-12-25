@@ -13,6 +13,8 @@ function newState() {
     adDay: { date: "", n: 0 }, sinceInter: 0, got: {},
     /* 오늘의 무대(daily.js) — 본 날 중 가장 늦은 날 · 할 일 센 수·받음 · 출석 받은 날·누적 · 오늘의 대사 마친 날·점수 */
     daily: { day: "", n: {}, paid: {}, attendDay: "", attendN: 0, lineDay: "", lineScore: 0 },
+    /* 내일의 장면(guest.js) — 지금 열린 장면 · 약속한 장면과 약속한 날 · 몇 번째 · 해 본 장면 */
+    guest: { open: "", next: "", day: "", n: 0, seen: "" },
   };
 }
 function loadState() {

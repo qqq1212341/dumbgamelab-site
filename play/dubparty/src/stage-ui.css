@@ -262,7 +262,8 @@ input { -webkit-user-select: text; user-select: text; }
 .week-clip { scroll-snap-align: start; }
 .week-thumb { display: grid; aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; }
 .week-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.week-clip b { font: 400 13px var(--font-game); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 긴 제목(영어 «Swim Left (Even…»)은 잘라 내지 않고 네 줄까지 */
+.week-clip b { font: 400 13px/1.2 var(--font-game); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 
 /* 녹음실·폰 넘기기 — 배우 줄(끝·녹음 중·다음·대기) */
 .cast-line { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }

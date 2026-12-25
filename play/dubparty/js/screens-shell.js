@@ -31,7 +31,9 @@ Object.assign(Screens, {
       },
       privacy: () => openLink(SHOP.privacy),
       terms: () => openLink(SHOP.terms),
+      lang: (el) => setLang(el.dataset.lang),
     });
+    langPicker();
     UI.root().querySelectorAll(".set-range").forEach((r) => {
       r.addEventListener("input", () => {
         st[r.dataset.k] = +r.value / 100;
@@ -65,7 +67,7 @@ Object.assign(Screens, {
       const btn = document.getElementById("micBtn");
       if (!btn.dataset.onLabel) btn.dataset.onLabel = btn.textContent;
       const here = UI.token();
-      try { await AudioKit.ensureMic(); } catch (e) { UI.toast(__t('마이크를 허락해 주세요')); return; }
+      try { await AudioKit.ensureMic(); } catch (e) { if (UI.token() === here) UI.micHelp(e, btn.closest(".set-row")); return; }
       if (UI.token() !== here || meter) return;
       const c = AudioKit.ac();
       const src = c.createMediaStreamSource(AudioKit.stream());
@@ -120,7 +122,7 @@ Object.assign(Screens, {
     const free = ADS.ready() ? __t('\n      <button class="free-row" data-act="adgems" {0}>\n        {1}<span class="free-txt"><b>무료 젬 +{2}</b><span>오늘 {3}/{4}</span></span>\n        <span class="chip">{5}</span>\n      </button>', adLeft ? "" : 'aria-disabled="true"', UI.icon(prem ? "gem" : "ad", "free-ic"), SHOP.earn.ad, adLeft, SHOP.earn.adPerDay, prem ? __t('받기') : __t('광고 보기')) : "";
     const packRows = PACKS.filter((p) => !p.free).map((p) => {
       const isOpen = Shop.open(p) && !Shop.dayOnly(p);
-      return __t('<div class="pack-row">\n        <span class="pack-cover"><img src="{0}" alt="">{1}</span>\n        <span class="pack-txt"><b>{2}</b><span>클립 {3}편</span></span>\n        {4}\n      </div>', IMG(p.cover || CLIPS.find((c) => c.id === p.clips[0]).cuts[0].img), isOpen ? "" : __t('<img class="lock-badge" src="{0}" alt="잠김">', IMG("ic-lock")), UI.esc(p.name), p.clips.length, isOpen ? __t('<span class="chip">열림</span>') : `<button class="btn btn-blue btn-sm" data-act="packgem" data-id="${p.id}" ${state.gems >= p.gems ? "" : 'aria-disabled="true"'}>${UI.icon("gem")}<span>${p.gems}</span></button>`);
+      return __t('<div class="pack-row">\n        <span class="pack-cover"><img src="{0}" alt="">{1}</span>\n        <span class="pack-txt"><b>{2}</b><span>클립 {3}편</span></span>\n        {4}\n      </div>', IMG(p.cover || CLIPS.find((c) => c.id === p.clips[0]).cuts[0].img), isOpen ? "" : __t('<img class="lock-badge" src="{0}" alt="잠김">', IMG("ic-lock")), UI.esc(p.name), p.clips.length, isOpen ? __t('<span class="chip">열림</span>') : `<button class="btn btn-blue btn-sm" data-act="packgem" data-id="${p.id}" ${state.gems >= p.gems ? "" : 'aria-disabled="true" data-why="gems"'}>${UI.icon("gem")}<span>${p.gems}</span></button>`);
     }).join("");
     if (cards.length) Shop.track("iap_view", { product: "shop", place });
     UI.show("shop", __t('\n      {0}\n      <div class="shop-wallet"><span class="gem-chip big">{1}<b id="gemCount">{2}</b></span>{3}</div>\n      <div class="body scroll">\n        {4}\n        {5}\n        {6}\n        <h2 class="shop-h">클립 팩</h2>\n        {7}\n        {8}\n      </div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back">뒤로</button></footer>', UI.plaque(__t('상점')), UI.icon("gem"), Number(state.gems).toLocaleString("ko-KR"), prem ? __t('<span class="chip chip-vip">프리미엄</span>') : "", cards.join(""), gemTiles ? __t('<h2 class="shop-h">젬</h2><div class="gem-grid">{0}</div>', gemTiles) : "", free, packRows, sale(SHOP.premium) ? __t('<button class="chip chip-btn chip-soft restore" data-act="restore">구매 복원</button>') : ""), {
@@ -139,8 +141,12 @@ Object.assign(Screens, {
         UI.toast(__t('{0} 열림', p.name));
         Screens.shop(null, place);
       },
-      restore: async () => { const r = await Shop.restore(); UI.toast(r === "restored" ? __t('구매를 되찾았어요') : __t('되찾을 구매가 없어요')); Screens.shop(null, place); },
+      restore: async () => { const r = await Shop.restore(); UI.toast(r === "restored" ? __t('구매를 되찾았어요') : r === "none" ? __t('되찾을 구매가 없어요') : __t('스토어에 연결하지 못했어요')); Screens.shop(null, place); },
     });
+
+    /* 켤 때 못 받은 가격이 지금 오면 상품 칸을 다시 세운다 */
+    const here = UI.token();
+    Shop.refresh().then((got) => { if (got && UI.token() === here) Screens.shop(null, place); });
 
     // 첫 팩을 살 수 있을 때는 현금 상품보다 먼저 선택지를 보여 준다.
     const body = UI.root().querySelector(".body");
@@ -170,11 +176,11 @@ Object.assign(Screens, {
     const shut = !Shop.open(p);
     const rows = clips.map((c) => {
       const free = c.id === tid;
-      return __t('<{0} class="pack-clip {1}" data-id="{10}"><span class="pack-cover"><img src="{2}" alt="">{11}</span>\n      <span class="pack-txt">{3}<b>{4}</b><span class="chips"><span class="chip">{5}0:{6}</span><span class="chip">역할 {7}인</span></span></span>{8}</{9}>', free ? 'button data-act="trial"' : "div", free ? "pack-clip-free" : "", IMG(c.cuts[0].img), free ? __t('<span class="tag tag-free">무료 체험</span>') : "", UI.esc(c.title), UI.icon("clock"), String(Math.round(c.dur)).padStart(2, "0"), c.roles.length, free ? UI.icon("play", "pack-trial-go") : "", free ? "button" : "div", c.id, shut && !free ? `<img class="lock-badge" src="${IMG("ic-lock")}" alt="">` : "");
+      return __t('<{0} class="pack-clip {1}" data-id="{10}"><span class="pack-cover"><img src="{2}" alt="">{11}</span>\n      <span class="pack-txt">{3}<b>{4}</b><span class="chips"><span class="chip">{5}0:{6}</span><span class="chip">역할 {7}인</span></span></span>{8}</{9}>', free ? 'button data-act="trial"' : "div", free ? "pack-clip-free" : "", IMG(c.cuts[0].img), free ? __t('<span class="tag tag-free">무료 체험</span>') : "", UI.esc(c.title), UI.icon("clock"), String(Math.round(c.dur)).padStart(2, "0"), c.roles.length, free ? UI.icon("play", "pack-trial-go") : "", free ? "button" : "div", c.id, shut && !free && !Shop.clipOpen(c) ? `<img class="lock-badge" src="${IMG("ic-lock")}" alt="">` : "");
     }).join("");
     const adOk = ADS.ready() && !Shop.premium();
     const acts = {};
-    UI.show("pack", __t('\n      {0}\n      <div class="body scroll">\n        {1}\n        <div class="sub-line" id="subLine"></div>\n        {2}\n      </div>\n      <footer class="foot foot-col pack-foot">\n        <div class="unlock-col">\n          {3}\n          <button class="btn btn-gold" data-act="gems" {4}>{5}<span>{6}으로 계속 열기</span></button>\n          {7}\n          <span class="gem-have">{8}{9}</span>\n        </div>\n        <button class="btn btn-ghost" data-act="back">뒤로</button>\n      </footer>', UI.plaque(p.name), UI.marquee(__t('<img class="scene" id="sceneImg" src="{0}" alt="">\n          <div class="scene-hud"><span class="chip">{1}잠김</span><button class="chip chip-btn" data-act="preview" id="pvBtn">{2}미리 보기</button></div>', IMG(clip.cuts[0].img), UI.icon("lock"), UI.icon("play")), "sm"), rows, adOk ? __t('<button class="btn btn-blue" data-act="ad">{0}<span>광고 보고 오늘 열기</span></button>', UI.icon("ad")) : "", state.gems >= p.gems ? "" : 'aria-disabled="true"', UI.icon("gem"), p.gems, Shop.forSale(SHOP.premium) ? __t('<button class="btn btn-ghost" data-act="vip"><img class="ic" src="{0}" alt=""><span>프리미엄 · 전 팩 {1}</span></button>', IMG("offer-vip"), UI.esc(Shop.price(SHOP.premium))) : "", UI.icon("gem"), Number(state.gems).toLocaleString("ko-KR")), Object.assign(acts, {
+    UI.show("pack", __t('\n      {0}\n      <div class="body scroll">\n        {1}\n        <div class="sub-line" id="subLine"></div>\n        {2}\n      </div>\n      <footer class="foot foot-col pack-foot">\n        <div class="unlock-col">\n          {3}\n          <button class="btn btn-gold" data-act="gems" {4}>{5}<span>{6}으로 계속 열기</span></button>\n          {7}\n          <span class="gem-have">{8}{9}</span>\n        </div>\n        <button class="btn btn-ghost" data-act="back">뒤로</button>\n      </footer>', UI.plaque(p.name), UI.marquee(__t('<img class="scene" id="sceneImg" src="{0}" alt="">\n          <div class="scene-hud"><span class="chip">{1}잠김</span><button class="chip chip-btn" data-act="preview" id="pvBtn">{2}미리 보기</button></div>', IMG(clip.cuts[0].img), UI.icon("lock"), UI.icon("play")), "sm"), rows, adOk ? __t('<button class="btn btn-blue" data-act="ad">{0}<span>광고 보고 오늘 열기</span></button>', UI.icon("ad")) : "", state.gems >= p.gems ? "" : 'aria-disabled="true" data-why="gems"', UI.icon("gem"), p.gems, Shop.forSale(SHOP.premium) ? __t('<button class="btn btn-ghost" data-act="vip"><img class="ic" src="{0}" alt=""><span>프리미엄 · 전 팩 {1}</span></button>', IMG("offer-vip"), UI.esc(Shop.price(SHOP.premium))) : "", UI.icon("gem"), Number(state.gems).toLocaleString("ko-KR")), Object.assign(acts, {
       topup: () => Screens.shop(() => (Shop.open(p) ? done(true) : Screens.pack(p.id)), "pack"),
       back: () => done(false),
       preview: () => preview(),
@@ -235,6 +241,40 @@ Object.assign(Screens, {
     }
   },
 });
+
+/* 화면 언어 고르기 — 예전 칩은 글자뿐이라 스페인어 폰(영어로 뜸) 손님이 «English» 를 열 번 넘게 눌러도 아무 일이 없었다(t-261215-lp7b).
+ * 고르면 dgl.lang 에 적고 다시 띄운다(i18n.js 가 저장값을 먼저 읽는다). 이름은 그 언어로 쓴다 —
+ * 한국어 이름은 사전 키와 같아서 DOM 번역층이 바꾸지 않게 끝에 폭 없는 글자를 단다. */
+/** 한국어의 자기 이름 — 옮기지 않는 말이라 사전 문구로 두지 않고 브라우저 언어표에서 읽는다(없는 옛 웹뷰 = Korean) */
+function koName() { try { return new Intl.DisplayNames(["ko"], { type: "language" }).of("ko") || "Korean"; } catch (e) { return "Korean"; } }
+const LANG_OPTIONS = [["ko", koName() + "\u200b"], ["en", "English"], ["ja", "日本語"], ["pt-BR", "Português"], ["tr", "Türkçe"], ["es", "Español"]];
+function langPicker() {
+  const chip = UI.root().querySelector(".set-row .lang-chip");
+  if (!chip) return;
+  const box = document.createElement("div");
+  box.className = "lang-pick";
+  box.setAttribute("role", "radiogroup");
+  for (const [code, name] of LANG_OPTIONS) {
+    const b = document.createElement("button");
+    b.className = "chip chip-btn lang-opt" + (code === LANG ? " on" : "");
+    b.dataset.act = "lang";
+    b.dataset.lang = b.lang = code;
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-checked", String(code === LANG));
+    b.textContent = name;
+    box.append(b);
+  }
+  chip.closest(".set-row").after(box);
+  chip.remove();
+}
+function setLang(code) {
+  if (!code || code === LANG) return;
+  try { localStorage.setItem("dgl.lang", code); } catch (e) { /* 저장 못 하면 주소로 */ }
+  const u = new URL(location.href);
+  u.searchParams.delete("room");
+  if (u.searchParams.has("lang")) u.searchParams.set("lang", code);
+  location.replace(u.toString());
+}
 
 /** 바깥 주소 — 앱은 시스템 브라우저로.
  * ★ 2026-12-16(t-261216-bn4h · iOS): Browser.open 은 Promise 다 — 앞 창(개인정보처리방침)이 덜 닫힌 채 이용약관을 누르면

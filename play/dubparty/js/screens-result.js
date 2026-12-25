@@ -26,6 +26,7 @@ Object.assign(Screens, {
     box.insertAdjacentHTML("beforeend", `<span class="tap-ic">${UI.icon("speaker")}</span>`);
     box.addEventListener("click", () => loop(true));
     loop(false);
+    Screens._loop = loop;   // 예고편(guest.js)이 끝나면 되돌린다
 
     /* 연기 이름 — 판마다 한 번만 센다(다시 보기로 돌아와도 같은 이름) */
     const card = document.createElement("div");

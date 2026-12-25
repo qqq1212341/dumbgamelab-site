@@ -29,10 +29,18 @@ function _load(name, cb) {
   im.src = IMG(name);
   _imgs[name] = im;
 }
+/* 메모리 경고 — 네이티브 가드가 «dgl:memory-warning» 으로 넘긴다(core/tools/crash/native). 받으면 남은 미리 읽기를 멈추고 첫 화면에 없는 컷을 놓는다
+ * (Redmi 12C 가 경고를 잇달아 받다 44초 만에 웹뷰가 죽었다 · t-261216-d8hy). 기기 램이 2GB 이하면 처음부터 이 길. 컷은 쓸 때 다시 받는다. */
+let LOW_MEM = !!(navigator.deviceMemory && navigator.deviceMemory <= 2);
+window.addEventListener("dgl:memory-warning", () => {
+  if (LOW_MEM) return;
+  LOW_MEM = true;
+  for (const n of Object.keys(_imgs)) if (!ASSET_NAMES.includes(n)) delete _imgs[n];
+});
 function loadAssets(done) {
   const names = [...ASSET_NAMES, ..._cuts(true)];
   let left = names.length;
-  const rest = () => { const q = _cuts(false).filter((n) => !_imgs[n]); const next = () => q.length && _load(q.shift(), next); next(); };
+  const rest = () => { if (LOW_MEM) return; const q = _cuts(false).filter((n) => !_imgs[n]); const next = () => !LOW_MEM && q.length && _load(q.shift(), next); next(); };
   for (const name of names) _load(name, () => { if (--left === 0) { if (done) done(); rest(); } });
 }
 let CLIPS = [];

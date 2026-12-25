@@ -67,7 +67,7 @@ const Scene = (() => {
     if (!v) {
       v = document.createElement("video");
       v.className = "scene scene-vid";
-      v.muted = true; v.playsInline = true; v.preload = "auto";
+      v.muted = true; v.playsInline = true; v.preload = LOW_MEM ? "metadata" : "auto";
       v.setAttribute("playsinline", "");
       el.after(v);
     }

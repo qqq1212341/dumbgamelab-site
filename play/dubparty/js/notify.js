@@ -18,6 +18,7 @@ const NOTIFY_PLAN = (() => {
    *  내 기록이 든 글이면 me:true(계측 notify_scheduled kinds 에 _me 로 남는다) */
   function body(kind, f, at, lineOf) {
     if (kind === "dub") {
+      if (f.guest) return { body: __t("오늘 무료 개봉: «{clip}». 마지막 대사는 배우님 몫이에요", { clip: __t(f.guest) }), me: false, as: "guest" };   // 어제 약속한 장면(guest.js)
       if (!f.last || !f.last.clip) return null;
       const clip = __t(f.last.clip), role = f.last.role ? __t(f.last.role) : "";
       if (f.last.kept) return { body: role ? __t("내가 더빙한 «{clip}» {role}, 다시 들어 볼래요?", { clip, role }) : __t("내가 더빙한 «{clip}», 다시 들어 볼래요?", { clip }), me: true };
@@ -48,7 +49,7 @@ const NOTIFY_PLAN = (() => {
     }
     return out;
   }
-  const label = (n) => (n.me ? `${n.kind}_me` : n.kind);
+  const label = (n) => n.as || (n.me ? `${n.kind}_me` : n.kind);
   /** 허락을 물을까 — 앱이고 · 아직 안 물었고 · 허락 전이고 · 시사를 한 번은 끝냈다 */
   const shouldAsk = ({ app, asked, granted, plays }) => !!app && !asked && !granted && plays >= 1;
   return { plan, body, label, shouldAsk, ID, SLOTS };
@@ -113,7 +114,7 @@ const NOTIFY = (() => {
 
   async function scheduleNow() {
     if (!LocalNotifications || !(await granted())) return;
-    const notes = NOTIFY_PLAN.plan({ plays: state.plays, last: read().last || null }, Date.now(), lineOf);
+    const notes = NOTIFY_PLAN.plan({ plays: state.plays, last: read().last || null, guest: Guest.due() }, Date.now(), lineOf);
     await cancelAll();
     if (!notes.length) return;
     try {

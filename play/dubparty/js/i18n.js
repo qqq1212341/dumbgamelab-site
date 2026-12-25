@@ -12,6 +12,7 @@ const LANG = (() => {
     if (/^ja/i.test(v)) return "ja";
     if (/^pt/i.test(v)) return "pt-BR";
     if (/^tr/i.test(v)) return "tr";
+    if (/^es/i.test(v)) return "es";
     return "en";
   };
   if (q) return pick(q[1]);
@@ -19,7 +20,7 @@ const LANG = (() => {
   return pick(navigator.language || (navigator.languages && navigator.languages[0]));
 })();
 
-/* 사전 = locales/<언어>.js(window.__DGL_STRINGS — en·ja·pt-BR·tr) — 공장 다국어 파이프라인이 만든다(core/docs/i18n-sot.md · check-i18n-complete).
+/* 사전 = locales/<언어>.js(window.__DGL_STRINGS — en·ja·pt-BR·tr·es) — 공장 다국어 파이프라인이 만든다(core/docs/i18n-sot.md · check-i18n-complete).
    사전은 스크립트로 굽혀 있고 파싱 중 document.write 로 끼워 넣어, 게임 스크립트가 첫 줄을 돌리기 전에 메모리에 있다(같은 이유 = 공용 드롭인 i18n.js 머리말).
    키가 한국어 원문이라 사전에 없거나 못 불러와도 한국어가 나온다(빈칸·날 키 없음). */
 if (LANG !== "ko" && typeof document.write === "function") {

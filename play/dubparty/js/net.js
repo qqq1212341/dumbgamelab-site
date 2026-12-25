@@ -104,7 +104,7 @@ const Net = (() => {
           stats.uploads++;
           return true;
         } catch (e) {
-          if (e.code === "size" || e.code === "not-recording") break;
+          if (e.code === "size" || e.code === "not-recording") { stats.uploadFails++; return null; }   // 다시 보내도 안 되는 녹음
           await new Promise((r) => setTimeout(r, 1000));
         }
       }

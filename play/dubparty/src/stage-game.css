@@ -145,6 +145,9 @@ body:has(.screen.gm) .toast { background: var(--bz-ink); box-shadow: inset 0 0 0
 
 /* ── 홈 ── */
 .gm .head-bar { grid-template-columns: 1fr auto 1fr; }
+/* 게임 이름이 긴 말 — 좁은 폰에서 제목이 설정 톱니를 화면 밖으로 밀지 않게 */
+:is(html[lang="es"], html[lang="pt-BR"], html[lang="en"]) .gm .head-bar .plaque-title { font-size: clamp(16px, 5.4vw, 24px); }
+html[lang="ja"] .gm .head-bar .plaque-title { font-size: clamp(15px, 4.8vw, 24px); }
 .gm .gem-chip, .gm .gear-btn {
   /* shape-ok: 머리 칩·톱니 단추 칸 */
   border-radius: 14px; background: rgba(20, 16, 56, .62); box-shadow: inset 0 2px 0 rgba(0, 0, 0, .25); font: 400 18px var(--bz-pop); color: #fff;
@@ -158,7 +161,7 @@ body:has(.screen.gm) .toast { background: var(--bz-ink); box-shadow: inset 0 0 0
   border-radius: 16px; border: 3px solid var(--bz-ink); background: linear-gradient(180deg, #6E62F5, #4B3BD6); box-shadow: 0 2px 0 var(--bz-ink), inset 0 2px 0 rgba(255, 255, 255, .35);
 }
 .gm .week-clip.on { background: linear-gradient(180deg, var(--bz-yel), var(--bz-yel-2)); box-shadow: 0 2px 0 var(--bz-ink), inset 0 2px 0 rgba(255, 255, 255, .55); }
-.gm .week-clip b, .gm .dub-card b { font: 400 13px var(--bz-pop); color: #fff; -webkit-text-stroke: 3px var(--bz-ink); paint-order: stroke fill; }
+.gm .week-clip b, .gm .dub-card b { font: 400 13px/1.2 var(--bz-pop); color: #fff; -webkit-text-stroke: 3px var(--bz-ink); paint-order: stroke fill; }
 .gm .week-thumb, .gm .dub-thumb { border-radius: 10px; box-shadow: 0 0 0 2px var(--bz-ink); }
 .gm .starter-entry, .gm .daily-entry {
   /* shape-ok: 입구 카드 틀 */
