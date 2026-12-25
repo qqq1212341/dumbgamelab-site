@@ -36,7 +36,7 @@ Object.assign(Screens, {
       card.innerHTML = `<span class="act-say">“${UI.esc(__t(line.text))}”</span>
         <b class="act-name">${UI.esc(a.name)}</b>
         <span class="act-dots" aria-label="${a.have}/${a.total}">${Acting.LIST.map((x) => `<i class="${state.acts[x.id] ? "on" : ""}${x.id === a.id ? " now" : ""}"></i>`).join("")}</span>
-        <span class="act-count">${a.fresh ? `<b>NEW</b>` : ""}${__t('연기 {0}/{1}', a.have, a.total)}</span>`;
+        <span class="act-count">${a.fresh ? `<b>NEW</b>` : ""}</span>`;
       if (tk && tk.beat && tk.beat.score) beat(tk.beat, a.fresh || tk.beat.live);
     };
     /* 박자 막대 — 1초 동안 차오른다. 트로피 = 이 장면의 지난 최고(넘어야 할 자리) · 넘으면 NEW. 박자가 0 이면(말이 없거나 크게 어긋남) 안 보인다 */
@@ -74,10 +74,10 @@ Object.assign(Screens, {
     /* 목소리 바꾸기 · 저장 = 한 줄 */
     const tools = document.createElement("div");
     tools.className = "result-tools";
-    tools.innerHTML = `<button class="btn btn-blue" data-act="edit">${UI.icon("mic")}<span>${__t('목소리 바꾸기')}</span></button>`;
+    tools.innerHTML = `<button class="btn btn-ghost" data-act="edit">${UI.icon("mic")}<span>${__t('목소리 바꾸기')}</span></button>`;
     $(".podiums").replaceWith(tools);
     const save = $(".save-chip");
-    save.className = "btn btn-green";
+    save.className = "btn btn-ghost";
     save.querySelectorAll(".chip").forEach((c) => c.remove());
     save.querySelector("span").textContent = __t('영상 저장');
     tools.append(save);

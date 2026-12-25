@@ -12,6 +12,10 @@ const ADS = (() => {
   /* 앱 번들(번들러 없는 웹뷰) — Capacitor.Plugins.AdMob 을 같은 모양(showRewarded·showInterstitial)으로 감싼다.
    * 단위 ID = SHOP.admob[플랫폼] · 비어 있으면(콘솔 발급 전) 광고 0 — 테스트 ID 로 내보내지 않는다. 비맞춤(npa) · 보상은 «보상 받음» 이벤트가 와야 준다. */
   let native;
+  /* 램 2GB 이하 폰은 광고를 미리 받지 않는다 — 광고 웹뷰 둘이 홈·녹음실 동안 게임과 같은 램에 앉는다(t-261225-09g7 · 램 1.8GB lowram,
+   * 켠 지 21초 녹음 시작 직후 메모리 부족 종료). 마이크를 놓은 커튼콜에서만 받고, 보상형 단추는 누를 때 받는다. */
+  const held = () => SMALL_RAM && UI.root().dataset.screen !== "curtain";
+  const interDue = () => state.plays > 1 && (state.sinceInter || 0) + 1 >= SHOP.interstitialEvery;
   /* ★ 미리 불러 둔다(2026-12-13 · 엔진 capacitorAds.ts 와 같은 방식). 예전엔 누를 때 prepare→show 를 그 자리에서 해서
    *   GA 12-10~12-13 안드로이드 보상형 78번 중 35번 실패 · 전면 174번 중 약 40번만 떴다. 이제 켜자마자 둘 다 받아 두고,
    *   실패하면 10·20·40·60초 사다리로 다시 받고, 보여 준 뒤 바로 다음 것을 받는다. 보상형은 55분 지나면 갈아 둔다. */
@@ -27,6 +31,20 @@ const ADS = (() => {
       if (!units || !units.rewarded) return null;
       const t = (n, p) => { try { Shop.track(n, p); } catch (e) { /* 계측 실패는 광고와 무관 */ } };
       const code = (e) => String((e && (e.code != null ? e.code : e.message)) || "unknown").slice(0, 40);
+      /* 광고 엔진을 못 받는 통신망 — 광고 차단 DNS·이란처럼 광고 도메인이 막힌 곳(PostHog 12-19~25: 이란 27/56 · 브라질 47/270 · 미국 1/163).
+       * 75초 넘게 켠 접속에서 난 104번 중 91번은 끝까지 안 풀렸다(인터넷이 없어도 같은 오류다) → 세 번 뒤엔 5분마다만 다시 받고(앱에 돌아오면 바로 한 번), 전면을 기다리게 하지 않는다 */
+      const BLOCKED = /JavascriptEngine/i, BLOCKED_MS = 5 * 60e3;
+      const again = (n, dead) => (dead && n >= 3 ? BLOCKED_MS : retryMs(n));
+      const failed = (format, tries, c) => { if (tries <= 3) t("ad_load_fail", { format, tries, code: c }); if (BLOCKED.test(c) && tries >= 2) probe(); };
+      /* 막힌 게 광고 도메인뿐인가 — 켤 때마다 한 번. ads_blocked = 우리 사이트는 열리는데 광고 서버만 안 열림 */
+      let probed = false;
+      function probe() {
+        if (probed) return;
+        probed = true;
+        const reach = (u) => Promise.race([fetch(u, { mode: "no-cors", cache: "no-store" }).then(() => true, () => false), new Promise((ok) => setTimeout(() => ok(false), 8000))]);
+        Promise.all([reach("https://googleads.g.doubleclick.net/favicon.ico"), reach("https://dumbgamelab.com/robots.txt")])
+          .then(([ads, web]) => t("ad_blocked", { net: ads ? "ads_open" : web ? "ads_blocked" : "offline" })).catch(() => {});
+      }
       let init = null, initTries = 0;
       const ready = () => (init = init || sdk.initialize().then(() => true, (e) => {
         init = null; initTries++; t("ad_load_fail", { format: "init", tries: initTries, code: code(e) });
@@ -34,39 +52,41 @@ const ADS = (() => {
         return false;
       }));
       /* 보상형 */
-      let rLoading = null, rAt = 0, rFails = 0, rTimer = null;
+      let rLoading = null, rAt = 0, rFails = 0, rTimer = null, rDead = false;
       const rFresh = () => rAt > 0 && Date.now() - rAt < MAX_AGE;
       function loadRewarded() {
         if (rLoading) return rLoading;
         if (rTimer) { clearTimeout(rTimer); rTimer = null; }
         const run = Promise.resolve().then(() => sdk.prepareRewardVideoAd({ adId: units.rewarded, npa: true })).then(() => {
-          rAt = Date.now(); rFails = 0;
+          rAt = Date.now(); rFails = 0; rDead = false;
           rTimer = setTimeout(() => { rTimer = null; rAt = 0; ensureRewarded(); }, MAX_AGE + 1e3);
         }, (e) => {
-          rAt = 0; rFails++; t("ad_load_fail", { format: "rewarded", tries: rFails, code: code(e) });
-          rTimer = setTimeout(() => { rTimer = null; ensureRewarded(); }, retryMs(rFails));
+          rAt = 0; rFails++; rDead = BLOCKED.test(code(e)); failed("rewarded", rFails, code(e));
+          rTimer = setTimeout(() => { rTimer = null; ensureRewarded(); }, again(rFails, rDead));
           throw e;
         }).finally(() => { if (rLoading === run) rLoading = null; });
         rLoading = run;
         run.catch(() => {});
         return run;
       }
-      function ensureRewarded() { if (!rFresh() && !rLoading) ready().then((ok) => { if (ok) loadRewarded(); }); }
+      function ensureRewarded() { if (!held() && !rFresh() && !rLoading) ready().then((ok) => { if (ok) loadRewarded(); }); }
       /* 전면 */
-      let iReady = false, iLoading = null, iFails = 0;
+      let iReady = false, iLoading = null, iFails = 0, iDead = false, iTimer = null;
       function preloadInter() {
         if (!units.interstitial || iReady) return Promise.resolve();
         if (iLoading) return iLoading;
+        if (iTimer) { clearTimeout(iTimer); iTimer = null; }   // 예약이 겹쳐 쌓이지 않게
         iLoading = ready().then((ok) => {
           if (!ok) return;
-          return Promise.resolve(sdk.prepareInterstitial({ adId: units.interstitial, npa: true })).then(() => { iReady = true; iFails = 0; }, (e) => {
-            iFails++; t("ad_load_fail", { format: "interstitial", tries: iFails, code: code(e) });
-            setTimeout(preloadInter, retryMs(iFails));
+          return Promise.resolve(sdk.prepareInterstitial({ adId: units.interstitial, npa: true })).then(() => { iReady = true; iFails = 0; iDead = false; }, (e) => {
+            iFails++; iDead = iFails >= 2 && BLOCKED.test(code(e));   /* 첫 번만 느린 폰도 있다(업무폰 LTE 실측) */ failed("interstitial", iFails, code(e));
+            iTimer = setTimeout(ensureInter, again(iFails, iDead));
           });
         }).finally(() => { iLoading = null; });
         return iLoading;
       }
-      function warm() { ensureRewarded(); preloadInter(); }
+      function ensureInter() { if (!held() && (!SMALL_RAM || interDue())) preloadInter(); }
+      function warm() { ensureRewarded(); ensureInter(); }
       document.addEventListener("visibilitychange", () => { if (!document.hidden) warm(); });
       native = {
         isRewardedReady: () => rFresh() || rFails === 0,
@@ -93,19 +113,20 @@ const ADS = (() => {
             });
           } catch (e) { /* 실패 = 보상 없음 */ }
           hs.forEach((h) => Promise.resolve(h).then((x) => x && x.remove && x.remove()).catch(() => {}));
-          ensureRewarded();
+          if (!SMALL_RAM) ensureRewarded();   // 작은 폰은 다음 커튼콜에서
           return got;
         },
         async showInterstitial() {
           if (!units.interstitial) return false;
           try {
             /* 아직 못 받았으면 잠깐만 기다린다 — 시한이 없어 «다음 클립»이 받을 때까지 멈춰 있었다. 늦게 온 것은 다음 커튼콜이 쓴다 */
+            if (!iReady && iDead) return false;   // 막힌 통신망 — 안 올 광고를 2.5초 기다리게 하지 않는다(다시 받기는 예약이 한다)
             if (!iReady) await Promise.race([preloadInter(), new Promise((r) => setTimeout(r, INTER_WAIT))]);
             if (!iReady) return false;
             iReady = false;
             await sdk.showInterstitial();
             return true;
-          } catch (e) { iReady = false; return false; } finally { preloadInter(); ensureRewarded(); }
+          } catch (e) { iReady = false; return false; } finally { if (!iDead && !SMALL_RAM) { preloadInter(); ensureRewarded(); } }
         },
       };
       setTimeout(warm, 1500);   // 첫 화면이 뜬 뒤 받기 시작
@@ -181,6 +202,9 @@ const ADS = (() => {
     return true;
   }
 
+  /** 커튼콜이 떴다 — 작은 폰은 여기서 받는다 */
+  function onCurtain() { const a = SMALL_RAM && !Shop.premium() && portal(); if (a && a.warm) a.warm(); }
+
   portal();   // 켜자마자 SDK 를 깨워 광고를 받아 둔다(앱 번들만 · 사이트엔 없다)
-  return { ready, rewarded, afterCurtain, gems, gemsLeft };
+  return { ready, rewarded, afterCurtain, onCurtain, gems, gemsLeft };
 })();

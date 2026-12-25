@@ -298,14 +298,15 @@ const Maker = (() => {
 
   /** 줄마다 대표 그림 한 장(그 대사가 시작하는 순간) */
   async function stills() {
-    const v = MyMedia.player(M.url), out = [];
-    if (await MyMedia.probe(v)) for (const l of M.lines) {
-      const t = Math.min(M.len - 0.05, l.start + 0.1);
-      await MyMedia.seek(v, M.from + t);
+    const s = M, v = MyMedia.player(s.url), out = [];
+    if (await MyMedia.probe(v)) for (const l of s.lines) {
+      if (M !== s) break;   // 뽑는 사이 화면을 떠났다
+      const t = Math.min(s.len - 0.05, l.start + 0.1);
+      await MyMedia.seek(v, s.from + t);
       out.push({ line: l.id, t: l.start, src: MyMedia.frame(v) });
     }
     v.removeAttribute("src"); v.load();
-    return out;
+    return M === s ? out : [];
   }
   const day = (t) => { const d = new Date(t); return Math.floor((t - d.getTimezoneOffset() * 60000) / 86400000); };
 
@@ -341,13 +342,13 @@ const Maker = (() => {
           <button class="my-row my-bgm" data-act="bgm" role="switch" aria-checked="${!!m.bgm}"><b>${__t("배경음")}</b><span class="switch ${m.bgm ? "on" : ""}"><i></i></span></button></div>
       </div>
       <footer class="foot">${M.file ? btn("redo", __t("다시 누르기"), "ghost") : btn("back", __t("뒤로"), "ghost")}${btn("rec", __t("녹음 시작"), "gold", "mic")}</footer>`, {
-      back: () => shelf(m.id), redo: async (el) => { el.setAttribute("aria-disabled", "true"); const here = UI.token(); await MyClips.remove(m.id); if (UI.token() === here) mark(); },
-      role: (el) => { const l = one(el.dataset.id); l.role = l.role === "r1" ? "r2" : "r1"; select(l.id); keep(); lines(l.id); },
+      back: () => shelf(m.id), redo: async (el) => { if (!M) return; el.setAttribute("aria-disabled", "true"); const here = UI.token(); await MyClips.remove(m.id); if (UI.token() === here) mark(); },
+      role: (el) => { if (!M) return; const l = one(el.dataset.id); l.role = l.role === "r1" ? "r2" : "r1"; select(l.id); keep(); lines(l.id); },
       hear: (el) => { select(el.dataset.id); hear(); },
-      del: (el) => { if (m.lines.length < 2) return; m.lines = m.lines.filter((l) => l.id !== el.dataset.id); keep(); lines(); },
-      bgm: () => { m.bgm = m.bgm ? 0 : 1; keep(); lines(on); },
+      del: (el) => { if (!M || m.lines.length < 2) return; m.lines = m.lines.filter((l) => l.id !== el.dataset.id); keep(); lines(); },
+      bgm: () => { if (!M) return; m.bgm = m.bgm ? 0 : 1; keep(); lines(on); },
       rec: async (el) => {
-        if (el.dataset.busy) return;
+        if (el.dataset.busy || !M) return;
         el.dataset.busy = 1;
         const here = UI.token();
         M.lines = m.lines.sort((a, b) => a.start - b.start);
@@ -357,7 +358,8 @@ const Maker = (() => {
         if (UI.token() !== here) return;
         const id = m.id;
         drop();
-        record(id, "solo");
+        await record(id, "solo");
+        if (UI.token() === here) shelf(id);   // 못 열었다 — 영상을 놓은 화면에 가두지 않는다
       },
       onLeave: () => { if (M) M.v.pause(); if (unpause) unpause(); },
     });
@@ -367,13 +369,14 @@ const Maker = (() => {
     const del = UI.root().querySelectorAll(".my-del");
     if (del.length < 2) del[0].setAttribute("aria-disabled", "true");
     function select(id) {
+      if (!M) return;
       on = id;
       UI.root().querySelectorAll(".my-row[data-id]").forEach((r) => r.classList.toggle("on", r.dataset.id === id));
       M.v.pause(); stop = null;
       M.v.currentTime = M.from + one(id).start;
       paint();
     }
-    function hear() { const l = one(on); M.v.currentTime = M.from + l.start; stop = l.end; roll(); }
+    function hear() { if (!M) return; const l = one(on); M.v.currentTime = M.from + l.start; stop = l.end; roll(); }
     function paint() {
       const l = one(on);
       $("#track").innerHTML = bars(m.lines, on);
@@ -388,6 +391,7 @@ const Maker = (() => {
     /* 막대 — 다른 줄을 누르면 고르고, 고른 줄은 가까운 끝을 끈다 */
     const bar = $("#track");
     bar.addEventListener("pointerdown", (e) => {
+      if (!M) return;
       const box = bar.getBoundingClientRect(), at = (x) => clamp((x - box.left) / box.width, 0, 1) * M.len;
       const t = at(e.clientX), l = one(on), grab = 22 / box.width * M.len;
       if (t < l.start - grab || t > l.end + grab) {

@@ -34,6 +34,7 @@ const UI = (() => {
       if (a.right > b.right || a.left < b.left) row.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
     }
     if (typeof Sound !== "undefined") Sound.onScreen(name);
+    if (name === "curtain") ADS.onCurtain();
   }
 
   function back() {

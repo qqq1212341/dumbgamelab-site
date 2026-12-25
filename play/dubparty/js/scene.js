@@ -63,6 +63,12 @@ const Scene = (() => {
   let filmEl = null;
   function film(el, cut, t) {
     let v = el.nextElementSibling && el.nextElementSibling.classList.contains("scene-vid") ? el.nextElementSibling : null;
+    /* 램 적은 폰·메모리 경고 뒤엔 그림(입 여닫이)만 — 영상 디코더가 마이크와 겹치는 녹음실에서 OS 가 앱을 껐다(t-261225-09g7 · RAM 1.8GB).
+     * 손님 영상(sync)은 영상이 곧 장면이라 그대로 튼다 */
+    if (LOW_MEM && !cut.sync) {
+      if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); if (filmEl === v) filmEl = null; }
+      return;
+    }
     if (!cut.vid) { if (v && !v.hidden) { v.hidden = true; v.pause(); } return; }
     if (!v) {
       v = document.createElement("video");

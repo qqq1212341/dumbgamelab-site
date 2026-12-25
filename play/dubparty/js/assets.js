@@ -30,12 +30,14 @@ function _load(name, cb) {
   _imgs[name] = im;
 }
 /* 메모리 경고 — 네이티브 가드가 «dgl:memory-warning» 으로 넘긴다(core/tools/crash/native). 받으면 남은 미리 읽기를 멈추고 첫 화면에 없는 컷을 놓는다
- * (Redmi 12C 가 경고를 잇달아 받다 44초 만에 웹뷰가 죽었다 · t-261216-d8hy). 기기 램이 2GB 이하면 처음부터 이 길. 컷은 쓸 때 다시 받는다. */
-let LOW_MEM = !!(navigator.deviceMemory && navigator.deviceMemory <= 2);
+ * (Redmi 12C 가 경고를 잇달아 받다 44초 만에 웹뷰가 죽었다 · t-261216-d8hy). 기기 램이 2GB 이하면 처음부터 이 길. 컷은 쓸 때 다시 받는다.
+ * ★ 놓기는 경고마다 한다 — 처음부터 LOW_MEM 인 2GB 폰은 경고를 받아도 아무것도 안 놓았다(t-261225-09g7 · 램 1.8GB 녹음실 종료). */
+const SMALL_RAM = !!(navigator.deviceMemory && navigator.deviceMemory <= 2);
+let LOW_MEM = SMALL_RAM;
 window.addEventListener("dgl:memory-warning", () => {
-  if (LOW_MEM) return;
   LOW_MEM = true;
   for (const n of Object.keys(_imgs)) if (!ASSET_NAMES.includes(n)) delete _imgs[n];
+  AudioKit.dropGuides();
 });
 function loadAssets(done) {
   const names = [...ASSET_NAMES, ..._cuts(true)];

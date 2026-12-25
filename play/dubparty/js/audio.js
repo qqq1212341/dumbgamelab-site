@@ -31,6 +31,9 @@ const AudioKit = (() => {
     return guide[key];
   }
 
+  /** 푼 원음을 놓는다(메모리 경고) — 지금 판이 쓰는 것은 판이 쥐고 있고, 나머지는 쓸 때 다시 받는다 */
+  function dropGuides() { for (const k of Object.keys(guide)) delete guide[k]; }
+
   /** 파형 막대 높이 n개(0~1) */
   function peaks(buffer, n) {
     const out = new Array(n).fill(0);
@@ -188,5 +191,5 @@ const AudioKit = (() => {
     return out;
   }
 
-  return { voice, releaseMic, ac, loadGuide, peaks, ensureMic, record, decodeBlob, voiceSpan, play, stopAll, hasMic: () => !!(stream && stream.active), stream: () => stream };
+  return { voice, releaseMic, ac, loadGuide, dropGuides, peaks, ensureMic, record, decodeBlob, voiceSpan, play, stopAll, hasMic: () => !!(stream && stream.active), stream: () => stream };
 })();
