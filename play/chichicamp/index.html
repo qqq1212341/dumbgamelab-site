@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichicamp","build":"ebd35d9a9c","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichicamp","build":"7fa9839808","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -375,7 +375,7 @@
  * 실패해도 게임은 안 깨진다(모든 길이 try). 게이트 = core/tools/check-posthog-wiring.mjs */
 (function () {
   if (window.DGL_PH) return;
-  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"chichicamp","target":"site","events":{"all":true,"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","gem_earn","gem_spend","gem_view","pack_chip","pack_open","starter_chip","first_open","plant","harvest","ship","day_receipt"],"prefixes":["first_","iap_","premium","invite_"]},"noise":{"re":"^(Uncaught )?(Script error\\.?$|ResizeObserver loop|(Error: )?Object Not Found Matching Id:\\d+, MethodName:)|\\bwindow\\.ethereum\\b|\\(setting 'selectedAddress'\\)|^(Uncaught )?(\\(in promise\\) )?(NotAllowedError: )?(The play method is not allowed by the user agent|play\\(\\) failed because the user didn't interact with the document first)","flags":"i"},"webNoise":{"re":"Error invoking postMessage: Java object is gone","flags":""}};
+  var CFG = {"token":"phc_zvGHEb9RoKTPmAeLxjNkf4n5epXj6eXXSS59wormWtmg","host":"https://us.i.posthog.com","assets":"https://us-assets.i.posthog.com","game":"chichicamp","target":"site","events":{"all":true,"always":["app_open","app_close","second_session","title_view","start_tap","business_start","day_complete","tutorial_step","tutorial_complete","tutorial_done","stage_up","level_up","ad_offer","ad_rewarded","ad_rewarded_done","ad_interstitial","ad_load_fail","ad_skip","push_scheduled","push_denied","offline_reward","daily_login_claim","shop_open","shop_buy","gem_earn","gem_spend","gem_view","pack_chip","pack_open","starter_chip","first_open","opening_step","plant","harvest","ship","gift_tree_sow","day_receipt","gift_tree_open"],"prefixes":["first_","iap_","premium","invite_"]},"noise":{"re":"^(Uncaught )?(Script error\\.?$|ResizeObserver loop|(Error: )?Object Not Found Matching Id:\\d+, MethodName:)|\\bwindow\\.ethereum\\b|\\(setting 'selectedAddress'\\)|^(Uncaught )?(\\(in promise\\) )?(NotAllowedError: )?(The play method is not allowed by the user agent|play\\(\\) failed because the user didn't interact with the document first)","flags":"i"},"webNoise":{"re":"Error invoking postMessage: Java object is gone","flags":""}};
   var q = [], props = {}, ready = false;
   window.DGL_PH = {
     capture: function (n, p) { q.push(['c', n, p]); if (q.length > 200) q.shift(); },
@@ -526,7 +526,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"chichicamp","build":"ebd35d9a9c","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichicamp","ios":"https://apps.apple.com/app/id6828006422","web":"https://dumbgamelab.itch.io/chichi-camp"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"chichicamp","build":"7fa9839808","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichicamp","ios":"https://apps.apple.com/app/id6828006422","web":"https://dumbgamelab.itch.io/chichi-camp"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1123,7 +1123,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"ebd35d9a9c","game":"chichicamp"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"7fa9839808","game":"chichicamp"};</script>
 <meta name="description" content="숲속 캠핑 게임. 재료를 모아 가구를 만들고, 찾아오는 동물 친구와 캠프를 꾸며요. · A cozy camping game: craft furniture and befriend the animals who visit your forest camp.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="치치의 숲속 캠프 · Chichi Camp: Cozy Camping Game">
@@ -1138,8 +1138,8 @@ window.DGLInvite = {
   <title>치치의 숲속 캠프</title>
   <script src="./js/i18n.js"></script>
   <link rel="stylesheet" href="./css/i18n-fonts.css" />
-  <script type="module" crossorigin src="./assets/index-Ceej8fzm.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CB4Ouxcj.css">
+  <script type="module" crossorigin src="./assets/index-B2TKexY2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CP7sX04r.css">
 </head>
 <body>
 <div id="stage">
