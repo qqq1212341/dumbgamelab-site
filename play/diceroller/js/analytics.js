@@ -1,5 +1,5 @@
 "use strict";
-/* Dumb Game Lab — 트래킹/애널리틱스 (web-capacitor 공용 / 찍어내기 틀 core/templates/app-factory 사본)
+/* 트래킹/애널리틱스 (web-capacitor 공용 / 찍어내기 틀 core/templates/app-factory 사본)
  *
  * 플레이어 *행동* 데이터(세션·진행도·이탈·수익·리텐션)를 수집한다.
  * 그로스(9단계) '진단 렌즈' — 손님(플레이어)이 어디서 이탈하나? — 의 데이터 소스.
