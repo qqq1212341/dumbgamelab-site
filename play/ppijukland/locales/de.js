@@ -438,5 +438,20 @@ window.__DGL_STRINGS = {
 "광고 제거는 별도":"Werbefreiheit separat",
 "바로 {0}":"Sofort {0}",
 "스타터 팩":"Starterpaket",
-"평생 1번만":"Nur 1-mal im Leben"
+"평생 1번만":"Nur 1-mal im Leben",
+"광고 3번 봐 줘서 고마워요!":"Danke, dass du dir 3 Anzeigen angesehen hast!",
+"광고 횟수는 그대로예요.\n관심 없는 광고만 줄어들어요.":"Die Anzahl der Anzeigen bleibt gleich.\nNur uninteressante werden weniger.",
+"광고, 내 취향으로 볼래요?":"Werbung nach deinem Geschmack?",
+"좋아요":"Gerne",
+"지금처럼":"Wie bisher",
+"쉬게 하기":"Pausieren lassen",
+"내일부터 쉬어요":"Hat ab morgen frei",
+"다시 부르기":"Zurückholen",
+"넓히면 손님이 {0}명 더 들어오고 더 자주 와":"Ausbau: Gästelimit +{0}, Besuche häufiger",
+"지금은 손님이 {0}명까지 들어오고 {1}초마다 와":"Max. Gäste: {0} · alle {1} s kommt einer",
+"고용하기":"Einstellen",
+"Lv{0} 올리기":"Auf Lv{0}",
+"{0}개 중 {1}개":"{1} von {0}",
+"기념사진 {0}장":"Erinnerungsfotos ×{0}",
+"결제가 안 됐어":"Die Zahlung hat nicht geklappt"
 };

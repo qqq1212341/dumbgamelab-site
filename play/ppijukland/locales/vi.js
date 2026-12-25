@@ -438,5 +438,20 @@ window.__DGL_STRINGS = {
 "광고 제거는 별도":"Gỡ quảng cáo bán riêng",
 "바로 {0}":"Ngay {0}",
 "스타터 팩":"Gói Khởi Đầu",
-"평생 1번만":"Chỉ 1 lần trọn đời"
+"평생 1번만":"Chỉ 1 lần trọn đời",
+"광고 3번 봐 줘서 고마워요!":"Cảm ơn bạn đã xem 3 quảng cáo!",
+"광고 횟수는 그대로예요.\n관심 없는 광고만 줄어들어요.":"Số lần quảng cáo vẫn giữ nguyên.\nChỉ giảm bớt quảng cáo không phù hợp.",
+"광고, 내 취향으로 볼래요?":"Xem quảng cáo theo sở thích nhé?",
+"좋아요":"Đồng ý",
+"지금처럼":"Như hiện tại",
+"쉬게 하기":"Cho tạm nghỉ",
+"내일부터 쉬어요":"Tạm nghỉ từ ngày mai",
+"다시 부르기":"Gọi trở lại làm việc",
+"넓히면 손님이 {0}명 더 들어오고 더 자주 와":"Mở rộng để đón thêm {0} khách, khách cũng đến thường xuyên hơn",
+"지금은 손님이 {0}명까지 들어오고 {1}초마다 와":"Hiện đón tối đa {0} khách, cứ {1} giây có một khách đến",
+"고용하기":"Thuê",
+"Lv{0} 올리기":"Lên Lv{0}",
+"{0}개 중 {1}개":"{1} trên {0}",
+"기념사진 {0}장":"{0} ảnh kỷ niệm",
+"결제가 안 됐어":"Thanh toán thất bại"
 };
