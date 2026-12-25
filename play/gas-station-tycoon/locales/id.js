@@ -1192,5 +1192,6 @@ window.__DGL_STRINGS = {
 "이동 속도":"Kecepatan Gerak",
 "금고 · 별 상자에서 코인 획득":"Dapatkan koin dari Brankas & Kotak Bintang",
 "밤사이 영업 시간 2배":"2x jam malam",
-"도매 시장":"Pasar Grosir"
+"도매 시장":"Pasar Grosir",
+"마당이 꽉 차면 못 들어온 차의 40%만큼 차값에 얹어요":"Saat penuh, mobil lain tambah bayar 40% uang mobil yang gagal masuk"
 };

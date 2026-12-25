@@ -748,7 +748,7 @@ window.__DGL_STRINGS = {
 "지금 상태":"Current Status",
 "지금 성능":"Current Stats",
 "지금 여기":"Right Here",
-"지금까지 {0}등급":"Tier {0} so far",
+"지금까지 {0}등급":"Grade {0} so far",
 "지금까지 번 돈":"Total Earned",
 "지금까지 영업한 날":"Days Open",
 "지금은 결제할 수 없어요":"Payments unavailable right now",
@@ -1191,5 +1191,6 @@ window.__DGL_STRINGS = {
 "이동 속도":"Move Speed",
 "금고 · 별 상자에서 코인 획득":"Get coins from Safe & Star Box",
 "밤사이 영업 시간 2배":"2x overnight hours",
-"도매 시장":"Wholesale Market"
+"도매 시장":"Wholesale Market",
+"마당이 꽉 차면 못 들어온 차의 40%만큼 차값에 얹어요":"When full, cars pay extra: 40% of turned-away cars' money"
 };

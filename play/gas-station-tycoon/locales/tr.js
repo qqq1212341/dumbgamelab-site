@@ -1191,5 +1191,6 @@ window.__DGL_STRINGS = {
 "이동 속도":"Hareket Hızı",
 "금고 · 별 상자에서 코인 획득":"Kasa ve Yıldız Kutusundan altın kazan",
 "밤사이 영업 시간 2배":"2x gece mesaisi süresi",
-"도매 시장":"Toptancı Hali"
+"도매 시장":"Toptancı Hali",
+"마당이 꽉 차면 못 들어온 차의 40%만큼 차값에 얹어요":"Dolunca giremeyenlerin parasının %40'ını gelenler de öder"
 };

@@ -1192,5 +1192,6 @@ window.__DGL_STRINGS = {
 "이동 속도":"Tốc độ di chuyển",
 "금고 · 별 상자에서 코인 획득":"Nhận xu từ Két Sắt & Hộp Sao",
 "도매 시장":"Chợ đầu mối",
-"밤사이 영업 시간 2배":"Giờ mở cửa qua đêm x2"
+"밤사이 영업 시간 2배":"Giờ mở cửa qua đêm x2",
+"마당이 꽉 차면 못 들어온 차의 40%만큼 차값에 얹어요":"Khi hết chỗ, xe vào trả thêm 40% số tiền của xe không vào được"
 };
