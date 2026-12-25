@@ -1,4 +1,7 @@
 window.__DGL_STRINGS = {
+"기타":"Khác",
+"원정":"Thám hiểm",
+"출발":"Khởi hành",
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Chỗ ngồi chẳng có mấy, nhưng được cái vị trí đẹp.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"Khách xếp hàng ra tận ngoài rồi. Thế này mới là buôn bán chứ.\"",
 "(동네에 소문이 났다. 셀프 주유기를 들여놓자.)":"(Tin đồn đã lan khắp khu phố. Lắp thêm trụ bơm tự phục vụ thôi.)",
@@ -658,7 +661,6 @@ window.__DGL_STRINGS = {
 "자랑하기":"Khoe",
 "자리":"Chỗ",
 "자리 {0} ({1}행 {2}열)":"Ô {0} (Hàng {1} Cột {2})",
-"자리 2 (4행 7열)":"Chỗ 2 (hàng 4, cột 7)",
 "자리 부족":"Thiếu chỗ",
 "자리 없네, 딴 데 가자":"Hết chỗ rồi, đi chỗ khác thôi",
 "자리 없음":"Không có chỗ",

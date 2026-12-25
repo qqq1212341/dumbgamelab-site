@@ -1,4 +1,7 @@
 window.__DGL_STRINGS = {
+"기타":"Sonstiges",
+"원정":"Expedition",
+"출발":"Los",
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Es gibt nicht viele Plätze. Dafür ist die Lage top.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"Die Schlange steht bis draußen. So läuft das Geschäft.\"",
 "(동네에 소문이 났다. 셀프 주유기를 들여놓자.)":"(Im Viertel spricht es sich herum. Stellen wir eine SB-Zapfsäule auf.)",
@@ -657,7 +660,6 @@ window.__DGL_STRINGS = {
 "자랑하기":"Prahlen",
 "자리":"Platz",
 "자리 {0} ({1}행 {2}열)":"Platz {0} (Reihe {1}, Spalte {2})",
-"자리 2 (4행 7열)":"Platz 2 (Zeile 4, Spalte 7)",
 "자리 부족":"Zu wenig Platz",
 "자리 없네, 딴 데 가자":"Kein Platz, fahren wir woanders hin",
 "자리 없음":"Kein Platz",

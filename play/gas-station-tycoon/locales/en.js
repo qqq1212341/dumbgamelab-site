@@ -1,4 +1,7 @@
 window.__DGL_STRINGS = {
+"기타":"Other",
+"원정":"Expedition",
+"출발":"Go",
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Not many seats, but the spot is great.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"The line goes out the door. Now this is real business.\"",
 "(동네에 소문이 났다. 셀프 주유기를 들여놓자.)":"(Word got around town. Let's put in a self-serve pump.)",
@@ -657,7 +660,6 @@ window.__DGL_STRINGS = {
 "자랑하기":"Brag",
 "자리":"Spot",
 "자리 {0} ({1}행 {2}열)":"Slot {0} (Row {1}, Col {2})",
-"자리 2 (4행 7열)":"Spot 2 (row 4, col 7)",
 "자리 부족":"Not enough space",
 "자리 없네, 딴 데 가자":"No seats, let's go elsewhere",
 "자리 없음":"No space",

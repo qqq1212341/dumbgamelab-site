@@ -1,4 +1,7 @@
 window.__DGL_STRINGS = {
+"기타":"Lainnya",
+"원정":"Ekspedisi",
+"출발":"Berangkat",
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Kursinya cuma sedikit, tapi tempatnya strategis.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"Antreannya sampai keluar. Ini baru namanya dagang.\"",
 "(동네에 소문이 났다. 셀프 주유기를 들여놓자.)":"(Kabar menyebar di lingkungan sekitar. Ayo pasang pompa swalayan.)",
@@ -658,7 +661,6 @@ window.__DGL_STRINGS = {
 "자랑하기":"Pamerkan",
 "자리":"Tempat",
 "자리 {0} ({1}행 {2}열)":"Slot {0} (Baris {1}, Kolom {2})",
-"자리 2 (4행 7열)":"Slot 2 (baris 4, kolom 7)",
 "자리 부족":"Kurang tempat",
 "자리 없네, 딴 데 가자":"Penuh nih, ke tempat lain aja",
 "자리 없음":"Tak ada tempat",

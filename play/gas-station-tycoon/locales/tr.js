@@ -1,4 +1,7 @@
 window.__DGL_STRINGS = {
+"기타":"Diğer",
+"원정":"Keşif",
+"출발":"Yola Çık",
 "\"자리가 몇 개 없다. 대신 목이 좋다.\"":"\"Çok yer yok. Ama konumu güzel.\"",
 "\"줄이 밖까지 섰어. 이 정도면 진짜 장사지.\"":"\"Kuyruk dışarı taştı. İşte gerçek iş budur.\"",
 "(동네에 소문이 났다. 셀프 주유기를 들여놓자.)":"(Mahallede adımız duyuldu. Self servis pompa koyalım.)",
@@ -657,7 +660,6 @@ window.__DGL_STRINGS = {
 "자랑하기":"Hava At",
 "자리":"Yer",
 "자리 {0} ({1}행 {2}열)":"Yer {0} ({1}. Satır {2}. Sütun)",
-"자리 2 (4행 7열)":"Yer 2 (4. satır 7. sütun)",
 "자리 부족":"Yetersiz Yer",
 "자리 없네, 딴 데 가자":"Yer yok, başka yere gidelim",
 "자리 없음":"Yer Yok",
