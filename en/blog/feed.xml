@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>In Mexico, some radishes are grown to be carved, not eaten</title>
+    <link>https://dumbgamelab.com/en/blog/oaxaca-radish-night/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/oaxaca-radish-night/</guid>
+    <pubDate>Fri, 25 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Since 1897, Oaxaca, Mexico has held a radish carving contest every December 23. The radishes are inedible, and carvings wilt fast, so they&#39;re shown only a few hours.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/oaxaca-radish-night.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Games like Hot Springs Story: pick by the part of the inn you liked</title>
     <link>https://dumbgamelab.com/en/blog/games-like-hot-springs-story/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/games-like-hot-springs-story/</guid>
@@ -219,13 +227,6 @@
     <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
     <description>John Cage&#39;s piece As Slow as Possible is being played from 2001 to 2640, a span of 639 years. Sandbags press the pedals to sustain the sound, and the note changes once every few months or years.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/slow-organ.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>3v3 Offline Games on Android: We Cut the Internet and Relaunched 5</title>
-    <link>https://dumbgamelab.com/en/blog/offline-3v3-shooter-alternatives/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/offline-3v3-shooter-alternatives/</guid>
-    <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
-    <description>We put five 3v3 team shooters and shooter roguelikes on a Galaxy and relaunched them in airplane mode. Screens show which stop at a server error and which open all the way to a match.</description>
   </item>
 </channel>
 </rss>

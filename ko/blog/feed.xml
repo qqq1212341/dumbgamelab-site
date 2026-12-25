@@ -7,6 +7,14 @@
   <description>한국의 동네 공간, 아늑한 방치형 타이쿤, 서울 작은 게임 스튜디오의 기록.</description>
   <language>ko</language>
   <item>
+    <title>멕시코에는 먹으려고가 아니라 깎으려고 키우는 무가 있다</title>
+    <link>https://dumbgamelab.com/ko/blog/oaxaca-radish-night/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/oaxaca-radish-night/</guid>
+    <pubDate>Fri, 25 Dec 2026 15:00:00 GMT</pubDate>
+    <description>멕시코 오악사카는 1897년부터 해마다 12월 23일에 무 조각 대회를 연다. 대회용 무는 시가 따로 키우는데 먹기엔 맞지 않고, 작품은 자른 뒤 금방 시들어 몇 시간만 전시된다.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/oaxaca-radish-night.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>T1 베이스캠프와 동네 PC방, 무엇이 다른가</title>
     <link>https://dumbgamelab.com/ko/blog/t1-base-camp-vs-regular-pc-bang/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/t1-base-camp-vs-regular-pc-bang/</guid>
@@ -222,13 +230,6 @@
     <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
     <description>1889년 골 판정 시비를 본 리버풀의 기술자 존 브로디가 골대 뒤에 그물을 다는 특허를 냈다. 그는 이 그물을 가장 자랑스러운 발명으로 꼽았다.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/goal-net-balls.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>찜질방은 남녀가 같이 있나요, 그리고 어디서 무엇을 입나요</title>
-    <link>https://dumbgamelab.com/ko/blog/jjimjilbang-mixed-zone-clothes-ja/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ko/blog/jjimjilbang-mixed-zone-clothes-ja/</guid>
-    <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
-    <description>찜질방은 탕과 탈의실만 남녀가 나뉘고 찜질 공간은 같이 씁니다. 구역마다 무엇을 입는지, 아이를 데려갈 때 걸리는 만 4세 기준, 밤에 청소년이 머무는 규칙까지 법 조항을 근거로 정리했습니다.</description>
   </item>
 </channel>
 </rss>
