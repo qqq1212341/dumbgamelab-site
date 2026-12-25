@@ -7,6 +7,13 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Games like Hot Springs Story: pick by the part of the inn you liked</title>
+    <link>https://dumbgamelab.com/en/blog/games-like-hot-springs-story/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/games-like-hot-springs-story/</guid>
+    <pubDate>Thu, 24 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Games like Hot Springs Story on Steam and phones: what each one has you run, the price, and the biggest complaint. Our own bathhouse game included.</description>
+  </item>
+  <item>
     <title>A bell has been ringing since 1840. You can barely hear it</title>
     <link>https://dumbgamelab.com/en/blog/oxford-electric-bell-1840/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/oxford-electric-bell-1840/</guid>
@@ -220,13 +227,6 @@
     <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
     <description>Bar owner James Ritty suspected staff of pocketing money and built the cash register after seeing a ship&#39;s propeller counter. He and his brother patented it in 1879.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/cash-register.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>My Virtual Joystick Felt Sluggish. I Kept Tuning Deceleration, but the Circle Was the Culprit</title>
-    <link>https://dumbgamelab.com/en/blog/joystick-circle-not-following/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/joystick-circle-not-following/</guid>
-    <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
-    <description>My mobile shooter&#39;s virtual joystick felt sluggish, so I tweaked deceleration first. Wrong suspect. The outer circle never followed the thumb. Here are the numbers I measured on a phone and the fix.</description>
   </item>
 </channel>
 </rss>
