@@ -1,0 +1,15 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.dumbgamelab.dubparty",
+   "sha256_cert_fingerprints": [
+    "0F:47:DD:CD:DC:E4:FD:B7:C6:E2:5F:0C:C3:06:C7:F3:63:04:BB:14:05:60:FD:34:B6:72:7F:E6:5C:AD:80:49",
+    "89:10:99:B7:CA:8E:3B:FC:E5:07:60:14:09:60:38:D6:DC:7F:78:5C:E2:E0:30:3C:B9:32:29:E4:FA:A5:1C:0B"
+   ]
+  }
+ }
+]

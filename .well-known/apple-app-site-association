@@ -1,0 +1,19 @@
+{
+ "applinks": {
+  "details": [
+   {
+    "appIDs": [
+     "UZWP6B328Y.com.dumbgamelab.dubparty"
+    ],
+    "components": [
+     {
+      "/": "/go/share/dubparty/*"
+     },
+     {
+      "/": "/play/dubparty/*"
+     }
+    ]
+   }
+  ]
+ }
+}
