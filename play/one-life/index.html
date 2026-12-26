@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"onelife","build":"9a0cd7ce83","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"onelife","build":"d16730ee72","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -449,6 +449,7 @@
     window.posthog.init(CFG.token, {
       api_host: CFG.host,
       person_profiles: 'identified_only',
+      advanced_disable_feature_flags: !!(beh || CFG.priv),   /* /flags 요청은 before_send 를 안 거쳐 첫 주소($initial_current_url)의 생일·이름이 그대로 나갔다(합사주 결제 화면 12-26) · 기능 플래그는 안 쓴다 */
       /* posthog.behavior(dgl.game.json) = 열지도·누름·헛누름·연타·내린 깊이·속도까지 — 글자와 이름표 속성은 안 싣는다. 유럽은 끔 */
       autocapture: beh ? { dom_event_allowlist: ['click', 'submit'], capture_copied_text: false, element_attribute_ignorelist: ['href', 'value', 'title', 'alt', 'placeholder', 'aria-label', 'content', 'src', 'style'] } : false,
       mask_all_text: beh,
@@ -526,7 +527,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"onelife","build":"9a0cd7ce83","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.onelife","ios":"https://apps.apple.com/app/id6825928024","web":"https://dumbgamelab.com/play/one-life/"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"onelife","build":"d16730ee72","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.onelife","ios":"https://apps.apple.com/app/id6825928024","web":"https://dumbgamelab.com/play/one-life/"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1123,7 +1124,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"9a0cd7ce83","game":"onelife"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"d16730ee72","game":"onelife"};</script>
 <meta name="description" content="80억 명 중 어디에 태어날지는 고를 수 없다. 나라·집안·성별이 실제 확률로 정해지고, 한 해 한 줄씩 인생이 흘러간다. · Where you're born out of 8 billion is not up to you. Your country, family and odds are drawn from real numbers, and your life unfolds one line a year.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="한 번뿐인 인생 · One Life">
@@ -1156,7 +1157,7 @@ window.DGLInvite = {
     @font-face { font-family: 'NEXON Lv1 Gothic'; src: url('assets/fonts/NEXONLv1GothicLow.otf') format('opentype'); font-display: block; }
     @font-face { font-family: 'NEXON Lv1 Gothic'; font-weight: bold; src: url('assets/fonts/NEXONLv1GothicLow-Bold.otf') format('opentype'); font-display: block; }
   </style>
-  <script type="module" crossorigin src="./assets/index-CDymjBRp.js"></script>
+  <script type="module" crossorigin src="./assets/index-ZmwIzi91.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Btg2VF9F.css">
 </head>
 <body>

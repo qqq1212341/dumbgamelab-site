@@ -3929,5 +3929,16 @@ window.__DGL_STRINGS = {
 "오늘의 출생이 새로 열렸어요. 오늘은 어느 나라에서 태어날까요?":"Today's Birth is now open. Which country will you be born in today?",
 "인생 소식":"Life News",
 "지금까지 {0}개 나라에서 {1}번 태어났어요. 아직 못 가 본 나라가 많아요.":"You've been born {1} times in {0} countries so far. There are still many countries you haven't visited.",
-"오늘의 출생이 새로 열렸어요. 가장 오래 산 인생은 {0}세였어요.":"Today's birth is now open. The longest life reached age {0}."
+"오늘의 출생이 새로 열렸어요. 가장 오래 산 인생은 {0}세였어요.":"Today's birth is now open. The longest life reached age {0}.",
+"그날의 신청곡이 마지막 방송의 주제가가 됐다.":"That day's song request became the theme of the final broadcast.",
+"뒤로":"Back",
+"부두에서 만난 단원과 함께 귀향 공연을 올렸다.":"Staged a homecoming show with the troupe member met at the pier.",
+"산골 학교의 제자들이 극장을 다시 열었다.":"Students from the mountain school reopened the theater.",
+"산골에서 개막한다":"Open in the mountains",
+"심야 라디오":"Late-Night Radio",
+"유랑극단":"Traveling Troupe",
+"첫 사연에 답장을 쓴다":"Reply to the first story",
+"첫 청취자가 진행자가 되어 내 답장을 낭독했다.":"The first listener became the host and read my reply aloud.",
+"청취자의 노래를 튼다":"Play the listener's song",
+"항구에서 공연한다":"Perform at the harbor"
 };

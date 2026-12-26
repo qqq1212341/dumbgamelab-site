@@ -3606,5 +3606,16 @@ window.__DGL_STRINGS = {
 "오늘의 출생이 새로 열렸어요. 오늘은 어느 나라에서 태어날까요?":"Lượt Sinh Hôm Nay đã mở. Hôm nay bạn sẽ sinh ra ở quốc gia nào?",
 "인생 소식":"Tin Cuộc Đời",
 "지금까지 {0}개 나라에서 {1}번 태어났어요. 아직 못 가 본 나라가 많아요.":"Đến nay bạn đã sinh ra {1} lần tại {0} quốc gia. Vẫn còn nhiều quốc gia bạn chưa từng đến.",
-"오늘의 출생이 새로 열렸어요. 가장 오래 산 인생은 {0}세였어요.":"Lượt sinh hôm nay vừa mở. Cuộc đời sống thọ nhất là đến {0} tuổi."
+"오늘의 출생이 새로 열렸어요. 가장 오래 산 인생은 {0}세였어요.":"Lượt sinh hôm nay vừa mở. Cuộc đời sống thọ nhất là đến {0} tuổi.",
+"그날의 신청곡이 마지막 방송의 주제가가 됐다.":"Bài hát được yêu cầu hôm ấy đã trở thành nhạc chủ đề cho buổi phát sóng cuối cùng.",
+"뒤로":"Quay lại",
+"부두에서 만난 단원과 함께 귀향 공연을 올렸다.":"Tôi cùng thành viên đoàn kịch gặp ở bến cảng đã dựng vở diễn trở về quê hương.",
+"산골 학교의 제자들이 극장을 다시 열었다.":"Các học trò của ngôi trường vùng núi đã mở cửa lại nhà hát.",
+"산골에서 개막한다":"Khai màn ở vùng núi",
+"심야 라디오":"Radio Đêm Khuya",
+"유랑극단":"Đoàn Kịch Lưu Động",
+"첫 사연에 답장을 쓴다":"Viết thư hồi âm câu chuyện đầu tiên",
+"첫 청취자가 진행자가 되어 내 답장을 낭독했다.":"Thính giả đầu tiên đã trở thành người dẫn chương trình và đọc to thư hồi âm của tôi.",
+"청취자의 노래를 튼다":"Phát bài hát của thính giả",
+"항구에서 공연한다":"Biểu diễn ở bến cảng"
 };
