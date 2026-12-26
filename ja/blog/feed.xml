@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>「찜질방（韓国式サウナ）」で検索したら一番の競合が数独だった</title>
+    <link>https://dumbgamelab.com/ja/blog/sudoku-giant-on-jjimjilbang/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/sudoku-giant-on-jjimjilbang/</guid>
+    <pubDate>Fri, 25 Dec 2026 15:00:00 GMT</pubDate>
+    <description>ASO対策で「評価数が多いアプリがあればNG」と測ると一致率は56%。「찜질방（韓国式サウナ）」の巨人は評価数18万件の数独で、基準を変えたら75%になりました。</description>
+  </item>
+  <item>
     <title>メキシコには、食べるためじゃなく彫るために育てる大根がある</title>
     <link>https://dumbgamelab.com/ja/blog/oaxaca-radish-night/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/oaxaca-radish-night/</guid>
@@ -222,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/seshin-korean-body-scrub-what-it-is/</guid>
     <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
     <description>韓国のあかすり（垢すり・セシン）は、あかすり師がイタリータオルで全身の垢を落としてくれるサービスです。銭湯・チムジルバンでは2万〜3万ウォン台で、入場料とは別。受ける流れ、所要時間、現金払いとカウンター払いの違い、初めての人が驚く点を整理しました。</description>
-  </item>
-  <item>
-    <title>サッカーのゴールネットは、ゴールか否かの争いの後にできた</title>
-    <link>https://dumbgamelab.com/ja/blog/goal-net/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/goal-net/</guid>
-    <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
-    <description>1889年のゴール判定の争いを見たリバプールの技術者ジョン＝ブロディが、ゴールの後ろにネットを張る特許を取った。彼はこのネットを最も誇らしい発明に挙げた。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/goal-net-balls.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
