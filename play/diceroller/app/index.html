@@ -2,7 +2,7 @@
 <html lang="en" data-feedback="menu">
   <head>
     <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"diceroller","build":"9a0cd7ce83","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"diceroller","build":"d16730ee72","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -449,6 +449,7 @@
     window.posthog.init(CFG.token, {
       api_host: CFG.host,
       person_profiles: 'identified_only',
+      advanced_disable_feature_flags: !!(beh || CFG.priv),   /* /flags 요청은 before_send 를 안 거쳐 첫 주소($initial_current_url)의 생일·이름이 그대로 나갔다(합사주 결제 화면 12-26) · 기능 플래그는 안 쓴다 */
       /* posthog.behavior(dgl.game.json) = 열지도·누름·헛누름·연타·내린 깊이·속도까지 — 글자와 이름표 속성은 안 싣는다. 유럽은 끔 */
       autocapture: beh ? { dom_event_allowlist: ['click', 'submit'], capture_copied_text: false, element_attribute_ignorelist: ['href', 'value', 'title', 'alt', 'placeholder', 'aria-label', 'content', 'src', 'style'] } : false,
       mask_all_text: beh,
@@ -526,17 +527,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"9a0cd7ce83","game":"diceroller"};</script>
-<meta name="description" content="주사위 굴리기와 TRPG 주사위. d4~d100을 섞어 최대 10개를 굴리고 보정값 합계까지 봐요.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="주사위 굴리기 - TRPG 주사위 D20">
-<meta property="og:description" content="주사위 굴리기와 TRPG 주사위. d4~d100을 섞어 최대 10개를 굴리고 보정값 합계까지 봐요.">
-<meta property="og:site_name" content="Dumb Game Lab">
-<meta property="og:url" content="https://dumbgamelab.com/play/diceroller/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="주사위 굴리기 - TRPG 주사위 D20">
-<meta name="twitter:description" content="주사위 굴리기와 TRPG 주사위. d4~d100을 섞어 최대 10개를 굴리고 보정값 합계까지 봐요.">
-<link rel="canonical" href="https://dumbgamelab.com/play/diceroller/">
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"d16730ee72","game":"diceroller"};</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#2a160c" />
     <title>Dice Roller: Roll & Lock Dice</title>
@@ -553,9 +544,9 @@
     <script src="js/audio-env.js"></script>
     <!-- 계측(GA4) — 앱에서는 Firebase 로 간다 -->
     <script src="js/analytics.js"></script>
-    <script type="module" crossorigin src="./assets/index-C_kgFj5L.js"></script>
+    <script type="module" crossorigin src="./assets/index-D1ZgWNgH.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-libs-B17ehW-w.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DB1MK3Xz.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DPV7qkgB.css">
   </head>
   <body>
     <canvas id="table" aria-hidden="true"></canvas>
