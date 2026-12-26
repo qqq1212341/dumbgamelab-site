@@ -151,24 +151,42 @@ Object.assign(Screens, {
       const m = medal(r);
       return __t('<div class="podium p{0}">\n        {1}\n        {2}\n        <span class="rank">{3}등</span>\n        {4}\n        <b>{5}</b>\n        <span class="role-small">{6}</span>\n        <div class="bar bar-sm"><i style="width:{7}%"></i></div>\n        <span class="timing">타이밍 {8}%</span>\n        {9}\n      </div>', m, m === 1 ? `<img class="trophy" src="${IMG("ic-trophy")}" alt="">` : "", UI.av(r.p, "lg"), m, m === 1 ? `<span class="best">BEST VOICE</span>` : "", UI.esc(r.p.name), (P.quick ? [P.clip.lines[P.clip.lines.length - 1].role] : Party.rolesOf(r.i)).map((id) => UI.esc(Party.role(id).name)).join(" · "), r.timing, r.timing, P.mode === "solo" ? "" : __t('<span class="votes">{0}표</span>', r.votes));
     }).join("");
-    UI.show("curtain", __t('\n      {0}\n      <div class="body">\n        {1}\n        <h2 class="best-title">{2}<span>BEST VOICE</span></h2>\n        <div class="podiums n{3}">{4}</div>\n        {5}\n        <button class="save-chip" data-act="save">{6}<span>결과 영상 저장</span>{7}</button>\n      </div>\n      <footer class="foot">\n        <button class="btn btn-gold" data-act="again">{8}<span>다시 보기</span></button>\n        {9}\n      </footer>', UI.plaque(__t('커튼콜')), UI.marquee(`<img class="scene" src="${IMG(P.clip.cuts[P.clip.cuts.length - 1].img)}" alt="">
-          <div class="scene-hud"><span class="chip">${UI.esc(P.clip.title)}</span><span class="speaker">${UI.av(rank[0].p, "sm")}<b>${UI.esc(rank[0].p.name)}</b></span></div>`, "sm"), UI.icon("trophy"), order.length, cards, P.dub ? __t('<button class="chip chip-btn chip-soft dub-drop" data-act="drop">지우기</button>')
-          /* 스타터 입구 — 첫 시사를 끝낸 이 자리가 «득 본 직후»다. 다음 클립은 홈을 안 거쳐 홈 입구만으론 거의 아무도 못 봤다(GA 12-10~12-13 iap_view 2명/255) */
-          : P.mode === "room" ? "" : Screens.starterEntry("curtain"), UI.icon("share"), Shop.premium() ? "" : __t('<span class="chip">{0}워터마크 없이</span>', UI.icon("ad")), UI.icon("play"), P.mode !== "room" ? `<button class="btn btn-blue" data-act="next">${UI.icon("next")}<span>${P.dub ? __t('홈') : __t('다음 클립')}</span></button>`
+    /* 큰 단추는 «보내기» 하나 — 다시 보기·다음은 그 아래 단추 */
+    UI.show("curtain", `
+      ${UI.plaque(__t('커튼콜'))}
+      <div class="body">
+        ${UI.marquee(`<img class="scene" src="${IMG(P.clip.cuts[P.clip.cuts.length - 1].img)}" alt="">
+          <div class="scene-hud"><span class="chip">${UI.esc(P.clip.title)}</span><span class="speaker">${UI.av(rank[0].p, "sm")}<b>${UI.esc(rank[0].p.name)}</b></span></div>`, "sm")}
+        <h2 class="best-title">${UI.icon("trophy")}<span>BEST VOICE</span></h2>
+        <div class="podiums n${order.length}">${cards}</div>
+        ${P.dub ? __t('<button class="chip chip-btn chip-soft dub-drop" data-act="drop">지우기</button>')
+          /* 안 연 장면 묶음 하나(screens-offer.js) — 스타터 띠가 서던 자리. 스타터는 젬이 모자랄 때 이 칸 안에 선다 */
+          : P.mode === "room" ? "" : Screens.curtainOffer()}
+        <button class="btn btn-gold btn-send" data-act="send">${UI.icon("share")}<span>${__t('보내기')}</span></button>
+      </div>
+      <footer class="foot">
+        <button class="btn btn-ghost" data-act="again">${UI.icon("play")}<span>${__t('다시 보기')}</span></button>
+        ${P.mode !== "room" ? `<button class="btn btn-blue" data-act="next">${UI.icon("next")}<span>${P.dub ? __t('홈') : __t('다음 클립')}</span></button>`
           : Net.me === 0 ? __t('<button class="btn btn-blue" data-act="again2">{0}<span>방으로</span></button>', UI.icon("next"))
-          : __t('<span class="score-chip wait-chip">방장이 다음 판을 열어요</span>')), {
+          : __t('<span class="score-chip wait-chip">방장이 다음 판을 열어요</span>')}
+      </footer>`, {
       edit: () => Screens.booth(0,0),
       again: () => Screens.premiere(0, true),
       next: () => Game.nextClip(),
-      save: () => Screens.save(),
+      send: () => Screens.send(),
       starter: () => Screens.shop(() => Screens.curtain(), "curtain"),
+      ...Screens.offerActs(),
       /* 지우기 — 한 번 더 눌러야 지운다(되돌릴 수 없다) */
       drop: async (el) => { if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = __t('정말 지우기'); return; } await Dubs.remove(P.dub.id); Dubs.back(); },
       again2: () => Net.act("again").catch(() => {}),
     });
     if (P.auto && !P.dub) Screens.quickResult();
+    Screens.sendShown();
     Screens.curtainAttend(UI.root());   // 출석 띠(daily.js) — 오늘 몫·내일 몫
-    /* 복귀 알림 — 이 판을 «내 기록»으로 남기고, 첫 시사를 끝낸 이 자리에서 허락을 한 번 묻는다(notify.js) */
-    if (!P.dub && typeof NOTIFY !== "undefined" && NOTIFY) { NOTIFY.remember(); const here = UI.token(); setTimeout(() => { if (UI.token() === here) NOTIFY.ask("show_done").then(() => { if (UI.token() === here) Screens.autoNext(); }); }, 1200); }
+    if (P.dub) return;
+    Screens.autoNext();   // 첫 결과 뒤 둘째 판으로(guest.js)
+    REVIEW.afterResult(state.plays);
+    /* 복귀 알림 — 이 판을 «내 기록»으로 남긴다. 허락은 둘째 결과부터 묻는다(notify.js shouldAsk) */
+    if (NOTIFY) { NOTIFY.remember(); const here = UI.token(); setTimeout(() => { if (UI.token() === here) NOTIFY.ask("show_done"); }, 1200); }
   },
 });

@@ -9,7 +9,7 @@ const Party = {
   create(mode) {
     P = {
       mode,
-      players: mode === "solo" ? [{ name: __t('배우님'), av: 3 }] : [{ name: __t('토끼'), av: 0 }, { name: __t('댕댕이'), av: 1 }],
+      players: mode === "solo" ? [{ name: state.nick || __t('배우님'), av: 3 }] : [{ name: __t('토끼'), av: 0 }, { name: __t('댕댕이'), av: 1 }],
       clip: null,
       cast: {},        // roleId → [playerIdx…] (둘이면 VS)
       takes: [],       // [playerIdx] → { lineId → take }
@@ -162,6 +162,9 @@ const Game = {
   nextQuickClip(cur) {
     const open = clipOrder().map((i) => CLIPS[i]).filter((c) => Shop.clipOpen(c) && c.lines.length > 1);
     if (open.length < 2) return null;
+    if (cur.id === Game._want) Game._want = "";
+    const want = Game._want && open.find((c) => c.id === Game._want);   // 방금 연 묶음의 첫 장면(screens-offer.js)
+    if (want && want !== cur) return want;
     const seen = (Game._quickSeen = Game._quickSeen || new Set());
     seen.add(cur.id);
     const at = Math.max(0, open.indexOf(cur));
@@ -216,7 +219,6 @@ const Game = {
     Shop.milestone("firstShow", SHOP.earn.firstShow);   // 첫 시사 = 젬 이정표(«쓰는 맛»)
     Daily.bump("show");
     if (P.mode === "room") { Daily.bump("room"); Invite.qualify(); }   // 친구 초대 «진짜 플레이» 문턱 = 방 한 판 시사 끝
-    REVIEW.afterCurtain(state.plays);
     if (P.mode === "solo") { Dubs.keep(); Screens.curtain(); }
     else if (P.mode === "room") Screens.roomVote();
     else Screens.vote(0);
@@ -226,12 +228,12 @@ const Game = {
     if (voter + 1 < P.players.length) Screens.vote(voter + 1);
     else { Dubs.keep(); Screens.curtain(); }
   },
-  /** 커튼콜 → 로비(클립 고르기). 판 경계 = 전면 광고 자리(2판에 한 번 · 첫 판 제외 — ads.js) */
-  async nextClip() {
+  /** 커튼콜 → 로비(클립 고르기). 판 경계 = 전면 광고 자리(매 판 · 첫 판 제외 — ads.js) */
+  async nextClip(chainOn = false) {
     if (P.dub) { Dubs.back(); return; }   // 내 더빙 다시 보기는 판이 아니다(광고·보상 없음)
     /* 한 줄 더빙 다음 = 다음 장면 한 줄(같은 크기의 판). 예전엔 클립 목록(7~8줄 전부 녹음)으로 튀어
        다음 클립을 누른 사람 284명 중 63명만 둘째 장면을 골랐다(PostHog 12-10~15) — 첫날 둘째 판은 D1 5%→18%+ 갈림길 */
-    const chain = P.quick && P.mode === "solo" && !P.daily && !P.adlib ? Game.nextQuickClip(P.clip) : null;
+    const chain = (P.quick || chainOn) && P.mode === "solo" && !P.daily && !P.adlib ? Game.nextQuickClip(P.clip) : null;
     funnelTrack("next_clip", { mode: P.mode, plays: state.plays, quick: chain ? 1 : 0 });
     const here = UI.token();
     await ADS.afterCurtain();
@@ -253,6 +255,7 @@ async function boot() {
   await Promise.race([Promise.all([Dubs.load(), MyClips.load()]), new Promise((ok) => setTimeout(ok, 800))]);   // 내 더빙 — 저장소가 늦어도 첫 화면은 뜬다
   Shop.init();
   Scenes.init();   // 손님 장면 — 서버가 켜져 있을 때만 보인다
+  REVIEW.watchShare();
   Invite.init();   // 친구 초대 보상 → 젬(키트가 있는 빌드만)
   Shop.on(() => {
   const g = document.getElementById("gemCount"); if (g) g.textContent = Number(state.gems).toLocaleString("ko-KR");
@@ -261,13 +264,8 @@ async function boot() {
   if (scr && scr.dataset.screen === "home" && scr.dataset.hub === "mine" && !document.querySelector(".starter-entry") && Shop.forSale(SHOP.starter) && !Shop.owned("starter") && state.plays >= 1) Hub.back();
 });
   window.DGL && (window.DGL.ctx = () => ({ screen: UI.root().dataset.screen, mode: P && P.mode, clip: clipTag(P && P.clip), plays: state.plays }));
-  const room = (new URLSearchParams(location.search).get("room") || "").toUpperCase().replace(/[^A-Z]/g, "");
-  if (room.length === 4) {
-    RoomPlay.linkCode = room;
-    if (window.DGL && typeof window.DGL.track === "function") window.DGL.track("room_link_open", {});
-    Screens.roomMenu(room);
-  }   // 초대 링크로 왔다 — 코드가 채워진 방 입구
-  else Game.home();
+  if (!await Links.arrive()) Hub.start();   // 받은 링크·설치 리퍼러면 그 방·그 이어 더빙·그 장면으로 바로(share.js)
+  Links.listen();
 }
 window.addEventListener("DOMContentLoaded", boot);   // daily.js(Game·Screens 에 얹는 층)까지 읽은 뒤
 

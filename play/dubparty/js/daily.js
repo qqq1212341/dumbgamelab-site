@@ -121,7 +121,7 @@ Object.assign(Screens, {
       back: () => Hub.back(),
       line: () => Game.dailyLine(),
       dub: (el) => Dubs.play(+el.dataset.id, "daily"),
-      attend: () => claim(Daily.claimAttend()),
+      attend: () => { const n = Daily.claimAttend(); claim(n); if (n && NOTIFY) NOTIFY.ask("attend"); },
       task: (el) => claim(Daily.claimTask(el.dataset.id)),
       shop: () => Screens.shop(() => Screens.daily(), "chip"),
       settings: () => Screens.settings(() => Screens.daily()),
@@ -166,6 +166,7 @@ Object.assign(Game, {
 Object.assign(Screens, {
   curtainAttend(root) {
     try {
+      if (P && !P.dub && Links.installSlot(root, P.mode === "room" ? "room" : "result")) return;   // 웹 손님 = 이 자리에 스토어 단추
       if (!Daily.on() || !P || P.dub || P.mode === "room" || !root) return;
       const foot = root.querySelector(".foot");
       if (!foot || Screens.tomorrowCard(root)) return;   // 잠긴 장면이 남았으면 «내일의 장면»이 이 자리를 쓴다

@@ -1,6 +1,6 @@
 "use strict";
 /* 더빙 파티 — 한 줄 더빙 결과. 커튼콜 틀(screens-show.js curtain)을 그린 뒤 이 화면으로 바꾼다.
- * 위에서부터: 내 대사가 되풀이되는 장면(누르면 내 목소리) → 연기 이름 카드 + 도감 칸 → 목소리 바꾸기·저장 → 다음 장면(앞 배우가 던지는 말까지만 보여 준다). */
+ * 위에서부터: 내 대사가 되풀이되는 장면(누르면 내 목소리) → 연기 이름 카드 + 도감 칸 → 목소리 바꾸기·보내기 → 다음 장면(앞 배우가 던지는 말까지만 보여 준다). */
 Object.assign(Screens, {
   quickResult() {
     const root = UI.root(), clip = P.clip, line = clip.lines[clip.lines.length - 1], tk = Party.take(line, 0);
@@ -71,16 +71,12 @@ Object.assign(Screens, {
       funnelTrack("act_name", { act: a.id, fresh: a.fresh ? 1 : 0, have: a.have, clip: clip.id });
     });
 
-    /* 목소리 바꾸기 · 저장 = 한 줄 */
+    /* 목소리 바꾸기 + 보내기 한 줄 — 큰 단추는 보내기 하나 */
     const tools = document.createElement("div");
     tools.className = "result-tools";
     tools.innerHTML = `<button class="btn btn-ghost" data-act="edit">${UI.icon("mic")}<span>${__t('목소리 바꾸기')}</span></button>`;
     $(".podiums").replaceWith(tools);
-    const save = $(".save-chip");
-    save.className = "btn btn-ghost";
-    save.querySelectorAll(".chip").forEach((c) => c.remove());
-    save.querySelector("span").textContent = __t('영상 저장');
-    tools.append(save);
+    tools.append($(".btn-send"));
 
     /* 다음 장면 — 상대가 던지는 말까지만. 내 대답은 녹음실에서 처음 본다 */
     const up = Game.nextQuickClip(clip), foot = $(".foot");

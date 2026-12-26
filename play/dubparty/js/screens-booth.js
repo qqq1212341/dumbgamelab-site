@@ -187,19 +187,54 @@ Object.assign(Screens, {
 
     // 한 줄 더빙은 앞 배우의 질문부터 들려준다. 녹음할 때는 스피커를 끈다.
     const lead = P.quick && clip.lines[clip.lines.length - 2];
-    function audition(sounds, finish) {
+    function audition(sounds, finish, ended) {
       if (lead) sounds.unshift({ buffer: P.partners[lead.id].buffer, t: lead.start });
       if (clip.my) sounds.push({ buffer: clip.bed, t: 0 });   // 앞뒤 원래 소리
       Scene.play(clip, lead ? lead.start : Math.max(0, pre), end, {
-        img, sounds, onTick: tick, onEnd: finish, onAbort: finish,
+        img, sounds, onTick: tick, onEnd: () => { finish(); if (ended) ended(); }, onAbort: finish,
       });
     }
 
     const here0 = UI.token();
+    /* 첫 판 — 녹음 단추를 안 누르고 나가는 사람이 고른 386명 중 50명이었다. 원음이 끝나면 마이크를 묻고 3·2·1 뒤 저절로 녹음한다.
+       한 번도 녹음 안 한 사람만 · 판마다 한 번 · 그사이 단추를 누르면 누른 것이 이긴다 */
+    let counting = null;
+    function stopCount() {
+      if (!counting) return;
+      counting = null;
+      UI.root().querySelectorAll(".bz-count-in").forEach((x) => x.remove());
+      signal.hidden = true;
+      delete signal.dataset.phase;
+    }
+    async function countIn() {
+      if (P.counted || P.adlib || take || state.plays || state.lines || busy || UI.token() !== here0) return;
+      const job = counting = {}, alive = () => counting === job && UI.token() === here0;
+      try { await AudioKit.ensureMic(); } catch (e) {
+        P.counted = true;
+        Shop.track("rec_auto", { result: "denied" });
+        if (alive()) UI.micHelp(e, wave);
+        return;
+      }
+      const num = document.createElement("b");
+      num.className = "bz-count-in";
+      for (let n = 3; n && alive(); n--) {
+        num.textContent = n;
+        img.parentElement.append(num);   // 다시 붙이면 튀어나오는 움직임이 다시 돈다
+        showSignal("ready", ready);
+        await new Promise((ok) => setTimeout(ok, 800));
+        while (alive() && (document.hidden || (window.DGL_PAUSE && DGL_PAUSE.paused()))) await new Promise((ok) => setTimeout(ok, 200));
+      }
+      if (!alive()) return;
+      num.remove();
+      P.counted = true;
+      Shop.track("rec_auto", { result: "start" });
+      booth.record();
+    }
     let guiding = false;   // 원음이 도는 중 — 녹음을 누르면 원음을 끊고 바로 녹음한다
     const booth = {
       async guide() {
         if (busy) return;
+        stopCount();
         busy = true;
         guiding = true;
         const buf = await AudioKit.loadGuide(clip.id, line.id);
@@ -207,9 +242,10 @@ Object.assign(Screens, {
         audition(buf ? [{ buffer: buf, t: line.start }] : [], () => {
           busy = guiding = false;
           tick(line.start);
-        });
+        }, countIn);
       },
       async record() {
+        stopCount();
         if (busy && !recording) { Scene.stop(); busy = guiding = false; }
         if (busy) return;
         recording = busy = true;
@@ -282,7 +318,13 @@ Object.assign(Screens, {
     };
     /* 가이드 보이스(설정) — 새 대사에 들어오면 원음을 한 번 먼저 들려준다 */
     if (!P.adlib && !take && !Screens._previewAuto && state.settings.guide) {
-      setTimeout(() => { if (UI.token() === here0 && !busy) booth.guide(); }, 350);
+      /* 켜자마자 온 첫 화면이면 스플래시가 걷힐 틈을 준다. 터치 전엔 소리가 막힌 곳(사파리·웹)은 첫 터치에 들려준다 */
+      const first = !state.plays && !state.lines;
+      const begin = () => { if (UI.token() === here0 && !busy && !counting) booth.guide(); };
+      setTimeout(() => {
+        if (first && AudioKit.ac().state !== "running") document.addEventListener("click", (e) => { if (!e.target.closest("[data-act]")) begin(); }, { once: true });
+        else begin();
+      }, first ? 900 : 350);
     }
     if (Screens._previewAuto) {
       Screens._previewAuto = false;

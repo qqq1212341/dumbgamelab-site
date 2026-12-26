@@ -1,9 +1,10 @@
 "use strict";
 /* 더빙 파티 — 결과 영상 저장. 장면 컷 + 우리 목소리(막 하나) + 자막을 캔버스로 다시 돌려 MediaRecorder 로 굽는다(실시간 = 클립 길이).
- * 무료 = 오른쪽 아래 «더빙 파티» 간판 워터마크. 워터마크 없이 = 보상형(clean_save) · 젬 · 프리미엄(SOT §7 ③).
+ * 무료 = 장면 위 로고(앱 이름 + 내 이름) + 끝 카드 · 로고 빼기(보상형 clean_save · 젬) = 끝 카드만 · 프리미엄 = 아무것도 없음(SOT §7 ③).
+ * 로고는 장면 그림 위에 얹는다 — 아래·오른쪽 끝은 틱톡·릴스·쇼츠 단추에 가리고 잘라 낼 수 있다(옛 22px 주소는 아무도 못 봤다).
  * 소리는 스피커로 안 내고 MediaStreamDestination 으로만 보낸다(굽는 동안 조용). 그림은 전부 assets/img 파일(장면 컷·전구 테·간판). */
 const Export = (() => {
-  const W = 720, H = 1280;
+  const W = 720, H = 1280, CARD = 1.5;   // CARD = 끝 카드 초
 
   function supported() {
     return typeof MediaRecorder !== "undefined" && !!HTMLCanvasElement.prototype.captureStream;
@@ -14,7 +15,8 @@ const Export = (() => {
     }
     return "";
   }
-  const img = (name) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = IMG(name); });
+  const pull = (src) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+  const img = (name) => pull(IMG(name));
 
   const faceOf = (p) => "av-" + AVATARS[p.av].id;
   /* 영상 글꼴 = 화면과 같은 제목 글꼴(일본어·포르투갈어는 i18n 글꼴 — POP 에 한자·악센트가 없다) */
@@ -23,22 +25,24 @@ const Export = (() => {
   /** 자막을 칸 너비에 맞춰 낱말에서 끊는다 — 두 줄이면 길이를 비슷하게 */
   function wrap(g, text, max) {
     if (g.measureText(text).width <= max) return [text];
-    const words = text.split(" ");
+    let words = text.split(" "), gap = " ";
+    if (words.length < 3 && /[\u3040-\u30ff\u4e00-\u9fff]/.test(text)) { words = text.split(/(?<=[、。！？…　 ])/).flatMap((x) => (x.length > 9 ? x.match(/.{1,3}/gu) : [x])); gap = ""; }   // 일본어는 띄어쓰기가 없다 — 쉼표·세 글자 단위로 끊는다
     let best = [text], low = Infinity;
     for (let i = 1; i < words.length; i++) {
-      const rows = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+      const rows = [words.slice(0, i).join(gap), words.slice(i).join(gap)];
       const wide = Math.max(...rows.map((x) => g.measureText(x).width));
       if (wide < low) { low = wide; best = rows; }
     }
     return best;
   }
 
-  /** 굽기 → Blob. onProgress(0~1) */
-  async function render({ clip, act = 0, watermark = true, onProgress }) {
+  /** 굽기 → Blob. watermark = 장면 위 로고 · card = 끝 카드 · onProgress(0~1) */
+  async function render({ clip, act = 0, watermark = true, card = true, onProgress }) {
     const adlib = P.adlib;
     const recording = line => adlib ? adlib.audio[line.id] : Party.take(line, act);
-    const names = [...new Set(clip.cuts.flatMap((c) => Scene.lipImages(c.img))), "plaque", "frame", "bg-stage", ...P.players.map(faceOf), ...Audience.laughs.map((n) => "aud-" + n)];
+    const names = [...new Set(clip.cuts.flatMap((c) => Scene.lipImages(c.img))), "frame", "bg-stage", ...P.players.map(faceOf), ...Audience.laughs.map((n) => "aud-" + n)];
     const pics = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await img(n)])));
+    const logo = watermark || card ? await pull("assets/icon-512.png") : null;
     /* 움직이는 컷 영상 — 실시간으로 굽기 때문에 컷이 바뀔 때 감고 틀어 두면 그대로 그려진다 */
     const films = {};
     await Promise.all([...new Set(clip.cuts.filter((c) => c.vid).map((c) => c.vid))].map((n) => new Promise((ok) => {
@@ -65,7 +69,7 @@ const Export = (() => {
     /* 끝에 객석 웃음 2.2초 — 영상만 퍼져도 «여기서 웃는 거다»가 남는다. 말이 없는 판·이어 더빙은 없이 끝난다 */
     const last = clip.lines[clip.lines.length - 1], lastTake = recording(last);
     const laugh = !adlib && lastTake && AudioKit.voiceSpan(lastTake.buffer) ? await Sound.load("laugh") : null;
-    const TAIL = laugh ? 2.2 : 0.3;
+    const TAIL = laugh ? 2.2 : 0.3, END = clip.dur + TAIL + (card ? CARD : 0);
     /* 앱을 내리면 그리기만 멈추고 녹화 시계는 간다 — 그림이 얼어붙은 영상이 된다. 그런 판은 버리고(null) 다시 굽는다 */
     let broke = document.hidden;
     const onHide = () => { if (document.hidden) broke = true; };
@@ -96,6 +100,7 @@ const Export = (() => {
     let puff = 0;
     const own = clip.my && ExportMy.painter({ g, W, H, clip, film: films[clip.id], faceOf: (p) => pics[faceOf(p)], pop, wrap, recording, act });
     const paintAt = (t, over = 0) => {
+      if (card && over >= TAIL) return ending(over - TAIL);
       if (own) { own(t); laughing(over); stamp(); return; }
       const bg = pics["bg-stage"];
       if (bg) { const s = Math.max(W / bg.width, H / bg.height); g.drawImage(bg, (W - bg.width * s) / 2, 0, bg.width * s, bg.height * s); }
@@ -120,7 +125,7 @@ const Export = (() => {
       g.textAlign = "center";
       g.fillStyle = "#FFC93C";
       g.font = pop(64);
-      g.fillText(clip.title, W / 2, 240, W - 80);
+      g.fillText(__t(clip.title), W / 2, 240, W - 80);   // 캔버스엔 DOM 번역 층이 없다 — 외국어 영상에 한국어 제목·자막이 굽혔다(12-26)
       if (adlib) {
         g.font = pop(48);
         g.fillText(adlib.names[Number(t >= adlib.split)], W / 2, 145, W - 80);
@@ -154,7 +159,9 @@ const Export = (() => {
         }
         g.fillStyle = "#FFF6D8";
         g.font = pop(66);
-        wrap(g, line.text, W - 150).forEach((row, i) => g.fillText(row, W / 2, sy + sh + 235 + i * 84));
+        const rows = wrap(g, __t(line.text), W - 150), wide = Math.max(...rows.map((x) => g.measureText(x).width));
+        if (wide > W - 90) g.font = pop(Math.floor(66 * (W - 90) / wide));   // 긴 말(영어·스페인어)은 두 줄에 맞게 줄인다
+        rows.forEach((row, i) => g.fillText(row, W / 2, sy + sh + 235 + i * 84));
       }
       laughing(over);
       stamp();
@@ -171,21 +178,51 @@ const Export = (() => {
         }
       }
     }
+    /** 테 두른 글자 한 줄 — 칸보다 길면 글자를 줄인다 */
+    function words(text, x, y, px, color, max, align = "center") {
+      g.textAlign = align; g.lineJoin = "round"; g.font = pop(px);
+      const wide = g.measureText(text).width;
+      if (wide > max) { px = Math.floor(px * max / wide); g.font = pop(px); }
+      g.lineWidth = px * 0.26; g.strokeStyle = "#141038"; g.strokeText(text, x, y); // shape-ok: 글자 테
+      g.fillStyle = color; g.fillText(text, x, y);
+      return px;
+    }
+    function appLogo(x, y, size) {
+      if (!logo) return;
+      g.save();
+      g.beginPath(); g.roundRect(x, y, size, size, size * 0.22); g.clip(); // shape-ok: 앱 아이콘 모서리(그림 자르기)
+      g.drawImage(logo, x, y, size, size);
+      g.restore();
+      g.lineWidth = Math.max(4, size * 0.03); g.strokeStyle = "#141038"; g.stroke(); // shape-ok: 앱 아이콘 테
+    }
+    /** 스토어 이름을 큰 줄·작은 줄로 — 쌍점이 없는 이름은 가운데 낱말에서 나눈다 */
+    function nameRows() {
+      const [head, tail] = CONFIG.storeName.split(": ");
+      if (tail) return [head, tail];
+      g.font = pop(40);
+      return wrap(g, head, 1);
+    }
     function stamp() {
-      if (watermark && pics.plaque) {
-        const ww = 300, wh = ww * 339 / 1134;
-        g.globalAlpha = 0.9;
-        g.drawImage(pics.plaque, W - ww - 24, H - wh - 40, ww, wh);
-        g.fillStyle = "#FFF6D8";
-        g.font = pop(34);
-        g.fillText(__t('더빙 파티'), W - ww / 2 - 24, H - wh / 2 - 28);
-        /* 설치로 오는 길 — 영상만 퍼져도(공유 글이 떨어져도) 주소가 남는다 */
-        g.font = pop(22);
-        g.textAlign = "right";
-        g.fillText(CONFIG.shareLinkText, W - 24, H - 14);
-        g.textAlign = "center";
-        g.globalAlpha = 1;
-      }
+      if (!watermark) return;
+      const [x, y] = own ? own.logoAt : [sx + 14, sy + 14], rows = nameRows(), one = CONFIG.storeName.includes(": ");
+      appLogo(x, y, 92); // shape-ok: 앱 아이콘 그림(assets/icon-512.png)
+      const tx = x + 106;
+      if (one) words(rows[0], tx, state.nick ? y + 42 : y + 61, 44, "#FFC93C", 330, "left");
+      else rows.forEach((row, i) => words(row, tx, y + 38 + i * 38, 34, "#FFC93C", 330, "left"));
+      if (state.nick) words(state.nick, tx, one ? y + 82 : y + 114, one ? 34 : 30, "#FFFFFF", 330, "left");
+      g.textAlign = "center";
+    }
+    /** 끝 카드 — 아이콘·이름·한 줄·주소. 전부 위쪽 4분의 3 안(아래는 앱 단추에 가린다) */
+    function ending(t) {
+      const bg = pics["bg-stage"], k = Math.min(1, t / 0.22), pop1 = 1 + 0.18 * Math.sin(k * Math.PI);
+      if (bg) { const s = Math.max(W / bg.width, H / bg.height); g.drawImage(bg, (W - bg.width * s) / 2, 0, bg.width * s, bg.height * s); }
+      const size = 270 * (0.7 + 0.3 * k) * pop1;
+      appLogo((W - size) / 2, 350 - size / 2, size); // shape-ok: 앱 아이콘 그림(assets/icon-512.png)
+      const rows = nameRows();
+      words(rows[0], W / 2, 590, 84, "#FFC93C", W - 110);
+      if (rows[1]) words(rows[1], W / 2, 660, 50, "#FFF6D8", W - 110);
+      words(__t('나도 더빙하기'), W / 2, 800, 72, "#FFFFFF", W - 110);
+      words(CONFIG.shareLinkText, W / 2, 872, 42, "#FFC93C", W - 110);
     }
 
     await new Promise((ok) => {
@@ -193,8 +230,8 @@ const Export = (() => {
       const tick = () => {
         const t = Math.max(0, (performance.now() - start) / 1000);
         paintAt(Math.min(t, clip.dur), t - clip.dur);
-        if (onProgress) onProgress(Math.min(1, t / (clip.dur + TAIL)));
-        if (t >= clip.dur + TAIL) { ok(); return; }
+        if (onProgress) onProgress(Math.min(1, t / END));
+        if (t >= END) { ok(); return; }
         requestAnimationFrame(tick);
       };
       tick();
@@ -218,14 +255,14 @@ const Export = (() => {
   const paid = (clip) => { const k = takeKey(clip); return !!k && cleaned.has(k); };
   const pay = (clip) => { const k = takeKey(clip); if (k) cleaned.add(k); };
 
-  /** 폰 공유 시트(파일) → 안 되면 내려받기 */
-  async function deliver(blob, clip) {
+  /** 폰 공유 시트(파일 + 글) → 안 되면 내려받기. link = { clip } | { relay } | {} — 받은 사람이 바로 갈 자리 */
+  async function deliver(blob, clip, link = {}) {
     const ext = /mp4/.test(blob.type) ? "mp4" : "webm";
     const name = `dubparty-${clip.id}.${ext}`;
     try {
       const file = new File([blob], name, { type: blob.type });
-      /* 글 = 클립 제목 + 설치 링크(받는 쪽 앱이 글을 버려도 영상 워터마크에 주소가 있다) */
-      const text = __t('«{0}» 우리 목소리로 더빙했어 {1}', clip.title, CONFIG.shareUrl);
+      /* 글 = 장면 이름 + 링크(받는 쪽 앱이 글을 버려도 영상 끝 카드에 주소가 있다) */
+      const text = __t('{0}, 내가 더빙했어. 너도 해 봐! {1}', __t(clip.title), Links.url(link));
       const plugins = window.Capacitor && window.Capacitor.Plugins;
       if (plugins && plugins.Share && plugins.Filesystem) {
         const data = await new Promise((resolve, reject) => {
@@ -257,21 +294,52 @@ const Export = (() => {
     return "saved";
   }
 
-  return { supported, mime, render, deliver, paid, pay };
+  /** 웹 공유 창은 방금 누른 손가락이 있어야 열린다 — 굽고 나면 식었다 */
+  function needsTap(blob) {
+    const p = window.Capacitor && window.Capacitor.Plugins;
+    if (p && p.Share && p.Filesystem) return false;
+    try { return !!(navigator.canShare && navigator.canShare({ files: [new File([blob], "a.mp4", { type: blob.type })] })); } catch (e) { return false; }
+  }
+
+  return { supported, mime, render, deliver, needsTap, paid, pay };
 })();
 
-/* 저장 화면 — 무료(워터마크) · 워터마크 없이(광고·젬·프리미엄) → 굽기 막대 → 공유 */
+/* 보내기 — 결과 화면의 큰 단추. 누르면 바로 굽고(로고판) 공유 창까지 이어진다. 다 보낸 자리에 «다시 보내기»·초대 보상·로고 빼기가 선다.
+ * 웹은 굽는 동안 누름이 식어 공유 창이 안 열린다 — 다 구운 뒤 «보내기»를 한 번 더 누르게 세운다. */
 Object.assign(Screens, {
-  save() {
-    const clip = P.adlib ? P.adlib.movie : P.clip;
-    const own = Export.paid(clip), prem = Shop.premium() || own;
-    const adOk = ADS.ready() && !prem;
-    let busy = false;   // 광고 기다림·굽기 중
-    UI.show("save", __t('\n      {0}\n      <div class="body center">\n        {1}\n        <div class="save-col" id="saveCol">\n          {2}\n        </div>\n        <div class="save-prog" id="saveProg" hidden><div class="bar"><i id="saveFill" style="width:0%"></i></div><b id="savePct">0%</b></div>\n      </div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back" id="saveBack">커튼콜</button></footer>', UI.plaque(__t('결과 저장')), UI.marquee(`<img class="scene" src="${IMG(clip.cuts[0].img)}" alt="">
-          <div class="scene-cap"><b>${UI.esc(clip.title)}</b><span class="chip">${UI.icon("clock")}0:${String(Math.round(clip.dur)).padStart(2, "0")}</span></div>`, "sm"), prem ? __t('<button class="btn btn-gold" data-act="clean">{0}<span>워터마크 없이 저장</span></button>', UI.icon("share"))
-            : __t('{0}\n               <button class="btn btn-blue" data-act="cleanGem" {1}>{2}<span>{3} · 워터마크 없이</span></button>\n               <button class="btn btn-ghost" data-act="free">{4}<span>워터마크 넣고 저장</span></button>', adOk ? __t('<button class="btn btn-gold" data-act="cleanAd">{0}<span>광고 보고 워터마크 없이</span></button>', UI.icon("ad")) : "", state.gems >= SHOP.cost.clean ? "" : 'aria-disabled="true" data-why="gems"', UI.icon("gem"), SHOP.cost.clean, UI.icon("share"))), {
-      back: () => { if (!busy) P.relay ? P.relay() : P.adlib ? Adlib.result() : Screens.curtain(); },
-      clean: () => go(false, own ? "paid" : "premium"),
+  /** kind = 어느 결과 화면에서 왔나(계측) */
+  sendKind: () => (P.relay ? "relay" : P.adlib ? "adlib" : P.clip && P.clip.my ? "my" : P.mode === "room" ? "room" : P.quick ? "quick" : "show"),
+  /** 결과 화면이 떴다 — 판마다 한 번 */
+  sendShown() { if (!P || P.sendSeen) return; P.sendSeen = true; funnelTrack("result_share", { step: "shown", kind: Screens.sendKind() }); },
+
+  send() {
+    const clip = P.adlib ? P.adlib.movie : P.clip, kind = Screens.sendKind();
+    funnelTrack("result_share", { step: "tap", kind });
+    const prem = Shop.premium();
+    Screens.save({ watermark: !prem && !Export.paid(clip), how: prem ? "premium" : Export.paid(clip) ? "paid" : "free" });
+  },
+
+  /** auto = 들어오자마자 구울 판 { watermark, how } · 없으면 로고 빼는 값 고르기 */
+  save(auto = null) {
+    const clip = P.adlib ? P.adlib.movie : P.clip, kind = Screens.sendKind();
+    const link = P.relay ? { relay: P.relayCode, clip: clip.id } : !clip.my && !P.adlib ? { clip: clip.id } : P.adlib ? { clip: P.adlib.original.id } : {};
+    const home = () => (P.relay ? P.relay() : P.adlib ? Adlib.result() : Screens.curtain());
+    const btn = (act, text, color, icon, extra = "") => `<button class="btn btn-${color}" data-act="${act}" ${extra}>${UI.icon(icon)}<span>${UI.esc(text)}</span></button>`;
+    const canClean = () => !Shop.premium() && !Export.paid(clip);
+    let busy = false, made = null;   // busy = 광고 기다림·굽기 중 · made = 다 구운 { blob, how, watermark }
+    const pick = () => canClean()
+      ? (ADS.ready() ? btn("cleanAd", __t('광고 보고 로고 빼기'), "gold", "ad") : "") + btn("cleanGem", `${SHOP.cost.clean} · ${__t('영상 위 로고 빼기')}`, "blue", "gem", state.gems >= SHOP.cost.clean ? "" : 'aria-disabled="true" data-why="gems"')
+      : btn("make", __t('보내기'), "gold", "share");
+    UI.show("save", `${UI.plaque(__t('보내기'))}
+      <div class="body center">
+        ${UI.marquee(`<img class="scene" src="${IMG(clip.cuts[0].img)}" alt="">
+          <div class="scene-cap"><b>${UI.esc(__t(clip.title))}</b><span class="chip">${UI.icon("clock")}0:${String(Math.round(clip.dur)).padStart(2, "0")}</span></div>`, "sm")}
+        <div class="save-col" id="saveCol" ${auto ? "hidden" : ""}>${auto ? "" : pick()}</div>
+        <div class="save-prog" id="saveProg" ${auto ? "" : "hidden"}><div class="bar"><i id="saveFill" style="width:0%"></i></div><b id="savePct">0%</b></div>
+      </div>
+      <footer class="foot"><button class="btn btn-ghost" data-act="back" id="saveBack">${P.relay || P.adlib ? __t('뒤로') : __t('커튼콜')}</button></footer>`, {
+      back: () => { if (!busy) home(); },
+      make: () => go(false, Shop.premium() ? "premium" : "paid"),
       /* 광고는 늦게 뜰 수 있다 — 기다리는 동안 다른 단추는 안 먹고, 그새 화면을 떠났으면 굽지 않는다(2026-12-13 오류 f2d3bbbd) */
       cleanAd: async () => {
         if (busy || !can()) return;
@@ -281,43 +349,66 @@ Object.assign(Screens, {
         if (ok) { Export.pay(clip); go(false, "ad"); }
       },
       cleanGem: () => { if (!busy && can() && Shop.spend(SHOP.cost.clean, "clean_save")) { Export.pay(clip); go(false, "gems"); } },
-      free: () => go(true, "free"),
+      resend: () => { if (made && !busy) hand(); },
+      clean: () => { if (!busy) Screens.save(); },
+      invite: () => Invite.open(),
     });
-    const screen0 = UI.token();
+    const screen0 = UI.token(), col = document.getElementById("saveCol"), bar = document.getElementById("saveProg"), back = document.getElementById("saveBack");
+    if (auto) { if (can()) go(auto.watermark, auto.how); else home(); }
+
     /** 못 만드는 기기면 값을 받기 전에 말한다 */
     function can() { if (Export.supported()) return true; UI.toast(__t('이 기기에선 영상을 못 만들어요')); return false; }
+    /** 다 구운 자리 — 큰 단추 하나(보내기) + 초대 보상 한 줄 + 로고 빼기 */
+    function ready(sent) {
+      const gems = Invite.nextGems();
+      col.innerHTML = btn("resend", sent ? __t('다시 보내기') : __t('보내기'), "gold", "share")
+        + (gems ? `<button class="send-line" data-act="invite">${UI.icon("gem")}<span>${UI.esc(__t('친구가 들어와 놀면 젬 +{0}', gems))}</span>${UI.icon("next")}</button>` : "")
+        + (made.watermark ? `<button class="send-line" data-act="clean">${UI.icon("ad")}<span>${UI.esc(__t('영상 위 로고 빼기'))}</span>${UI.icon("next")}</button>` : "");
+      col.hidden = false; bar.hidden = true;
+      back.removeAttribute("aria-disabled");
+    }
     async function go(watermark, how) {
-      if (busy || UI.token() !== screen0 || !document.getElementById("saveCol")) return;
-      if (!can()) return;
+      if (busy || UI.token() !== screen0 || !can()) return;
       busy = true;
       const here = UI.token();
-      document.getElementById("saveCol").hidden = true;
-      document.getElementById("saveProg").hidden = false;
-      document.getElementById("saveBack").setAttribute("aria-disabled", "true");
+      col.hidden = true; bar.hidden = false;
+      back.setAttribute("aria-disabled", "true");
       const fill = document.getElementById("saveFill"), pct = document.getElementById("savePct");
       const onProgress = (v) => { if (UI.token() === here) { fill.style.width = `${Math.round(v * 100)}%`; pct.textContent = `${Math.round(v * 100)}%`; } };
       let blob = null;
       try {
         for (let k = 0; k < 3 && !blob; k++) {
           while (document.hidden) await new Promise((ok) => document.addEventListener("visibilitychange", ok, { once: true }));
-          blob = await Export.render({ clip, watermark, onProgress });
+          blob = await Export.render({ clip, watermark, card: !Shop.premium(), onProgress });
         }
       } catch (e) { Shop.track("result_fail", { how, why: String((e && (e.name || e.message)) || e).slice(0, 40) }); }
+      busy = false;
       if (!blob) {   // 못 구웠다 — 잠긴 화면에 가두지 않고 같은 자리에서 다시(낸 값은 그대로 산다)
         if (UI.token() !== here) return;
-        Screens.save();
+        col.innerHTML = btn("retry", __t('다시 시도'), "gold", "retry");
+        col.firstElementChild.addEventListener("click", () => go(watermark, how), { once: true });
+        col.hidden = false; bar.hidden = true; back.removeAttribute("aria-disabled");
         UI.toast(__t('영상을 못 만들었어요. 다시 눌러 주세요'), 2600);
         return;
       }
+      made = { blob, how, watermark };
       Shop.track("result_save", { how, watermark: watermark ? 1 : 0, bytes: blob.size });
-      window.__dpExport = { size: blob.size, type: blob.type, watermark };   // 자율 QA 가 읽는다
-      const r = await Export.deliver(blob, clip);
-      if (P.adlib) funnelTrack("adlib_share", { result:r, mode:P.mode });
+      window.__dpExport = { size: blob.size, type: blob.type, watermark, blob };   // 자율 QA 가 읽는다
       if (UI.token() !== here) return;
+      if (Export.needsTap(blob)) return ready(false);
+      await hand();
+    }
+    async function hand() {
+      const here = UI.token();
+      busy = true;
+      const r = await Export.deliver(made.blob, clip, link);
+      busy = false;
+      funnelTrack("result_share", { step: "done", kind, result: r, how: made.how });
+      if (P && P.adlib && !P.relay) funnelTrack("adlib_share", { result: r, mode: P.mode });
       if (clip.my) funnelTrack("myclip_save", { result: r });
+      if (UI.token() !== here) return;
       UI.toast(r === "shared" ? __t('공유했어요') : r === "saved" ? __t('저장했어요') : __t('저장을 멈췄어요'));
-      if (r === "cancelled" && !watermark) return Screens.save();   // 값을 낸 영상 — 바로 다시 보낼 수 있게 이 화면에 남는다
-      P.relay ? P.relay() : P.adlib ? Adlib.result() : Screens.curtain();
+      ready(r !== "cancelled");
     }
   },
 });

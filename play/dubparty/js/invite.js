@@ -33,5 +33,10 @@ const Invite = (() => {
   }
   /** 방 한 판을 시사까지 끝냈다 = 진짜 플레이(친구 코드를 넣은 사람이면 이때 성사 · 서버가 «이르다»면 키트 시계가 다시 한다) */
   function qualify() { const k = kit(); if (k) try { k.qualify(); } catch (e) { /* 다음 판에 */ } }
-  return { init, entry, qualify, amount };
+  /** 링크로 받은 코드를 넣는다(앱 첫 실행) — 보상은 서버가 센 성사 뒤에만 · 이미 넣었거나 7일이 지났으면 키트가 거른다 */
+  function accept(code) { const k = kit(); try { if (k && k.redeem && k.canRedeem()) k.redeem(code).catch(() => {}); } catch (e) { /* 손으로 넣을 수 있다 */ } }
+  /** 다음 친구가 성사되면 받을 젬(사다리 배수까지) — 키트가 없으면 0 */
+  function nextGems() { const k = kit(); return k && k.nextMult ? amount({ kind: "friend", mult: k.nextMult() }) : 0; }
+  const open = () => { if (kit()) kit().open(); };
+  return { init, entry, qualify, amount, accept, nextGems, open };
 })();

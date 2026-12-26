@@ -205,6 +205,9 @@ body:has(#screen[data-screen="booth"]) .toast { background: var(--bz-ink); box-s
 .bz-signal[hidden] { display: none; }
 .bz-signal[data-phase="ready"] { background: linear-gradient(90deg, var(--bz-yel) calc(100% - var(--wait, 100%)), #d2ceff 0); }
 .bz-signal[data-phase="speak"] { background: var(--bz-grn); }
+/* 첫 판 3·2·1 */
+.bz-vf-in .bz-count-in { place-self: center; z-index: 2; font: 400 120px/1 var(--bz-pop); color: #fff; -webkit-text-stroke: 14px var(--bz-ink); paint-order: stroke fill; animation: count-in .28s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes count-in { from { transform: scale(1.7); opacity: 0 } }
 .bz-comparison { display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 4px 8px; }
 .bz-comparison .gl { width: 20px; height: 20px; }
 .bz-track { height: 14px; background: #d9d5f5; border-radius: 8px; }

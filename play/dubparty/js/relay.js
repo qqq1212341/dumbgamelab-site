@@ -14,7 +14,6 @@ const Relay = (() => {
     photos:__t('사진 두 장'), pick:__t('사진 두 장을 골라 주세요. 이 기기에서만 재생해요.'),
     photoError:__t('사진을 열 수 없어요. 다른 사진을 골라 주세요.'),
     send:__t('친구에게 미션 보내기'), inbox:__t('받은 미션'), paste:__t('친구가 보낸 글을 붙여 넣으세요'),
-    invite:__t('더빙 파티에서 받은 미션을 열고 이 글을 붙여 넣어 줘!'),
     line:__t('첫 대사를 적어도 돼요'), invalid:__t('미션 코드를 확인해 주세요'),
     open:__t('미션 열기'), board:__t('공개 무대'), publish:__t('미션 공개하기'),
     privacy:__t('장면과 연기 조건만 공개돼요. 목소리와 직접 쓴 대사는 보내지 않아요.'),
@@ -27,7 +26,16 @@ const Relay = (() => {
     voteNext:__t('다음 사람이 투표해 주세요'), tie:__t('무승부'), winner:__t('우승'), copy:__t('글 복사'),
     local:__t('사진은 이 기기에서만 재생해요'), done:__t('공개했어요')
   });
-  let count = 1, leave;
+  let count = 1, leave, ended = false, going = false;
+  /* 결과를 떠날 때(이어서·나가기) = 판 경계 → 전면 광고 자리(ads.js). 결과 하나에 한 번 */
+  async function away(go) {
+    if(going) return;
+    if(!ended) return go();
+    ended=false; going=true;
+    const here=UI.token();
+    try { await ADS.afterCurtain("relay",go); } finally { going=false; }
+    if(here===UI.token()) go();
+  }
   let clip, mission, style, script, photos, lead, reply, active, publicId;
   const $ = selector => UI.root().querySelector(selector);
   const esc = UI.esc;
@@ -64,7 +72,7 @@ const Relay = (() => {
     if(entry==="photos") $('[data-act="photos"]').click();
   }
   function reset() {
-    count = 1;
+    count = 1; ended = false;
     photos = lead = reply = null;
     if (P && P.relay) P = null;
   }
@@ -151,7 +159,7 @@ const Relay = (() => {
         share:async()=>{
           if(fallback) { $("#draft").select(); UI.toast(w.copy); return; }
           script=clean($("#draft").value);
-          const text=["DP-"+code()+" · "+clip.title,script,caption(),w.invite,CONFIG.shareUrl].join("\n");
+          const text=["DP-"+code()+" · "+clip.title,script,caption(),Links.url({relay:code(),say:script})].join("\n");
           track("share");
           const native=window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
           try {
@@ -196,6 +204,15 @@ const Relay = (() => {
     init(c,back);
     mission=+id[1]; style=+id[2]; publicId=local?null:id;
     track(local?"practice":"remix"); turn(false);
+  }
+  /** 받은 링크 — 붙여 넣기 없이 바로 그 첫마디 녹음으로 */
+  function receive(id,say,back) {
+    const c=CLIPS.find(x=>x.id===stages[+id[0]]);
+    if(!c || !Shop.clipOpen(c)) return false;
+    init(c,back);
+    mission=+id[1]; style=+id[2]; script=clean(say||"");
+    track("received",{via:"link"}); turn(false);
+    return true;
   }
   async function board(popular, cached, display) {
     const w=words();
@@ -385,16 +402,22 @@ const Relay = (() => {
       btn("carry",w.carry,"gold","next")+
       pair(btn("listen",__t('다시 듣기'),"blue","play"),btn("retry",w.again))+
       btn("alt",w.alt,"green")+
-      (photos?hint(w.local):btn("save",__t('결과 저장'),"blue","share")),{
+      (photos?hint(w.local):btn("save",__t('보내기'),"blue","share")),{
         carry:()=>{
-          lead=reply; reply=null; count++; script="";
-          track("carry"); turn(true);
+          if(going) return;
+          track("carry");
+          const next=reply;
+          away(()=>{
+            if(reply===next) { lead=next; reply=null; count++; script=""; }
+            turn(true);
+          });
         },
         listen:()=>play([lead,reply]), retry:()=>turn(true), alt:()=>turn(true,true),
-        save:()=>page(__t('결과 저장'),shot(lead.side)+hint(w.consent)+btn("yes",w.yes,"gold"),{yes:save},()=>result(false))
+        save:()=>page(__t('보내기'),shot(lead.side)+hint(w.consent)+btn("yes",w.yes,"gold"),{yes:save},()=>result(false))
       },()=>confirmExit(()=>result(false)));
     if(autoplay) {
       track("result");
+      state.relays=(state.relays||0)+1; saveState(); ended=true;
       play([lead,reply],()=>{
         track("watched");
         if(publicId) { api("/remix/"+publicId).catch(()=>{}); publicId=null; }
@@ -403,7 +426,7 @@ const Relay = (() => {
   }
   function confirmExit(resume) {
     const w=words();
-    page(title(),hint(w.end)+btn("exit",w.leave,"gold"),{exit:menu},resume);
+    page(title(),hint(w.end)+btn("exit",w.leave,"gold"),{exit:()=>away(menu)},resume);
   }
   // The existing ad-lib renderer owns the export clock and watermark choices.
   function save() {
@@ -419,8 +442,9 @@ const Relay = (() => {
     }
     p.clip=clip;
     p.relay=()=>result(false);
+    p.relayCode=code();
     p.adlib={audio,movie:{...clip,cuts,lines,dur},names:[title(),title()],split:cuts[1].t};
-    Screens.save();
+    Screens.send();
   }
-  return {title,open,discover,remix};
+  return {title,open,discover,remix,receive,code};
 })();

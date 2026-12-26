@@ -718,5 +718,18 @@ window.__DGL_STRINGS = {
 "AI 스피커":"Bocina con IA",
 "B에 한 표":"Votar por B",
 "BEST VOICE 투표":"Votación BEST VOICE",
-"PT 첫날":"Primer día de gimnasio"
+"PT 첫날":"Primer día de gimnasio",
+"그만":"Parar",
+"광고 없애기":"Quitar anuncios",
+"열기":"Abrir",
+"오늘 열기":"Abrir hoy",
+"{0}, 내가 더빙했어. 너도 해 봐! {1}":"¡Doblé {0}, inténtalo tú también! {1}",
+"광고 보고 로고 빼기":"Ver anuncio para quitar logo",
+"다시 보내기":"Reenviar",
+"보내기":"Enviar",
+"앱 받기: {0}":"Descarga la app: {0}",
+"앱에서 이어하기":"Continuar en la app",
+"영상 위 로고 빼기":"Quitar logo del video",
+"친구가 들어와 놀면 젬 +{0}":"+{0} gemas si se une un amigo",
+"친구랑 성우 더빙 게임":"Juego de doblaje con amigos"
 };

@@ -103,7 +103,10 @@ Object.assign(Screens, {
   /** 상점 — place = 들어온 자리(entry·chip·shop·after_ad) */
   shop(back, place = "chip") {
     Screens._shopBack = back || Screens._shopBack || (() => Game.home());
-    const sale = (id) => Shop.forSale(id);
+    const sale = (id) => Shop.forSale(id) || Shop.waiting(id);
+    /* 가격이 아직 안 온 칸 — 사라지지 않고 «다시 받기»로 선다 */
+    const act = (id) => (Shop.forSale(id) ? "buy" : "reprice");
+    const cost = (id) => (Shop.forSale(id) ? UI.esc(Shop.price(id)) : UI.icon("retry"));
     const prem = Shop.premium();
     const cards = [];
     if (!Shop.allPacks() && sale(SHOP.starter) && !Shop.owned("starter")) {
@@ -112,11 +115,11 @@ Object.assign(Screens, {
     if (!Shop.allPacks() && sale(SHOP.premium) && !prem) cards.push(offer("premium", "offer-vip", __t('프리미엄'), [__t('광고 제거'), __t('전 팩'), __t('방 친구도 팩')], SHOP.premium));
     if (!Shop.allPacks() && sale(SHOP.anchor) && !Shop.owned("anchor")) cards.push(offer("anchor", "offer-vip", __t('올스타 패키지'), [__t('광고 제거'), __t('전 팩'), `${UI.icon("gem")}${SHOP.anchorGems.toLocaleString("ko-KR")}`], SHOP.anchor, "best"));
     const gemTiles = SHOP.gems.filter((g) => sale(g.id)).map((g) => `
-      <button class="gem-tile" data-act="buy" data-id="${g.id}">
+      <button class="gem-tile" data-act="${act(g.id)}" data-id="${g.id}" ${Shop.forSale(g.id) ? "" : `aria-label="${__t('다시 시도')}"`}>
         ${state.gemFirst[g.id] ? "" : __t('<span class="tag tag-x2">첫 구매 2배</span>')}
         <img class="gem-art" src="${IMG("ic-gem")}" alt="">
         <b>${g.n.toLocaleString("ko-KR")}</b>
-        <span class="price">${UI.esc(Shop.price(g.id))}</span>
+        <span class="price">${cost(g.id)}</span>
       </button>`).join("");
     const adLeft = ADS.gemsLeft();
     const free = ADS.ready() ? __t('\n      <button class="free-row" data-act="adgems" {0}>\n        {1}<span class="free-txt"><b>무료 젬 +{2}</b><span>오늘 {3}/{4}</span></span>\n        <span class="chip">{5}</span>\n      </button>', adLeft ? "" : 'aria-disabled="true"', UI.icon(prem ? "gem" : "ad", "free-ic"), SHOP.earn.ad, adLeft, SHOP.earn.adPerDay, prem ? __t('받기') : __t('광고 보기')) : "";
@@ -125,6 +128,8 @@ Object.assign(Screens, {
       return __t('<div class="pack-row">\n        <span class="pack-cover"><img src="{0}" alt="">{1}</span>\n        <span class="pack-txt"><b>{2}</b><span>클립 {3}편</span></span>\n        {4}\n      </div>', IMG(p.cover || CLIPS.find((c) => c.id === p.clips[0]).cuts[0].img), isOpen ? "" : __t('<img class="lock-badge" src="{0}" alt="잠김">', IMG("ic-lock")), UI.esc(p.name), p.clips.length, isOpen ? __t('<span class="chip">열림</span>') : `<button class="btn btn-blue btn-sm" data-act="packgem" data-id="${p.id}" ${state.gems >= p.gems ? "" : 'aria-disabled="true" data-why="gems"'}>${UI.icon("gem")}<span>${p.gems}</span></button>`);
     }).join("");
     if (cards.length) Shop.track("iap_view", { product: "shop", place });
+    const next = PACKS.find((p) => !Shop.open(p));
+    if (next) Shop.gemView("shop", "pack_" + next.id, next.gems);
     UI.show("shop", __t('\n      {0}\n      <div class="shop-wallet"><span class="gem-chip big">{1}<b id="gemCount">{2}</b></span>{3}</div>\n      <div class="body scroll">\n        {4}\n        {5}\n        {6}\n        <h2 class="shop-h">클립 팩</h2>\n        {7}\n        {8}\n      </div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back">뒤로</button></footer>', UI.plaque(__t('상점')), UI.icon("gem"), Number(state.gems).toLocaleString("ko-KR"), prem ? __t('<span class="chip chip-vip">프리미엄</span>') : "", cards.join(""), gemTiles ? __t('<h2 class="shop-h">젬</h2><div class="gem-grid">{0}</div>', gemTiles) : "", free, packRows, sale(SHOP.premium) ? __t('<button class="chip chip-btn chip-soft restore" data-act="restore">구매 복원</button>') : ""), {
       back: () => { const b = Screens._shopBack; Screens._shopBack = null; b(); },
       buy: async (el) => {
@@ -132,12 +137,21 @@ Object.assign(Screens, {
         if (r === "purchased") UI.toast(__t('고마워요!'));
         else if (r === "pending") UI.toast(__t('결제 승인을 기다려요'));
         else if (r === "failed") UI.toast(__t('결제하지 못했어요'));
+        else if (r === "unavailable") UI.toast(__t('스토어에 연결하지 못했어요'));
         Screens.shop(null, place);
+      },
+      reprice: async (el) => {
+        if (el.dataset.busy) return;
+        el.dataset.busy = 1;
+        const token = UI.token(), got = await Shop.refresh();
+        if (UI.token() !== token) return;
+        delete el.dataset.busy;
+        if (got) Screens.shop(null, place); else UI.toast(__t('스토어에 연결하지 못했어요'));
       },
       adgems: async () => { if (await ADS.gems()) UI.toast(__t('젬 +{0}', SHOP.earn.ad)); Screens.shop(null, place); },
       packgem: (el) => {
         const p = Shop.pack(el.dataset.id);
-        if (!Shop.buyPack(p.id)) return;
+        if (!Shop.buyPack(p.id, "shop")) return;
         UI.toast(__t('{0} 열림', p.name));
         Screens.shop(null, place);
       },
@@ -161,7 +175,7 @@ Object.assign(Screens, {
         ${tag === "best" ? `<span class="tag tag-best">BEST</span>` : tag === "first" ? __t('<span class="tag tag-x2">한 번만</span>') : ""}
         <img class="offer-art" src="${IMG(art)}" alt="">
         <div class="offer-txt"><b>${name}</b><span class="chips">${items.map((t) => `<span class="chip">${t}</span>`).join("")}</span></div>
-        <button class="btn btn-gold btn-sm offer-buy" data-act="buy" data-id="${id}">${UI.esc(Shop.price(id))}</button>
+        <button class="btn btn-gold btn-sm offer-buy" data-act="${act(id)}" data-id="${id}" ${Shop.forSale(id) ? "" : `aria-label="${__t('다시 시도')}"`}>${cost(id)}</button>
       </div>`;
     }
   },
@@ -180,6 +194,7 @@ Object.assign(Screens, {
     }).join("");
     const adOk = ADS.ready() && !Shop.premium();
     const acts = {};
+    if (shut) Shop.gemView("pack", "pack_" + p.id, p.gems);
     UI.show("pack", __t('\n      {0}\n      <div class="body scroll">\n        {1}\n        <div class="sub-line" id="subLine"></div>\n        {2}\n      </div>\n      <footer class="foot foot-col pack-foot">\n        <div class="unlock-col">\n          {3}\n          <button class="btn btn-gold" data-act="gems" {4}>{5}<span>{6}으로 계속 열기</span></button>\n          {7}\n          <span class="gem-have">{8}{9}</span>\n        </div>\n        <button class="btn btn-ghost" data-act="back">뒤로</button>\n      </footer>', UI.plaque(p.name), UI.marquee(__t('<img class="scene" id="sceneImg" src="{0}" alt="">\n          <div class="scene-hud"><span class="chip">{1}잠김</span><button class="chip chip-btn" data-act="preview" id="pvBtn">{2}미리 보기</button></div>', IMG(clip.cuts[0].img), UI.icon("lock"), UI.icon("play")), "sm"), rows, adOk ? __t('<button class="btn btn-blue" data-act="ad">{0}<span>광고 보고 오늘 열기</span></button>', UI.icon("ad")) : "", state.gems >= p.gems ? "" : 'aria-disabled="true" data-why="gems"', UI.icon("gem"), p.gems, Shop.forSale(SHOP.premium) ? __t('<button class="btn btn-ghost" data-act="vip"><img class="ic" src="{0}" alt=""><span>프리미엄 · 전 팩 {1}</span></button>', IMG("offer-vip"), UI.esc(Shop.price(SHOP.premium))) : "", UI.icon("gem"), Number(state.gems).toLocaleString("ko-KR")), Object.assign(acts, {
       topup: () => Screens.shop(() => (Shop.open(p) ? done(true) : Screens.pack(p.id)), "pack"),
       back: () => done(false),

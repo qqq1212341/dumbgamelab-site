@@ -1,6 +1,6 @@
 "use strict";
 /* 더빙 파티 — 복귀 알림(로컬 · 서버 없음). 앱이 내려갈 때 예약하고 올라오면 지운다(정본 = Brainrotheist src/notify.js).
- * 허락은 첫 시사를 끝낸 커튼콜에서 한 번(득 본 직후 · check-notify-ask). 글 = 내 기록(마지막에 더빙한 클립·배역 · 더빙 편 수)
+ * 허락은 출석을 받은 직후나 둘째 결과 중 먼저 온 때 한 번(득 본 직후 · check-notify-ask) — 첫 결과에서 물으면 46%(99/215)가 거절했다. 글 = 내 기록(마지막에 더빙한 클립·배역 · 더빙 편 수)
  * 과 그날의 «오늘의 대사»(check-push-personal). 웹·포털·플러그인 없는 옛 껍데기(OTA 로 웹 번들만 바뀐 앱)에선 아무 일도 안 한다.
  * 글엔 «들어오세요·지금» 같은 조작 지시를 안 쓴다 · 하루 한 건 · 낮 시간(12:30·19:00)만 — 밤에 울리지 않는다. */
 const NOTIFY_PLAN = (() => {
@@ -50,8 +50,8 @@ const NOTIFY_PLAN = (() => {
     return out;
   }
   const label = (n) => n.as || (n.me ? `${n.kind}_me` : n.kind);
-  /** 허락을 물을까 — 앱이고 · 아직 안 물었고 · 허락 전이고 · 시사를 한 번은 끝냈다 */
-  const shouldAsk = ({ app, asked, granted, plays }) => !!app && !asked && !granted && plays >= 1;
+  /** 허락을 물을까 — 앱이고 · 아직 안 물었고 · 허락 전이고 · 출석을 받았거나(attend) 시사를 두 번 끝냈다 */
+  const shouldAsk = ({ app, asked, granted, plays, why }) => !!app && !asked && !granted && plays >= (why === "attend" ? 1 : 2);
   return { plan, body, label, shouldAsk, ID, SLOTS };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = NOTIFY_PLAN;
@@ -90,12 +90,14 @@ const NOTIFY = (() => {
     } catch (e) { /* 기록 못 해도 판은 돈다 */ }
   }
 
-  /** OS 허락 창 — 첫 시사를 끝낸 커튼콜 직후 한 번(리뷰 요청은 3번째 커튼콜부터라 겹치지 않는다)
-   *  @notify-ask show_done (core/tools/check-notify-ask.mjs) */
+  let askedAt = 0;
+  /** OS 허락 창 — 출석 보상(attend)을 받은 직후나 둘째 커튼콜(show_done)에서 한 번. 리뷰 창은 이 창과 1분 떨어진다(recent)
+   *  @notify-ask attend|show_done (core/tools/check-notify-ask.mjs) */
   async function ask(why) {
     try {
       const p = read(), ok = await granted();
-      if (!NOTIFY_PLAN.shouldAsk({ app: !!LocalNotifications, asked: p.asked, granted: ok, plays: state.plays })) return false;
+      if (!NOTIFY_PLAN.shouldAsk({ app: !!LocalNotifications, asked: p.asked, granted: ok, plays: state.plays, why })) return false;
+      askedAt = Date.now();
       write({ ...read(), asked: true });   // 기록을 먼저 — 창이 떴든 안 떴든 다시 묻지 않는다
       let res = "denied";
       try { res = (await LocalNotifications.requestPermissions()).display === "granted" ? "granted" : "denied"; } catch (e) { res = "error"; }
@@ -142,5 +144,5 @@ const NOTIFY = (() => {
     void cancelAll();
     document.addEventListener("visibilitychange", () => { if (document.hidden) void scheduleNow(); else { returned(); void cancelAll(); } });
   }
-  return { ask, remember, available: !!LocalNotifications };
+  return { ask, remember, recent: () => Date.now() - askedAt < 60e3, available: !!LocalNotifications };
 })();

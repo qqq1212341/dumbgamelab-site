@@ -718,5 +718,18 @@ window.__DGL_STRINGS = {
 "내일 이어서!":"Continua amanhã!",
 "오늘 무료 개봉":"Cena grátis hoje",
 "오늘 무료 개봉: «{clip}». 마지막 대사는 배우님 몫이에요":"Cena grátis hoje: \"{clip}\". A última fala é sua",
-"출석":"Presença"
+"출석":"Presença",
+"그만":"Parar",
+"광고 없애기":"Remover anúncios",
+"열기":"Abrir",
+"오늘 열기":"Abrir hoje",
+"{0}, 내가 더빙했어. 너도 해 봐! {1}":"Dublei {0}. Tenta você também! {1}",
+"광고 보고 로고 빼기":"Ver anúncio para tirar logo",
+"다시 보내기":"Enviar de novo",
+"보내기":"Enviar",
+"앱 받기: {0}":"Baixe o app: {0}",
+"앱에서 이어하기":"Continuar no app",
+"영상 위 로고 빼기":"Tirar logo do vídeo",
+"친구가 들어와 놀면 젬 +{0}":"+{0} gemas se um amigo entrar",
+"친구랑 성우 더빙 게임":"Jogo de dublagem com amigos"
 };

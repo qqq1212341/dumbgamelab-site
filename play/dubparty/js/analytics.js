@@ -82,7 +82,7 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
     (document.head || document.documentElement).appendChild(s);
     gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js', new Date());
-    gtag('config', MEASUREMENT_ID, { debug_mode: DEBUG, send_page_view: true });
+    gtag('config', MEASUREMENT_ID, { debug_mode: DEBUG, send_page_view: true, page_location: location.href.split('#')[0] });   // # 뒤엔 친구가 쓴 대사가 올 수 있다(share.js)
   }
 
   // ★ 앱에선 숫자·참거짓을 글자로 보낸다(2026-10-23). @capacitor-firebase/analytics 안드로이드는 JS 정수를

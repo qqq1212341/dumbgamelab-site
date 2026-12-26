@@ -4,7 +4,7 @@ const SAVE_KEY = "dubparty_v1";
 
 function newState() {
   return {
-    version: 1, plays: 0, lines: 0, bestTiming: 0, popBest: 0,
+    version: 1, plays: 0, relays: 0, lines: 0, bestTiming: 0, popBest: 0,
     /* 설정 — 소리 크기(0~1) · 녹음실 원음 자동 재생 · 언어 */
     settings: { bgm: 0.8, sfx: 0.8, guide: true, lang: "ko" },
     /* 상점 — 젬 · 산 것(프리미엄·스타터·앵커) · 영구로 연 팩 · 오늘 하루 연 팩(packId → 날짜) · 첫 구매 2배 쓴 묶음 */
@@ -15,6 +15,8 @@ function newState() {
     daily: { day: "", n: {}, paid: {}, attendDay: "", attendN: 0, lineDay: "", lineScore: 0 },
     /* 내일의 장면(guest.js) — 지금 열린 장면 · 약속한 장면과 약속한 날 · 몇 번째 · 해 본 장면 */
     guest: { open: "", next: "", day: "", n: 0, seen: "" },
+    /* 첫 실행에 녹음실로 바로 보냈나(hub.js start) — 한 번만. 뒤로 나온 사람은 그 뒤로 홈에서 시작한다 */
+    direct: 0,
   };
 }
 function loadState() {

@@ -12,9 +12,14 @@ const CONFIG = {
   roomApi: "https://dubparty-api.dumbgamelab.com",   // «친구 폰으로» 방 서버(server/worker.js) · 시험은 ?api=
   scenesApi: (["localhost", "127.0.0.1"].includes(location.hostname) && new URLSearchParams(location.search).get("scenesApi")) || "https://dubparty-api.dumbgamelab.com/scenes",   // 손님 장면 공개 목록(scenes-server/) — 서버가 꺼져 있으면 화면에 안 보인다
   /* 설치로 오는 길 — 결과 영상·방 초대 공유 글에 붙는 짧은 링크(social/promo/golinks SHARE_ACC · 아이폰 → App Store · 안드 → Play · utm_campaign=share).
-   * linkText = 영상 워터마크에 굽는 글(영상만 다시 올려도 길이 남는다) */
+   * 자리(방·이어 더빙·장면)와 초대 코드는 js/share.js Links.url 이 싣는다 · shareLinkText = 영상 끝 카드에 굽는 짧은 주소(영상만 다시 올려도 길이 남는다) */
   shareUrl: "https://dumbgamelab.com/go/share/dubparty/",
-  shareLinkText: "dumbgamelab.com/go/share/dubparty",
+  shareLinkText: "dumbgamelab.com/go/dub",
+  /* 영상에 굽는 이름 = 그 언어 Play 스토어 이름 그대로(docs/store/play-listing.json) — 화면 이름으로는 스토어에서 안 찾아지는 언어가 있다 */
+  storeName: {
+    en: "Dubbing Party: Voice Acting", ja: "アフレコパーティ: 友達と声優ゲーム",
+    "pt-BR": "Jogo de Dublagem com Amigos", tr: "Dublaj Oyunu: Dubbing Party", es: "Juego de Doblaje con Amigos",
+  }[LANG] || `${__t('더빙 파티')}: ${__t('친구랑 성우 더빙 게임')}`,
 };
 /* 플레이어 얼굴 토큰 — assets/img/av-<id>.webp */
 const AVATARS = [

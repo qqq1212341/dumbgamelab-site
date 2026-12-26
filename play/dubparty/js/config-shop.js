@@ -28,7 +28,7 @@ const SHOP = {
     android: { rewarded: "ca-app-pub-6403397417096706/8910744236", interstitial: "ca-app-pub-6403397417096706/5443427463" },
     ios: { rewarded: "ca-app-pub-6403397417096706/1032254214", interstitial: "ca-app-pub-6403397417096706/2252615353" },
   },
-  interstitialEvery: 2,   // 커튼콜 → 로비 2판에 한 번(첫 판 제외)
+  interstitialEvery: 1,   // 판 끝(커튼콜·이어 더빙 결과)을 떠날 때 매 판(첫 판 제외) — 2판에 1번은 노출이 DAU 당 0.35회였다(12-19~25)
   version: "1.0.2",
   privacy: "https://dumbgamelab.com/privacy/",
   terms: "https://dumbgamelab.com/terms/",

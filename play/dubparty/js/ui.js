@@ -62,7 +62,7 @@ const UI = (() => {
     root().addEventListener("click", (ev) => {
       const el = ev.target.closest("[data-act]");
       if (!el || el.disabled) return;
-      if (el.getAttribute("aria-disabled") === "true") { if (el.dataset.why === "gems") toast(__t('젬이 모자라요')); return; }   // 젬이 모자란 단추는 까닭을 말한다
+      if (el.getAttribute("aria-disabled") === "true") { if (el.dataset.why === "gems") { toast(__t('젬이 모자라요')); Screens.gemChip(el.dataset.act); } return; }   // 젬이 모자란 단추는 까닭을 말한다
       if (typeof Sound !== "undefined") Sound.tap(el.dataset.act);
       const fn = acts[el.dataset.act] || common[el.dataset.act];
       if (fn) fn(el, ev);
@@ -128,13 +128,15 @@ const UI = (() => {
       : /NotReadable|Abort/i.test(name)
         ? [__t('다른 앱이 마이크를 쓰고 있어요'), __t('통화나 녹음을 끄고 다시 눌러 주세요')]
         : [__t('마이크를 찾지 못했어요'), __t('이어폰을 뺐다 꽂거나 다른 폰으로 해 보세요')];
-    root().querySelectorAll(".mic-help").forEach((x) => x.remove());
+    root().querySelectorAll(".mic-help, .mic-help + .get-app").forEach((x) => x.remove());
     if (!at || !at.isConnected) { toast(head, 2600); return; }
     const card = document.createElement("div");
     card.className = "mic-help gm-card";
     card.setAttribute("role", "alert");
     card.innerHTML = `${icon("mic")}<span><b>${esc(head)}</b><small>${esc(how)}</small></span>`;
     at.before(card);
+    const get = Links.installCard("mic");   // 웹에서 마이크가 막힌 손님 — 앱으로 가는 길
+    if (get) card.after(get);
   }
 
   return { micHelp, token: () => shown, show, bind, plaque, topbar, steps, av, icon, marquee, castLine, fmt, esc, toast, root };

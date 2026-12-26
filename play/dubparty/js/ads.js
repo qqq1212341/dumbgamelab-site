@@ -4,7 +4,8 @@
  * 스토어 앱 = app/scripts/bridge 가 같은 모양의 window.DGL_ADS(AdMob · @capacitor-community/admob)를 심는다.
  * 사이트·로컬엔 둘 다 없다 → 보상형 단추가 숨고 전면은 건너뛴다.
  * 보상형(SOT §7 «시간·기회»를 파는 자리): pack_day(잠긴 팩 오늘 하루) · retry3(다시 녹음 +3) · clean_save(워터마크 없는 저장) · gems(젬 +20, 하루 5번).
- * 전면: 커튼콜 닫고 로비로 돌아올 때만, 2판에 한 번 — 첫 판·녹음·시사 중엔 부르지 않는다(부르는 곳이 커튼콜 «다음 클립» 하나).
+ * 전면: 판 끝을 떠날 때 매 판(SHOP.interstitialEvery) — 커튼콜 «다음 클립»·애드리브 «다음 장면»·이어 더빙 결과. 첫 판·녹음·시사 중엔 부르지 않는다.
+ *   전면이 뜬 뒤 다음 화면에 «광고 없애기» 칩이 잠깐 선다(screens-offer.js).
  * 프리미엄(Shop.premium) = 전면 없음 · 보상형 자리는 광고 없이 바로 보상. */
 const ADS = (() => {
   const portal = () => (window.__DGL_PORTAL && window.__DGL_PORTAL.ads) || window.DGL_ADS || admob();
@@ -15,7 +16,8 @@ const ADS = (() => {
   /* 램 2GB 이하 폰은 광고를 미리 받지 않는다 — 광고 웹뷰 둘이 홈·녹음실 동안 게임과 같은 램에 앉는다(t-261225-09g7 · 램 1.8GB lowram,
    * 켠 지 21초 녹음 시작 직후 메모리 부족 종료). 마이크를 놓은 커튼콜에서만 받고, 보상형 단추는 누를 때 받는다. */
   const held = () => SMALL_RAM && UI.root().dataset.screen !== "curtain";
-  const interDue = () => state.plays > 1 && (state.sinceInter || 0) + 1 >= SHOP.interstitialEvery;
+  const rounds = () => state.plays + (state.relays || 0);   // 첫 판 = 커튼콜이든 이어 더빙이든 처음 끝낸 것
+  const interDue = () => rounds() > 1 && (state.sinceInter || 0) + 1 >= SHOP.interstitialEvery;
   /* ★ 미리 불러 둔다(2026-12-13 · 엔진 capacitorAds.ts 와 같은 방식). 예전엔 누를 때 prepare→show 를 그 자리에서 해서
    *   GA 12-10~12-13 안드로이드 보상형 78번 중 35번 실패 · 전면 174번 중 약 40번만 떴다. 이제 켜자마자 둘 다 받아 두고,
    *   실패하면 10·20·40·60초 사다리로 다시 받고, 보여 준 뒤 바로 다음 것을 받는다. 보상형은 55분 지나면 갈아 둔다. */
@@ -169,22 +171,23 @@ const ADS = (() => {
     return () => { clearTimeout(timer); if (drop) drop(); };
   }
 
-  /** 커튼콜 → 로비. 첫 판이 아니고, 마지막 전면 뒤 2판째일 때 한 번 */
-  async function afterCurtain() {
+  /** 판 끝 → 다음 화면. 첫 판이 아니고 차례가 됐을 때 한 번 · back = «광고 없애기» 상점에서 돌아올 화면 */
+  async function afterCurtain(place = "curtain", back = null) {
     state.sinceInter = (state.sinceInter || 0) + 1;
     saveState();
     const a = portal();
-    if (Shop.premium() || !a || busy || state.plays <= 1 || state.sinceInter < SHOP.interstitialEvery) return false;
+    if (Shop.premium() || !a || busy || rounds() <= 1 || state.sinceInter < SHOP.interstitialEvery) return false;
     const due = state.sinceInter;
     state.sinceInter = 0;
     saveState();
     busy = true;
-    track("ad_interstitial_request", { place: "curtain" });
+    track("ad_interstitial_request", { place });
     if (window.DGL_PAUSE) DGL_PAUSE.set("ad", true);
-    const shown = !!(await a.showInterstitial("curtain").catch(() => false));
+    const shown = !!(await a.showInterstitial(place).catch(() => false));
     if (window.DGL_PAUSE) DGL_PAUSE.set("ad", false);
     busy = false;
     if (!shown) { state.sinceInter = due; saveState(); }   // 못 띄웠으면 다음 커튼콜에서 다시
+    if (shown && typeof Screens !== "undefined" && Screens.afterAdChip) Screens.afterAdChip(back);
     return shown;
   }
 

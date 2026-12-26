@@ -93,16 +93,32 @@ Object.assign(Screens, {
     return true;
   },
 
-  /** 첫 결과 뒤 한 번 — 손을 안 대면 다음 장면으로 이어진다. 어디든 만지거나 앱을 내리면 멈춘다 */
+  /** 첫 결과 뒤 한 번 — 어떤 길로 시작한 장면이든 7초 뒤 다음 장면 한 줄로 이어진다.
+   * 멈추는 건 «그만»이나 다른 단추를 실제로 눌렀을 때뿐(빈 곳 터치·스크롤은 아니다). 앱을 내리면 돌아왔을 때 처음부터 다시 센다 */
   autoNext() {
-    const card = UI.root().querySelector(".next-card");
-    if (!card || !P || !P.auto || P.dub || P.chained || state.plays !== 1 || document.hidden) return;
+    const foot = UI.root().querySelector(".foot"), card = foot && foot.querySelector('[data-act="next"]');
+    if (!card || P.dub || P.chained || P.mode !== "solo" || state.plays !== 1) return;
     P.chained = true;
-    const here = UI.token(), doc = document;
-    card.classList.add("filling");
-    const off = () => { clearTimeout(timer); card.classList.remove("filling"); doc.removeEventListener("pointerdown", off, true); doc.removeEventListener("visibilitychange", off); };
-    const timer = setTimeout(() => { off(); if (UI.token() === here) { Shop.track("auto_next", {}); Game.nextClip(); } }, 7000);
-    doc.addEventListener("pointerdown", off, true);
-    doc.addEventListener("visibilitychange", off);
+    const here = UI.token(), doc = document, from = P.auto ? "auto" : P.quick ? "quick" : "full";
+    const stop = doc.createElement("button");
+    stop.className = "next-stop";
+    stop.textContent = __t('그만');
+    foot.append(stop);
+    foot.classList.add("chaining");
+    let timer = 0;
+    const arm = () => {
+      clearTimeout(timer);
+      card.classList.toggle("filling", !doc.hidden);
+      if (!doc.hidden) timer = setTimeout(() => { off(); if (UI.token() === here) { Shop.track("auto_next", { from }); Game.nextClip(true); } }, 7000);
+    };
+    const off = () => {
+      clearTimeout(timer);
+      card.classList.remove("filling"); foot.classList.remove("chaining"); stop.remove();
+      doc.removeEventListener("click", press, true); doc.removeEventListener("visibilitychange", arm);
+    };
+    const press = (e) => { if (e.target.closest('button, a, [role="button"]')) off(); };
+    doc.addEventListener("click", press, true);
+    doc.addEventListener("visibilitychange", arm);
+    arm();
   },
 });

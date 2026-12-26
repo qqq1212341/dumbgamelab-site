@@ -718,5 +718,18 @@ window.__DGL_STRINGS = {
 "내일 이어서!":"Devamı yarın!",
 "오늘 무료 개봉":"Bugün ücretsiz açıldı",
 "오늘 무료 개봉: «{clip}». 마지막 대사는 배우님 몫이에요":"Bugün ücretsiz açıldı: «{clip}». Son replik sana kaldı, oyuncu!",
-"출석":"Günlük giriş"
+"출석":"Günlük giriş",
+"그만":"Durdur",
+"광고 없애기":"Reklamları kaldır",
+"열기":"Aç",
+"오늘 열기":"Bugün aç",
+"{0}, 내가 더빙했어. 너도 해 봐! {1}":"{0} için dublaj yaptım. Sen de dene! {1}",
+"광고 보고 로고 빼기":"Reklam izle, logoyu kaldır",
+"다시 보내기":"Tekrar gönder",
+"보내기":"Gönder",
+"앱 받기: {0}":"Uygulamayı indir: {0}",
+"앱에서 이어하기":"Uygulamada devam et",
+"영상 위 로고 빼기":"Videodaki logoyu kaldır",
+"친구가 들어와 놀면 젬 +{0}":"Arkadaşın katılırsa +{0} Elmas",
+"친구랑 성우 더빙 게임":"Arkadaşlarla seslendirme oyunu"
 };

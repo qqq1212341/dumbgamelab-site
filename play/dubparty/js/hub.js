@@ -112,20 +112,34 @@ const Hub = (() => {
     if(sounds.some(s=>!s.buffer)) { end(); UI.toast(__t('원음을 불러오지 못했어요')); return; }
     Scene.play(c,0,c.dur,{sounds,img,onEnd:end,onAbort:end});
   }
-  function open(tab) {
-    current=tabs.includes(tab)?tab:"home";
-    const w=labels(), fresh=state.plays<1;
+  // 열린 장면 — 맨 앞은 처음 하기 좋은 짧은 장면
+  function openClips() {
     const clips=clipOrder().map(i=>CLIPS[i]).filter(c=>Shop.clipOpen(c));
     const first=clips.findIndex(c=>{
       const last=c.lines[c.lines.length-1];
       return last.end<=12 && last.end-last.start<=1.5;
     });
     if(first>0) clips.unshift(clips.splice(first,1)[0]);
+    return clips;
+  }
+  // 켰을 때. 처음 온 사람은 홈을 건너뛰고 추천 장면 녹음실로 간다(설치 496명 중 110명이 홈에서 장면을 못 고르고 나갔다 · PostHog 12-25~26).
+  function start() {
+    if(state.plays>=1 || state.direct) return open("home");
+    const c=openClips()[0];
+    state.direct=1;
+    saveState();
+    funnelTrack("first_booth",{clip:c.id});
+    return Game.quick(c,true);
+  }
+  function open(tab) {
+    current=tabs.includes(tab)?tab:"home";
+    const w=labels(), fresh=state.plays<1;
+    const clips=openClips();
     const picked=CLIPS[Screens._feature];
     const mission=!clips.includes(picked) && !Guest.fresh() && topMission && clips.includes(topMission.clip)?topMission:null;
     const opened=Guest.fresh();
     const c=clips.includes(picked)?picked:opened?opened:mission?mission.clip:fresh?clips[0]:Daily.line().clip;
-    const start=auto=>mission?Relay.remix(mission.id,back):Game.quick(c,auto);
+    const go=auto=>mission?Relay.remix(mission.id,back):Game.quick(c,auto);
     const actions={
       tab:el=>open(el.dataset.tab),
       back:()=>{if(current!=="home") Game.home();},
@@ -133,7 +147,7 @@ const Hub = (() => {
       daily:()=>Screens.daily(), starter:()=>Screens.shop(back,"entry"),
       dub:el=>Dubs.play(+el.dataset.id,"mine"),
       feature:el=>{Screens._feature=+el.dataset.i; open("home");},
-      quick:()=>start(false), first:()=>start(true),
+      quick:()=>go(false), first:()=>go(true),
       solo:()=>Game.clips("solo"), all:()=>Game.clips("solo"),
       friends:()=>open("party"), party:()=>Game.clips("party"), room:()=>Screens.roomMenu(),
       relay:()=>Relay.open(c,"menu",back), photos:()=>Relay.open(c,"photos",back),
@@ -179,5 +193,5 @@ const Hub = (() => {
     }
     funnelTrack("hub_view",{tab:current});
   }
-  return {open,back,get tab(){return current;}};
+  return {open,start,back,get tab(){return current;}};
 })();

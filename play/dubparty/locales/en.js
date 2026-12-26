@@ -718,5 +718,18 @@ window.__DGL_STRINGS = {
 "내일 이어서!":"To be continued!",
 "오늘 무료 개봉":"Free today",
 "오늘 무료 개봉: «{clip}». 마지막 대사는 배우님 몫이에요":"Now free: \"{clip}\". Your turn to dub the final line!",
-"출석":"Check-in"
+"출석":"Check-in",
+"그만":"Stop",
+"광고 없애기":"Remove ads",
+"열기":"Open",
+"오늘 열기":"Open today",
+"{0}, 내가 더빙했어. 너도 해 봐! {1}":"I dubbed {0}. Try it too! {1}",
+"광고 보고 로고 빼기":"Watch ad to remove logo",
+"다시 보내기":"Send again",
+"보내기":"Send",
+"앱 받기: {0}":"Get the app: {0}",
+"앱에서 이어하기":"Continue in app",
+"영상 위 로고 빼기":"Remove logo from video",
+"친구가 들어와 놀면 젬 +{0}":"+{0} Gems when a friend joins",
+"친구랑 성우 더빙 게임":"Voice dubbing game with friends"
 };

@@ -13,7 +13,7 @@ const ExportMy = {
       g.lineWidth = px * 0.24; g.strokeStyle = "#141038"; g.strokeText(text, tx, ty); // shape-ok: 자막 글자 테
       g.fillStyle = color; g.fillText(text, tx, ty);
     };
-    return (t) => {
+    const paint = (t) => {
       if (film && film.readyState >= 2) {
         if (w < W - 2 || h < H - 2) {
           const c = Math.max(18 / fw, 32 / fh);
@@ -43,6 +43,8 @@ const ExportMy = {
       }
       if (line.text) { g.font = pop(56); wrap(g, line.text, W - 90).forEach((row, i, all) => words(row, W / 2, clip.tall ? base - 130 - (all.length - 1 - i) * 70 : base + 150 + i * 70, 56, "#FFFFFF", "center")); }
     };
+    paint.logoAt = clip.tall ? [28, 190] : [x + 16, y + 16];   // 로고 자리 — 세로 영상은 앱 위쪽 단추 아래
+    return paint;
   },
   /** 영상을 처음으로 감아 실제로 돌기 시작할 때까지 기다린다 → 벌써 흐른 초 */
   async roll(film, from) {

@@ -3,7 +3,7 @@
  * → 대기실(사람별 진행 = 서버 상태) → 시사(방장 신호 · 모든 폰이 서버 시각에 같이) → 투표(가림) → 커튼콜.
  * 서버 = server/worker.js · 통로 = js/net.js. 한 폰 판(P)과 같은 모양으로 채워 녹음실·시사·커튼콜 화면을 그대로 쓴다. */
 const RoomPlay = {
-  me: (() => { const av = Math.floor(Math.random() * AVATARS.length); return { name: AVATARS[av].name, av }; })(),   // 얼굴은 아무거나 — 같은 얼굴로 들어오면 서버가 빈 얼굴로 바꾼다
+  me: (() => { const av = Math.floor(Math.random() * AVATARS.length); return { name: state.nick || AVATARS[av].name, av }; })(),   // 얼굴은 아무거나 — 같은 얼굴로 들어오면 서버가 빈 얼굴로 바꾼다
   ready: false,       // 남 녹음을 다 받았나
   fetching: false,
   startTimer: null,
@@ -122,12 +122,15 @@ const RoomPlay = {
     if (RoomPlay.opening) return;
     RoomPlay.opening = true;
     for (let k = 0; k < 2; k++) {   // 한 번 실패(망 흔들림)면 바로 한 번 더
-      try { const want = CLIPS[Screens._feature || 0]; const j = await Net.create(RoomPlay.me, want && Shop.clipOpen(want) ? want : CLIPS[0]); RoomPlay.sync(j.state); RoomPlay.opening = false; Screens.roomLobby(); return; }
+      try { const want = CLIPS[Screens._feature || 0]; const j = await Net.create(RoomPlay.me, want && Shop.clipOpen(want) ? want : CLIPS[0]); RoomPlay.sync(j.state); RoomPlay.opening = false; funnelTrack("room_create", { clip: clipTag(P.clip) }); Screens.roomLobby(); return; }
       catch (e) { if (e.code === "off") break; }
     }
     RoomPlay.opening = false;
     UI.toast(__t('방을 못 열었어요. 인터넷을 확인해 주세요'));
   },
+
+  /** 내가 지은 이름 — 다음 방·결과 영상에도 이 이름으로 */
+  rename(name) { RoomPlay.me.name = name || AVATARS[RoomPlay.me.av].name; state.nick = name; saveState(); },
 
   joining: false,
   async join(code) {
@@ -166,19 +169,13 @@ const RoomPlay = {
 
   leave() { Net.leave(); clearTimeout(RoomPlay.startTimer); RoomPlay.startTimer = null; P = null; Game.home(); },
 
+  /** 초대 — 방으로 바로 들어오는 링크 + 앱 설치 링크 */
   async share() {
     const code = Net.code;
-    const web = /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.host);
-    // 코드만 넘긴다. 앱에서 보낸 초대도 설치 없이 참여할 수 있다.
-    const base = web ? location.origin + location.pathname : "https://dumbgamelab.com/play/dubparty/";
-    const url = base + "?room=" + encodeURIComponent(code);
-    const text = __t('더빙 파티 방 코드 {0}, 같이 더빙하자', code);
-    /* 앱 = 공유 플러그인(안드로이드 웹뷰엔 navigator.share 가 없어 복사만 됐다) */
-    const plugin = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.Share;
-    if (plugin) { try { await plugin.share({ title: __t('더빙 파티'), text, url }); return; } catch (e) { if (/cancel/i.test(String(e && e.message))) return; } }
-    else if (navigator.share) { try { await navigator.share({ title: __t('더빙 파티'), text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-    try { await navigator.clipboard.writeText(`${text}\n${url}`); UI.toast(__t('초대 글을 복사했어요')); }
-    catch (e) { UI.toast(__t('방 코드 {0}, 친구에게 불러 주세요', code), 4000); }
+    const r = await Links.text([__t('더빙 파티 방 코드 {0}, 같이 더빙하자', code), Links.url({ room: code }), __t('앱 받기: {0}', Links.url())].join("\n"));
+    funnelTrack("room_share", { result: r, n: P ? P.players.length : 0 });
+    if (r === "copied") UI.toast(__t('초대 글을 복사했어요'));
+    if (r === "fail") UI.toast(__t('방 코드 {0}, 친구에게 불러 주세요', code), 4000);
   },
 };
 Net.onState(RoomPlay.onState);
@@ -208,7 +205,7 @@ Object.assign(Screens, {
       create.classList.remove("btn-xl");
     }
     Invite.entry(UI.root().querySelector(".room-box"));   // «친구 초대» 한 줄 — 키트가 있는 빌드만
-    document.getElementById("meName").addEventListener("input", (e) => { me.name = e.target.value.trim() || AVATARS[me.av].name; });
+    document.getElementById("meName").addEventListener("input", (e) => { RoomPlay.rename(e.target.value.trim()); });
   },
 
   /** 파티룸 — 방 코드 칩 · 초대 · 들어온 얼굴 · 배역(방장이 돌린다) · 시작(방장) */
@@ -257,7 +254,7 @@ Object.assign(Screens, {
       go: () => Net.act("start").catch((e) => UI.toast(e.code === "slow" || !e.code ? __t('연결이 늦어요') : e.code === "need-players" ? __t('2명부터 시작해요') : __t('아직 못 시작해요'))),
     });
     const nm = document.getElementById("lobbyName");
-    if (nm) nm.addEventListener("change", () => { RoomPlay.me.name = nm.value.trim() || RoomPlay.me.name; Net.act("profile", { name: nm.value }).catch(() => {}); });
+    if (nm) nm.addEventListener("change", () => { if (nm.value.trim()) RoomPlay.rename(nm.value.trim()); Net.act("profile", { name: nm.value }).catch(() => {}); });
   },
 
   /** 대기실(방) — 사람별 진행 막대는 서버가 센 녹음 수 · 다 끝나면 완성본을 받고 방장이 시사를 튼다 */

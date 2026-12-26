@@ -6,12 +6,21 @@
  * ★ 젬(소모성)은 purchase({id, consumable:true}) → 지급·저장 → finish({id, token}) 순서다(안드 = consume · iOS = Transaction.finish).
  *   표시 없이 사면 안드는 비소모성으로 ack 해 두 번째 구매가 ITEM_ALREADY_OWNED → 옛 거래로 공짜 지급이 됐다. 못 끝낸 거래는 켤 때 unfinished 로 받는다.
  * ★ 단추를 누르면 결과 사건이 꼭 하나 나간다 — 못 팔면 iap_fail{why:no_store|no_price|busy} · 팔면 iap_start 뒤 iap_purchase|iap_cancel|iap_pending|iap_fail.
+ * ★ 가격을 못 받는 까닭(PostHog 12-19~25 · 144명): 응답 3·-2(이 폰·나라엔 Play 결제가 없다 — 이란 64명)와 -1·12·2·6(연결이 잠깐 끊김)이 섞여 있었고,
+ *   둘 다 20초·90초 두 번만 다시 묻고 끝나 그 뒤로는 칸이 통째로 없었다. 이제 끊긴 쪽은 받을 때까지 다시 묻고(사다리·앱 복귀·인터넷 복귀),
+ *   지난번 받은 가격을 기억해 칸을 지키고, 처음이라 가격이 없으면 «다시 받기» 단추로 선다(waiting). 결제가 아예 없는 폰은 칸을 세우지 않는다.
  *   스위치 = SHOP.IAP_ANDROID_LIVE·IAP_IOS_LIVE(core/tools/store/iap-matrix.mjs 가 읽는다).
  * 시험 이음새: window.DGL_STORE_TEST 가 있으면 그것을 스토어로 쓴다(qa/shell-shots.mjs — 가격을 돌려주는 가짜 스토어). */
 const Shop = (() => {
   const LEDGER = "https://dgl-iap-validator.iap-validator.workers.dev/ledger";
   const ALL = () => [SHOP.premium, SHOP.starter, SHOP.anchor, ...SHOP.gems.map((g) => g.id)];
   const price = {};          // productId → 현지 가격 글자
+  const PRICE_KEY = "dubparty_price";
+  /** 지난번 스토어가 준 가격 — 이번에 못 받아도 칸을 지킨다(살 때는 새로 받고, 결제창 금액은 늘 스토어가 찍는다) */
+  let last = {};
+  try { last = JSON.parse(localStorage.getItem(PRICE_KEY)) || {}; } catch (e) { /* 처음이거나 저장소 없음 */ }
+  const none = new Set();    // 이 폰·나라엔 결제가 없다고 답한 상품
+  const NO_BILLING = /\((3|-2)\)/;
   const subs = new Set();
   let plugin;
   let busy = false;
@@ -45,8 +54,8 @@ const Shop = (() => {
   }
   /** 잠긴 팩의 무료 체험 1편 */
   const trial = (p) => (p && !p.free ? p.trial || p.clips[0] : null);
-  /** 이 클립을 지금 할 수 있나 — 팩이 열렸거나 체험 편 · 오늘 무료로 열린 장면(guest.js) */
-  const clipOpen = (c) => { const p = packOf(c); return open(p) || trial(p) === c.id || Guest.open() === c; };
+  /** 이 클립을 지금 할 수 있나 — 팩이 열렸거나 체험 편 · 오늘 무료로 열린 장면(guest.js) · 친구가 보낸 장면(share.js) */
+  const clipOpen = (c) => { const p = packOf(c); return open(p) || trial(p) === c.id || Guest.open() === c || state.gift === c.id; };
   /** 오늘만 열린 팩인가(«오늘» 딱지) */
   const dayOnly = (p) => !p.free && !premium() && !state.packs.includes(p.id) && state.packDay[p.id] === today();
 
@@ -54,14 +63,14 @@ const Shop = (() => {
   function earn(n, src) {
     state.gems += n;
     saveState();
-    track("gem_earn", { src, n });
+    track("gem_earn", { src, n, have: state.gems });
     emit();
   }
   function spend(n, item) {
-    if (state.gems < n) return false;
+    if (state.gems < n) { if (typeof Screens !== "undefined" && Screens.gemChip) Screens.gemChip(item, n); return false; }
     state.gems -= n;
     saveState();
-    track("gem_spend", { item, n });
+    track("gem_spend", { item, n, have: state.gems });
     emit();
     return true;
   }
@@ -73,8 +82,11 @@ const Shop = (() => {
     return true;
   }
 
+  /** 젬 쓰는 자리가 보였다 — 무엇을·얼마·가진 젬·살 수 있나 */
+  const gemView = (place, item, n) => track("gem_view", { place, item, n, have: state.gems, can: +(state.gems >= n) });
+
   // 잔액과 영구 권리를 한 번에 저장한다. 광고로 오늘만 연 팩도 살 수 있다.
-  function buyPack(id) {
+  function buyPack(id, place) {
     const p = pack(id);
     if (!p || p.free || premium() || state.packs.includes(id)) return false;
     if (!Number.isSafeInteger(p.gems) || p.gems <= 0 || !(state.gems >= p.gems)) return false;
@@ -82,15 +94,15 @@ const Shop = (() => {
     state.packs.push(id);
     state.lastPack = id;
     saveState();
-    track("gem_spend", { item: "pack_" + id, n: p.gems });
-    track("pack_unlock", { pack: id, how: "gems" });
+    track("gem_spend", { item: "pack_" + id, n: p.gems, have: state.gems, ...(place ? { place } : {}) });
+    track("pack_unlock", { pack: id, how: "gems", ...(place ? { place } : {}) });
     emit();
     return true;
   }
-  function dayPack(id) {
+  function dayPack(id, place) {
     state.packDay[id] = today();
     saveState();
-    track("pack_unlock", { pack: id, how: "ad_day" });
+    track("pack_unlock", { pack: id, how: "ad_day", ...(place ? { place } : {}) });
     emit();
   }
 
@@ -153,8 +165,20 @@ const Shop = (() => {
     const miss = await readPrices(sp);
     /* 가격을 하나도 못 받으면 상품 칸이 통째로 안 선다 — 조용히 넘기지 않고 남긴다 */
     if (miss.length) track("iap_fail", { why: "no_price", step: "product", n: miss.length, of: ALL().length, reason: miss.join(",").slice(0, 90) });
-    /* 켤 때 스토어가 덜 깨어 있었으면 상점이 하루 내내 비었다 — 20초·90초 뒤 못 받은 것만 다시 묻는다(상점을 열 때도 묻는다) */
-    if (miss.length) for (const ms of [20e3, 90e3]) setTimeout(() => { refresh(); }, ms);
+    /* 받을 때까지 다시 묻는다 — 5초·20초·60초, 그 뒤 3분마다 · 앱에 돌아오거나 인터넷이 붙으면 바로(상점을 열 때도 묻는다) */
+    again(0);
+    if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+    if (window.addEventListener) window.addEventListener("online", () => { refresh(); });
+  }
+  const LADDER = [5e3, 20e3, 60e3, 180e3];
+  const short = () => ALL().some((id) => waiting(id) || (last[id] && !price[id] && !none.has(id)));
+  function again(n) {
+    if (short()) setTimeout(() => { refresh().then(() => again(n + 1)); }, LADDER[Math.min(n, LADDER.length - 1)]);
+  }
+  /** 팔 상품인데 가격이 아직 안 왔다 */
+  function waiting(id) {
+    const sp = store();
+    return !!sp && !price[id] && !last[id] && !none.has(id) && (!isGem(id) || canConsume(sp));
   }
   let reading = null;
   /** 못 받은 가격만 다시 — 새로 받은 게 있으면 true */
@@ -172,12 +196,17 @@ const Shop = (() => {
     for (const id of ALL()) {
       if (price[id] || (isGem(id) && !canConsume(sp))) continue;   // 끝낼 수 없는 소모성은 팔지 않는다
       try {
-        const p = await sp.product({ id });
-        if (p && p.displayPrice) price[id] = p.displayPrice;   // @shop-price — 스토어 현지 가격 글자만 찍는다
+        /* 연결 도중 끊기면 스토어가 답을 영영 안 준다 — 8초에 놓아야 다음 물음이 나간다 */
+        const p = await Promise.race([sp.product({ id }), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 8e3))]);
+        if (p && p.displayPrice) { price[id] = p.displayPrice; none.delete(id); }   // @shop-price — 스토어 현지 가격 글자만 찍는다
         else miss.push(id.split(".").pop());
-      } catch (e) { miss.push(id.split(".").pop() + ":" + why(e).slice(0, 30)); }
+      } catch (e) { if (NO_BILLING.test(why(e))) none.add(id); else none.delete(id); miss.push(id.split(".").pop() + ":" + why(e).slice(0, 30)); }
     }
-    if (Object.keys(price).length > had) emit();
+    if (Object.keys(price).length > had) {
+      last = { ...last, ...price };
+      try { localStorage.setItem(PRICE_KEY, JSON.stringify(last)); } catch (e) { /* 이번 회차만 */ }
+      emit();
+    }
     return miss;
   }
   function revoke(id) {
@@ -200,7 +229,8 @@ const Shop = (() => {
   /** 구매 한 번 → 'purchased' | 'cancelled' | 'pending' | 'failed' | 'unavailable' — 결과 사건은 꼭 하나 */
   async function buy(id, place) {
     const sp = store();
-    const no = !sp ? "no_store" : !price[id] ? "no_price" : busy ? "busy" : null;
+    if (sp && !busy && !price[id] && last[id]) { busy = true; try { await refresh(); } finally { busy = false; } }   // 지난 가격으로 서 있던 칸
+    const no = !sp ? "no_store" : busy ? "busy" : !price[id] ? "no_price" : null;
     if (no) { track("iap_fail", { product: id, place, why: no }); return no === "busy" ? "failed" : "unavailable"; }
     busy = true;
     track("iap_start", { product: id, place });
@@ -237,10 +267,10 @@ const Shop = (() => {
   return {
     allPacks: () => premium() || PACKS.every(p => p.free || state.packs.includes(p.id)),
     init, refresh, today, buy, restore, earn, spend, milestone, buyPack, dayPack,
-    premium, open, dayOnly, pack, packOf, trial, clipOpen,
+    waiting, gemView, premium, open, dayOnly, pack, packOf, trial, clipOpen,
     /** 스토어가 가격을 줬나(=판다) · 현지 가격 글자 */
-    forSale: (id) => !!(store() && price[id]),
-    price: (id) => price[id] || "",
+    forSale: (id) => !!(store() && (price[id] || (last[id] && !none.has(id)))),
+    price: (id) => price[id] || last[id] || "",
     owned: (k) => !!state.owned[k],
     gems: () => state.gems,
     /** 다시 녹음 기본 횟수 — 스타터 = +1 영구 */

@@ -148,14 +148,14 @@ const Adlib = (() => {
           result();
         } else page(title(), a.original, button("pass",__t('{0} 배우님 차례예요',P.players[1].name),"gold"), {pass:result});
       },
-      save: () => Screens.save(),
+      save: () => Screens.send(),
       again: () => start(a.original, a.duel),
       next: async () => {
         const here = UI.token();
-        await ADS.afterCurtain();
+        const open = CLIPS.filter(c=>Shop.clipOpen(c)), go = () => menu(open[(open.indexOf(a.original)+1)%open.length]);
+        await ADS.afterCurtain("adlib", go);
         if (here !== UI.token()) return;
-        const open = CLIPS.filter(c=>Shop.clipOpen(c));
-        menu(open[(open.indexOf(a.original)+1)%open.length]);
+        go();
       },
     }, a.original.lines[a.original.lines.length - 1].start);
   }
