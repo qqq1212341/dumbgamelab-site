@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>A sport of 11 alternating rounds, 4 minutes of chess and 2 of boxing, came from a comic book</title>
+    <link>https://dumbgamelab.com/en/blog/chessboxing-comic-to-sport/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/chessboxing-comic-to-sport/</guid>
+    <pubDate>Sat, 26 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Chessboxing came from a 1992 Enki Bilal comic. Dutch artist Iepe Rubingh made it real and became the first world champion in 2003.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/chessboxing-comic-to-sport.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>How to make money fast in PC Cafe Tycoon</title>
     <link>https://dumbgamelab.com/en/blog/how-to-make-money-fast-pc-cafe-tycoon/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/how-to-make-money-fast-pc-cafe-tycoon/</guid>
@@ -218,13 +226,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/</guid>
     <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
     <description>I moved my slime game from Unity to Godot and ran the same script in both engines. The FOV came out 51.67 vs 51.99, and the cause was a saved value in the original, not the port.</description>
-  </item>
-  <item>
-    <title>Three gas station games on Android, from collecting cash to clearing scrap</title>
-    <link>https://dumbgamelab.com/en/blog/mobile-gas-station-games-compared/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/mobile-gas-station-games-compared/</guid>
-    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
-    <description>My station had been closed on my phone for 9 hours and 21 minutes.</description>
   </item>
 </channel>
 </rss>
