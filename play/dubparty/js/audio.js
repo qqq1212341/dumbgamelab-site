@@ -53,8 +53,39 @@ const AudioKit = (() => {
   let micSession = 0;
   function releaseMic() {
     micSession++;
+    dropMeter();
     if (stream) stream.getTracks().forEach((t) => t.stop());
     stream = null;
+  }
+
+  /* 녹음 중 마이크 음량 — 녹음기가 쓰는 그 stream 에 귀만 하나 더 댄다(마이크를 또 열지 않는다).
+   * 노드·버퍼는 마이크를 연 동안 한 벌만 두고 돌려쓴다(램 2GB 폰 · 매 프레임 새 배열 금지). */
+  const METER = 1024, meterBuf = new Float32Array(METER);
+  let meter = null;
+  function dropMeter() {
+    if (meter && meter.src) { try { meter.src.disconnect(); } catch (e) { /* 이미 끊김 */ } }
+    meter = null;
+  }
+  /** 지금 음량 0(조용함)~1 · 못 재면 -1(소리 표본이 한 번도 안 온 마이크 포함 — 부르는 쪽은 옛 신호 막대로 돌아간다) */
+  function level() {
+    if (!stream || !stream.active) return -1;
+    if (!meter || meter.stream !== stream) {
+      dropMeter();
+      meter = { stream, src: null, an: null, heard: false };
+      try {
+        const c = ac(), an = c.createAnalyser(), src = c.createMediaStreamSource(stream);
+        an.fftSize = METER;
+        src.connect(an);
+        meter.src = src; meter.an = an;
+      } catch (e) { /* 못 붙임 = 이 마이크에선 -1 */ }
+    }
+    if (!meter.an || !ctx || ctx.state !== "running") return -1;
+    meter.an.getFloatTimeDomainData(meterBuf);
+    let s = 0;
+    for (let i = 0; i < METER; i++) s += meterBuf[i] * meterBuf[i];
+    if (s > 0) meter.heard = true;
+    if (!meter.heard) return -1;
+    return Math.max(0, Math.min(1, (10 * Math.log10(s / METER + 1e-9) + 45) / 37));   // -45dB 아래 = 조용함(방 소음) · -8dB = 꽉 참
   }
 
   let micTracked = false;
@@ -191,5 +222,5 @@ const AudioKit = (() => {
     return out;
   }
 
-  return { voice, releaseMic, ac, loadGuide, dropGuides, peaks, ensureMic, record, decodeBlob, voiceSpan, play, stopAll, hasMic: () => !!(stream && stream.active), stream: () => stream };
+  return { voice, releaseMic, ac, loadGuide, dropGuides, peaks, ensureMic, record, level, decodeBlob, voiceSpan, play, stopAll, hasMic: () => !!(stream && stream.active), stream: () => stream };
 })();

@@ -107,6 +107,7 @@ Object.assign(Screens, {
     const ready = __t('대기'), speak = __t('시작'), finish = __t('끝');
     function showSignal(phase, text) {
       if (signal.dataset.phase === phase) return;
+      if (wave.classList.contains("live")) { wave.classList.remove("live"); wave.hidden = !!take; }
       signal.hidden = false;
       signal.dataset.phase = phase;
       signal.textContent = text;
@@ -152,6 +153,27 @@ Object.assign(Screens, {
       g.fillStyle = "#141038";
       g.fill();
     }
+    /* 말하는 동안 — «시작» 막대 자리에 지금 마이크 음량이 오른쪽에서 밀려 들어온다. 재지 못하면(-1) 막대가 그대로 남는다 */
+    const voiceBars = new Float32Array(36);
+    let voiceTop = 0, voiceAt = 0;
+    function drawVoice() {
+      const lv = AudioKit.level();
+      if (lv < 0) return;
+      const now = performance.now();
+      if (lv > voiceTop) voiceTop = lv;
+      if (now - voiceAt >= 45) { voiceBars.copyWithin(0, 1); voiceBars[35] = voiceTop; voiceTop = 0; voiceAt = now; }
+      if (signal.dataset.phase !== "speak") return;   // 대기 중엔 재기만 — 말할 차례에 바로 이어지게
+      if (!wave.classList.contains("live")) { wave.classList.add("live"); wave.hidden = false; signal.hidden = true; }
+      const g = wave.getContext("2d"), W = wave.width, H = wave.height, bw = W / 36, bar = bw * 0.6;
+      g.clearRect(0, 0, W, H);
+      g.fillStyle = "#F2323A"; g.strokeStyle = "#141038"; g.lineWidth = 2;
+      for (let j = 0; j < 36; j++) {
+        const h = Math.max(bar, voiceBars[j] * (H - 4));
+        g.beginPath();
+        g.roundRect(j * bw + (bw - bar) / 2, (H - h) / 2, bar, h, bar / 2); // shape-ok: 내 목소리 파형 막대
+        g.fill(); g.stroke();
+      }
+    }
     let rows = 1;
     const layout = new ResizeObserver(() => {
       if (!fill.isConnected) { layout.disconnect(); return; }
@@ -170,6 +192,7 @@ Object.assign(Screens, {
           signal.style.setProperty("--wait", ((cue.on - t) / (cue.on - pre) * 100) + "%");
         } else if (t < cue.off) showSignal("speak", speak);
         else showSignal("finish", finish);
+        if (t < cue.off) drawVoice();
       }
       const stamp = P.adlib ? UI.fmt(Math.ceil(Math.max(0, Math.min(5, line.end - t)))) : `${UI.fmt(t)} / ${UI.fmt(clip.dur)}`;
       if (timeTag.textContent !== stamp) timeTag.textContent = stamp;
