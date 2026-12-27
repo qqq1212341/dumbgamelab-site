@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>チムジルバンの持ち物、何を持って行けばいい？</title>
+    <link>https://dumbgamelab.com/ja/blog/what-to-bring-to-a-jjimjilbang/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-to-bring-to-a-jjimjilbang/</guid>
+    <pubDate>Sat, 26 Dec 2026 15:00:00 GMT</pubDate>
+    <description>韓国チムジルバンの持ち物を「もらえる」「持って行く」「中で買う」の3列の表にしました。タオルはたいてい2枚もらえるのに歯ブラシはまず出ない理由、6施設の備品とレンタル料、1泊するときに足す物まで、2026-12-27に確認した公式案内をもとに書いています。</description>
+  </item>
+  <item>
     <title>チェス4分とボクシング2分を交互に11ラウンド戦うスポーツは、漫画から生まれた</title>
     <link>https://dumbgamelab.com/ja/blog/chessboxing-comic-to-sport/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/chessboxing-comic-to-sport/</guid>
@@ -222,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/joystick-circle-not-following/</guid>
     <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
     <description>スマホのシューティングで操作感が重く、まず減速値をいじりましたが外れでした。ジョイスティックの外側の円が指に付いてこないのが本当の原因です。実機で測った数値と直し方をまとめました。</description>
-  </item>
-  <item>
-    <title>岩に張りついた小さな巻貝の歯は、クモの糸より強い</title>
-    <link>https://dumbgamelab.com/ja/blog/limpet-teeth/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/limpet-teeth/</guid>
-    <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
-    <description>カサガイは、鉄の鉱物の繊維が入った歯で、岩の藻をこそげて食べる。2015年の研究で、この歯が耐える力はクモの糸より高く出た。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/limpet-teeth-rock.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
