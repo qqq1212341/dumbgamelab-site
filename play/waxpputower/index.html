@@ -79,6 +79,25 @@
     this.lineTo(x, y + tl); this.arcTo(x, y, x + tl, y, tl); this.closePath();
   }
   ['CanvasRenderingContext2D', 'OffscreenCanvasRenderingContext2D', 'Path2D'].forEach(function (n) { if (window[n]) def(window[n].prototype, 'roundRect', roundRect); });
+  /* 투명도 붙은 색 #rrggbbaa·#rgba(Chrome 62) — 옛 웹뷰는 addColorStop 이 SyntaxError 로 프레임째 죽고, fillStyle 등은 조용히 앞 색으로 칠한다
+   * (도트혈맹 1.0.39 fieldLight.ts · t-261226-u6z4). 못 읽는 판만 캔버스로 가는 색을 rgba() 로 풀어 넘긴다(스타일시트 색은 못 고친다) */
+  if (window.CSS && window.CSS.supports && !window.CSS.supports('color', '#01020304')) {
+    var hexA = function (c) {
+      var m = typeof c === 'string' && /^\s*#([0-9a-f]{8}|[0-9a-f]{4})\s*$/i.exec(c);
+      if (!m) return c;
+      var h = m[1].length === 4 ? m[1].replace(/./g, '$&$&') : m[1], n = function (i) { return parseInt(h.substr(i, 2), 16); };
+      return 'rgba(' + n(0) + ',' + n(2) + ',' + n(4) + ',' + Math.round(n(6) / 255 * 1000) / 1000 + ')';
+    };
+    var GP = window.CanvasGradient && window.CanvasGradient.prototype, stop = GP && GP.addColorStop;
+    if (stop) GP.addColorStop = function (o, c) { return stop.call(this, o, hexA(c)); };
+    ['CanvasRenderingContext2D', 'OffscreenCanvasRenderingContext2D'].forEach(function (n) {
+      var P = window[n] && window[n].prototype;
+      if (P) ['fillStyle', 'strokeStyle', 'shadowColor'].forEach(function (k) {
+        var d = Object.getOwnPropertyDescriptor(P, k);
+        if (d && d.set && d.configurable) Object.defineProperty(P, k, { configurable: true, enumerable: d.enumerable, get: d.get, set: function (v) { d.set.call(this, hexA(v)); } });
+      });
+    });
+  }
   /* getTransform(Chrome 68) — 옛 웹뷰는 첫 프레임에서 «ctx.getTransform is not a function»(머지 스탬피드 2.0.8 render.js layer · t-261126-0l83).
    * 없는 판만 변환 함수를 감싸 행렬을 직접 센다 · 캔버스 크기가 바뀌면(브라우저가 변환을 초기화한다) 단위 행렬로 돌아간다.
    * setTransform(행렬 객체) 꼴도 옛 판은 못 받으니 여섯 숫자로 풀어 넘긴다 */
@@ -136,7 +155,7 @@
   }
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"6f1299103e","game":"waxpputower"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"e2f0c3ca9a","game":"waxpputower"};</script>
 <meta name="description" content="말랑한 왁뿌를 밟으며 탑 꼭대기까지 올라가요. 설치 없이 바로 플레이. · Hop up a tower of squishy wax pops with crunchy ASMR sounds — play right in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="왁뿌 타워 ASMR · Wax Ppu Tower">
@@ -256,7 +275,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21694692,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21903888,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
