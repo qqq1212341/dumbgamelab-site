@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex"><title>Padel mini-game prototype</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#0d1b2a;color:#fff;font:600 16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:none}
+canvas{display:block;width:100vw;height:100vh;height:100svh}[hidden]{display:none!important}
+.score{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:auto auto auto;gap:4px 12px;align-items:center;background:#0a1522;border-radius:12px;padding:9px 16px;font-size:16px}
+.score b{font-size:20px;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.dot{width:9px;height:9px;border-radius:50%}.dot.on{background:#e4ff3a}.y{color:#ffcf3f}.t{color:#ff8a7f}
+#gp{grid-column:1/-1;text-align:center;color:#e4ff3a;font-size:14px}
+#msg{position:fixed;left:0;right:0;top:27%;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .15s,transform .2s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;text-shadow:0 2px 0 #0b1826,0 0 14px #0b1826}
+#msg.show{opacity:1;transform:none}#msg b{display:block;font-size:clamp(32px,8vw,50px);line-height:1.1}#msg.you b{color:#ffcf3f}#msg.them b{color:#ff8a7f}#msg span{font-size:18px}
+button{font:inherit;color:#0d1b2a;background:#e4ff3a;border:0;border-radius:14px;padding:15px 30px;font-size:19px;font-weight:800;box-shadow:0 4px 0 #94aa14;cursor:pointer}button:active{transform:translateY(3px);box-shadow:0 1px 0 #94aa14}
+#lob{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:88px;height:88px;padding:0;border-radius:50%}
+#serve{position:fixed;left:0;right:0;bottom:max(46px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;font-size:20px;text-shadow:0 2px 8px #0b1826}
+.sheet{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(9,20,33,.66)}
+.sheet>div{max-width:400px;text-align:center}h1{font-size:clamp(34px,9vw,50px);line-height:1.05;margin-bottom:14px;text-wrap:balance}.sheet p{margin-bottom:10px;text-wrap:balance}.sheet button{margin-top:14px}
+kbd{font:inherit;background:#fff;color:#0d1b2a;border-radius:6px;padding:1px 9px}.touch{display:none}@media(pointer:coarse){.key{display:none}.touch{display:block}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="score"><i class="dot" id="sa"></i><span class="y">You</span><b id="a">0</b><i class="dot" id="sb"></i><span class="t">Them</span><b id="b">0</b><div id="gp" hidden>Golden point</div></div>
+<div id="msg"></div><div id="serve" hidden><span class="touch">Tap to serve</span><span class="key">Space to serve</span></div>
+<button id="lob">Lob</button>
+<div class="sheet" id="start"><div><h1>One game of padel</h1><p>Swing when the ring closes. Early or late changes the angle.</p><p class="touch">Tap anywhere to swing</p><p class="key"><kbd>Space</kbd> or click to swing, <kbd>Shift</kbd> to lob</p><button id="go">Play</button></div></div>
+<div class="sheet" id="end" hidden><div><h1 id="rt"></h1><p id="rs"></p><button id="again">Play again</button></div></div>
+<script src="sim.js"></script><script src="game.js"></script></body></html>
