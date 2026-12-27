@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>子どもに切手53セントを貼って郵便で送ったことがある</title>
+    <link>https://dumbgamelab.com/ja/blog/child-mailed-parcel-post-1914/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/child-mailed-parcel-post-1914/</guid>
+    <pubDate>Sun, 27 Dec 2026 15:00:00 GMT</pubDate>
+    <description>1913年に始まったアメリカの小包郵便には、人を送るなという決まりがなかった。1914年、5歳のメイは袖に切手53セントを貼って祖父母の家へ送られた。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/child-mailed-parcel-post-1914-mailbag.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>チムジルバンの持ち物、何を持って行けばいい？</title>
     <link>https://dumbgamelab.com/ja/blog/what-to-bring-to-a-jjimjilbang/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-to-bring-to-a-jjimjilbang/</guid>
@@ -222,13 +230,6 @@
     <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
     <description>従業員が金をごまかしていると疑った酒場の主人ジェームズ＝リティが、船のプロペラ回転計数器にヒントを得てレジスターを作った。1879年に弟と一緒に特許を取った。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/cash-register.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>ジョイスティックが重くて減速値ばかり触っていました。犯人は円でした</title>
-    <link>https://dumbgamelab.com/ja/blog/joystick-circle-not-following/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/joystick-circle-not-following/</guid>
-    <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
-    <description>スマホのシューティングで操作感が重く、まず減速値をいじりましたが外れでした。ジョイスティックの外側の円が指に付いてこないのが本当の原因です。実機で測った数値と直し方をまとめました。</description>
   </item>
 </channel>
 </rss>

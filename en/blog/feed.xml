@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Parents once mailed their kid with 53 cents in stamps</title>
+    <link>https://dumbgamelab.com/en/blog/child-mailed-parcel-post-1914/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/child-mailed-parcel-post-1914/</guid>
+    <pubDate>Sun, 27 Dec 2026 15:00:00 GMT</pubDate>
+    <description>When US parcel post began in 1913, no rule banned mailing people. In 1914, five-year-old May was mailed to her grandparents with 53 cents in stamps on her sleeve.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/child-mailed-parcel-post-1914-mailbag.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>PC Cafe Tycoon vs Idle Supermarket Tycoon</title>
     <link>https://dumbgamelab.com/en/blog/pc-cafe-tycoon-vs-idle-supermarket-tycoon/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/pc-cafe-tycoon-vs-idle-supermarket-tycoon/</guid>
@@ -218,13 +226,6 @@
     <pubDate>Thu, 17 Dec 2026 15:00:00 GMT</pubDate>
     <description>Most people call the round shape bouba. The Himba of Namibia, who don&#39;t write, did too, but matched taste to shape differently from Westerners.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/bouba-kiki-himba.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>What is an obby game? Where you land after a missed jump</title>
-    <link>https://dumbgamelab.com/en/blog/what-is-an-obby-game/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/what-is-an-obby-game/</guid>
-    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
-    <description>An obby is an obstacle course you run and jump through. Miss a jump and you might respawn at a checkpoint or have to climb back from wherever you land.</description>
   </item>
 </channel>
 </rss>
