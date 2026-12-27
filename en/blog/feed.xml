@@ -7,6 +7,13 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>PC Cafe Tycoon vs Idle Supermarket Tycoon</title>
+    <link>https://dumbgamelab.com/en/blog/pc-cafe-tycoon-vs-idle-supermarket-tycoon/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/pc-cafe-tycoon-vs-idle-supermarket-tycoon/</guid>
+    <pubDate>Sat, 26 Dec 2026 15:00:00 GMT</pubDate>
+    <description>PC Cafe Tycoon vs Idle Supermarket Tycoon: one hand-arranged internet cafe against a supermarket with departments. Installs, saves, offline play and weak spots.</description>
+  </item>
+  <item>
     <title>A sport of 11 alternating rounds, 4 minutes of chess and 2 of boxing, came from a comic book</title>
     <link>https://dumbgamelab.com/en/blog/chessboxing-comic-to-sport/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/chessboxing-comic-to-sport/</guid>
@@ -219,13 +226,6 @@
     <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
     <description>On Yap, stone money usually stayed put. Even a stone a storm sank was agreed not lost.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/yap-stone-money-sunken.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Moving from Unity to Godot, My FOV Split into 51.67 and 51.99</title>
-    <link>https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/godot-migration-diff-found-unity-was-wobbling/</guid>
-    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
-    <description>I moved my slime game from Unity to Godot and ran the same script in both engines. The FOV came out 51.67 vs 51.99, and the cause was a saved value in the original, not the port.</description>
   </item>
 </channel>
 </rss>
