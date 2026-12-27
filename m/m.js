@@ -59,7 +59,7 @@ $('go').onclick=function(ev){ev.preventDefault();if(code)copy();ga('m_click',{m_
 location.href=os==='android'?L.intent:(os==='ios'&&L.ios?L.ios:L.play);};
 if(!code){intro();return;}
 var cells='';for(var i=0;i<7;i++)cells+='<b>'+code[i]+'</b>';$('code').innerHTML=cells;
-Promise.all([fetch(C.api+'/maps/'+code).then(function(r){return r.json();}),fetch('/m/names.json').then(function(r){return r.json();}).catch(function(){return null;})]).then(function(a){
+Promise.all([fetch(C.api+'/maps/'+code+'?lv=2').then(function(r){return r.json();}),fetch('/m/names.json').then(function(r){return r.json();}).catch(function(){return null;})]).then(function(a){
 var m=a[0];if(!m||!m.ok){intro();return;}
 var nm=mapName(a[1],m.name,C.nameLang[lang]||lang)||mapName(a[1],m.name,'en');if(nm){txt('nm',nm);doc.title=nm+' · '+code+' — '+g.title;}
 var r=rateOf(m);txt('rt',r<0?'':t.rate.replace('{n}',r));$('rt').style.display=r<0?'none':'';
