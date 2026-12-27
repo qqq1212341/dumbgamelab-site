@@ -1877,7 +1877,7 @@ window.__DGL_STRINGS={
 "쏠쏠하다":"Kiếm khá đấy",
 "아쉬운 밤":"Đêm tiếc nuối",
 "텅 빈 밤":"Đêm trống vắng",
-"«한 판만 더» 손님 달래는 중…":"Đang dỗ khách \"chơi thêm một ván nữa\"…",
+"‘한 판만 더’ 손님 달래는 중…":"Đang dỗ vị khách cứ đòi \"chơi thêm một ván nữa\"…",
 "건물주 전화 못 본 척하는 중…":"Đang giả vờ không thấy cuộc gọi của chủ nhà…",
 "단골 학생이 늘 앉는 자리 닦는 중…":"Đang lau chỗ học sinh khách quen hay ngồi…",
 "만화책 권 순서대로 꽂는 중…":"Đang xếp truyện tranh theo thứ tự tập…",

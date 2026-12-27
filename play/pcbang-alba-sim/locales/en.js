@@ -1878,7 +1878,7 @@ window.__DGL_STRINGS={
 "쏠쏠하다":"Nice extra income",
 "아쉬운 밤":"Bittersweet night",
 "텅 빈 밤":"Empty Night",
-"«한 판만 더» 손님 달래는 중…":"Soothing a \"just one more game\" customer…",
+"‘한 판만 더’ 손님 달래는 중…":"Soothing a \"just one more game\" customer…",
 "건물주 전화 못 본 척하는 중…":"Ignoring the landlord's call…",
 "단골 학생이 늘 앉는 자리 닦는 중…":"Wiping the regular student's usual seat…",
 "만화책 권 순서대로 꽂는 중…":"Shelving comics in volume order…",

@@ -1878,7 +1878,7 @@ window.__DGL_STRINGS={
 "쏠쏠하다":"Lumayan cuan",
 "아쉬운 밤":"Malam yang kurang greget",
 "텅 빈 밤":"Malam Sepi",
-"«한 판만 더» 손님 달래는 중…":"Membujuk pelanggan \"satu ronde lagi\"…",
+"‘한 판만 더’ 손님 달래는 중…":"Menenangkan pelanggan yang minta \"satu ronde lagi\"…",
 "건물주 전화 못 본 척하는 중…":"Pura-pura tidak lihat telepon pemilik gedung…",
 "단골 학생이 늘 앉는 자리 닦는 중…":"Mengelap kursi langganan pelajar pelanggan tetap…",
 "만화책 권 순서대로 꽂는 중…":"Menyusun komik sesuai urutan volume…",

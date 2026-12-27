@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"pcbangalba","build":"4a1d872f1d","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"pcbangalba","build":"c357f4d9e3","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -73,6 +73,8 @@
     var r = e && e.reason;
     /* 화면 전환 애니메이션이 취소된 것뿐 — 페이지는 그대로 넘어간다. 게임이 삼켜도 수집기가 <head> 맨 앞이라 먼저 받는다 → 여기서 거른다(합사주 · t-261223-jz3u) */
     if (r && /^(Abort|InvalidState)Error$/.test(r.name) && /^(Transition was (skipped|aborted because of invalid state)|Skipping view transition because )/.test(r.message)) return;
+    /* 배포 뒤 옛 묶음 — 페이지가 이미 새 판으로 새로 여는 중이면(HapSaju stale-chunk.inline.js) 고쳐지는 중이라 안 센다 · 새로 열고도 또 못 부르면 그대로 온다(t-261226-qszh) */
+    if (window.__DGL_STALE_RELOAD && /dynamically imported module|Importing a module script failed|Unable to preload CSS/i.test(String(r && r.message || r))) return;
     report("promise", (r && (r.message || r)) || "unhandled rejection", r && r.stack, "", 0, 0);
   });
   /* ── 브레드크럼 ── */
@@ -449,6 +451,7 @@
     window.posthog.init(CFG.token, {
       api_host: CFG.host,
       person_profiles: 'identified_only',
+      advanced_disable_feature_flags: !!(beh || CFG.priv),   /* /flags 요청은 before_send 를 안 거쳐 첫 주소($initial_current_url)의 생일·이름이 그대로 나갔다(합사주 결제 화면 12-26) · 기능 플래그는 안 쓴다 */
       /* posthog.behavior(dgl.game.json) = 열지도·누름·헛누름·연타·내린 깊이·속도까지 — 글자와 이름표 속성은 안 싣는다. 유럽은 끔 */
       autocapture: beh ? { dom_event_allowlist: ['click', 'submit'], capture_copied_text: false, element_attribute_ignorelist: ['href', 'value', 'title', 'alt', 'placeholder', 'aria-label', 'content', 'src', 'style'] } : false,
       mask_all_text: beh,
@@ -526,7 +529,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"4a1d872f1d","game":"pcbangalba","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}],"install":{"game":"pcbangalba","ios":"https://apps.apple.com/app/id6779939467","play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.pcbangalba","pt":"128957953","qr":"install-qr.svg","qrFile":"marketing/web/install-qr.svg"}};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"c357f4d9e3","game":"pcbangalba","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}],"install":{"game":"pcbangalba","ios":"https://apps.apple.com/app/id6779939467","play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.pcbangalba","pt":"128957953","qr":"install-qr.svg","qrFile":"marketing/web/install-qr.svg"}};</script>
 <meta name="description" content="망해가던 삼촌네 골목 PC방, 이젠 당신 것입니다. 기물을 놓고 알바를 뽑아 전국 1등 PC방으로. · Your uncle's failing back-alley internet cafe is yours now. Place gear, hire staff, play free in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PC방 키우기 · Internet Cafe: Idle Tycoon">
@@ -687,7 +690,7 @@
       font-display: block;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-B39VOf_X.js"></script>
+  <script type="module" crossorigin src="./assets/index-D94hDaSU.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
