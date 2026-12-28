@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="UTF-8">
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"ppijukland","build":"04bec2a0fb","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"ppijukland","build":"f2423e78ed","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -381,6 +381,28 @@
       return a.__dglFinished;
     } });
   }
+  /* getAnimations(Chrome 84·iOS 14) — 옛 웹뷰는 el.animate() 는 되는데 «getAnimations is not a function»(정리왕 house.ts 집 칸 뒤집기 · t-261228-v6ph).
+   * animate() 를 감싸 요소마다 적어 두고 살아 있는 것(도는 중·멈춤·끝났지만 fill 로 남은 것)만 돌려준다.
+   * ★ CSS 애니메이션·전환은 못 센다(목록에 없을 뿐 죽지는 않는다) */
+  var EP = window.Element && window.Element.prototype;
+  if (EP && !EP.getAnimations) {
+    var live = function (el) {
+      return el.__dglAnims = (el.__dglAnims || []).filter(function (r) { var s = r.a.playState; return s !== 'idle' && (s !== 'finished' || r.keep); });
+    };
+    var animate = EP.animate;
+    if (animate) EP.animate = function (frames, opt) {
+      var a = animate.apply(this, arguments), fill = opt && opt.fill;
+      live(this).push({ a: a, keep: fill === 'forwards' || fill === 'both' });
+      return a;
+    };
+    var list = function (el) { return live(el).map(function (r) { return r.a; }); };
+    def(EP, 'getAnimations', function (o) {
+      var out = list(this);
+      if (o && o.subtree) Array.prototype.forEach.call(this.querySelectorAll('*'), function (c) { out = out.concat(list(c)); });
+      return out;
+    });
+    if (window.Document) def(window.Document.prototype, 'getAnimations', function () { return this.documentElement ? this.documentElement.getAnimations({ subtree: true }) : []; });
+  }
 })();
 </script>
 <script id="dgl-posthog-cfg">/* DGL PostHog 층(GA 옆 두 번째 싱크) — 굽는 도구가 index.html <head> 앞쪽(오류 수집기 바로 뒤)에 심는다. SOT = core/docs/tracking-playbook.md «PostHog»
@@ -553,7 +575,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"ppijukland","build":"04bec2a0fb","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.ppijukland","ios":"https://apps.apple.com/app/id6829152435","web":"https://dumbgamelab.com/play/ppijukland/"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"ppijukland","build":"f2423e78ed","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.ppijukland","ios":"https://apps.apple.com/app/id6829152435","web":"https://dumbgamelab.com/play/ppijukland/"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1166,7 +1188,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"04bec2a0fb","game":"ppijukland"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"f2423e78ed","game":"ppijukland"};</script>
 <meta name="description" content="작고 소란스러운 우리 동네 놀이공원. 표를 끊고, 레버를 당기고, 맛있는 하루를 만들어 봐.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="삐죽랜드 · Critter Park">
@@ -1179,7 +1201,7 @@ window.DGLInvite = {
 <link rel="canonical" href="https://dumbgamelab.com/play/ppijukland/"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4ecd8"><title>삐죽랜드</title>
 <link rel="stylesheet" href="css/i18n-fonts.css">
 <!-- 공장 기본값 3종(순서가 계약): 소리 환경 -> 스튜디오 스플래시 -> 계측(GA4) -> 다국어. 게임 모듈(type=module)은 defer 라 항상 이 뒤에 돈다 -->
-<script src="js/audio-env.js"></script><script src="js/splash.js"></script><script src="js/analytics.js"></script><script src="js/i18n.js"></script>  <script type="module" crossorigin src="./assets/index-CKpnDLYn.js"></script>
+<script src="js/audio-env.js"></script><script src="js/splash.js"></script><script src="js/analytics.js"></script><script src="js/i18n.js"></script>  <script type="module" crossorigin src="./assets/index-WwmR828c.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CcGSfesC.css">
 </head>
 <body><div id="app"></div><script>"use strict";
