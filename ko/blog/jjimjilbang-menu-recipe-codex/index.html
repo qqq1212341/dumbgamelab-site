@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>찜질방 키우기 메뉴 개발 조합 9개 전부: 재료·등급·값 표</title>
+<meta name="description" content="찜질방 키우기 메뉴 개발 도감에 있는 조합 9개를 재료, 등급, 값 배율까지 표로 정리했습니다. 가장 많이 오르는 조합은 식혜에 꿀과 곶감, 값 1.35배입니다.">
+<link rel="canonical" href="https://dumbgamelab.com/ko/blog/jjimjilbang-menu-recipe-codex/">
+<meta name="robots" content="max-image-preview:large">
+
+<link rel="alternate" type="application/rss+xml" href="/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="찜질방 키우기 메뉴 개발 조합 9개 전부: 재료·등급·값 표">
+<meta property="og:description" content="찜질방 키우기 메뉴 개발 도감에 있는 조합 9개를 재료, 등급, 값 배율까지 표로 정리했습니다. 가장 많이 오르는 조합은 식혜에 꿀과 곶감, 값 1.35배입니다.">
+<meta property="og:url" content="https://dumbgamelab.com/ko/blog/jjimjilbang-menu-recipe-codex/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/jjimjilbang-menu-recipe-codex/lab-ko.jpg">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"찜질방 키우기 메뉴 개발, 조합 9개를 전부 적었습니다","description":"찜질방 키우기 메뉴 개발 도감에 있는 조합 9개를 재료, 등급, 값 배율까지 표로 정리했습니다. 가장 많이 오르는 조합은 식혜에 꿀과 곶감, 값 1.35배입니다.","inLanguage":"ko","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://dumbgamelab.com/blog/img/jjimjilbang-menu-recipe-codex/lab-ko.jpg","mainEntityOfPage":"https://dumbgamelab.com/ko/blog/jjimjilbang-menu-recipe-codex/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}},"about":{"@type":"VideoGame","name":"Korean Spa Tycoon","gamePlatform":["Android","iOS"],"url":"https://play.google.com/store/apps/details?id=com.dumbgamelab.muinthief"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://dumbgamelab.com/ko/blog/"},{"@type":"ListItem","position":3,"name":"찜질방 키우기 메뉴 개발, 조합 9개를 전부 적었습니다","item":"https://dumbgamelab.com/ko/blog/jjimjilbang-menu-recipe-codex/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"찜질방 키우기 도감 조합은 모두 몇 개인가요?","acceptedAnswer":{"@type":"Answer","text":"9개입니다. 메뉴는 5가지이고 메뉴마다 좋은 조합이 한두 개씩 있습니다."}},{"@type":"Question","name":"재료 순서를 바꾸면 결과가 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 같은 두 재료면 어느 칸에 먼저 넣어도 등급과 값이 같습니다."}},{"@type":"Question","name":"나쁜 조합으로 개발하면 값이 떨어지나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 메뉴마다 가장 좋은 기록만 남기 때문에 낮은 조합을 시험해도 이미 올린 값은 그대로입니다."}},{"@type":"Question","name":"메뉴 개발은 언제 열리나요?","acceptedAnswer":{"@type":"Answer","text":"새로 시작하면 게임 속 4일째에 메뉴 안에서 열립니다. 이미 하던 가게는 바로 쓸 수 있습니다."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ko/games/">게임</a><a href="/ko/blog/">블로그</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ko/blog/">블로그</a> · 공략</p>
+    <p class="kicker">찜질방 키우기 공략</p>
+    <h1>찜질방 키우기 메뉴 개발, 조합 9개를 전부 적었습니다</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-28">2026-12-28</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/jjimjilbang-menu-recipe-codex/lab-ko.jpg" alt="찜질방 키우기 메뉴 개발 화면" fetchpriority="high" decoding="async"></figure>
+    <aside class="gamestrip">
+  <img src="/blog/icons/jjimjilbang.png" alt="찜질방 키우기" width="52" height="52">
+  <p class="gs-title">찜질방 키우기</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.muinthief&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djjimjilbang-menu-recipe-codex%26utm_content%3Dko%26utm_term%3Dtop" rel="noopener" data-cta="top" data-game="jjimjilbang" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6799410081" rel="noopener" data-cta="top" data-game="jjimjilbang" data-store="ios">App Store</a></div>
+</aside>
+    <p class="tldr">찜질방 키우기의 메뉴 개발은 메뉴 하나에 재료 둘을 넣어 값을 올리는 기능입니다. 도감에 올라가는 좋은 조합은 모두 9개입니다. 값이 가장 많이 오르는 건 식혜에 꿀과 곶감을 넣는 조합으로, 1.35배(A등급)입니다. 돈이 없는 초반에는 식혜에 찹쌀과 설탕을 넣으세요. 기본 재료만 써서 공짜로 1.21배가 됩니다.</p>
+    <nav class="toc"><p>이 글의 순서</p><ol><li><a href="#s1">도감 조합 9개 전부</a></li><li><a href="#s2">메뉴마다 하나만 고른다면</a></li><li><a href="#s3">재료 값과 열리는 단계</a></li><li><a href="#s4">돈이 없을 때 첫 조합</a></li></ol></nav>
+    <section id="s1"><h2>도감 조합 9개 전부</h2>
+<p>메뉴 하나에 재료 둘을 넣습니다. 재료 순서는 상관없습니다. 표의 배율은 그 조합으로 개발했을 때 메뉴 값에 곱해지는 수이고, 조합 보너스가 이미 들어 있습니다.</p>
+<div class="tbl"><table><thead><tr><th>메뉴 (열리는 단계)</th><th>재료 둘</th><th>등급</th><th>값 배율</th><th>조합 보너스</th></tr></thead><tbody><tr><td>식혜 (1단계)</td><td>찹쌀 + 설탕</td><td>D</td><td>×1.21</td><td>+12%</td></tr><tr><td>식혜 (1단계)</td><td>꿀 + 곶감</td><td>A</td><td>×1.35</td><td>+18%</td></tr><tr><td>맥반석 계란 (1단계)</td><td>계란 + 마늘</td><td>C</td><td>×1.28</td><td>+15%</td></tr><tr><td>맥반석 계란 (1단계)</td><td>계란 + 밤</td><td>B</td><td>×1.22</td><td>+10%</td></tr><tr><td>팥죽 (2단계)</td><td>팥 + 찹쌀</td><td>C</td><td>×1.3</td><td>+18%</td></tr><tr><td>팥죽 (2단계)</td><td>팥 + 밤</td><td>B</td><td>×1.26</td><td>+12%</td></tr><tr><td>미역국 (3단계)</td><td>마늘 + 계란</td><td>B</td><td>×1.25</td><td>+12%</td></tr><tr><td>미역국 (3단계)</td><td>쑥 + 마늘</td><td>A</td><td>×1.35</td><td>+18%</td></tr><tr><td>팥빙수 (4단계)</td><td>팥 + 우유</td><td>B</td><td>×1.32</td><td>+18%</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>메뉴마다 하나만 고른다면</h2>
+<p>같은 메뉴를 여러 번 개발해도 가장 좋은 기록 하나만 남기 때문에, 도감을 빈칸 없이 채우는 게 목표가 아니라 메뉴 값을 빨리 올려서 다음 시설을 사는 게 목표라면 아래 표에 있는 조합만 메뉴마다 한 번씩 개발해도 됩니다. 재료 조합을 전부 계산해 메뉴마다 배율이 가장 높은 것을 뽑았습니다.</p>
+<div class="tbl"><table><thead><tr><th>메뉴</th><th>가장 좋은 조합</th><th>등급</th><th>기본 값</th><th>개발한 값</th></tr></thead><tbody><tr><td>식혜</td><td>꿀 + 곶감</td><td>A</td><td>500원</td><td>680원</td></tr><tr><td>맥반석 계란</td><td>계란 + 마늘</td><td>C</td><td>300원</td><td>380원</td></tr><tr><td>팥죽</td><td>찹쌀 + 팥</td><td>C</td><td>1,200원</td><td>1,560원</td></tr><tr><td>미역국</td><td>마늘 + 쑥</td><td>A</td><td>1,500원</td><td>2,030원</td></tr><tr><td>팥빙수</td><td>우유 + 팥</td><td>B</td><td>1,800원</td><td>2,380원</td></tr></tbody></table></div>
+<figure><img src="/blog/img/jjimjilbang-menu-recipe-codex/lab-ko.jpg" alt="찜질방 키우기 메뉴 개발 화면. 메뉴와 재료 둘을 고르면 등급과 값이 미리 보인다" loading="lazy" decoding="async"><figcaption>재료 둘을 고르면 등급과 값이 먼저 나옵니다. 미리보기 값에는 조합 보너스가 아직 안 들어 있습니다.</figcaption></figure></section>
+<section id="s3"><h2>재료 값과 열리는 단계</h2>
+<p>계란·우유·설탕·찹쌀은 처음부터 돈 없이 쓸 수 있습니다. 나머지는 창고에 있으면 창고 것부터 쓰고, 없으면 개발을 시작할 때 값을 한 번 냅니다. 이 글은 2026년 12월 28일에 고친 판 기준입니다. 아직 그 업데이트를 받지 못한 앱에서는 재료를 원정에서 구하고 개발 시간도 더 깁니다. 조합과 값 배율은 같습니다.</p>
+<div class="tbl"><table><thead><tr><th>재료</th><th>한 개 값</th><th>열리는 단계</th></tr></thead><tbody><tr><td>팥</td><td>250원</td><td>2단계</td></tr><tr><td>밤</td><td>150원</td><td>1단계</td></tr><tr><td>마늘</td><td>150원</td><td>1단계</td></tr><tr><td>꿀</td><td>550원</td><td>2단계</td></tr><tr><td>쑥</td><td>300원</td><td>1단계</td></tr><tr><td>곶감</td><td>1,050원</td><td>3단계</td></tr></tbody></table></div>
+</section>
+<section id="s4"><h2>돈이 없을 때 첫 조합</h2>
+<p>처음에는 식혜에 찹쌀과 설탕을 넣으세요. 둘 다 기본 재료라 돈이 안 들고, 도감 조합이라 값이 1.21배가 됩니다.</p>
+<p>개발은 한 번에 6초에서 10초면 끝납니다. 비싼 재료를 넣을수록 조금 더 걸립니다.</p>
+<p>개발한 값은 그 메뉴를 파는 시설에 붙습니다. 맥반석 계란·팥죽·팥빙수는 매점, 식혜·팥빙수는 식혜기계, 팥죽·미역국은 식당입니다. 시설마다 가장 좋은 배율 하나만 적용됩니다.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>찜질방 키우기 도감 조합은 모두 몇 개인가요?</summary><p>9개입니다. 메뉴는 5가지이고 메뉴마다 좋은 조합이 한두 개씩 있습니다.</p></details><details><summary>재료 순서를 바꾸면 결과가 달라지나요?</summary><p>아니요. 같은 두 재료면 어느 칸에 먼저 넣어도 등급과 값이 같습니다.</p></details><details><summary>나쁜 조합으로 개발하면 값이 떨어지나요?</summary><p>아니요. 메뉴마다 가장 좋은 기록만 남기 때문에 낮은 조합을 시험해도 이미 올린 값은 그대로입니다.</p></details><details><summary>메뉴 개발은 언제 열리나요?</summary><p>새로 시작하면 게임 속 4일째에 메뉴 안에서 열립니다. 이미 하던 가게는 바로 쓸 수 있습니다.</p></details></section>
+    
+    <aside class="gamebox">
+  <img src="/blog/icons/jjimjilbang.png" alt="찜질방 키우기" width="88" height="88" loading="lazy">
+  <div><p class="gb-sub">방치형 타이쿤</p><p class="gb-title"><a href="/ko/games/jjimjilbang/">찜질방 키우기</a></p><p class="gb-hook">찜질방 키우기에서 식혜부터 개발해 보세요. 기본 재료 둘이면 됩니다.</p>
+  <div class="gb-btns"><a class="store" href="https://play.google.com/store/apps/details?id=com.dumbgamelab.muinthief&referrer=utm_source%3Ddumbgamelab.com%26utm_medium%3Dblog%26utm_campaign%3Djjimjilbang-menu-recipe-codex%26utm_content%3Dko%26utm_term%3Dend" rel="noopener" data-cta="end" data-game="jjimjilbang" data-store="play">Google Play</a><a class="store" href="https://apps.apple.com/app/id6799410081" rel="noopener" data-cta="end" data-game="jjimjilbang" data-store="ios">App Store</a></div></div>
+</aside>
+    
+    <section class="more"><h2>다른 글</h2><div class="cards"><a class="pcard" href="/ko/blog/aso-queue-88-of-112/"><img src="/blog/img/aso-queue-88-of-112/ppijuk-coaster.jpg" alt="" loading="lazy"><span class="pc-type">개발 이야기</span><b>앱 스토어 최적화(ASO) 실험은 계속 돌았는데, 필요한 게임에는 한 칸도 없었다</b><span class="pc-desc">앱 스토어 최적화(ASO) 문구 실험을 자동으로 돌렸더니 112칸 중 88칸이 상위 4개 게임에 쏠렸습니다. 순서를 뒤집은 뒤 한 달 동안 1,164칸을 돌린 결과와 그 실험을 멈춘 이유를 숫자로 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>안드로이드 ASMR 게임 9개를 폰에서 켜 봤습니다</b><span class="pc-desc">안드로이드 ASMR 게임 9개를 삼성 갤럭시 Z플립5에 깔아 비행기 모드로 다시 켰습니다. 설치 크기와 첫 화면, 광고가 앞을 막는지를 2026년 11월 20일 기준으로 비교했습니다.</span></a><a class="pcard" href="/ko/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>온천과 목욕탕이 소재인 게임 8종, 스토어 표기로 비교했습니다</b><span class="pc-desc">온천과 목욕탕이 소재인 게임을 Steam, 구글 플레이, 앱스토어 원문 표기로 한 표에 모았습니다. 가격, 평점, 방치형 여부, 한국어·일본어 지원을 비교하고 우리 게임의 약점도 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>오프라인으로 되는 방치형 타이쿤 게임, 스토어 표기로 가린 8종</b><span class="pc-desc">방치형 타이쿤 중 오프라인으로 되는 게임을 구글 플레이와 앱스토어 원문 표기로 가렸습니다. 태그, 스토어 문구, 가격, 광고를 한 표로 비교하고 우리 게임의 약점도 적었습니다.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>새 게임과 작은 소식을 한 달에 한 번쯤 보냅니다.</p><input type="email" name="email" required placeholder="이메일 주소" aria-label="이메일 주소"><input type="hidden" name="embed" value="1"><button type="submit">구독</button></form></section>
+
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>
