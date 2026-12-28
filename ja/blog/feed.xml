@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>月を回ってきた種から育った木が、アメリカの公園にふつうに立っている</title>
+    <link>https://dumbgamelab.com/ja/blog/moon-trees-lost-and-found/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/moon-trees-lost-and-found/</guid>
+    <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+    <description>1971年、アポロ14号は木の種を月の周りまで運んだ。全米に植えられたが、多くは場所が何十年もほぼ忘れられ、1996年に先生がNASAへメールしてまた知られた。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/moon-trees-lost-and-found.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Only Upみたいなスマホゲーム、落ちたらどこへ戻るのか確かめました</title>
     <link>https://dumbgamelab.com/ja/blog/games-like-only-up-on-phone/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/games-like-only-up-on-phone/</guid>
@@ -222,13 +230,6 @@
     <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
     <description>ジョン＝ケージの曲「できるだけゆっくり」を、2001年から2640年までの639年間かけて演奏する。砂袋がペダルを押して音をつなぎ、音は数か月か数年に一度変わる。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/slow-organ.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>通信なしで遊べる3対3シューティングを探して、5本を機内モードで起動しました</title>
-    <link>https://dumbgamelab.com/ja/blog/offline-3v3-shooter-alternatives/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/offline-3v3-shooter-alternatives/</guid>
-    <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
-    <description>3対3のチーム戦シューティングとローグライクシューティング5本をGalaxyに入れ、機内モードで起動し直しました。サーバーエラーで止まるゲームと、対戦画面まで開くゲームを実際の画面で見せます。</description>
   </item>
 </channel>
 </rss>

@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>Trees grown from seeds that orbited the Moon are just standing in US parks</title>
+    <link>https://dumbgamelab.com/en/blog/moon-trees-lost-and-found/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/moon-trees-lost-and-found/</guid>
+    <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Apollo 14 carried tree seeds around the Moon in 1971. Planted across the US, many were largely forgotten until a teacher emailed NASA in 1996.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/moon-trees-lost-and-found.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Games like Cafe World: pick by what you miss about it</title>
     <link>https://dumbgamelab.com/en/blog/games-like-cafe-world/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/games-like-cafe-world/</guid>
@@ -217,14 +225,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/korean-wax-ppu-ball-culture/</guid>
     <pubDate>Fri, 18 Dec 2026 15:00:00 GMT</pubDate>
     <description>What a Wakppu ball (wax pop ball) is, why cracking one sounds so good, what it costs in Korea, and what a Korean consumer agency reported about safety. Plus a phone game version.</description>
-  </item>
-  <item>
-    <title>There&#39;s a real physics paper called &quot;Why the Brazil nuts are on top&quot;</title>
-    <link>https://dumbgamelab.com/en/blog/brazil-nuts-on-top-paper/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/brazil-nuts-on-top-paper/</guid>
-    <pubDate>Fri, 18 Dec 2026 15:00:00 GMT</pubDate>
-    <description>Shaken together, big pieces rise above small ones even if made of heavier stuff, a 1987 paper showed. A 2001 experiment found air pressure inside changes it too.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/brazil-nuts-on-top-paper.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
