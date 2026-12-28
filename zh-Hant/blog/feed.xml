@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>類似 Only Up 的手機遊戲，掉下去會回到哪裡？實際試過了</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/games-like-only-up-on-phone/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/games-like-only-up-on-phone/</guid>
+    <pubDate>Sun, 27 Dec 2026 15:00:00 GMT</pubDate>
+    <description>想找掉下去就得從下面重爬的手機遊戲，先看墜落規則。我們在公務機上用6款Android攀爬遊戲故意往下掉，比較各自從哪裡重新開始。</description>
+  </item>
+  <item>
     <title>去汗蒸幕要帶什麼？</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/what-to-bring-to-a-jjimjilbang/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/what-to-bring-to-a-jjimjilbang/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/what-is-a-roguelike-shooter-mobile/</guid>
     <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
     <description>用手遊一局的流程說明什麼是 Roguelike 射擊遊戲。三選一增幅、只有一條命、結束後仍會保留的永久強化，都用實際遊戲資料裡的數字來解釋。</description>
-  </item>
-  <item>
-    <title>把 HUD 藏起來，分數變成 1.0</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/hide-white-text-score-1-0/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/hide-white-text-score-1-0/</guid>
-    <pubDate>Tue, 24 Nov 2026 15:00:00 GMT</pubDate>
-    <description>同一組 10 張截圖量了十幾次，不管畫面怎麼改都卡在 0.9 上下。把 HUD 整個藏起來就變成 1.000，直到把畫面切成區塊分開量，才看出問題在哪。所有數字都公開。</description>
   </item>
 </channel>
 </rss>
