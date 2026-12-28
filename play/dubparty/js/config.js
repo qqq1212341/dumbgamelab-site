@@ -15,6 +15,8 @@ const CONFIG = {
    * 자리(방·이어 더빙·장면)와 초대 코드는 js/share.js Links.url 이 싣는다 · shareLinkText = 영상 끝 카드에 굽는 짧은 주소(영상만 다시 올려도 길이 남는다) */
   shareUrl: "https://dumbgamelab.com/go/share/dubparty/",
   shareLinkText: "dumbgamelab.com/go/dub",
+  /* 공유 글 끝 해시태그 — 사전 값 = 그 언어 틱톡에서 더빙 영상에 실제로 붙는 말(낱말 번역이 아니다) */
+  shareTags: __t('#더빙 #성대모사'),
   /* 영상에 굽는 이름 = 그 언어 Play 스토어 이름 그대로(docs/store/play-listing.json) — 화면 이름으로는 스토어에서 안 찾아지는 언어가 있다 */
   storeName: {
     en: "Dubbing Party: Voice Acting", ja: "アフレコパーティ: 友達と声優ゲーム",

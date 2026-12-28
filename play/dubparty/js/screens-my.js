@@ -1,5 +1,6 @@
 "use strict";
-/* 더빙 파티 — 내 장면 만들기 화면 넷: 자르기(필름을 민다) → 누르기(말하는 동안 꾹) → 대사(글·배역·시각) → 장면 한 편(녹음·고치기·지우기).
+/* 더빙 파티 — 내 장면 만들기: 고르기 → (15초 넘으면 자르기) → 말하는 자리를 알아서 찾아(my-vad.js) 곧장 녹음실. 누르기·대사는 «고치기»에서만 연다.
+ * 왜: 자르기 → 누르기 → 대사 셋을 지나야 녹음이라 고른 60명 중 28명이 그 전에 나갔다(12-29 실측).
  * 영상은 시스템 사진 선택기로만 받는다(<input type=file>) — 갤러리 전체 권한을 묻지 않는다. 파일 이름·대사 글은 계측에 안 보낸다. */
 const Maker = (() => {
   const MAX = 15, MIN = 1.5, MAX_LINES = 12;
@@ -46,7 +47,7 @@ const Maker = (() => {
     intro(place);
   }
 
-  /* ── 예시 — 우리 장면 앞 세 마디를 두 번: ① 말하는 동안 막대가 차오른다 ② 같은 장면이 다른 목소리로 나온다. 소리는 첫 바퀴만 ── */
+  /* ── 예시 — 우리 장면 앞 세 마디를 두 번: ① 말하는 자리가 막대로 잡힌다 ② 같은 장면이 다른 목소리로 나온다. 소리는 첫 바퀴만 ── */
   function intro(place) {
     const clip = CLIPS[0], lines = clip.lines.slice(0, 3), to = lines[lines.length - 1].end + 0.1;
     const roles = clip.roles.map((r) => r.id);
@@ -65,7 +66,7 @@ const Maker = (() => {
     const seg = (l, end) => `<i class="my-seg r${roles.indexOf(l.role) + 1}" style="margin-left:${l.start / to * 100}%;width:${(end - l.start) / to * 100}%"></i>`;
     function pass(dub) {
       if (dead || held) return;
-      $("#demoStep").innerHTML = `${UI.icon(dub ? "mic" : "play")}<b>${dub ? __t("내 폰 영상에 목소리를 입혀요") : __t("말하는 동안 꾹 누르세요")}</b>`;
+      $("#demoStep").innerHTML = `${UI.icon(dub ? "mic" : "play")}<b>${dub ? __t("내 폰 영상에 목소리를 입혀요") : __t("말하는 자리를 알아서 찾아요")}</b>`;
       const next = () => { if (dub) round++; timer = setTimeout(() => pass(!dub), 700); };
       Scene.play(clip, 0, to, {
         img: $("#demo"), mute: round > 0 || muted(), onEnd: next, onAbort: () => {},
@@ -100,7 +101,7 @@ const Maker = (() => {
 
   /** 새 영상이 열린 뒤에야 앞 영상을 놓는다 — 고르기를 두 번 누르면 자르기 화면이 이미 떠 있는데, 먼저 놓으면 그 화면이 빈 영상을 만지다 죽었다(fe54775f9ae35010 · 220dad37a01234e7) */
   async function take(file) {
-    const url = URL.createObjectURL(file), v = MyMedia.player(url, muted()), screen = UI.root().dataset.screen, turn = ++picks;
+    const raw = MyMedia.grab(file), url = URL.createObjectURL(file), v = MyMedia.player(url, muted()), screen = UI.root().dataset.screen, turn = ++picks;
     v.className = "my-vid";
     UI.toast(__t("잠시만요"));
     const info = await MyMedia.probe(v);
@@ -111,25 +112,25 @@ const Maker = (() => {
     }
     track("pick", { result: "ok" });
     drop();
-    M = { file, url, v, ...info, from: 0, len: Math.min(MAX, info.dur), lines: [], media: null, meta: null };
-    cut();
+    M = { file, raw, url, v, ...info, from: 0, len: Math.min(MAX, info.dur), lines: [], media: null, meta: null };
+    cut(info.dur <= MAX + 0.5);   // 다 쓸 만큼 짧으면 자를 것이 없다
   }
 
   /* ── 자르기 — 가운데 칸은 15초로 서 있고 필름을 민다. 오른쪽 손잡이로 짧게 ── */
-  function cut() {
+  function cut(whole = false) {
     M.v.pause();
     UI.show("my-cut", `${UI.plaque(__t("장면 자르기"))}
       <div class="my-body">${view(`<span class="chip my-time" id="myTime"></span>`)}
-        <div class="my-strip" id="strip"><div class="my-film" id="film"><div class="my-tiles" id="tiles"></div></div>
+        <div class="my-strip" id="strip"${whole ? " hidden" : ""}><div class="my-film" id="film"><div class="my-tiles" id="tiles"></div></div>
           <div class="my-window" id="win"><i class="my-head" id="head"></i><button class="my-grip" id="grip" aria-label="${__t("장면 자르기")}"></button></div></div>
-        <div class="my-load" id="load" hidden><div class="bar"><i id="loadFill" style="width:0%"></i></div><b>${__t("장면 담는 중")}</b></div>
+        <div class="my-load" id="load"${whole ? "" : " hidden"}><div class="bar"><i id="loadFill" style="width:0%"></i></div><b>${__t("장면 담는 중")}</b></div>
       </div>
-      <footer class="foot">${btn("back", __t("뒤로"), "ghost")}${btn("go", __t("다음"), "gold", "next")}</footer>`, {
+      <footer class="foot">${btn("back", __t("뒤로"), "ghost")}${btn("go", __t("녹음 시작"), "gold", "mic")}</footer>`, {
       back: () => quit(), go, onLeave: () => { dead = true; if (off) off(); if (thumb) { thumb.removeAttribute("src"); thumb.load(); } },
     });
     let dead = false, busy = false, thumb = null, timer = 0;
     const strip = $("#strip"), film = $("#film"), tiles = $("#tiles"), win = $("#win"), PAD = 16;
-    const width = strip.clientWidth, pps = (width - PAD * 2) / Math.min(MAX, M.dur), TILE = 44;
+    const width = strip.clientWidth || UI.root().clientWidth - 32, pps = (width - PAD * 2) / Math.min(MAX, M.dur), TILE = 44;
     mount(M.from);
     function lay() {
       win.style.marginLeft = `${PAD}px`;
@@ -163,19 +164,19 @@ const Maker = (() => {
     });
 
     /* 필름 — 보이는 칸만 한 장씩 뽑는다(긴 영상에서도 가볍다) */
-    const n = Math.ceil(M.dur * pps / TILE), done = new Set();
+    const total = M.dur, n = Math.ceil(total * pps / TILE), done = new Set();
     let drawing = false;
     async function fillTiles() {
       if (drawing) return;
       drawing = true;
       if (!thumb) { thumb = MyMedia.player(M.url); await MyMedia.probe(thumb); }
-      while (!dead) {
+      while (!dead && M) {
         const first = Math.max(0, Math.floor((film.scrollLeft - PAD) / TILE));
         let k = -1;
         for (let i = first; i < Math.min(n, first + Math.ceil(width / TILE) + 1); i++) if (!done.has(i)) { k = i; break; }
         if (k < 0) break;
         done.add(k);
-        await MyMedia.seek(thumb, Math.min(M.dur - 0.05, (k + 0.5) * TILE / pps));
+        await MyMedia.seek(thumb, Math.min(total - 0.05, (k + 0.5) * TILE / pps));
         if (dead) break;
         const im = new Image();
         im.src = MyMedia.frame(thumb, 120); im.alt = "";
@@ -184,7 +185,7 @@ const Maker = (() => {
       }
       drawing = false;
     }
-    fillTiles();
+    if (!whole) fillTiles();   // 자를 것이 없으면 필름도 안 뽑는다
     loop((t) => {
       $("#head").style.marginLeft = `${clamp(t / M.len, 0, 1) * 100}%`;
       if (!busy && !M.v.paused && (t >= M.len || M.v.ended)) M.v.currentTime = M.from;
@@ -193,7 +194,7 @@ const Maker = (() => {
     /* 앱을 내렸다 오면 — 담던 것은 버리고 이 화면에서 다시 누른다 */
     let cancelled = false;
     const off = window.DGL_PAUSE && DGL_PAUSE.on((p) => { if (p) { cancelled = true; M && M.v.pause(); } else if (!busy) replay(); });
-    replay();
+    if (whole) go(); else replay();
 
     async function go() {
       if (busy) return;
@@ -203,7 +204,7 @@ const Maker = (() => {
       const slow = setTimeout(() => { if (!dead) $("#load").hidden = false; }, 350);
       let media = null, why = "read";
       try {
-        media = await MyMedia.prep({ file: M.file, url: M.url, watched: M.v, from: M.from, len: M.len, dur: M.dur, alive: () => !dead && !cancelled,
+        media = await MyMedia.prep({ file: M.file, raw: M.raw, url: M.url, watched: M.v, from: M.from, len: M.len, dur: M.dur, alive: () => !dead && !cancelled,
           onProgress: (p) => { if (!dead) $("#loadFill").style.width = `${Math.round(p * 100)}%`; } });
       } catch (e) { why = String(e && e.name || "error").slice(0, 30); }
       clearTimeout(slow);
@@ -211,20 +212,23 @@ const Maker = (() => {
       if (!media) {
         busy = false;
         $("#load").hidden = true;
+        strip.hidden = false; fillTiles();
         UI.root().querySelectorAll(".foot .btn").forEach((b) => b.removeAttribute("aria-disabled"));
         if (!cancelled) { track("pick", { result: "fail", reason: why }); UI.toast(__t("이 영상은 열 수 없어요. 다른 영상을 골라 주세요")); }
         replay();
         return;
       }
-      M.media = media; M.lines = []; M.meta = null;
-      mark();
+      const found = MyVad.lines(media.pcm && new Float32Array(media.pcm), media.rate, M.len);
+      M.media = media; M.meta = null;
+      M.lines = found.lines.map((l, i) => ({ id: `l${i + 1}`, role: "r1", start: l.start, end: l.end, text: "" }));
+      save(found.how);
     }
   }
 
   /* ── 누르기 — 영상이 한 번 도는 동안 배역 키를 누르고 있으면 그만큼이 대사 한 줄 ── */
   const bars = (lines, on) => lines.map((l) => `<i class="my-seg ${l.role}${l.id === on ? " on" : ""}" data-id="${l.id}" style="margin-left:${l.start / M.len * 100}%;width:${(l.end - l.start) / M.len * 100}%"></i>`).join("");
   function mark() {
-    const lines = [], held = {};
+    const taps = [], held = {};
     let running = false, over = false, dead = false;
     const key = (r, color) => `<button class="my-key ${color}" data-role="${r}"><i class="gw"><span class="gl gl-mic" aria-hidden="true"></span></i><b>${__t("배역 {0}", r.slice(1))}</b></button>`;
     UI.show("my-mark", `${UI.plaque(__t("말하는 동안 꾹 누르세요"))}
@@ -233,7 +237,7 @@ const Maker = (() => {
         <div class="my-keys">${key("r1", "blue")}${key("r2", "orange")}</div>
       </div>
       <footer class="foot">${btn("back", __t("뒤로"), "ghost")}${btn("again", __t("다시"), "blue", "retry")}${btn("done", __t("다 했어요"), "gold", "", 'id="myDone" aria-disabled="true"')}</footer>`, {
-      back: () => cut(), again: () => start(700), done: () => finish(),
+      back: () => lines(), again: () => start(700), done: () => finish(),
       onLeave: () => { dead = true; clearTimeout(timer); if (off) off(); M && M.v.pause(); },
     });
     let timer = 0;
@@ -241,7 +245,7 @@ const Maker = (() => {
     const now = () => clamp(M.v.currentTime - M.from, 0, M.len);
     function start(ms) {
       clearTimeout(timer);
-      lines.length = 0; running = over = false;
+      taps.length = 0; running = over = false;
       for (const r of Object.keys(held)) delete held[r];
       M.v.pause(); M.v.currentTime = M.from;
       paint();
@@ -249,9 +253,9 @@ const Maker = (() => {
     }
     function go() { if (dead || running || over) return; clearTimeout(timer); running = true; roll(); }
     function press(r) {
-      if (over || lines.length >= MAX_LINES) return;
+      if (over || taps.length >= MAX_LINES) return;
       if (!running) go();
-      const prev = lines.filter((l) => l.role === r).pop();
+      const prev = taps.filter((l) => l.role === r).pop();
       held[r] = clamp(now() - EARLY, prev ? prev.end + 0.02 : 0, M.len);
       if (navigator.vibrate) navigator.vibrate(10);
     }
@@ -260,14 +264,14 @@ const Maker = (() => {
       const a = held[r], b = now();
       delete held[r];
       if (b - a < 0.25) return;   // 스친 손
-      lines.push({ id: `l${lines.length + 1}`, role: r, start: a, end: Math.min(M.len, Math.max(b, a + 0.4)), text: "" });
+      taps.push({ id: `l${taps.length + 1}`, role: r, start: a, end: Math.min(M.len, Math.max(b, a + 0.4)), text: "" });
       paint();
     }
     function paint() {
       const live = Object.keys(held).map((r) => ({ id: "", role: r, start: held[r], end: now() }));
-      $("#track").innerHTML = `${bars([...lines, ...live])}<i class="my-head" style="margin-left:${now() / M.len * 100}%"></i>`;
+      $("#track").innerHTML = `${bars([...taps, ...live])}<i class="my-head" style="margin-left:${now() / M.len * 100}%"></i>`;
       $("#myTime").textContent = `${sec(now())} / ${sec(M.len)}`;
-      $("#myDone").setAttribute("aria-disabled", lines.length ? "false" : "true");
+      $("#myDone").setAttribute("aria-disabled", taps.length ? "false" : "true");
     }
     UI.root().querySelectorAll(".my-key").forEach((k) => {
       const r = k.dataset.role, up = () => { k.classList.remove("on"); lift(r); };
@@ -282,17 +286,19 @@ const Maker = (() => {
         Object.keys(held).forEach(lift);
         over = true;
         M.v.pause();
-        if (lines.length) return finish();
+        if (taps.length) return finish();
       }
       paint();
     });
     /* 앱을 내리면 반쯤 누른 줄은 버리고 처음부터 */
     const off = window.DGL_PAUSE && DGL_PAUSE.on((p) => { if (p) { clearTimeout(timer); M.v.pause(); } else start(900); });
     function finish() {
-      if (!lines.length || dead) return;
+      if (!taps.length || dead) return;
       Object.keys(held).forEach(lift);
-      M.lines = lines.slice().sort((a, b) => a.start - b.start);
-      save();
+      M.meta.lines = taps.slice().sort((a, b) => a.start - b.start);
+      MyClips.put(M.meta);   // 대표 그림은 녹음 시작 때 새로 뽑는다
+      track("lines", { n: taps.length, idx: MyClips.list.length, result: "hand" });
+      lines();
     }
     start(900);
   }
@@ -311,8 +317,8 @@ const Maker = (() => {
   }
   const day = (t) => { const d = new Date(t); return Math.floor((t - d.getTimezoneOffset() * 60000) / 86400000); };
 
-  /** 누르기가 끝나면 바로 저장한다 — 대사를 쓰다 앱이 꺼져도 장면은 남는다 */
-  async function save() {
+  /** 저장하고 곧장 녹음실로 — 못 열면 장면 화면(거기서 고치기·녹음) */
+  async function save(how) {
     const here = UI.token(), shots = await stills();
     if (UI.token() !== here || !M) return;
     const last = MyClips.list[0], made = Date.now();
@@ -320,10 +326,14 @@ const Maker = (() => {
     M.meta = { id: `my${made}`, n, title: __t("내 장면 {0}", n), dur: M.len, w: M.w, h: M.h, from: M.media.from, lines: M.lines, stills: shots, bgm: M.media.pcm ? 0 : 1, made };
     const ok = await MyClips.create(M.meta, M.media);
     if (!ok) UI.toast(__t("저장 공간이 모자라요. 지금만 쓸 수 있어요"));
-    track("lines", { n: M.lines.length, idx: MyClips.list.length, result: ok ? "saved" : "temp" });
+    track("lines", { n: M.lines.length, idx: MyClips.list.length, result: ok ? "saved" : "temp", how });
     const gap = last ? day(made) - day(last.made) : 0;
     if (gap > 0 && !M.again) { M.again = 1; track("again", { n: gap }); }
-    if (UI.token() === here) lines();
+    if (UI.token() !== here) return;
+    const id = M.meta.id;
+    drop();
+    await record(id, "solo");
+    if (UI.token() === here) shelf(id);
   }
 
   /* ── 대사 — 한 줄 = 배역·듣기·글·지우기. 줄을 고르면 위 막대에서 양 끝을 끌어 시각을 맞춘다 ── */
@@ -340,10 +350,11 @@ const Maker = (() => {
       <div class="my-body ph-no-capture">${view(`<span class="chip my-time" id="myTime"></span>`)}
         <div class="my-track my-edit" id="track"></div>
         <div class="my-rows">${m.lines.map(row).join("")}
-          <button class="my-row my-bgm" data-act="bgm" role="switch" aria-checked="${!!m.bgm}"><b>${__t("배경음")}</b><span class="switch ${m.bgm ? "on" : ""}"><i></i></span></button></div>
+          <button class="my-row my-bgm" data-act="bgm" role="switch" aria-checked="${!!m.bgm}"><b>${__t("배경음")}</b><span class="switch ${m.bgm ? "on" : ""}"><i></i></span></button>
+          ${btn("redo", __t("다시 누르기"), "blue", "retry")}</div>
       </div>
-      <footer class="foot">${M.file ? btn("redo", __t("다시 누르기"), "ghost") : btn("back", __t("뒤로"), "ghost")}${btn("rec", __t("녹음 시작"), "gold", "mic")}</footer>`, {
-      back: () => shelf(m.id), redo: async (el) => { if (!M) return; el.setAttribute("aria-disabled", "true"); const here = UI.token(); await MyClips.remove(m.id); if (UI.token() === here) mark(); },
+      <footer class="foot">${btn("back", __t("뒤로"), "ghost")}${btn("rec", __t("녹음 시작"), "gold", "mic")}</footer>`, {
+      back: () => shelf(m.id), redo: () => { if (M) mark(); },
       role: (el) => { if (!M) return; const l = one(el.dataset.id); l.role = l.role === "r1" ? "r2" : "r1"; select(l.id); keep(); lines(l.id); },
       hear: (el) => { select(el.dataset.id); hear(); },
       del: (el) => { if (!M || m.lines.length < 2) return; m.lines = m.lines.filter((l) => l.id !== el.dataset.id); keep(); lines(); },
@@ -470,5 +481,5 @@ const Maker = (() => {
     const add = MyClips.able() ? `<button class="week-clip my-new" data-act="mynew"><span class="week-thumb"><img src="${IMG("cut4")}" alt=""></span><b>${__t("영상 고르기")}</b></button>` : "";
     return `<section class="week my-week"><div class="week-head"><b>${__t("내 장면")}</b></div><div class="week-row">${add}${own.map((m) => `<button class="week-clip" data-act="myscene" data-id="${m.id}"><span class="week-thumb"><img src="${IMG(m.id + "-0")}" alt=""></span><b>${UI.esc(m.title)}</b></button>`).join("")}</div></section>`;
   }
-  return { pick, take, save, shelf, entry, get draft() { return M; } };
+  return { pick, take, save, shelf, entry, edit, get draft() { return M; } };
 })();

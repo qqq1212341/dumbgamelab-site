@@ -461,7 +461,7 @@ html[lang="ja"] .gm .head-bar .plaque-title { font-size: clamp(15px, 4.8vw, 24px
   background:linear-gradient(#453593,#302465); color:#fff; padding:9px; border-radius:17px;
   box-shadow:0 2px 0 #180e3a,inset 0 0 0 2px #9484ed; }
 .gm .hub-card > img:first-child { width:100%; object-fit:cover; aspect-ratio:1.36; border-radius:10px; }
-.gm .hub-card span { min-width:0; overflow-wrap:anywhere; }
+.gm .hub-card span { min-width:0; overflow-wrap:anywhere; word-break:keep-all; text-wrap:balance; }
 .gm .hub-card b { color:#ffe174; font-size:19px; line-height:1.25; }
 .gm .hub-card small { display:block; margin-top:5px; font:700 14px/1.32 var(--font-body); color:#f3eeff; word-break:keep-all; }
 .gm .hub-card .ic { width:21px; height:21px; }

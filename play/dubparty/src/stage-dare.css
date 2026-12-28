@@ -1,0 +1,39 @@
+/* 더빙 파티 — 목소리 대결(js/dare.js): 넘기기 · 순위판 · 홈 소식 한 줄. 겹치기 없음(absolute 없음) */
+.gm.quick-result .result-tools:has(.btn-dare) { grid-template-columns: 11fr 9fr; }
+.gm.quick-result .result-tools:not(:has(.btn-dare)) { grid-template-columns: minmax(0, 1fr); }
+.gm .result-tools .btn span { line-height: 1.1; word-break: keep-all; }
+.gm .marquee-in .scene-hud .voice-chip { align-self: flex-start; display: flex; align-items: center; gap: 4px; min-height: 36px; padding-block: 4px; font-size: 14px; }
+.gm .voice-chip .ic { width: 20px; height: 20px; }
+.gm .dare-drop[hidden] { display: none; }
+.gm[data-screen="dare"] { grid-template-rows: auto minmax(0, 1fr) auto; }
+.gm[data-screen="dare"] .foot .btn { font-size: 17px; padding-inline: 8px; }
+.gm[data-screen="dare"] .foot .btn span { white-space: nowrap; }
+.gm .dare-send, .gm .dare-board { overflow-y: auto; scrollbar-width: none; gap: 10px; align-content: safe center; }
+.gm .dare-send > *, .gm .dare-board > * { justify-self: center; }
+.gm .dare-send .btn-xl, .gm .dare-board .btn-xl { width: 100%; }
+.gm .dare-send .room-box { width: 100%; padding: 12px 16px 14px; }
+.gm .dare-send .room-me .av { width: 96px; height: 96px; }
+.gm .dare-send .act-say, .gm .dare-board .act-say { color: #fff; opacity: 1; font-size: 18px; text-align: center; }
+.gm .dare-note { margin: 0; font: 400 14px/1.35 var(--bz-pop); color: #CFCBFF; text-align: center; text-wrap: balance; word-break: keep-all; }
+.gm .dare-wait { gap: 16px; }
+.gm .dare-msg { padding: 22px 18px; font: 400 20px/1.35 var(--bz-pop); color: var(--bz-ink); text-align: center; word-break: keep-all; }
+.gm .dare-rows { display: grid; gap: 7px; width: 100%; }
+.gm .dare-row { display: grid; grid-auto-flow: column; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding: 5px 10px 7px; text-align: left; border: 3px solid var(--bz-ink); border-radius: 16px; background: #fff; box-shadow: 0 2px 0 var(--bz-ink), inset 0 -4px 0 #D9D5F5; color: var(--bz-ink); font: 400 17px var(--bz-pop); }
+.gm .dare-row:active { transform: translateY(2px); }
+.gm .dare-row.me { background: #FFE58A; box-shadow: 0 2px 0 var(--bz-ink), inset 0 -4px 0 #F0B92A; }
+.gm .dare-row.on { background: #FF5A4E; color: #fff; box-shadow: 0 2px 0 var(--bz-ink), inset 0 -4px 0 #B3122A; }
+.gm .dare-row .av { width: 38px; height: 38px; }
+.gm .dare-row > .ic { width: 26px; height: 26px; }
+.gm .dare-rank { min-width: 16px; font: 400 20px var(--bz-pop); text-align: center; }
+.gm .dare-who { display: grid; gap: 4px; min-width: 0; }
+.gm .dare-who b { font: 400 17px/1.15 var(--bz-pop); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm .dare-who .act-bar { height: 12px; }
+.gm .dare-row strong { font: 400 18px var(--bz-pop); }
+.gm .dare-row.dare-news, .gm .dare-shelf .dare-row { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.gm .dare-row.dare-news { background: linear-gradient(180deg, #FF6A5E, #F2323A); color: #fff; box-shadow: 0 2px 0 var(--bz-ink), inset 0 -4px 0 #7E0A1C; }
+.gm .dare-shelf { display: grid; gap: 7px; }
+.gm .dare-cut { width: 58px; height: 38px; object-fit: cover; border: 2px solid var(--bz-ink); border-radius: 9px; }
+:lang(ja) .gm .dare-note, :lang(ja) .gm .dare-msg { word-break: normal; }
+.gm .btn[aria-busy="true"] { filter: saturate(.55); }
+.gm .dare-send .marquee.sm { width: 52%; }
+@media (max-height: 700px) { .gm .dare-send .marquee.sm, .gm .dare-board .marquee.sm { width: 58%; } .gm .dare-row { min-height: 50px; } }

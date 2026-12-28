@@ -59,7 +59,7 @@ Object.assign(Screens, {
     el.innerHTML = `<span class="tomorrow-art"><img src="${IMG(clip.cuts[0].img)}" alt=""><i>${UI.icon("play")}</i></span>`
       + `<span class="tomorrow-txt"><small>${__t('내일 무료 개봉')}</small><b>${UI.esc(__t(clip.title))}</b></span>`
       + (got ? `<span class="tomorrow-gem"><small>${__t('출석')}</small><span>${UI.icon("gem")}+${got}</span></span>` : "");
-    const here = UI.token(), img = root.querySelector(".marquee .scene"), chip = root.querySelector(".scene-hud .chip"), who = root.querySelector(".scene-hud .speaker");
+    const here = UI.token(), img = root.querySelector(".marquee .scene"), chip = root.querySelector(".scene-hud .chip"), who = root.querySelector(".scene-hud .speaker, .scene-hud .voice-chip");
     let on = false;
     const end = () => {
       if (UI.token() !== here || !on) return;

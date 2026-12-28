@@ -94,6 +94,8 @@ body:has(#screen[data-screen="booth"]) .toast { background: var(--bz-ink); box-s
 }
 .bz-hud .rec { background: var(--bz-rec); box-shadow: 0 2px 0 var(--bz-ink); animation: blink 1s steps(2) infinite; }
 .bz-hud .rec[hidden] { display: none; }
+.bz-hud .my-fix { min-height: 44px; margin: -2px 0 0 8px; }
+.screen.bz-on .my-fix { visibility: hidden; }
 .bz-hud .time { margin-left: auto; font-variant-numeric: tabular-nums; }
 
 /* 대본 카드 — 흰 카드 · 흐린 보라 위로 진한 남색이 원래 속도로 차오른다 · 아래에 원음 파형 */

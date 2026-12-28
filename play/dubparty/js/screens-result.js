@@ -24,7 +24,7 @@ Object.assign(Screens, {
     box.setAttribute("role", "button");
     box.setAttribute("aria-label", __t('다시 듣기'));
     box.insertAdjacentHTML("beforeend", `<span class="tap-ic">${UI.icon("speaker")}</span>`);
-    box.addEventListener("click", () => loop(true));
+    box.addEventListener("click", (e) => { if (!e.target.closest("[data-act]")) loop(true); });
     loop(false);
     Screens._loop = loop;   // 예고편(guest.js)이 끝나면 되돌린다
 
@@ -71,12 +71,13 @@ Object.assign(Screens, {
       funnelTrack("act_name", { act: a.id, fresh: a.fresh ? 1 : 0, have: a.have, clip: clip.id });
     });
 
-    /* 목소리 바꾸기 + 보내기 한 줄 — 큰 단추는 보내기 하나 */
+    /* 친구에게 넘기기 + 보내기 한 줄 — 금색은 보내기 하나. 목소리 바꾸기는 목소리가 나는 장면 위 작은 단추 */
     const tools = document.createElement("div");
     tools.className = "result-tools";
-    tools.innerHTML = `<button class="btn btn-ghost" data-act="edit">${UI.icon("mic")}<span>${__t('목소리 바꾸기')}</span></button>`;
+    box.querySelector(".scene-hud .speaker").outerHTML = `<button class="chip chip-btn chip-soft voice-chip" data-act="edit">${UI.icon("mic")}<span>${__t('목소리 바꾸기')}</span></button>`;
     $(".podiums").replaceWith(tools);
     tools.append($(".btn-send"));
+    Dare.button(tools, clip, tk);   // 혼자 한 판 뒤 친구에게 넘기는 길(dare.js)
 
     /* 다음 장면 — 상대가 던지는 말까지만. 내 대답은 녹음실에서 처음 본다 */
     const up = Game.nextQuickClip(clip), foot = $(".foot");

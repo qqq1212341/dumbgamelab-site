@@ -164,6 +164,7 @@ Object.assign(Screens, {
   },
 
   curtain() {
+    if (P.dare) return Dare.result();   // 목소리 대결 — 결과가 순위판이다
     Screens._loop = null;
     const rank = Party.ranking();
     const order = rank.length >= 3 ? [rank[1], rank[0], rank[2]] : rank.length === 2 ? [rank[1], rank[0]] : [rank[0]];
@@ -197,6 +198,7 @@ Object.assign(Screens, {
       again: () => Screens.premiere(0, true),
       next: () => Game.nextClip(),
       send: () => Screens.send(),
+      dare: () => Dare.send(),
       starter: () => Screens.shop(() => Screens.curtain(), "curtain"),
       ...Screens.offerActs(),
       /* 지우기 — 한 번 더 눌러야 지운다(되돌릴 수 없다) */

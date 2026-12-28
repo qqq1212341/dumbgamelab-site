@@ -129,6 +129,7 @@ const Net = (() => {
   }
 
   return {
+    api: API, ask,
     api: API,
     create: (profile, clip) => call("POST", "/v1/room", { ...profile, clip: clipBody(clip) }).then(enter),
     join: (c, profile) => { code = c; return call("POST", `/v1/room/${c}/join`, { ...profile, key: keyFor(c) }).then(enter); },

@@ -37,5 +37,5 @@ const REVIEW = (() => {
       return r;
     };
   }
-  return { afterResult, watchShare };
+  return { afterResult, watchShare, saved: () => ask("share") };
 })();

@@ -81,9 +81,20 @@ Object.assign(Screens, {
       if (P.mode === "room") return RoomPlay.leave();
       if (k) return Screens.booth(i, k - 1);
       if (P.adlib) return Adlib.menu(P.adlib.original);
+      if (P.dare) return Dare.board({ ...P.dare, tk: null });
       if (P.quick) return Game.home();
+      if (clip.my && !clip.pub) return Maker.shelf(clip.id);   // 고치기·이름·지우기가 있는 자리
       if (solo) return Screens.clips();
       Screens.handoff(i);
+    }
+
+    /* 알아서 찾은 줄이 안 맞으면 여기서 고친다(첫 녹음 전에만) */
+    if (clip.my && !clip.pub && solo && !k && !take) {
+      const fix = document.createElement("button");
+      fix.className = "chip chip-btn chip-soft my-fix";
+      fix.textContent = __t("고치기");
+      fix.addEventListener("click", () => { if (!recording) { Scene.stop(); Maker.edit(clip.id); } });
+      UI.root().querySelector(".bz-hud").append(fix);
     }
 
     if (P.adlib) {

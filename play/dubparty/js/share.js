@@ -1,6 +1,6 @@
 "use strict";
 /* 더빙 파티 — 퍼지는 고리: 보낸 링크에 자리(방·이어 더빙·장면)와 초대 코드를 싣고, 받은 사람을 붙여 넣기 없이 그 자리로 데려간다.
- *   링크 = /go/share/dubparty/?ref=<초대 코드>&room=ABCD | relay=200[#say=<첫 대사>] | clip=<장면> — 자리가 있으면 웹 판, 없으면 스토어(social/promo/golinks SHARE_ACC).
+ *   링크 = /go/share/dubparty/?ref=<초대 코드>&room=ABCD | relay=200[#say=<첫 대사>] | clip=<장면> | dare=<목소리 대결> — 자리가 있으면 웹 판, 없으면 스토어(social/promo/golinks SHARE_ACC).
  *   들어오는 길 셋 — ① 웹 판 주소 ② 앱 링크(@capacitor/app) ③ 설치 뒤 첫 실행의 Play 리퍼러(utm_content=코드 · utm_term=room.ABCD).
  *   ②의 인텐트 필터·Associated Domains = core/tools/store/inject-app-links.js · ③의 플러그인 = inject-install-referrer.js(app sync 가 심는다). 없는 옛 껍데기에선 조용히 건너뛴다.
  * 보상은 여기서 안 준다 — 코드만 넣고, 성사는 서버가 센다(invite.js). */
@@ -9,14 +9,14 @@ const Links = (() => {
     play: "https://play.google.com/store/apps/details?id=" + SHOP.bundle,
     ios: "https://apps.apple.com/app/id6845386659?pt=128957953",
   };
-  const KINDS = { room: /^[A-Z]{4}$/, relay: /^[0-9][0-5][0-3]$/, clip: /^[a-z][a-z0-9_-]{1,23}$/ };
+  const KINDS = { room: /^[A-Z]{4}$/, relay: /^[0-9][0-5][0-3]$/, clip: /^[a-z][a-z0-9_-]{1,23}$/, dare: /^[A-HJ-NP-Z2-9]{10}$/ };
   const cap = () => { const c = window.Capacitor; return c && c.isNativePlatform && c.isNativePlatform() ? c : null; };
   let from = null;   // 나를 데려온 링크 — 웹 손님이 설치할 때 그대로 넘긴다
   let last = { url: "", at: 0 };
   const LAUNCH = "dubparty_launch_url";
 
   const ref = () => { try { return (window.DGLInvite && window.DGLInvite.myCode()) || ""; } catch (e) { return ""; } };
-  /** 보낼 링크 — at = { room } | { relay, say } | { clip } | {} */
+  /** 보낼 링크 — at = { room } | { relay, say } | { clip } | { dare } | {} */
   function url(at = {}) {
     const q = new URLSearchParams();
     if (ref()) q.set("ref", ref());
@@ -59,6 +59,7 @@ const Links = (() => {
       return true;
     }
     if (t.kind === "relay") return Relay.receive(t.at, t.say, Game.home);
+    if (t.kind === "dare") { Dare.open(t.at); return true; }
     const clip = CLIPS.find((c) => c.id === t.at);
     if (!clip) return false;
     gift(clip);

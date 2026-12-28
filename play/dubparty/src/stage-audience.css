@@ -166,3 +166,13 @@
 }
 .gm[data-screen="curtain"]:not(.quick-result) .foot .btn { min-width: 0; padding-inline: 8px; gap: 6px; font-size: clamp(14px, 4.4vw, 20px); white-space: nowrap; }
 .gm[data-screen="curtain"]:not(.quick-result) .foot .btn .ic { width: 24px; height: 24px; flex: none; }
+/* 굽는 화면 = 구워지는 9:16 영상을 그대로 · 다 구우면 깔린 앱 단추 줄(js/export-send.js) */
+.gm[data-screen="save"] .body:has(.reel:not([hidden])) { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
+.gm .reel { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; min-height: 0; height: 100%; }
+.gm .reel[hidden] { display: none; }
+.gm .reel > * { height: 100%; min-height: 0; width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; border: 3px solid var(--bz-ink); }
+.gm .app-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; width: 100%; }
+.gm .app-to { display: grid; justify-items: center; align-content: start; gap: 6px; min-height: 86px; padding: 4px 0; color: #fff; }
+.gm .app-to:active { transform: translateY(2px); }
+.gm .app-to img, .gm .app-to .ic { width: 58px; height: 58px; }
+.gm .app-to b { width: 100%; font: 400 15px/1.15 var(--bz-pop); text-align: center; overflow-wrap: anywhere; }

@@ -1,10 +1,11 @@
 "use strict";
 /* 더빙 파티 — 손님 영상 읽기. 전부 이 폰 안에서(서버 0).
- * 고른 파일이 작으면(40MB 이하) 원본을 그대로 둔다 — 자르기는 시작 초만 적는다. 크면 고른 구간만 한 번 돌려 작은 영상으로 다시 담는다(구간 길이만큼 걸린다).
- * 소리 = 파일을 통째로 풀어 구간만 모노로 자른다. 못 풀거나(코덱) 너무 긴 영상이면 구간을 한 번 돌려 받아 적는다.
+ * 원본을 그대로 둔다(자르기는 시작 초만 적는다) — 40MB 까지는 고르자마자 메모리로 읽고, 150MB 까지는 파일째 저장소에 넣는다.
+ * 더 크거나 못 읽는 파일이면 고른 구간만 한 번 돌려 작은 영상으로 다시 담는다(구간 길이만큼 걸린다).
+ * 소리 = 그 구간의 소리 조각만 꺼낸다(my-mp4.js). 모르는 꼴이면 통째로 풀어 자르고, 그것도 안 되면 구간을 한 번 돌려 받아 적는다.
  * 회전 표시(세로로 찍은 영상)는 <video> 가 세워 주므로 크기는 늘 videoWidth·videoHeight 로만 읽는다. */
 const MyMedia = (() => {
-  const KEEP = 40 * 1024 * 1024, LONG = 240, SIDE = 1280;
+  const KEEP = 40 * 1024 * 1024, HOLD = 150 * 1024 * 1024, LONG = 240, SIDE = 1280;
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
   /** 이벤트 하나를 기다린다 — 안 오면 false */
   const once = (el, name, ms) => new Promise((ok) => {
@@ -114,19 +115,23 @@ const MyMedia = (() => {
     }
   }
 
-  /** 고른 구간 → 저장할 것 { video, type, from, pcm, rate } · 실패 null */
-  async function prep({ file, url, watched, from, len, dur, alive, onProgress }) {
-    const small = file.size <= KEEP, silent = hasSound(watched) === false;
-    let pcm = null, rate = 48000;
-    if (small && !silent && dur <= LONG) {
-      const all = await AudioKit.decodeBlob(file);
-      if (!alive()) return null;
-      if (all) { pcm = mono(all, from, len); rate = all.sampleRate; }
+  /** 고르자마자 읽어 둔다 — 사진 선택기가 준 파일은 나중에 읽으면 NotReadableError 로 막히는 폰이 있다(12-29 실측 60명 중 5명). 못 읽으면 null */
+  const grab = (file) => (file.size <= KEEP ? file.arrayBuffer().catch(() => null) : Promise.resolve(null));
+
+  /** 고른 구간 → 저장할 것 { video, type, from, pcm, rate } · 실패 null. raw = grab 의 약속 */
+  async function prep({ file, raw, url, watched, from, len, dur, alive, onProgress }) {
+    const bytes = await raw, type = file.type || "video/mp4", src = bytes ? new Blob([bytes], { type }) : file;
+    let heard = hasSound(watched) === false ? { pcm: null, rate: 48000 } : await MyMp4.sound(src, from, len);
+    if (!heard && bytes && dur <= LONG && alive()) {
+      const all = await AudioKit.decodeBlob(src);
+      if (all) heard = { pcm: mono(all, from, len), rate: all.sampleRate };
     }
-    if (small && (pcm || silent)) return box(await file.arrayBuffer(), file.type || "video/mp4", from, pcm, rate);
-    const shot = await shoot({ url, from, len, pic: !small, alive, onProgress });
     if (!alive()) return null;
-    if (small) return box(await file.arrayBuffer(), file.type || "video/mp4", from, shot && shot.pcm, shot ? shot.rate : rate);   // 소리만 못 받았으면 소리 없는 장면
+    const keep = bytes || (heard && file.size <= HOLD ? file : null);   // 소리를 꺼냈다 = 읽히는 파일이다
+    if (keep && heard) return box(keep, type, from, heard.pcm, heard.rate);
+    const shot = await shoot({ url, from, len, pic: !keep, alive, onProgress });
+    if (!alive()) return null;
+    if (keep) return box(keep, type, from, shot && shot.pcm, shot ? shot.rate : 48000);   // 소리만 못 받았으면 소리 없는 장면
     return shot && box(await shot.film.arrayBuffer(), shot.film.type, 0, shot.pcm, shot.rate);
   }
   /** 공개용으로 작게 굽는다 — 긴 변 960 · mp4 만(서버가 그것만 받는다) · 대사 글·더빙 없이 영상과 원래 소리만. 못 구우면 null */
@@ -158,5 +163,5 @@ const MyMedia = (() => {
     if (pcm) for (let i = 0; i < pcm.length; i += 7) top = Math.max(top, Math.abs(pcm[i]));
     return { video, type, from, pcm: top > 0.001 ? pcm.buffer : null, rate };
   }
-  return { player, probe, seek, frame, prep, pack, wait };
+  return { player, probe, seek, frame, mono, grab, prep, pack, wait };
 })();

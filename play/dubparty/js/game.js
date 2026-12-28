@@ -145,14 +145,16 @@ const funnelTrack = (n, p) => { try { window.DGL && window.DGL.track(n, p || {})
 const Game = {
   home() { Screens.home(); },
   clips(mode) { Party.create(mode); Screens.clips(); },
-  async quick(clip, auto = false) {
+  async quick(clip, auto = false, dare = null) {   // dare = 목소리 대결에 답하는 판(dare.js)
     const here = UI.token();
     /* 상대 원음을 받는 동안엔 판(P)을 안 바꾼다 — 그 사이 커튼콜 «목소리 바꾸기»가 빈 배역 판으로 녹음실을 열어
        linesOf(0)[0] 이 undefined → screens-booth «reading 'role'»(지문 c784572687aa8968). 다 받은 뒤 한 번에 갈아 끼운다 */
     const got = { clip };
     const quick = await Party.partners(got);
     if (UI.token() !== here) return;
+    if (dare && !quick) { UI.toast(__t('다시 시도')); return; }   // 상대 원음을 못 받았다 — 순위판에 그대로 둔다
     const p = Party.create("solo");
+    p.dare = dare;
     p.clip = clip;
     p.partners = got.partners;
     p.quick = quick;
@@ -275,6 +277,7 @@ async function boot() {
   window.DGL && (window.DGL.ctx = () => ({ screen: UI.root().dataset.screen, mode: P && P.mode, clip: clipTag(P && P.clip), plays: state.plays }));
   if (!await Links.arrive()) Hub.start();   // 받은 링크·설치 리퍼러면 그 방·그 이어 더빙·그 장면으로 바로(share.js)
   Links.listen();
+  Dare.check();   // 내가 넘긴 대결에 답장이 왔나
 }
 window.addEventListener("DOMContentLoaded", boot);   // daily.js(Game·Screens 에 얹는 층)까지 읽은 뒤
 
