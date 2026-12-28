@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"pcbangalba","build":"c357f4d9e3","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"pcbangalba","build":"99dc8367f2","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -14,6 +14,7 @@
   var C = window.Capacitor;
   var native = !!(C && C.isNativePlatform && C.isNativePlatform());
   if (!CFG.game || /^(localhost|127\.|192\.168\.)/.test(location.hostname) && !native) return; /* 로컬 미리보기는 안 보낸다 */
+  if (!native && typeof navigator !== "undefined" && navigator.webdriver === true) return; /* 자동 조종 브라우저(배포 점검·촬영)는 플레이어가 아니다 — 판 수를 부풀리고 수집 서버 하루 한도를 먹는다(2026-12-27). 앱 웹뷰(실기기 QA)는 그대로 */
   var URL_ = "https://e.dumbgamelab.com";
   var plat = C && C.getPlatform ? C.getPlatform() : "web";
   var ver = String(CFG.build || "").replace(/^[a-z]+:/, "") || "?";
@@ -123,7 +124,7 @@
    * 그래서 앞/뒤는 네이티브 가드(DglCrashGuard)가 파일로 적고 페이지가 뜨면 prevEnd(끝, 사유)로 알려 준다 — 그때까지 보내지 않고 기다린다.
    * bg(뒤로 간 뒤 죽음)·gone(렌더러 죽음 — 가드가 이미 보냈다)은 버린다. 가드 없는 옛 판은 답이 없으니 기다린 뒤 예전처럼 보낸다. */
   var held = null, heldT = 0;
-  function prevEnd(end, why, dev, st, timedOut, mem) {
+  function prevEnd(end, why, dev, st, timedOut, mem, flow) {
     if (!held) return;
     var o = held; held = null; clearTimeout(heldT);
     /* same = 같은 프로세스에서 액티비티만 다시 만들어진 판 — 앞 페이지는 프로세스와 함께 죽지 않았다(t-261103-xdg6) */
@@ -137,6 +138,9 @@
      * 몇 초는 «지각 230»으로 남는데 그 틈에 최근 앱에서 밀어 끄거나 제조사 정리가 시그널(사유 2)로 끄면 파일은 아직 fg 다(방구석뽑기왕 1.0.6 · t-261031-joyz) */
     var imp = /importance (\d+)/.exec(why || "");
     if (/exit reason (10|11|15|16) /.test(why || "") || (imp && +imp[1] > 200)) return;
+    /* 샤오미(MIUI·HyperOS)는 최근 앱에서 밀어 끄기·한 번에 정리를 사유 13(OTHER)과 제 이름으로 적는다 — 샤오미 문서의 «사용자가 직접 끔» 일곱 가지다
+     * (dev.mi.com pId=1607 · 발열·전력 AutoThermalKill·AutoPowerKill 은 아니다). 레이저 태그 1.0.0 220333QAG «SwipeUpClean» · t-261227-6364 · 판정 쪽 = severity.USER_CLEAN */
+    if (/exit reason 13 .*\b(OneKey|Force|Garbage|LockScreen|Game|Optimization|SwipeUp)Clean\b/.test(why || "")) return;
     /* OS 기록이 없는 판인데 그 뒤 기기가 다시 켜졌거나 앱이 깔렸다 — 앱이 죽은 게 아니다(가드가 «지난 판 뒤»를 붙인다 · t-261026-bqri) */
     if (/지난 판 뒤 (기기 재부팅|앱 설치·업데이트)/.test(why || "")) return;
     /* 사유 줄 없이 보내지 않는다 — 빈 기록 한 장은 메모리 부족·강제 종료·진짜 크래시를 못 가른다(주유소 1.0.0 빵부스러기 0칸 · t-261103-xdg6).
@@ -146,6 +150,8 @@
     /* 지난 판 마지막 메모리(안드로이드 가드 — 앞 화면 3초마다) · 10 이하는 OS 사유가 없어 이 줄이 메모리 회수와 크래시를 가른다(삐죽랜드 1.0.17 API 25 · t-261125-fj1i) */
     /* 꼬리 «· 페이지 T+Ns | 페이지 안 뜸 · 끝 <마지막 네이티브 사건>» = 부팅 중에 죽었나 — 100자에서 자르면 꼬리가 잘린다(주유소 1.0.21 T+6s · t-261207-uvys) */
     if (mem) o.b.push("지난 판 메모리 " + String(mem).slice(0, 180));
+    /* 지난 판이 몇 초 살았고 웹뷰·페이지가 어디까지 갔고 액티비티가 어떻게 닫혔나 — 수집 서버가 한 줄을 120자에서 자르니 제 줄로 싣는다(t-261226-zxoq) */
+    if (flow) o.b.push("지난 판 흐름 " + String(flow).slice(0, 110));
     /* ANR(사유 6) = 앞 화면에서 메인 스레드가 5초 넘게 막혀 OS 가 «앱 응답 없음»으로 끈 판 — 메모리 부족·웹뷰 죽음과 다른 병이다.
      * 가드가 OS ANR 기록에서 읽은 main 스레드 스택을 주면 그 스택으로 따로 묶는다(맨 위 우리·SDK 프레임이 지문 · 한 번뿐인 인생 1.0.6 · t-261026-u4zq) */
     if (/exit reason 6 /.test(why || "")) {
@@ -209,7 +215,7 @@
     if (native && (plat === "android" || plat === "ios")) {
       held = ab;
       /* 가드에게 직접 묻는다(DglCrashAsk) — onPageFinished 밀어 주기만 믿으면 UI 스레드가 늦은 판은 20초 뒤 사유 없이 나갔다(빵 합치기 1.0.7 · t-261113-3rvz) */
-      var askGuard = function () { try { var A = window.DglCrashAsk, j = A && A.prevEnd && A.prevEnd(); if (j) { var a = JSON.parse(j); prevEnd(a[0], a[1], a[2], a[3], false, a[4]); } } catch (e) { /* 밀어 주기를 기다린다 */ } };
+      var askGuard = function () { try { var A = window.DglCrashAsk, j = A && A.prevEnd && A.prevEnd(); if (j) { var a = JSON.parse(j); prevEnd(a[0], a[1], a[2], a[3], false, a[4], a[5]); } } catch (e) { /* 밀어 주기를 기다린다 */ } };
       askGuard();
       var noAnswer = function () { askGuard(); prevEnd("?", "", "", "", true); };
       heldT = setTimeout(noAnswer, 90000);
@@ -302,6 +308,25 @@
     this.lineTo(x, y + tl); this.arcTo(x, y, x + tl, y, tl); this.closePath();
   }
   ['CanvasRenderingContext2D', 'OffscreenCanvasRenderingContext2D', 'Path2D'].forEach(function (n) { if (window[n]) def(window[n].prototype, 'roundRect', roundRect); });
+  /* 투명도 붙은 색 #rrggbbaa·#rgba(Chrome 62) — 옛 웹뷰는 addColorStop 이 SyntaxError 로 프레임째 죽고, fillStyle 등은 조용히 앞 색으로 칠한다
+   * (도트혈맹 1.0.39 fieldLight.ts · t-261226-u6z4). 못 읽는 판만 캔버스로 가는 색을 rgba() 로 풀어 넘긴다(스타일시트 색은 못 고친다) */
+  if (window.CSS && window.CSS.supports && !window.CSS.supports('color', '#01020304')) {
+    var hexA = function (c) {
+      var m = typeof c === 'string' && /^\s*#([0-9a-f]{8}|[0-9a-f]{4})\s*$/i.exec(c);
+      if (!m) return c;
+      var h = m[1].length === 4 ? m[1].replace(/./g, '$&$&') : m[1], n = function (i) { return parseInt(h.substr(i, 2), 16); };
+      return 'rgba(' + n(0) + ',' + n(2) + ',' + n(4) + ',' + Math.round(n(6) / 255 * 1000) / 1000 + ')';
+    };
+    var GP = window.CanvasGradient && window.CanvasGradient.prototype, stop = GP && GP.addColorStop;
+    if (stop) GP.addColorStop = function (o, c) { return stop.call(this, o, hexA(c)); };
+    ['CanvasRenderingContext2D', 'OffscreenCanvasRenderingContext2D'].forEach(function (n) {
+      var P = window[n] && window[n].prototype;
+      if (P) ['fillStyle', 'strokeStyle', 'shadowColor'].forEach(function (k) {
+        var d = Object.getOwnPropertyDescriptor(P, k);
+        if (d && d.set && d.configurable) Object.defineProperty(P, k, { configurable: true, enumerable: d.enumerable, get: d.get, set: function (v) { d.set.call(this, hexA(v)); } });
+      });
+    });
+  }
   /* getTransform(Chrome 68) — 옛 웹뷰는 첫 프레임에서 «ctx.getTransform is not a function»(머지 스탬피드 2.0.8 render.js layer · t-261126-0l83).
    * 없는 판만 변환 함수를 감싸 행렬을 직접 센다 · 캔버스 크기가 바뀌면(브라우저가 변환을 초기화한다) 단위 행렬로 돌아간다.
    * setTransform(행렬 객체) 꼴도 옛 판은 못 받으니 여섯 숫자로 풀어 넘긴다 */
@@ -529,7 +554,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"c357f4d9e3","game":"pcbangalba","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}],"install":{"game":"pcbangalba","ios":"https://apps.apple.com/app/id6779939467","play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.pcbangalba","pt":"128957953","qr":"install-qr.svg","qrFile":"marketing/web/install-qr.svg"}};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"99dc8367f2","game":"pcbangalba","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}],"install":{"game":"pcbangalba","ios":"https://apps.apple.com/app/id6779939467","play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.pcbangalba","pt":"128957953","qr":"install-qr.svg","qrFile":"marketing/web/install-qr.svg"}};</script>
 <meta name="description" content="망해가던 삼촌네 골목 PC방, 이젠 당신 것입니다. 기물을 놓고 알바를 뽑아 전국 1등 PC방으로. · Your uncle's failing back-alley internet cafe is yours now. Place gear, hire staff, play free in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PC방 키우기 · Internet Cafe: Idle Tycoon">
@@ -690,7 +715,7 @@
       font-display: block;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-D94hDaSU.js"></script>
+  <script type="module" crossorigin src="./assets/index-B2gf5FJ_.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
