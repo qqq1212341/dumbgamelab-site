@@ -2,7 +2,7 @@
 <html lang="en" data-feedback="menu">
   <head>
     <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"tofudodge","build":"2113e1b0cc","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"tofudodge","build":"ed3477e27a","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -382,6 +382,28 @@
       return a.__dglFinished;
     } });
   }
+  /* getAnimations(Chrome 84·iOS 14) — 옛 웹뷰는 el.animate() 는 되는데 «getAnimations is not a function»(정리왕 house.ts 집 칸 뒤집기 · t-261228-v6ph).
+   * animate() 를 감싸 요소마다 적어 두고 살아 있는 것(도는 중·멈춤·끝났지만 fill 로 남은 것)만 돌려준다.
+   * ★ CSS 애니메이션·전환은 못 센다(목록에 없을 뿐 죽지는 않는다) */
+  var EP = window.Element && window.Element.prototype;
+  if (EP && !EP.getAnimations) {
+    var live = function (el) {
+      return el.__dglAnims = (el.__dglAnims || []).filter(function (r) { var s = r.a.playState; return s !== 'idle' && (s !== 'finished' || r.keep); });
+    };
+    var animate = EP.animate;
+    if (animate) EP.animate = function (frames, opt) {
+      var a = animate.apply(this, arguments), fill = opt && opt.fill;
+      live(this).push({ a: a, keep: fill === 'forwards' || fill === 'both' });
+      return a;
+    };
+    var list = function (el) { return live(el).map(function (r) { return r.a; }); };
+    def(EP, 'getAnimations', function (o) {
+      var out = list(this);
+      if (o && o.subtree) Array.prototype.forEach.call(this.querySelectorAll('*'), function (c) { out = out.concat(list(c)); });
+      return out;
+    });
+    if (window.Document) def(window.Document.prototype, 'getAnimations', function () { return this.documentElement ? this.documentElement.getAnimations({ subtree: true }) : []; });
+  }
 })();
 </script>
 <script id="dgl-posthog-cfg">/* DGL PostHog 층(GA 옆 두 번째 싱크) — 굽는 도구가 index.html <head> 앞쪽(오류 수집기 바로 뒤)에 심는다. SOT = core/docs/tracking-playbook.md «PostHog»
@@ -554,7 +576,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"2113e1b0cc","game":"tofudodge"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"ed3477e27a","game":"tofudodge"};</script>
 <meta name="description" content="You are the tofu. The chef is your friend. · 두부가 되어 친구의 칼을 피한다 · 豆腐になって友だちの包丁をよける">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tofu Dodge">
@@ -584,8 +606,8 @@
     <script src="js/audio-env.js"></script>
     <script src="js/splash.js"></script>
     <script src="js/analytics.js"></script>
-    <script type="module" crossorigin src="./assets/index-BPwzpAOj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-QzdJkCI-.css">
+    <script type="module" crossorigin src="./assets/index-CW0xtSP0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BI25ExLB.css">
   </head>
   <body>
     <div id="app"></div>
