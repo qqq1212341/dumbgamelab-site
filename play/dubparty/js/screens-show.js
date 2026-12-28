@@ -8,6 +8,7 @@ Object.assign(Screens, {
     const room = P.mode === "room" && !replay;   // 친구 폰 — 모든 폰이 같이 돌고 막이 끝나면 저절로 넘어간다
     const clip = P.clip;
     const acts = Party.acts();
+    let cancelResume;
     UI.show("premiere", `
       ${UI.plaque(__t('시사'))}
       ${P.auto ? "" : UI.steps(3)}
@@ -29,6 +30,7 @@ Object.assign(Screens, {
         if (P.quick) return Screens.booth(0, 0);
         Screens.greenroom();
       },
+      onLeave: () => { if (cancelResume) cancelResume(); },
       again: () => Screens.premiere(k, replay, 0),
       go: () => next(),
     });
@@ -51,9 +53,15 @@ Object.assign(Screens, {
     if (punch) cueOf(clip, punch).then((c) => { cue = c; });
     const next = () => (k + 1 < acts ? Screens.premiere(k + 1, replay) : replay ? Screens.curtain() : Game.afterPremiere());
     const here = UI.token();
-    Scene.play(clip, from, clip.dur, {
+    let position = from;
+    const play = () => Scene.play(clip, position, clip.dur, {
       img, sounds,
       onTick: (t) => {
+        if (t > position && !state.plays && !replay && !P.firstPlayback) {
+          P.firstPlayback = true;
+          funnelTrack("first_playback", { mode: P.mode });
+        }
+        position = t;
         timeTag.textContent = `${UI.fmt(t)} / ${UI.fmt(clip.dur)}`;
         fill.style.width = `${((t - from) / (clip.dur - from)) * 100}%`;
         const line = clip.lines.find((l) => t >= l.start - 0.1 && t <= l.end + 0.2);
@@ -87,8 +95,21 @@ Object.assign(Screens, {
         if (punch) Audience.set("clap");
         if (room) setTimeout(() => { if (UI.token() === here) next(); }, 1200);
       },
-      onAbort: () => document.getElementById("goBtn").removeAttribute("aria-disabled"),
+      onAbort: () => {
+        // 앱을 내리면 장면과 소리가 함께 끊긴다. 혼자 볼 때는 같은 지점부터 이어 본다.
+        if (P.mode !== "solo" || !window.DGL_PAUSE || !DGL_PAUSE.paused()) {
+          document.getElementById("goBtn").removeAttribute("aria-disabled");
+          return;
+        }
+        cancelResume = DGL_PAUSE.on(paused => {
+          if (paused) return;
+          cancelResume();
+          cancelResume = null;
+          if (UI.token() === here) play();
+        });
+      },
     });
+    play();
 
     /** 내 대사 자막 — 녹음에서 말이 난 구간에 맞춰 낱말이 나온다 */
     function speak(line, t) {
@@ -152,6 +173,7 @@ Object.assign(Screens, {
       return __t('<div class="podium p{0}">\n        {1}\n        {2}\n        <span class="rank">{3}등</span>\n        {4}\n        <b>{5}</b>\n        <span class="role-small">{6}</span>\n        <div class="bar bar-sm"><i style="width:{7}%"></i></div>\n        <span class="timing">타이밍 {8}%</span>\n        {9}\n      </div>', m, m === 1 ? `<img class="trophy" src="${IMG("ic-trophy")}" alt="">` : "", UI.av(r.p, "lg"), m, m === 1 ? `<span class="best">BEST VOICE</span>` : "", UI.esc(r.p.name), (P.quick ? [P.clip.lines[P.clip.lines.length - 1].role] : Party.rolesOf(r.i)).map((id) => UI.esc(Party.role(id).name)).join(" · "), r.timing, r.timing, P.mode === "solo" ? "" : __t('<span class="votes">{0}표</span>', r.votes));
     }).join("");
     /* 큰 단추는 «보내기» 하나 — 다시 보기·다음은 그 아래 단추 */
+    let cancelNext;
     UI.show("curtain", `
       ${UI.plaque(__t('커튼콜'))}
       <div class="body">
@@ -170,6 +192,7 @@ Object.assign(Screens, {
           : Net.me === 0 ? __t('<button class="btn btn-blue" data-act="again2">{0}<span>방으로</span></button>', UI.icon("next"))
           : __t('<span class="score-chip wait-chip">방장이 다음 판을 열어요</span>')}
       </footer>`, {
+      onLeave: () => { if (cancelNext) cancelNext(); },
       edit: () => Screens.booth(0,0),
       again: () => Screens.premiere(0, true),
       next: () => Game.nextClip(),
@@ -184,7 +207,7 @@ Object.assign(Screens, {
     Screens.sendShown();
     Screens.curtainAttend(UI.root());   // 출석 띠(daily.js) — 오늘 몫·내일 몫
     if (P.dub) return;
-    Screens.autoNext();   // 첫 결과 뒤 둘째 판으로(guest.js)
+    cancelNext = Screens.autoNext();   // 첫 결과 뒤 둘째 판으로(guest.js)
     REVIEW.afterResult(state.plays);
     /* 복귀 알림 — 이 판을 «내 기록»으로 남긴다. 허락은 둘째 결과부터 묻는다(notify.js shouldAsk) */
     if (NOTIFY) { NOTIFY.remember(); const here = UI.token(); setTimeout(() => { if (UI.token() === here) NOTIFY.ask("show_done"); }, 1200); }

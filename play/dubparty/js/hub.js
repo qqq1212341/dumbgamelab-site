@@ -74,10 +74,11 @@ const Hub = (() => {
         if(started) cancel();
         return;
       }
-      if(started || !img.complete || !img.naturalWidth) return;
+      if(FELL || started || !img.complete || !img.naturalWidth) return;
       timer=setTimeout(()=>{
         if(done || !img.isConnected || document.hidden || Scene.playing()) return;
         started=true;
+        if(window.__DGL_CRASH && __DGL_CRASH.crumb) __DGL_CRASH.crumb("홈 자동 재생");   // 여기서 꺼지면 다음 오류 기록이 말해 준다
         button.innerHTML=UI.icon("speaker");
         Scene.play(c,0,c.dur,{img,onEnd:cancel,onAbort:cancel});
       },3000);

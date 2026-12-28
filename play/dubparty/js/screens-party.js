@@ -35,7 +35,7 @@ Object.assign(Screens, {
     const cards = (next ? '<div class="pack-head"><b>' + __t('다음 촬영 · 미촬영') + '</b></div>' + suggestion : "") + openPacks.map((pk) => head(pk, listOf(pk).length) + listOf(pk).map(card).join("")).join("")
       + (shut.length ? __t('<div class="pack-head"><b>더 많은 팩</b><span>{0}팩</span></div>{1}', shut.length, shut.map(fold).join("")) : "");
     UI.show("clips", __t('\n      {0}\n      <div class="body scroll">{1}</div>\n      <footer class="foot"><button class="btn btn-ghost" data-act="back">홈</button></footer>', UI.plaque(__t('클립 고르기')), cards), {
-      pick: (el) => Game.pickClip(CLIPS[+el.dataset.i]),
+      pick: (el) => Game.film(CLIPS[+el.dataset.i]),
       locked: (el) => Screens.pack(el.dataset.pack, () => Screens.clips()),
       back: () => Hub.back(),
     });

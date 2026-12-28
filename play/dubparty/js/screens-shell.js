@@ -200,7 +200,7 @@ Object.assign(Screens, {
       back: () => done(false),
       preview: () => preview(),
       /* 체험 1편 — 잠긴 채로 바로 한 판 */
-      trial: () => { const c = CLIPS.find((x) => x.id === tid); if (typeof P === "undefined" || !P || P.mode === "room") Party.create("solo"); Game.pickClip(c); },
+      trial: () => { const c = CLIPS.find((x) => x.id === tid); Game.film(c); },
       ad: async () => { const here = UI.token(); if (await ADS.rewarded("pack_day")) { Shop.dayPack(p.id); if (UI.token() === here) owned(true); } },
       gems: (el) => { if (el.dataset.busy) return; el.dataset.busy = 1; if (Shop.buyPack(p.id)) owned(false); else delete el.dataset.busy; },
       vip: () => Screens.shop(() => (Shop.open(p) ? done(true) : Screens.pack(p.id)), "pack"),
@@ -234,7 +234,7 @@ Object.assign(Screens, {
       const foot = r.querySelector(".pack-foot");
       foot.innerHTML = `<button class="btn btn-gold btn-wide next-film" data-act="film" data-id="${nxt.id}"><span class="next-thumb"><img src="${IMG(nxt.cuts[0].img)}" alt=""></span><span class="next-txt"><small>${__t('다음 촬영')}</small><b>${UI.esc(nxt.title)}</b></span>${UI.icon("mic")}</button>
         <button class="btn btn-ghost" data-act="list">${__t('대본 목록')}</button>`;
-      acts.film = (el) => { const c = CLIPS.find((x) => x.id === el.dataset.id); if (!c) return; if (typeof P === "undefined" || !P || P.mode === "room") Party.create("solo"); Game.pickClip(c); };
+      acts.film = (el) => { const c = CLIPS.find((x) => x.id === el.dataset.id); if (c) Game.film(c); };
       acts.list = () => done();
       acts.back = () => done();
     }

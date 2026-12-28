@@ -53,6 +53,12 @@ const Dubs = (() => {
     if (!clip || UI.token() !== here) return;
     const takes = await Promise.all(d.takes.map(async (t) => Object.fromEntries(await Promise.all(
       Object.entries(t).map(async ([k, v]) => [k, { buffer: AudioKit.voice(await AudioKit.decodeBlob(new Blob([v.data], { type: v.type })), v.effect), recAt: v.recAt, score: v.score }])))));
+    if (UI.token() !== here) return;
+    // 한 줄이라도 못 읽었으면 원본을 남기고 같은 카드에서 다시 시도한다.
+    if (takes.some((t) => Object.values(t).some((k) => !k.buffer))) {
+      UI.toast(__t('다시 시도'));
+      return;
+    }
     const partner = { clip };
     if (d.quick && !await Party.partners(partner)) { UI.toast(__t('다시 시도')); return; }
     if (UI.token() !== here) return;

@@ -88,12 +88,14 @@ const AudioKit = (() => {
     return Math.max(0, Math.min(1, (10 * Math.log10(s / METER + 1e-9) + 45) / 37));   // -45dB 아래 = 조용함(방 소음) · -8dB = 꽉 참
   }
 
-  let micTracked = false;
+  // 첫 응답은 그대로 둔다. 거절·오류 뒤 다시 열었을 때 한 번만 성공을 보탠다.
+  let micTracked = "";
   function micTrack(result, t0, e) {
-    if (micTracked) return;
-    micTracked = true;
+    if (micTracked && (micTracked === "granted" || result !== "granted")) return;
+    const event = micTracked ? "mic_recover" : "mic_ask";
+    micTracked = result;
     try {
-      if (typeof Shop !== "undefined" && Shop.track) Shop.track("mic_ask", { result, ms: Date.now() - t0, code: e ? String(e.name || e.message || "").slice(0, 30) : "" });
+      if (typeof Shop !== "undefined" && Shop.track) Shop.track(event, { result, ms: Date.now() - t0, code: e ? String(e.name || e.message || "").slice(0, 30) : "" });
     } catch (x) { /* 계측 실패는 녹음과 무관 */ }
   }
 

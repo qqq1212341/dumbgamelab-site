@@ -9,7 +9,27 @@ const Export = (() => {
   function supported() {
     return typeof MediaRecorder !== "undefined" && !!HTMLCanvasElement.prototype.captureStream;
   }
+  /* 굽다가 앱이 죽은 폰 — 굽는 동안 표시를 세우고 끝나면 내린다. 앞 화면에서 표시가 선 채 다시 켜졌으면 굽다 죽은 것이다(뒤로 가면 표시를 내려 «손님이 끈 것»은 안 센다).
+   * 갤럭시 S7(안드로이드 8 · exynos8890)이 보내기 화면에서 웹뷰째 꺼졌다(t-261227-qiou · 스택이 없어 확정은 아니다). 1번 = 장면 영상 디코더 없이 그림으로 · 2번부터 = 폰의 mp4 인코더 대신 webm. 7일 뒤 처음으로 */
+  const Fell = (() => {
+    const KEY = "dubparty_bake", WEEK = 7 * 864e5;
+    const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)) || {}; return v.n && Date.now() - v.at > WEEK ? { on: v.on } : v; } catch (e) { return {}; } };
+    const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* 못 적으면 늘 하던 대로 굽는다 */ } };
+    let checked = false;
+    /** 지난 판이 굽다 죽은 횟수 — 켠 뒤 처음 볼 때 한 번 센다 */
+    function count() {
+      let v = read();
+      if (!checked) {
+        checked = true;
+        if (v.on) { v = { n: (v.n || 0) + 1, at: Date.now() }; write(v); Shop.track("result_fail", { how: "bake_died", why: String(v.n) }); }
+      }
+      return v.n || 0;
+    }
+    return { count, mark: (on) => { count(); const { n, at } = read(); write(n ? { on, n, at } : { on }); } };
+  })();
+
   function mime() {
+    if (Fell.count() >= 2) for (const m of ["video/webm;codecs=vp8,opus", "video/webm"]) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
     for (const m of ["video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"]) {
       if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
     }
@@ -36,24 +56,53 @@ const Export = (() => {
     return best;
   }
 
-  /** 굽기 → Blob. watermark = 장면 위 로고 · card = 끝 카드 · onProgress(0~1) */
-  async function render({ clip, act = 0, watermark = true, card = true, onProgress }) {
-    const adlib = P.adlib;
-    const recording = line => adlib ? adlib.audio[line.id] : Party.take(line, act);
-    const names = [...new Set(clip.cuts.flatMap((c) => Scene.lipImages(c.img))), "frame", "bg-stage", ...P.players.map(faceOf), ...Audience.laughs.map((n) => "aud-" + n)];
+  /** 굽기 → Blob. party = 구울 판(보내기를 누른 순간의 판) · watermark = 장면 위 로고 · card = 끝 카드 · onProgress(0~1) */
+  async function render(job) {
+    const hide = () => { if (document.hidden) Fell.mark(0); };
+    Fell.mark(document.hidden ? 0 : 1);
+    document.addEventListener("visibilitychange", hide);
+    let release = () => {};
+    try { return await bake(job, (fn) => { release = fn; }); }
+    finally { document.removeEventListener("visibilitychange", hide); Fell.mark(0); release(); }
+  }
+
+  async function bake({ clip, party = P, act = 0, watermark = true, card = true, onProgress }, onRelease) {
+    /* 굽는 십몇 초 사이 방장이 «방으로»를 누르면 폴링 sync 가 P 를 배역이 빈 새 판으로 바꾼다 — 여기서는 P 를 읽지 않는다(오류 72b313a4 재발) */
+    const adlib = party.adlib;
+    const recording = line => adlib ? adlib.audio[line.id] : Party.take(line, act, party);
+    const names = [...new Set(clip.cuts.flatMap((c) => Scene.lipImages(c.img))), "frame", "bg-stage", ...party.players.map(faceOf), ...Audience.laughs.map((n) => "aud-" + n)];
     const pics = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await img(n)])));
     const logo = watermark || card ? await pull("assets/icon-512.png") : null;
-    /* 움직이는 컷 영상 — 실시간으로 굽기 때문에 컷이 바뀔 때 감고 틀어 두면 그대로 그려진다 */
+    /* 움직이는 컷 영상 — 실시간으로 굽기 때문에 컷이 바뀔 때 감고 틀어 두면 그대로 그려진다.
+     * 램 적은 폰·메모리 경고 뒤·굽다 죽은 폰·네이티브 크래시로 꺼졌던 폰(FELL)은 그림(입 여닫이)만 — 디코더 넷이 인코더와 한꺼번에 돈다. 손님 영상은 영상이 곧 장면이라 그대로 */
     const films = {};
-    await Promise.all([...new Set(clip.cuts.filter((c) => c.vid).map((c) => c.vid))].map((n) => new Promise((ok) => {
+    const failed = Fell.count() > 0;
+    const still = () => !clip.my && (LOW_MEM || FELL || failed);
+    // 지금 컷과 다음에 쓸 영상만 열어 디코더를 둘 이하로 유지한다.
+    const openFilm = (n) => films[n] ? null : new Promise((ok) => {
       const v = document.createElement("video");
       v.muted = true; v.playsInline = true; v.preload = "auto";
-      v.oncanplaythrough = () => ok(); v.onerror = () => { delete films[n]; ok(); };
+      v.oncanplaythrough = () => ok(); v.onerror = () => { if (films[n] === v) delete films[n]; ok(); };
       films[n] = v; v.src = VID(n); v.load();
       if (clip.my) setTimeout(ok, 6000);   // 손님 영상은 «끝까지 받음» 신호가 안 올 수 있다 — 아래 roll 이 실제로 도는지 본다
-    })));
-    if (clip.my && films[clip.id] && !films[clip.id].videoWidth) delete films[clip.id];
-    let filmKey = "";
+    });
+    const shutFilm = (n) => {
+      const v = films[n];
+      delete films[n];
+      v.oncanplaythrough = v.onerror = null;
+      v.pause(); v.removeAttribute("src"); v.load();   // 디코더까지 놓는다
+    };
+    /** 시각 t 에 쓸 영상만 남긴다 — 지금 컷 + 그다음 다른 영상 */
+    const keepFilms = (t) => {
+      const cut = Scene.cutOf(clip, t), rest = clip.cuts.slice(clip.cuts.indexOf(cut)).filter((c) => c.vid).map((c) => c.vid);
+      const want = still() ? [] : [...new Set(rest)].slice(0, 2);
+      for (const n of Object.keys(films)) if (!want.includes(n)) shutFilm(n);
+      return Promise.all(want.map(openFilm));
+    };
+    onRelease(() => Object.keys(films).forEach(shutFilm));
+    await keepFilms(0);
+    if (clip.my && films[clip.id] && !films[clip.id].videoWidth) shutFilm(clip.id);
+    let filmKey = "", filmCut = null;
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     const g = cv.getContext("2d");
@@ -93,12 +142,13 @@ const Export = (() => {
       const when = t0 + Math.max(0, at), late = Math.max(0, c.currentTime - when);
       s.start(when + late, Math.max(0, -at) + late);
     }
+    if (/webm/.test(type)) { const s = c.createConstantSource(); s.offset.value = 0; s.connect(dest); s.start(); srcs.push(s); }   // webm 은 소리가 한 번도 안 흐르면 그림까지 안 적는다(빈 파일) — 무음을 흘린다
     if (laugh) { const s = c.createBufferSource(); s.buffer = laugh; s.connect(dest); s.start(Math.max(c.currentTime, t0 + clip.dur - 0.15)); srcs.push(s); }
     rec.start(200);
 
     const sw = W - 120, sh = Math.round(sw * 2 / 3), sx = 60, sy = 340;
     let puff = 0;
-    const own = clip.my && ExportMy.painter({ g, W, H, clip, film: films[clip.id], faceOf: (p) => pics[faceOf(p)], pop, wrap, recording, act });
+    const own = clip.my && ExportMy.painter({ g, W, H, clip, film: films[clip.id], faceOf: (p) => pics[faceOf(p)], pop, wrap, recording, act, party });
     const paintAt = (t, over = 0) => {
       if (card && over >= TAIL) return ending(over - TAIL);
       if (own) { own(t); laughing(over); stamp(); return; }
@@ -107,7 +157,9 @@ const Export = (() => {
       const line = over > 0.15 && laugh ? null : clip.lines.filter((l) => t >= l.start - 0.1 && t <= l.end + 0.2).pop();   // 겹치면 다음 대사가 이긴다
       const tk = line && recording(line);
       const v = tk && tk.buffer ? Scene.loud(tk.buffer, t - (tk.recAt - CONFIG.latency)) : 0;
-      const now = Scene.cutOf(clip, t), fv = now.vid && films[now.vid];
+      const now = Scene.cutOf(clip, t);
+      if (now !== filmCut || (still() && Object.keys(films).length)) { filmCut = now; keepFilms(t); }
+      const fv = now.vid && films[now.vid];
       if (fv && filmKey !== `${now.vid}@${now.t}`) { filmKey = `${now.vid}@${now.t}`; fv.currentTime = Math.max(0, t - now.t); fv.play().catch(() => {}); }
       const pic = pics[Scene.mouthAt(now.img, t, v)];
       const cut = fv && fv.readyState >= 2 ? fv : pic;
@@ -132,7 +184,7 @@ const Export = (() => {
         if (adlib.duel) g.fillText(__t('A vs B, 어느 쪽이 더 웃겨?'), W / 2, 850, W - 80);
       }
       if (line) {
-        const p = !adlib && !(P.partners && P.partners[line.id]) && P.players[Party.speaker(line, act)];
+        const p = !adlib && !(party.partners && party.partners[line.id]) && party.players[Party.speaker(line, act, party)];
         /* 말한 사람 얼굴 — 장면 아래 모서리에 걸친다(배역 순서대로 왼쪽·오른쪽). 목소리 크기만큼 커진다 */
         const face = p && pics[faceOf(p)];
         puff += (v - puff) * 0.35;
@@ -238,7 +290,7 @@ const Export = (() => {
     });
     rec.stop();
     document.removeEventListener("visibilitychange", onHide);
-    Object.values(films).forEach((f) => f.pause());
+    Object.keys(films).forEach(shutFilm);
     srcs.forEach((s) => { try { s.stop(); } catch (e) { /* 끝남 */ } });
     const blob = await done;
     if (broke) return null;
@@ -248,12 +300,12 @@ const Export = (() => {
 
   /* 워터마크 없이 — 한 번 낸 판은 공유 창을 닫거나 굽기가 실패해도 다시 받지 않는다. 열쇠 = 마지막 대사의 녹음(다시 녹음하면 새 판) */
   const cleaned = new WeakSet();
-  function takeKey(clip) {
-    const last = clip.lines[clip.lines.length - 1], tk = P.adlib ? P.adlib.audio[last.id] : Party.take(last, 0);
+  function takeKey(clip, party) {
+    const last = clip.lines[clip.lines.length - 1], tk = party.adlib ? party.adlib.audio[last.id] : Party.take(last, 0, party);
     return tk && (tk.original || tk.buffer) || null;
   }
-  const paid = (clip) => { const k = takeKey(clip); return !!k && cleaned.has(k); };
-  const pay = (clip) => { const k = takeKey(clip); if (k) cleaned.add(k); };
+  const paid = (clip, party = P) => { const k = takeKey(clip, party); return !!k && cleaned.has(k); };
+  const pay = (clip, party = P) => { const k = takeKey(clip, party); if (k) cleaned.add(k); };
 
   /** 폰 공유 시트(파일 + 글) → 안 되면 내려받기. link = { clip } | { relay } | {} — 받은 사람이 바로 갈 자리 */
   async function deliver(blob, clip, link = {}) {
@@ -308,7 +360,7 @@ const Export = (() => {
  * 웹은 굽는 동안 누름이 식어 공유 창이 안 열린다 — 다 구운 뒤 «보내기»를 한 번 더 누르게 세운다. */
 Object.assign(Screens, {
   /** kind = 어느 결과 화면에서 왔나(계측) */
-  sendKind: () => (P.relay ? "relay" : P.adlib ? "adlib" : P.clip && P.clip.my ? "my" : P.mode === "room" ? "room" : P.quick ? "quick" : "show"),
+  sendKind: (p = P) => (p.relay ? "relay" : p.adlib ? "adlib" : p.clip && p.clip.my ? "my" : p.mode === "room" ? "room" : p.quick ? "quick" : "show"),
   /** 결과 화면이 떴다 — 판마다 한 번 */
   sendShown() { if (!P || P.sendSeen) return; P.sendSeen = true; funnelTrack("result_share", { step: "shown", kind: Screens.sendKind() }); },
 
@@ -319,13 +371,17 @@ Object.assign(Screens, {
     Screens.save({ watermark: !prem && !Export.paid(clip), how: prem ? "premium" : Export.paid(clip) ? "paid" : "free" });
   },
 
-  /** auto = 들어오자마자 구울 판 { watermark, how } · 없으면 로고 빼는 값 고르기 */
-  save(auto = null) {
-    const clip = P.adlib ? P.adlib.movie : P.clip, kind = Screens.sendKind();
-    const link = P.relay ? { relay: P.relayCode, clip: clip.id } : !clip.my && !P.adlib ? { clip: clip.id } : P.adlib ? { clip: P.adlib.original.id } : {};
-    const home = () => (P.relay ? P.relay() : P.adlib ? Adlib.result() : Screens.curtain());
+  /** auto = 들어오자마자 구울 판 { watermark, how } · 없으면 로고 빼는 값 고르기.
+   *  party = 이 화면이 보내는 판 — 방에서는 굽는 사이 P 가 다음 판으로 바뀌어도 방금 본 판을 끝까지 굽고 보낸다 */
+  save(auto = null, party = { ...P }) {
+    const clip = party.adlib ? party.adlib.movie : party.clip, kind = Screens.sendKind(party);
+    const link = party.relay ? { relay: party.relayCode, clip: clip.id } : !clip.my && !party.adlib ? { clip: clip.id } : party.adlib ? { clip: party.adlib.original.id } : {};
+    const home = () => {
+      if (party.mode === "room" && P && P.round !== party.round) return RoomPlay.rejoin();   // 그새 방이 다음 판으로 갔다
+      return P.relay ? P.relay() : P.adlib ? Adlib.result() : Screens.curtain();
+    };
     const btn = (act, text, color, icon, extra = "") => `<button class="btn btn-${color}" data-act="${act}" ${extra}>${UI.icon(icon)}<span>${UI.esc(text)}</span></button>`;
-    const canClean = () => !Shop.premium() && !Export.paid(clip);
+    const canClean = () => !Shop.premium() && !Export.paid(clip, party);
     let busy = false, made = null;   // busy = 광고 기다림·굽기 중 · made = 다 구운 { blob, how, watermark }
     const pick = () => canClean()
       ? (ADS.ready() ? btn("cleanAd", __t('광고 보고 로고 빼기'), "gold", "ad") : "") + btn("cleanGem", `${SHOP.cost.clean} · ${__t('영상 위 로고 빼기')}`, "blue", "gem", state.gems >= SHOP.cost.clean ? "" : 'aria-disabled="true" data-why="gems"')
@@ -337,7 +393,7 @@ Object.assign(Screens, {
         <div class="save-col" id="saveCol" ${auto ? "hidden" : ""}>${auto ? "" : pick()}</div>
         <div class="save-prog" id="saveProg" ${auto ? "" : "hidden"}><div class="bar"><i id="saveFill" style="width:0%"></i></div><b id="savePct">0%</b></div>
       </div>
-      <footer class="foot"><button class="btn btn-ghost" data-act="back" id="saveBack">${P.relay || P.adlib ? __t('뒤로') : __t('커튼콜')}</button></footer>`, {
+      <footer class="foot"><button class="btn btn-ghost" data-act="back" id="saveBack">${party.relay || party.adlib ? __t('뒤로') : __t('커튼콜')}</button></footer>`, {
       back: () => { if (!busy) home(); },
       make: () => go(false, Shop.premium() ? "premium" : "paid"),
       /* 광고는 늦게 뜰 수 있다 — 기다리는 동안 다른 단추는 안 먹고, 그새 화면을 떠났으면 굽지 않는다(2026-12-13 오류 f2d3bbbd) */
@@ -346,11 +402,11 @@ Object.assign(Screens, {
         busy = true;
         const ok = await ADS.rewarded("clean_save");
         busy = false;
-        if (ok) { Export.pay(clip); go(false, "ad"); }
+        if (ok) { Export.pay(clip, party); go(false, "ad"); }
       },
-      cleanGem: () => { if (!busy && can() && Shop.spend(SHOP.cost.clean, "clean_save")) { Export.pay(clip); go(false, "gems"); } },
+      cleanGem: () => { if (!busy && can() && Shop.spend(SHOP.cost.clean, "clean_save")) { Export.pay(clip, party); go(false, "gems"); } },
       resend: () => { if (made && !busy) hand(); },
-      clean: () => { if (!busy) Screens.save(); },
+      clean: () => { if (!busy) Screens.save(null, party); },
       invite: () => Invite.open(),
     });
     const screen0 = UI.token(), col = document.getElementById("saveCol"), bar = document.getElementById("saveProg"), back = document.getElementById("saveBack");
@@ -379,7 +435,7 @@ Object.assign(Screens, {
       try {
         for (let k = 0; k < 3 && !blob; k++) {
           while (document.hidden) await new Promise((ok) => document.addEventListener("visibilitychange", ok, { once: true }));
-          blob = await Export.render({ clip, watermark, card: !Shop.premium(), onProgress });
+          blob = await Export.render({ clip, party, watermark, card: !Shop.premium(), onProgress });
         }
       } catch (e) { Shop.track("result_fail", { how, why: String((e && (e.name || e.message)) || e).slice(0, 40) }); }
       busy = false;
@@ -404,7 +460,7 @@ Object.assign(Screens, {
       const r = await Export.deliver(made.blob, clip, link);
       busy = false;
       funnelTrack("result_share", { step: "done", kind, result: r, how: made.how });
-      if (P && P.adlib && !P.relay) funnelTrack("adlib_share", { result: r, mode: P.mode });
+      if (party.adlib && !party.relay) funnelTrack("adlib_share", { result: r, mode: party.mode });
       if (clip.my) funnelTrack("myclip_save", { result: r });
       if (UI.token() !== here) return;
       UI.toast(r === "shared" ? __t('공유했어요') : r === "saved" ? __t('저장했어요') : __t('저장을 멈췄어요'));

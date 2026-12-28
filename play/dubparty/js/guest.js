@@ -108,10 +108,13 @@ Object.assign(Screens, {
     let timer = 0;
     const arm = () => {
       clearTimeout(timer);
-      card.classList.toggle("filling", !doc.hidden);
-      if (!doc.hidden) timer = setTimeout(() => { off(); if (UI.token() === here) { Shop.track("auto_next", { from }); Game.nextClip(true); } }, 7000);
+      const active = !doc.hidden && !(window.DGL_PAUSE && DGL_PAUSE.paused());
+      card.classList.toggle("filling", active);
+      if (active) timer = setTimeout(() => { off(); if (UI.token() === here) { Shop.track("auto_next", { from }); Game.nextClip(true); } }, 7000);
     };
+    const unsubscribe = window.DGL_PAUSE && DGL_PAUSE.on(arm);
     const off = () => {
+      if (unsubscribe) unsubscribe();
       clearTimeout(timer);
       card.classList.remove("filling"); foot.classList.remove("chaining"); stop.remove();
       doc.removeEventListener("click", press, true); doc.removeEventListener("visibilitychange", arm);
@@ -120,5 +123,6 @@ Object.assign(Screens, {
     doc.addEventListener("click", press, true);
     doc.addEventListener("visibilitychange", arm);
     arm();
+    return off;
   },
 });

@@ -47,6 +47,12 @@ const RoomPlay = {
     }
   },
 
+  /** 보내기 화면에 있는 동안 방이 다음 판으로 갔다 — 로비로, 벌써 시작했으면 녹음실로 */
+  rejoin() {
+    Screens.roomLobby();
+    if (Net.state) RoomPlay.onState(Net.state);
+  },
+
   /** 내 녹음 올리기 — 실패한 줄은 표를 달아 둔다. 안 그러면 서버 수가 안 차 방 전체가 «모두 녹음하면 시사»에서 멈춘다 */
   send(lineId, tk) {
     const current = P;

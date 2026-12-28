@@ -247,3 +247,5 @@ body:has(#screen[data-screen="booth"]) .toast { background: var(--bz-ink); box-s
 .mic-help b { font: 400 17px var(--bz-pop); }
 .mic-help small { font: 400 14px/1.35 var(--bz-pop); }
 .mic-help + .bz-signal[hidden] + .bz-wave, .mic-help + .bz-wave { display: none; }
+
+:root.valentine { --bz-top: #B23A9B; --bz-bot: #401C91; --bz-card-2: #FFE4F1; }

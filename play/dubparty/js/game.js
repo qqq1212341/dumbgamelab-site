@@ -80,8 +80,9 @@ const Party = {
     return true;
   },
 
-  take(line, k) {
-    return (P.partners && P.partners[line.id]) || (P.takes[this.speaker(line, k)] || {})[line.id];
+  /** p = 볼 판 — 굽기처럼 오래 도는 일은 시작할 때의 판을 넘긴다(그새 P 가 새 판으로 바뀐다) */
+  take(line, k, p = P) {
+    return (p.partners && p.partners[line.id]) || (p.takes[this.speaker(line, k, p)] || {})[line.id];
   },
 
   role(id) { return P.clip.roles.find((r) => r.id === id); },
@@ -94,8 +95,8 @@ const Party = {
   },
 
   /** 막 k 에서 그 대사를 부르는 사람 */
-  speaker(line, k) {
-    const a = P.cast[line.role];
+  speaker(line, k, p = P) {
+    const a = p.cast[line.role];
     return a[Math.min(k, a.length - 1)];
   },
 
@@ -174,6 +175,14 @@ const Game = {
     }
     seen.clear();
     return open[(at + 1) % open.length];
+  },
+  /** 묶음 화면에서 장면을 찍는다 — 늘 새 판(파티면 사람만 이어받는다).
+   *  앞 판(P)을 그대로 쓰면 한 줄 더빙의 quick·partners 가 딸려 와, 녹음실이 새 장면의 대사를 앞 장면 상대 원음에서 찾다 죽었다(reading 'buffer' · t-261227-px5p) */
+  film(clip) {
+    const party = P && P.mode === "party" && !P.adlib && !P.relay && !P.dub ? P.players : null;
+    Party.create(party ? "party" : "solo");
+    if (party) P.players = party;
+    Game.pickClip(clip);
   },
   pickClip(clip) {
     Party.pick(clip);

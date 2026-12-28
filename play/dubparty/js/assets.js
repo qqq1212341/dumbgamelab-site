@@ -37,8 +37,19 @@ let LOW_MEM = SMALL_RAM;
 window.addEventListener("dgl:memory-warning", () => {
   LOW_MEM = true;
   for (const n of Object.keys(_imgs)) if (!ASSET_NAMES.includes(n)) delete _imgs[n];
-  AudioKit.dropGuides();
+  if (typeof AudioKit !== "undefined") AudioKit.dropGuides();   // 켜는 중(audio.js 를 읽기 전)에도 경고가 온다 — 그땐 놓을 원음이 없다(t-261227-5496)
 });
+/* 지난 판이 앞 화면에서 네이티브 크래시(OS 사유 5)로 꺼진 폰 — 7일 동안 홈 추천 장면을 혼자 틀지 않고, 장면은 어디서나 영상 없이 그림으로 돈다(scene.js film · export.js still).
+ * 화웨이 Kirin 710 이 켠 지 13~16초, 페이지가 뜬 지 4초쯤 홈에서 SIGSEGV 로 꺼졌다 — 혼자 트는 영상이 시작하는 때와 겹친다(스택이 없어 확정은 아니다 · t-261226-xelt).
+ * 죽음은 네이티브 가드(DglCrashAsk)에게 묻는다 — 죽기 직전에 쓴 localStorage 는 디스크에 안 남는다. */
+const FELL = (() => {
+  const KEY = "dubparty_fell", WEEK = 7 * 864e5;
+  try {
+    const last = window.DglCrashAsk && DglCrashAsk.prevEnd && JSON.parse(DglCrashAsk.prevEnd() || "[]");
+    if (last && last[0] === "fg" && /^exit reason 5 importance 100 /.test(last[1])) localStorage.setItem(KEY, Date.now());
+    return Date.now() - Number(localStorage.getItem(KEY) || 0) < WEEK;
+  } catch (e) { return false; }
+})();
 function loadAssets(done) {
   const names = [...ASSET_NAMES, ..._cuts(true)];
   let left = names.length;

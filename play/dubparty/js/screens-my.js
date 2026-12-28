@@ -98,8 +98,8 @@ const Maker = (() => {
     input.click();
   }
 
+  /** 새 영상이 열린 뒤에야 앞 영상을 놓는다 — 고르기를 두 번 누르면 자르기 화면이 이미 떠 있는데, 먼저 놓으면 그 화면이 빈 영상을 만지다 죽었다(fe54775f9ae35010 · 220dad37a01234e7) */
   async function take(file) {
-    drop();
     const url = URL.createObjectURL(file), v = MyMedia.player(url, muted()), screen = UI.root().dataset.screen, turn = ++picks;
     v.className = "my-vid";
     UI.toast(__t("잠시만요"));
@@ -110,6 +110,7 @@ const Maker = (() => {
       return;
     }
     track("pick", { result: "ok" });
+    drop();
     M = { file, url, v, ...info, from: 0, len: Math.min(MAX, info.dur), lines: [], media: null, meta: null };
     cut();
   }

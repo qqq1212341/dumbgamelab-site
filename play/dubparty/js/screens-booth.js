@@ -233,9 +233,11 @@ Object.assign(Screens, {
       if (P.counted || P.adlib || take || state.plays || state.lines || busy || UI.token() !== here0) return;
       const job = counting = {}, alive = () => counting === job && UI.token() === here0;
       try { await AudioKit.ensureMic(); } catch (e) {
+        if (!alive()) return;
+        stopCount();
         P.counted = true;
         Shop.track("rec_auto", { result: "denied" });
-        if (alive()) UI.micHelp(e, wave);
+        UI.micHelp(e, wave);
         return;
       }
       const num = document.createElement("b");
@@ -288,16 +290,22 @@ Object.assign(Screens, {
         document.getElementById("recLabel").textContent = __t('녹음 중');
         UI.root().classList.add("bz-on");   // 녹음 중엔 장면·대사·키만 남긴다
         if (navigator.vibrate) navigator.vibrate(12);
-        const rec = activeRec = AudioKit.record();
+        // 허용 뒤에도 녹음기 생성·시작이 실패할 수 있다. 같은 마이크를 재사용하지 않는다.
+        function retryMic() {
+          AudioKit.releaseMic();
+          P.counted = true;
+          Screens.booth(i, k);
+          UI.toast(__t('마이크가 아직 안 켜졌어요. 다시 눌러 주세요'), 2600);
+        }
+        let rec;
+        try { rec = activeRec = AudioKit.record(); }
+        catch (e) { return retryMic(); }
         /* 마이크 소리가 실제로 흐를 때까지 장면을 세워 둔다(AudioKit.record 머리말) — 안 흐르면 테이크를 버리지 않고 다시 누르게 한다 */
         const started = await rec.started;
         if (UI.token() !== here0) { rec.stop(); return; }
         if (!started) {
           rec.stop();
-          busy = false;
-          Screens.booth(i, k);
-          UI.toast(__t('마이크가 아직 안 켜졌어요. 다시 눌러 주세요'), 2600);
-          return;
+          return retryMic();
         }
         Scene.play(clip, pre, end, {
           img, onTick: tick,
@@ -319,6 +327,8 @@ Object.assign(Screens, {
             if (!first) P.retries[i]--;   // 취소·마이크 오류는 횟수를 쓰지 않는다
             P.takes[i][line.id] = tk;
             if (P.mode === "room") RoomPlay.send(line.id, tk);
+            // 여러 줄을 모두 끝내야 찍히는 take_done과 첫 줄 녹음 성공을 구분한다.
+            if (first && !state.lines) funnelTrack("first_record", { mode: P.mode });
             if (first) { state.lines++; Daily.bump("lines"); }
             if (!P.adlib) state.bestTiming = Math.max(state.bestTiming, Math.round(tk.score * 100));
             saveState();

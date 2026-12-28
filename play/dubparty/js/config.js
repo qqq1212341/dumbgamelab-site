@@ -30,3 +30,15 @@ const AVATARS = [
   { id: "fox", name: __t('여우') },
   { id: "frog", name: __t('개굴이') },
 ];
+
+// 밸런타인에는 기존 무대 무늬를 살리고 조명 색만 바꾼다.
+(() => {
+  function refresh() {
+    const now = new Date();
+    const active = now.getFullYear() === 2027 && now.getMonth() === 1 && now.getDate() >= 7 && now.getDate() <= 15;
+    document.documentElement.classList.toggle('valentine', active);
+  }
+  refresh();
+  window.setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', refresh);
+})();
