@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"breadorder","build":"04bec2a0fb","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"breadorder","build":"0ba797c7c9","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -382,6 +382,28 @@
       return a.__dglFinished;
     } });
   }
+  /* getAnimations(Chrome 84·iOS 14) — 옛 웹뷰는 el.animate() 는 되는데 «getAnimations is not a function»(정리왕 house.ts 집 칸 뒤집기 · t-261228-v6ph).
+   * animate() 를 감싸 요소마다 적어 두고 살아 있는 것(도는 중·멈춤·끝났지만 fill 로 남은 것)만 돌려준다.
+   * ★ CSS 애니메이션·전환은 못 센다(목록에 없을 뿐 죽지는 않는다) */
+  var EP = window.Element && window.Element.prototype;
+  if (EP && !EP.getAnimations) {
+    var live = function (el) {
+      return el.__dglAnims = (el.__dglAnims || []).filter(function (r) { var s = r.a.playState; return s !== 'idle' && (s !== 'finished' || r.keep); });
+    };
+    var animate = EP.animate;
+    if (animate) EP.animate = function (frames, opt) {
+      var a = animate.apply(this, arguments), fill = opt && opt.fill;
+      live(this).push({ a: a, keep: fill === 'forwards' || fill === 'both' });
+      return a;
+    };
+    var list = function (el) { return live(el).map(function (r) { return r.a; }); };
+    def(EP, 'getAnimations', function (o) {
+      var out = list(this);
+      if (o && o.subtree) Array.prototype.forEach.call(this.querySelectorAll('*'), function (c) { out = out.concat(list(c)); });
+      return out;
+    });
+    if (window.Document) def(window.Document.prototype, 'getAnimations', function () { return this.documentElement ? this.documentElement.getAnimations({ subtree: true }) : []; });
+  }
 })();
 </script>
 <script id="dgl-posthog-cfg">/* DGL PostHog 층(GA 옆 두 번째 싱크) — 굽는 도구가 index.html <head> 앞쪽(오류 수집기 바로 뒤)에 심는다. SOT = core/docs/tracking-playbook.md «PostHog»
@@ -554,7 +576,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"breadorder","build":"04bec2a0fb","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.breadorder"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"breadorder","build":"0ba797c7c9","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.breadorder"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1167,7 +1189,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"04bec2a0fb","game":"breadorder"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"0ba797c7c9","game":"breadorder"};</script>
 <meta name="description" content="손님 말을 듣고 일곱 단계를 손으로 빵을 구워 건네요. 손님이 빵을 갈라 속을 보여 줘요. · Listen to each order, bake it by hand in seven steps, and hand it over. The customer cuts it open in front of you.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="치치의 빵 만들기 · Chichi's Baking: Cooking Games">
@@ -1207,8 +1229,8 @@ window.DGLInvite = {
     #dgl-boot-static i::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 4px; background: #f0a53a; animation: dgl-boot-static 1.1s ease-in-out infinite; }
     @keyframes dgl-boot-static { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-odGc71Ab.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DWR689ke.css">
+  <script type="module" crossorigin src="./assets/index-NubBQCNK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D-y-JRk6.css">
 </head>
 <body>
   <!-- 정적 가림막 — 모듈이 내려오는 동안 화면이 검으면 «안 열린다» 로 읽힌다. 게임이 서는 순간 지운다 -->
