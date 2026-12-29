@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"pcbangalba","build":"99dc8367f2","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"pcbangalba","build":"63a2e7056f","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -382,6 +382,28 @@
       return a.__dglFinished;
     } });
   }
+  /* getAnimations(Chrome 84·iOS 14) — 옛 웹뷰는 el.animate() 는 되는데 «getAnimations is not a function»(정리왕 house.ts 집 칸 뒤집기 · t-261228-v6ph).
+   * animate() 를 감싸 요소마다 적어 두고 살아 있는 것(도는 중·멈춤·끝났지만 fill 로 남은 것)만 돌려준다.
+   * ★ CSS 애니메이션·전환은 못 센다(목록에 없을 뿐 죽지는 않는다) */
+  var EP = window.Element && window.Element.prototype;
+  if (EP && !EP.getAnimations) {
+    var live = function (el) {
+      return el.__dglAnims = (el.__dglAnims || []).filter(function (r) { var s = r.a.playState; return s !== 'idle' && (s !== 'finished' || r.keep); });
+    };
+    var animate = EP.animate;
+    if (animate) EP.animate = function (frames, opt) {
+      var a = animate.apply(this, arguments), fill = opt && opt.fill;
+      live(this).push({ a: a, keep: fill === 'forwards' || fill === 'both' });
+      return a;
+    };
+    var list = function (el) { return live(el).map(function (r) { return r.a; }); };
+    def(EP, 'getAnimations', function (o) {
+      var out = list(this);
+      if (o && o.subtree) Array.prototype.forEach.call(this.querySelectorAll('*'), function (c) { out = out.concat(list(c)); });
+      return out;
+    });
+    if (window.Document) def(window.Document.prototype, 'getAnimations', function () { return this.documentElement ? this.documentElement.getAnimations({ subtree: true }) : []; });
+  }
 })();
 </script>
 <script id="dgl-posthog-cfg">/* DGL PostHog 층(GA 옆 두 번째 싱크) — 굽는 도구가 index.html <head> 앞쪽(오류 수집기 바로 뒤)에 심는다. SOT = core/docs/tracking-playbook.md «PostHog»
@@ -554,7 +576,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"99dc8367f2","game":"pcbangalba","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}],"install":{"game":"pcbangalba","ios":"https://apps.apple.com/app/id6779939467","play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.pcbangalba","pt":"128957953","qr":"install-qr.svg","qrFile":"marketing/web/install-qr.svg"}};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"63a2e7056f","game":"pcbangalba","bundle":[{"prefix":"assets/shared-human/","segments":1,"family":true}],"install":{"game":"pcbangalba","ios":"https://apps.apple.com/app/id6779939467","play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.pcbangalba","pt":"128957953","qr":"install-qr.svg","qrFile":"marketing/web/install-qr.svg"}};</script>
 <meta name="description" content="망해가던 삼촌네 골목 PC방, 이젠 당신 것입니다. 기물을 놓고 알바를 뽑아 전국 1등 PC방으로. · Your uncle's failing back-alley internet cafe is yours now. Place gear, hire staff, play free in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PC방 키우기 · Internet Cafe: Idle Tycoon">
@@ -715,7 +737,7 @@
       font-display: block;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-B2gf5FJ_.js"></script>
+  <script type="module" crossorigin src="./assets/index-BnLxDgqC.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-BPDngTM1.js">
 </head>
 <body>
