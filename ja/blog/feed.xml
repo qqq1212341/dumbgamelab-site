@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>iPhoneの新規6人が、全員最初の段階で止まった</title>
+    <link>https://dumbgamelab.com/ja/blog/ios-new-users-all-stuck-safe-area/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/ios-new-users-all-stuck-safe-area/</guid>
+    <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+    <description>合体ゲームのiPhone新規ユーザー6人が全員、チュートリアル1段階目で止まりました。セーフエリアが遅れて反映されタッチ座標がずれた原因と、再現画面、直したコードの記録です。</description>
+  </item>
+  <item>
     <title>月を回ってきた種から育った木が、アメリカの公園にふつうに立っている</title>
     <link>https://dumbgamelab.com/ja/blog/moon-trees-lost-and-found/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/moon-trees-lost-and-found/</guid>
@@ -222,14 +229,6 @@
     <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
     <description>海王星は太陽を一周するのに165年近くかかる。だから1846年に発見されてから、最初の公転を終えたのは2011年7月。ガリレオはその230年以上前に海王星を見ていたが、星だと思っていた。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/neptune-first-lap.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>2001年に始まったオルガン演奏は、2640年に終わる</title>
-    <link>https://dumbgamelab.com/ja/blog/slow-organ/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/slow-organ/</guid>
-    <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
-    <description>ジョン＝ケージの曲「できるだけゆっくり」を、2001年から2640年までの639年間かけて演奏する。砂袋がペダルを押して音をつなぎ、音は数か月か数年に一度変わる。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/slow-organ.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

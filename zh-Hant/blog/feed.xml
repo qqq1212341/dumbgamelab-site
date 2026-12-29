@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>6 個 iPhone 新玩家，全部卡在第一步</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/ios-new-users-all-stuck-safe-area/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/ios-new-users-all-stuck-safe-area/</guid>
+    <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+    <description>合成遊戲的 6 位 iPhone 新用戶，全部停在教學第 1 步。原因是 safe area 邊距太晚填入，觸控座標跟著偏掉。這篇記下原因、重現畫面和修正的程式。</description>
+  </item>
+  <item>
     <title>類似 Only Up 的手機遊戲，掉下去會回到哪裡？實際試過了</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/games-like-only-up-on-phone/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/games-like-only-up-on-phone/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/gas-station-game-first-ten-minutes-what-to-place/</guid>
     <pubDate>Thu, 26 Nov 2026 15:00:00 GMT</pubDate>
     <description>剛開始玩加油站遊戲，手上有錢卻不知道該擺什麼。這篇依遊戲資料整理出10種車會經過的順序，以及每個設備會多招來哪些客人，排出前10分鐘的購買順序。</description>
-  </item>
-  <item>
-    <title>什麼是肉鴿射擊遊戲？用一局的流程來說明</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/what-is-a-roguelike-shooter-mobile/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/what-is-a-roguelike-shooter-mobile/</guid>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-    <description>用手遊一局的流程說明什麼是 Roguelike 射擊遊戲。三選一增幅、只有一條命、結束後仍會保留的永久強化，都用實際遊戲資料裡的數字來解釋。</description>
   </item>
 </channel>
 </rss>

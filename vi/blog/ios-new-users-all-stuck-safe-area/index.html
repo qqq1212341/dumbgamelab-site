@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone không bấm được: cả 6 người chơi mới kẹt vì lỗi safe area</title>
+<meta name="description" content="Cả 6 người dùng iPhone mới của một game ghép đều kẹt ở bước 1 phần hướng dẫn. Safe area được điền muộn làm lệch tọa độ chạm: nguyên nhân, ảnh tái hiện và cách sửa.">
+<link rel="canonical" href="https://dumbgamelab.com/vi/blog/ios-new-users-all-stuck-safe-area/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/vi/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="iPhone không bấm được: cả 6 người chơi mới kẹt vì lỗi safe area">
+<meta property="og:description" content="Cả 6 người dùng iPhone mới của một game ghép đều kẹt ở bước 1 phần hướng dẫn. Safe area được điền muộn làm lệch tọa độ chạm: nguyên nhân, ảnh tái hiện và cách sửa.">
+<meta property="og:url" content="https://dumbgamelab.com/vi/blog/ios-new-users-all-stuck-safe-area/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg">
+<meta property="og:locale" content="vi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cả 6 người chơi iPhone mới đều kẹt ngay bước đầu tiên","description":"Cả 6 người dùng iPhone mới của một game ghép đều kẹt ở bước 1 phần hướng dẫn. Safe area được điền muộn làm lệch tọa độ chạm: nguyên nhân, ảnh tái hiện và cách sửa.","inLanguage":"vi","datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg","mainEntityOfPage":"https://dumbgamelab.com/vi/blog/ios-new-users-all-stuck-safe-area/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/vi/blog/"},{"@type":"ListItem","position":3,"name":"Cả 6 người chơi iPhone mới đều kẹt ngay bước đầu tiên","item":"https://dumbgamelab.com/vi/blog/ios-new-users-all-stuck-safe-area/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao game chỉ bị lỗi cảm ứng trên iPhone?","acceptedAnswer":{"@type":"Answer","text":"Trong trường hợp này, lề safe area đến sau lần dàn trang đầu làm khung game co lại, còn game vẫn tính tọa độ chạm theo tỷ lệ cũ."}},{"@type":"Question","name":"Sao sự kiện đổi kích thước cửa sổ không bắt được lỗi?","acceptedAnswer":{"@type":"Answer","text":"Khi lề bên trong tăng và chỉ khung game nhỏ đi, cửa sổ vẫn giữ nguyên kích thước nên resize không được gửi. Cần ResizeObserver để theo dõi thẳng cái khung."}},{"@type":"Question","name":"Vậy sao Android không bị?","acceptedAnswer":{"@type":"Answer","text":"Cùng kỳ, cả 5 người dùng Android mới đều qua bước đầu. Hiện tượng lề được điền muộn thì mình đã xác nhận ở màn hình web trong ứng dụng iPhone."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/vi/games/">Trò chơi</a><a href="/vi/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/vi/blog/">Blog</a> · Hậu trường</p>
+    <p class="kicker">Nhật ký sai lầm khi làm game một mình</p>
+    <h1>Cả 6 người chơi iPhone mới đều kẹt ngay bước đầu tiên</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-29">2026-12-29</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg" alt="Bên trái là màn hình vẫn đứng yên dù đã bấm nút Charge!, bên phải là trận đấu bắt đầu khi bấm đúng chỗ đó sau khi sửa" fetchpriority="high" decoding="async"></figure>
+    
+    <p class="tldr">Trên bản iPhone của Merge Stampede, 6 người dùng mới vào trong 2 tuần thì cả 6 đều không qua được bước 1 của phần hướng dẫn. Android có 5 người, qua hết. Nguyên nhân là iPhone chỉ điền giá trị safe area sau khi đã vẽ màn hình một lần: khung game co lại nhưng game vẫn nhớ kích thước cũ, nên cú chạm bị đọc ở chỗ cao hơn chỗ ngón tay bấm.</p>
+    <nav class="toc"><p>Nội dung</p><ol><li><a href="#s1">Riêng iPhone: 0 trên 6 người qua được</a></li><li><a href="#s2">Bản ghi màn hình cho thấy ngón tay bấm nút hơn 20 lần</a></li><li><a href="#s3">Safe area được điền chậm một nhịp</a></li><li><a href="#s4">Tái hiện lại: lệch tới 89 đơn vị</a></li><li><a href="#s5">Sửa theo hai hướng</a></li><li><a href="#s6">Chuyện vẫn chưa xong</a></li></ol></nav>
+    <section id="s1"><h2>Riêng iPhone: 0 trên 6 người qua được</h2>
+<p>Mình tách số liệu từ ngày 24 tháng 11 đến ngày 8 tháng 12 theo hệ điều hành. Có 6 người lần đầu vào bằng iPhone và 5 người vào bằng Android. Cùng một phần hướng dẫn mà kết quả trái ngược hẳn.</p>
+<p>Ứng dụng không hề bị văng, nên nếu chỉ nhìn báo cáo crash thì chẳng thể biết. Chuyện lộ ra vì trong số liệu theo từng bước, mọi thứ sau bước 1 đều trống trơn.</p>
+<div class="tbl"><table><thead><tr><th>Thiết bị</th><th>Người dùng mới</th><th>Qua bước đầu</th></tr></thead><tbody><tr><td>iPhone (2.0.9)</td><td>6 người</td><td>0 người</td></tr><tr><td>Android</td><td>5 người</td><td>5 người</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>Bản ghi màn hình cho thấy ngón tay bấm nút hơn 20 lần</h2>
+<p>Mở bản ghi ra thì đó là một chiếc iPhone có màn hình 402×874. Trong 8 giây, có hơn 20 cú chạm nằm ngay trên nút Charge! đang hiện rõ. Vậy mà số lần ghi nhận bắt đầu trận là 0.</p>
+<p>Bản ghi còn cho thấy thêm một điều: cảnh đầu tiên có khung game cao 874, nhưng các khung hình vẽ sau đó chỉ còn 778, và tìm xem 96 đơn vị kia đi đâu chính là chìa khóa mở ra vụ này. Hình ảnh thì trông vẫn bình thường.</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/first-en.jpg" alt="Màn hình game đang hiện bong bóng hướng dẫn Drag and drop! và ngón tay chỉ dẫn ở ván đầu" loading="lazy" decoding="async"><figcaption>Màn hướng dẫn ván đầu, chụp khi chạy lại mã chưa sửa trong điều kiện giống iPhone.</figcaption></figure></section>
+<section id="s3"><h2>Safe area được điền chậm một nhịp</h2>
+<p>Màn hình web bên trong ứng dụng iPhone đôi khi chỉ điền phần lề tránh tai thỏ phía trên và thanh home phía dưới (safe-area-inset) sau lần dàn trang đầu tiên. Ở game này, 62 phía trên và 34 phía dưới đến muộn, làm khung game co từ 874 xuống 778.</p>
+<p>Kích thước cửa sổ vẫn y nguyên nên tín hiệu đổi kích thước (resize) không hề được gửi tới. Game tiếp tục dùng tỷ lệ 1.0308 đo lúc đầu, trong khi tỷ lệ đúng sau khi có lề là 0.9218. Hình bị ép khi vẽ ra, còn tọa độ chạm bị đẩy lên trên.</p>
+</section>
+<section id="s4"><h2>Tái hiện lại: lệch tới 89 đơn vị</h2>
+<p>Hôm nay mình chạy mã chưa sửa trên trình duyệt WebKit cỡ iPhone rồi cho phần lề vào muộn. Mình bấm đúng giữa nút Charge! đang nhìn thấy, còn game lại hiểu là bấm ở vị trí 719 trên chiều cao 844. Nút nằm ở 808, tức là cú chạm bị đọc cao hơn 89 đơn vị.</p>
+<p>Thao tác thả con vật đầu tiên thì trong lần tái hiện của mình vẫn làm được. Độ lệch càng xuống dưới càng lớn, nên cái nút ở sát đáy chết trước.</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/stuck-en.jpg" alt="Sau khi bấm nút Charge!, một chú gà con vẫn nằm trong chuồng và trận đấu không bắt đầu" loading="lazy" decoding="async"><figcaption>Màn hình bấm mãi không có gì xảy ra. Nhìn bên ngoài thì chẳng thấy hỏng.</figcaption></figure></section>
+<section id="s5"><h2>Sửa theo hai hướng</h2>
+<p>Giờ game theo dõi kích thước của chính khung game chứ không theo cửa sổ nữa. Hễ kích thước đổi là đo lại ngay. Với các webview cũ, mình còn thêm đoạn mã đo lại một lần nếu lúc chạm, kích thước hiện tại khác kích thước đã đo.</p>
+<ul><li>Dùng ResizeObserver theo dõi canvas, có thay đổi thì tính lại</li><li>Lúc chạm, so kích thước thật với kích thước đã lưu, khác thì tính lại</li><li>Tái hiện đúng điều kiện cũ và xác nhận bấm nút là trận đấu bắt đầu</li></ul>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/fixed-en.jpg" alt="Sau khi sửa, bấm nút Charge! thì gà con và kẻ địch lao vào giao chiến" loading="lazy" decoding="async"><figcaption>Với mã đã sửa, bấm đúng chỗ cũ là vào trận.</figcaption></figure></section>
+<section id="s6"><h2>Chuyện vẫn chưa xong</h2>
+<p>Bản sửa được gộp ngày 8 tháng 12, nhưng bản 2.0.9 trên iPhone thì không có cách nào thay mà khỏi qua xét duyệt. Bản mới đang chờ Apple duyệt, nên tính đến ngày 29 tháng 12, trên cửa hàng vẫn là bản cũ. Khi được duyệt, mình sẽ đếm lại xem người dùng mới có qua được ván đầu không.</p>
+<p>Sau vụ này mình đổi thứ tự kiểm tra. Số người dùng mới được xem tách theo từng loại thiết bị. Còn kích thước màn hình thì không tin riêng cửa sổ, mà đo cái khung thực sự được vẽ.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Vì sao game chỉ bị lỗi cảm ứng trên iPhone?</summary><p>Trong trường hợp này, lề safe area đến sau lần dàn trang đầu làm khung game co lại, còn game vẫn tính tọa độ chạm theo tỷ lệ cũ.</p></details><details><summary>Sao sự kiện đổi kích thước cửa sổ không bắt được lỗi?</summary><p>Khi lề bên trong tăng và chỉ khung game nhỏ đi, cửa sổ vẫn giữ nguyên kích thước nên resize không được gửi. Cần ResizeObserver để theo dõi thẳng cái khung.</p></details><details><summary>Vậy sao Android không bị?</summary><p>Cùng kỳ, cả 5 người dùng Android mới đều qua bước đầu. Hiện tượng lề được điền muộn thì mình đã xác nhận ở màn hình web trong ứng dụng iPhone.</p></details></section>
+    
+    
+    
+    <section class="more"><h2>Bài viết khác</h2><div class="cards"><a class="pcard" href="/vi/blog/mobile-gas-station-games-compared/"><img src="/blog/img/mobile-gas-station-games-compared/road.jpg" alt="" loading="lazy"><span class="pc-type"></span><b>Mở lại 3 game quản lý trạm xăng trên Android, để qua đêm thì thu được bao nhiêu?</b><span class="pc-desc">Sau 9 giờ 21 phút, tôi mở két và thấy tiền chỉ tích trong 4 giờ.</span></a><a class="pcard" href="/vi/blog/what-is-an-obby-game/"><img src="/blog/img/what-is-an-obby-game/course-cloud-14.png" alt="" loading="lazy"><span class="pc-type">Hướng dẫn</span><b>Game obby là gì? Nhảy hụt thì chơi tiếp từ đâu?</b><span class="pc-desc">Obby là trò chạy nhảy vượt chướng ngại vật. Có màn đưa bạn về chốt lưu gần nhất khi trượt chân. Có tháp lại để bạn rơi đến đâu thì leo tiếp từ đó.</span></a><a class="pcard" href="/vi/blog/why-pc-bang-ramen-tastes-better/"><img src="/blog/img/why-pc-bang-ramen-tastes-better/carry.jpg" alt="" loading="lazy"><span class="pc-type">Văn hoá Hàn</span><b>Vì sao mì tôm ở quán net Hàn Quốc lại ngon hơn ở nhà?</b><span class="pc-desc">Đang nghĩ về lý do mì quán net ngon, mình cộng thử thời gian làm bốn tô mì trong game. Một mình nhân viên sẽ còn lại bao nhiêu thời gian để đi tới dãy máy cuối cùng đây?</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Ngôn ngữ khác</span><a href="/en/blog/ios-new-users-all-stuck-safe-area/" hreflang="en" lang="en">English</a><a href="/ko/blog/ios-new-users-all-stuck-safe-area/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/ios-new-users-all-stuck-safe-area/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/ios-new-users-all-stuck-safe-area/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>Tiếng Việt</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

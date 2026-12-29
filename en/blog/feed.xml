@@ -7,6 +7,13 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>All 6 new iPhone players got stuck on the very first step</title>
+    <link>https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/</guid>
+    <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+    <description>All 6 new iPhone users of our merge game stopped at tutorial step 1. A late safe area inset threw off touch coordinates. The cause, repro screens and fix.</description>
+  </item>
+  <item>
     <title>Stress relief games for anxiety, picked by what your hands want to do</title>
     <link>https://dumbgamelab.com/en/blog/stress-relief-games-for-anxiety/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/stress-relief-games-for-anxiety/</guid>
@@ -217,14 +224,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/healing-games-mobile-idle-camp-compared/</guid>
     <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
     <description>Four cozy idle games for your phone in the same columns: what piles up while the app is closed (store text), offline launch and install size (measured on a Galaxy Z Flip5), and where the ads show up.</description>
-  </item>
-  <item>
-    <title>Franklin&#39;s own invention went out of fashion, and Franklin had a hand in it</title>
-    <link>https://dumbgamelab.com/en/blog/franklin-armonica-mesmer/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/franklin-armonica-mesmer/</guid>
-    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
-    <description>Mesmer loved Franklin&#39;s 1761 glass armonica. Franklin sat on the 1784 commission that tested Mesmer&#39;s theory, and one study links its decline to that.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/franklin-armonica-mesmer.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

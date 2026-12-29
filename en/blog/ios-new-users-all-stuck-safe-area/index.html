@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone Safe Area Inset Bug: All 6 New Players Got Stuck</title>
+<meta name="description" content="All 6 new iPhone users of our merge game stopped at tutorial step 1. A late safe area inset threw off touch coordinates. The cause, repro screens and fix.">
+<link rel="canonical" href="https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" type="application/rss+xml" href="/en/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="iPhone Safe Area Inset Bug: All 6 New Players Got Stuck">
+<meta property="og:description" content="All 6 new iPhone users of our merge game stopped at tutorial step 1. A late safe area inset threw off touch coordinates. The cause, repro screens and fix.">
+<meta property="og:url" content="https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"All 6 new iPhone players got stuck on the very first step","description":"All 6 new iPhone users of our merge game stopped at tutorial step 1. A late safe area inset threw off touch coordinates. The cause, repro screens and fix.","inLanguage":"en","datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg","mainEntityOfPage":"https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/en/blog/"},{"@type":"ListItem","position":3,"name":"All 6 new iPhone players got stuck on the very first step","item":"https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why would game touch input fail only on iPhone?","acceptedAnswer":{"@type":"Answer","text":"In this case the safe area padding arrived after the first layout and shrank the game view, while the game kept calculating touch coordinates with the old scale."}},{"@type":"Question","name":"Why doesn't a window resize event catch this?","acceptedAnswer":{"@type":"Answer","text":"If only the inner padding grows and the game box gets smaller, the window size stays the same, so resize never fires. It took a ResizeObserver watching the box itself."}},{"@type":"Question","name":"Why was Android fine?","acceptedAnswer":{"@type":"Answer","text":"All 5 new Android users in the same period got past the first step. I confirmed the late-arriving padding in the web view of the iPhone app."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/en/games/">Games</a><a href="/en/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/en/blog/">Blog</a> · Behind the scenes</p>
+    <p class="kicker">Solo dev mistake log</p>
+    <h1>All 6 new iPhone players got stuck on the very first step</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-29">2026-12-29</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg" alt="On the left, the screen stays the same after pressing the &quot;Charge!&quot; button. On the right, after the fix, pressing the same spot starts the battle" fetchpriority="high" decoding="async"></figure>
+    
+    <p class="tldr">Over two weeks, 6 new users came to the iPhone version of Merge Stampede, and not one of the 6 got past step 1 of the tutorial. On Android, all 5 made it through. The cause was that iPhone filled in the safe area values after the screen had already been drawn once: the game view shrank, the game still remembered the old size, and every touch was read as higher than where the finger landed.</p>
+    <nav class="toc"><p>In this post</p><ol><li><a href="#s1">Only on iPhone, 0 out of 6 got through</a></li><li><a href="#s2">The recording showed a finger pressing the button more than 20 times</a></li><li><a href="#s3">The safe area arrived a beat late</a></li><li><a href="#s4">When I reproduced it, the touch was off by 89 units</a></li><li><a href="#s5">The fix came in two parts</a></li><li><a href="#s6">It isn&#39;t over yet</a></li></ol></nav>
+    <section id="s1"><h2>Only on iPhone, 0 out of 6 got through</h2>
+<p>I split the records from November 24 to December 8 by operating system. There were 6 first-time users on iPhone and 5 on Android. The tutorial was identical, yet the results were complete opposites.</p>
+<p>The app never crashed, so I would have had no way of knowing if crash reports were all I watched. It stood out because the step-by-step log was completely empty after step 1.</p>
+<div class="tbl"><table><thead><tr><th>Device</th><th>New users</th><th>Passed step 1</th></tr></thead><tbody><tr><td>iPhone (2.0.9)</td><td>6</td><td>0</td></tr><tr><td>Android</td><td>5</td><td>5</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>The recording showed a finger pressing the button more than 20 times</h2>
+<p>When I opened the screen recording, it was an iPhone with a 402×874 screen. In 8 seconds, more than 20 taps landed on the &quot;Charge!&quot; button that was plainly visible. Still, the number of battle start events was zero.</p>
+<p>The recording showed one more thing. The game view in the first scene had been measured at a height of 874, but everything drawn after that was 778, and finding out where the missing 96 had gone was the key to this whole job. The picture itself looked fine.</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/first-en.jpg" alt="Game screen with the first tutorial speech bubble &quot;Drag and drop!&quot; and a pointing hand" loading="lazy" decoding="async"><figcaption>The first tutorial screen. This is the code from before the fix, run again under iPhone conditions.</figcaption></figure></section>
+<section id="s3"><h2>The safe area arrived a beat late</h2>
+<p>A web view inside an iPhone app sometimes fills in the padding that keeps content clear of the notch at the top and the home bar at the bottom (safe-area-inset) only after the first layout. In this game, 62 on top and 34 on the bottom came in late, and the game view shrank from 874 to 778.</p>
+<p>The window size stayed the same, so no resize event ever fired. The game kept using the first scale it had measured, 1.0308, although the correct scale once the padding was in place was 0.9218. The picture was drawn squashed, and touch coordinates were pushed upward.</p>
+</section>
+<section id="s4"><h2>When I reproduced it, the touch was off by 89 units</h2>
+<p>Today I loaded the old code in an iPhone-sized WebKit browser and injected the padding late. I pressed the dead center of the visible &quot;Charge!&quot; button, and the game read it as a press at 719 on a height of 844. The button was at 808, so the touch landed 89 units above it.</p>
+<p>Dropping the first animal did work in my repro. The error grew the further down the screen you went, so the button at the very bottom was the first thing to die.</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/stuck-en.jpg" alt="One chick is still in the pen and no battle has started, even after pressing the &quot;Charge!&quot; button" loading="lazy" decoding="async"><figcaption>You tap and nothing happens. On the surface the screen looks perfectly fine.</figcaption></figure></section>
+<section id="s5"><h2>The fix came in two parts</h2>
+<p>The game now watches the size of the game canvas itself instead of the window, and measures again as soon as it changes. For old web views, I also added code that measures once more if the current size differs from the stored one when a touch comes in.</p>
+<ul><li>Watch the canvas size with ResizeObserver and recalculate when it changes</li><li>At the moment of a touch, compare the actual size with the stored size and recalculate if they differ</li><li>Reproduce the same conditions and confirm that pressing the button starts the battle</li></ul>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/fixed-en.jpg" alt="After the fix, pressing the &quot;Charge!&quot; button brings the chick and the enemies face to face in battle" loading="lazy" decoding="async"><figcaption>With the fixed code, pressing the same spot starts the battle.</figcaption></figure></section>
+<section id="s6"><h2>It isn&#39;t over yet</h2>
+<p>The fix was merged on December 8, but there was no way to change the iPhone 2.0.9 build without going through review. The new build is waiting for Apple&#39;s review, so as of December 29 the store still has the old one. Once it&#39;s approved, I&#39;ll count again to see whether new users get past the first level.</p>
+<p>This changed the order in which I check things. I now look at new user numbers separately for each device. And for screen size, I don&#39;t trust the window alone: I measure the box that actually gets drawn.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Why would game touch input fail only on iPhone?</summary><p>In this case the safe area padding arrived after the first layout and shrank the game view, while the game kept calculating touch coordinates with the old scale.</p></details><details><summary>Why doesn&#39;t a window resize event catch this?</summary><p>If only the inner padding grows and the game box gets smaller, the window size stays the same, so resize never fires. It took a ResizeObserver watching the box itself.</p></details><details><summary>Why was Android fine?</summary><p>All 5 new Android users in the same period got past the first step. I confirmed the late-arriving padding in the web view of the iPhone app.</p></details></section>
+    
+    
+    
+    <section class="more"><h2>More from the blog</h2><div class="cards"><a class="pcard" href="/en/blog/aso-queue-88-of-112/"><img src="/blog/img/aso-queue-88-of-112/ppijuk-coaster.jpg" alt="" loading="lazy"><span class="pc-type">Behind the scenes</span><b>My ASO experiments kept running, and the games that needed them got zero</b><span class="pc-desc">I automated ASO text experiments across my games and 88 of 112 slots landed on the four that already ranked. Here is what happened after I flipped the queue, 1,164 experiments later, and why I paused it.</span></a><a class="pcard" href="/en/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>We ran 9 Android ASMR games on a real phone</b><span class="pc-desc">We installed nine ASMR games on a Samsung Galaxy Z Flip5 and relaunched each in airplane mode. Install size, first screen and whether an ad blocks the game, checked on 20 November 2026.</span></a><a class="pcard" href="/en/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>Onsen and bathhouse games: 8 compared by what the store pages say</b><span class="pc-desc">Onsen and bathhouse games from Steam, Google Play and the App Store in one table: price, rating, idle or not, Korean and Japanese support, plus the weak spots of our own game.</span></a><a class="pcard" href="/en/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-en.jpg" alt="" loading="lazy"><span class="pc-type">Comparison</span><b>Idle tycoon games that work offline: 8 picks sorted by store labels</b><span class="pc-desc">Which idle tycoon games work offline? Google Play tag, store wording, list price and ads in one table, plus our own game&#39;s weak spots.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Read in</span><b>English</b><a href="/ko/blog/ios-new-users-all-stuck-safe-area/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/ios-new-users-all-stuck-safe-area/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/ios-new-users-all-stuck-safe-area/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

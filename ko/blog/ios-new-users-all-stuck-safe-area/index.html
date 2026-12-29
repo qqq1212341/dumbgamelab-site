@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이폰 새 손님 6명이 전부 첫 단계에서 멈췄다: 안전 영역 버그</title>
+<meta name="description" content="머지 게임의 아이폰 새 사용자 6명이 모두 튜토리얼 1단계에서 멈췄습니다. 안전 영역이 늦게 채워져 터치 좌표가 어긋난 원인과 재현 화면, 고친 코드를 적었습니다.">
+<link rel="canonical" href="https://dumbgamelab.com/ko/blog/ios-new-users-all-stuck-safe-area/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" type="application/rss+xml" href="/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="아이폰 새 손님 6명이 전부 첫 단계에서 멈췄다: 안전 영역 버그">
+<meta property="og:description" content="머지 게임의 아이폰 새 사용자 6명이 모두 튜토리얼 1단계에서 멈췄습니다. 안전 영역이 늦게 채워져 터치 좌표가 어긋난 원인과 재현 화면, 고친 코드를 적었습니다.">
+<meta property="og:url" content="https://dumbgamelab.com/ko/blog/ios-new-users-all-stuck-safe-area/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-ko.jpg">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"아이폰 새 손님 6명이 전부 첫 단계에서 멈췄다","description":"머지 게임의 아이폰 새 사용자 6명이 모두 튜토리얼 1단계에서 멈췄습니다. 안전 영역이 늦게 채워져 터치 좌표가 어긋난 원인과 재현 화면, 고친 코드를 적었습니다.","inLanguage":"ko","datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-ko.jpg","mainEntityOfPage":"https://dumbgamelab.com/ko/blog/ios-new-users-all-stuck-safe-area/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://dumbgamelab.com/ko/blog/"},{"@type":"ListItem","position":3,"name":"아이폰 새 손님 6명이 전부 첫 단계에서 멈췄다","item":"https://dumbgamelab.com/ko/blog/ios-new-users-all-stuck-safe-area/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"아이폰에서만 게임 터치가 안 되는 이유가 뭘까요?","acceptedAnswer":{"@type":"Answer","text":"이 사례에서는 안전 영역 여백이 첫 배치 뒤에 들어와 게임 화면이 줄었는데, 게임이 옛 배율로 터치 좌표를 계산한 것이 원인이었어요."}},{"@type":"Question","name":"창 크기 변경 이벤트로는 왜 못 잡나요?","acceptedAnswer":{"@type":"Answer","text":"안의 여백이 늘어 게임 상자만 작아지면 창 크기는 그대로라 resize 가 오지 않습니다. 상자를 직접 지켜보는 ResizeObserver 가 필요했습니다."}},{"@type":"Question","name":"안드로이드는 왜 괜찮았나요?","acceptedAnswer":{"@type":"Answer","text":"같은 기간 안드로이드 새 사용자 5명은 모두 첫 단계를 넘었습니다. 늦게 채워지는 여백 현상은 아이폰 앱의 웹 화면에서 확인했습니다."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ko/games/">게임</a><a href="/ko/blog/">블로그</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ko/blog/">블로그</a> · 개발 이야기</p>
+    <p class="kicker">1인 개발 실수 기록</p>
+    <h1>아이폰 새 손님 6명이 전부 첫 단계에서 멈췄다</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-29">2026-12-29</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/compare-ko.jpg" alt="왼쪽은 출전 단추를 눌러도 그대로인 화면, 오른쪽은 고친 뒤 같은 자리를 눌러 전투가 시작된 화면" fetchpriority="high" decoding="async"></figure>
+    
+    <p class="tldr">머지 스탬피드 아이폰 판에서 2주 동안 들어온 새 사용자 6명이 6명 다 튜토리얼 1단계 뒤로 가지 못했습니다. 안드로이드는 5명 모두 통과했어요. 원인은 아이폰이 안전 영역 값을 화면을 한 번 그린 뒤에 채우는 것이었습니다. 게임 화면은 줄었는데 게임은 옛 크기를 기억했고, 터치가 누른 자리보다 위로 읽혔습니다.</p>
+    <nav class="toc"><p>이 글의 순서</p><ol><li><a href="#s1">아이폰만 6명 중 0명이 넘어갔다</a></li><li><a href="#s2">녹화에는 단추를 20번 넘게 누른 손가락이 있었다</a></li><li><a href="#s3">안전 영역이 한 박자 늦게 채워졌다</a></li><li><a href="#s4">다시 재현해 보니 89칸이 어긋났다</a></li><li><a href="#s5">고친 것은 두 줄기였다</a></li><li><a href="#s6">아직 끝나지 않았다</a></li></ol></nav>
+    <section id="s1"><h2>아이폰만 6명 중 0명이 넘어갔다</h2>
+<p>11월 24일부터 12월 8일까지의 기록을 운영체제별로 나눠 봤습니다. 아이폰으로 처음 들어온 사람은 6명이었고 안드로이드는 5명이었어요. 튜토리얼은 같은데 결과가 정반대였습니다.</p>
+<p>앱이 꺼진 것도 아니라서 크래시 기록만 보고 있었다면 알 수 없었을 거예요. 단계별 기록에서 1단계 뒤가 통째로 비어 있어서 눈에 띄었습니다.</p>
+<div class="tbl"><table><thead><tr><th>기기</th><th>새 사용자</th><th>첫 단계 통과</th></tr></thead><tbody><tr><td>아이폰(2.0.9)</td><td>6명</td><td>0명</td></tr><tr><td>안드로이드</td><td>5명</td><td>5명</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>녹화에는 단추를 20번 넘게 누른 손가락이 있었다</h2>
+<p>화면 녹화를 열어 보니 화면 크기가 402×874인 아이폰이었습니다. 8초 동안 화면에 보이는 «출전!» 단추 위에 탭이 20번 넘게 찍혔습니다. 그런데 전투 시작 기록은 0건이었어요.</p>
+<p>녹화에서 한 가지가 더 보였는데, 첫 장면의 게임 화면은 874 높이로 잡혀 있었지만 그 뒤로 그린 화면은 778이었고 사라진 96이 어디로 갔는지를 알아내는 것이 이번 일의 열쇠였습니다. 그림은 멀쩡해 보였어요.</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/first-ko.jpg" alt="첫 판 안내 말풍선 «끌어서 놓아 봐!»와 손가락 표시가 떠 있는 게임 화면" loading="lazy" decoding="async"><figcaption>첫 판 안내 화면. 고치기 전 코드를 아이폰 조건으로 다시 띄운 것입니다.</figcaption></figure></section>
+<section id="s3"><h2>안전 영역이 한 박자 늦게 채워졌다</h2>
+<p>아이폰 앱 안의 웹 화면은 위쪽 노치와 아래 홈 막대를 피하는 여백 값(safe-area-inset)을 첫 배치 뒤에 채울 때가 있습니다. 이 게임에서는 위 62와 아래 34가 뒤늦게 들어오면서 게임 화면이 874에서 778로 줄었습니다.</p>
+<p>창 크기는 그대로였기 때문에 화면 크기 변경 신호(resize)가 오지 않았고 게임은 처음 잰 배율 1.0308을 계속 썼는데, 여백이 들어온 뒤의 올바른 배율은 0.9218이었어요. 그림은 눌린 채 그려지고 터치 좌표는 위로 밀렸던 거예요.</p>
+</section>
+<section id="s4"><h2>다시 재현해 보니 89칸이 어긋났다</h2>
+<p>오늘 고치기 전 코드를 아이폰 크기의 웹킷 브라우저에 띄우고 여백을 늦게 넣어 봤습니다. 보이는 «출전!» 단추 한가운데를 눌렀는데 게임은 높이 844칸 가운데 719칸을 눌렀다고 읽었습니다. 단추는 808칸에 있었으니 89칸 위였던 셈이에요.</p>
+<p>첫 동물을 놓는 동작은 제 재현에서는 됐습니다. 어긋남이 화면 아래로 갈수록 커져서 맨 아래에 있는 단추가 먼저 죽는 모양이었습니다.</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/stuck-ko.jpg" alt="출전 단추를 누른 뒤에도 병아리 한 마리가 우리에 남아 있고 전투가 시작되지 않은 화면" loading="lazy" decoding="async"><figcaption>눌러도 아무 일이 없는 화면. 겉으로는 멀쩡해 보입니다.</figcaption></figure></section>
+<section id="s5"><h2>고친 것은 두 줄기였다</h2>
+<p>이제는 창 대신 게임 화면 자체의 크기를 지켜봅니다. 크기가 바뀌면 바로 다시 재요. 옛 웹뷰를 위해서 터치가 들어올 때 지금 크기와 잰 크기가 다르면 한 번 더 재는 코드도 넣었어요.</p>
+<ul><li>ResizeObserver 로 캔버스 크기를 지켜보고 바뀌면 다시 계산</li><li>터치 순간에 실제 크기와 저장한 크기를 비교해 다르면 다시 계산</li><li>같은 조건을 재현해 단추를 누르면 전투가 시작되는 것까지 확인</li></ul>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/fixed-ko.jpg" alt="고친 뒤 출전 단추를 누르자 병아리와 적이 마주치는 전투 화면" loading="lazy" decoding="async"><figcaption>고친 코드에서는 같은 자리를 누르면 전투가 시작됩니다.</figcaption></figure></section>
+<section id="s6"><h2>아직 끝나지 않았다</h2>
+<p>수정은 12월 8일에 합쳤지만 아이폰의 2.0.9 판은 심사 없이 바꿀 길이 없었습니다. 새 판은 애플 심사를 기다리는 중이어서 12월 29일 현재 스토어에는 여전히 옛 판이 있습니다. 승인되면 새 사용자가 첫 판을 넘는지 다시 세겠습니다.</p>
+<p>이번 일로 확인 순서를 바꿨어요. 새 사용자 숫자는 기기별로 나눠서 봅니다. 화면 크기는 창만 믿지 않고 실제로 그려지는 상자를 잽니다.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>아이폰에서만 게임 터치가 안 되는 이유가 뭘까요?</summary><p>이 사례에서는 안전 영역 여백이 첫 배치 뒤에 들어와 게임 화면이 줄었는데, 게임이 옛 배율로 터치 좌표를 계산한 것이 원인이었어요.</p></details><details><summary>창 크기 변경 이벤트로는 왜 못 잡나요?</summary><p>안의 여백이 늘어 게임 상자만 작아지면 창 크기는 그대로라 resize 가 오지 않습니다. 상자를 직접 지켜보는 ResizeObserver 가 필요했습니다.</p></details><details><summary>안드로이드는 왜 괜찮았나요?</summary><p>같은 기간 안드로이드 새 사용자 5명은 모두 첫 단계를 넘었습니다. 늦게 채워지는 여백 현상은 아이폰 앱의 웹 화면에서 확인했습니다.</p></details></section>
+    
+    
+    
+    <section class="more"><h2>다른 글</h2><div class="cards"><a class="pcard" href="/ko/blog/aso-queue-88-of-112/"><img src="/blog/img/aso-queue-88-of-112/ppijuk-coaster.jpg" alt="" loading="lazy"><span class="pc-type">개발 이야기</span><b>앱 스토어 최적화(ASO) 실험은 계속 돌았는데, 필요한 게임에는 한 칸도 없었다</b><span class="pc-desc">앱 스토어 최적화(ASO) 문구 실험을 자동으로 돌렸더니 112칸 중 88칸이 상위 4개 게임에 쏠렸습니다. 순서를 뒤집은 뒤 한 달 동안 1,164칸을 돌린 결과와 그 실험을 멈춘 이유를 숫자로 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-asmr-games-android-offline/"><img src="/blog/img/best-asmr-games-android-offline/hero.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>안드로이드 ASMR 게임 9개를 폰에서 켜 봤습니다</b><span class="pc-desc">안드로이드 ASMR 게임 9개를 삼성 갤럭시 Z플립5에 깔아 비행기 모드로 다시 켰습니다. 설치 크기와 첫 화면, 광고가 앞을 막는지를 2026년 11월 20일 기준으로 비교했습니다.</span></a><a class="pcard" href="/ko/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>온천과 목욕탕이 소재인 게임 8종, 스토어 표기로 비교했습니다</b><span class="pc-desc">온천과 목욕탕이 소재인 게임을 Steam, 구글 플레이, 앱스토어 원문 표기로 한 표에 모았습니다. 가격, 평점, 방치형 여부, 한국어·일본어 지원을 비교하고 우리 게임의 약점도 적었습니다.</span></a><a class="pcard" href="/ko/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ko.jpg" alt="" loading="lazy"><span class="pc-type">비교</span><b>오프라인으로 되는 방치형 타이쿤 게임, 스토어 표기로 가린 8종</b><span class="pc-desc">방치형 타이쿤 중 오프라인으로 되는 게임을 구글 플레이와 앱스토어 원문 표기로 가렸습니다. 태그, 스토어 문구, 가격, 광고를 한 표로 비교하고 우리 게임의 약점도 적었습니다.</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>새 게임과 작은 소식을 한 달에 한 번쯤 보냅니다.</p><input type="email" name="email" required placeholder="이메일 주소" aria-label="이메일 주소"><input type="hidden" name="embed" value="1"><button type="submit">구독</button></form></section>
+<div class="langs"><div class="langs-in"><span>다른 언어</span><a href="/en/blog/ios-new-users-all-stuck-safe-area/" hreflang="en" lang="en">English</a><b>한국어</b><a href="/ja/blog/ios-new-users-all-stuck-safe-area/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/ios-new-users-all-stuck-safe-area/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

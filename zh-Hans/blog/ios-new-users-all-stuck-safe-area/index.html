@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone safe area 安全区域导致点击偏移：6 个新玩家全卡住</title>
+<meta name="description" content="合成游戏的 6 位 iPhone 新用户，全部停在教程第 1 步。原因是安全区域边距填入太晚，触摸坐标跟着偏了。本文记录原因、复现画面和修复代码。">
+<link rel="canonical" href="https://dumbgamelab.com/zh-Hans/blog/ios-new-users-all-stuck-safe-area/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="iPhone safe area 安全区域导致点击偏移：6 个新玩家全卡住">
+<meta property="og:description" content="合成游戏的 6 位 iPhone 新用户，全部停在教程第 1 步。原因是安全区域边距填入太晚，触摸坐标跟着偏了。本文记录原因、复现画面和修复代码。">
+<meta property="og:url" content="https://dumbgamelab.com/zh-Hans/blog/ios-new-users-all-stuck-safe-area/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-zh-Hans.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"6 个 iPhone 新玩家，全部卡在第一步","description":"合成游戏的 6 位 iPhone 新用户，全部停在教程第 1 步。原因是安全区域边距填入太晚，触摸坐标跟着偏了。本文记录原因、复现画面和修复代码。","inLanguage":"zh-CN","datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-zh-Hans.jpg","mainEntityOfPage":"https://dumbgamelab.com/zh-Hans/blog/ios-new-users-all-stuck-safe-area/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://dumbgamelab.com/zh-Hans/blog/"},{"@type":"ListItem","position":3,"name":"6 个 iPhone 新玩家，全部卡在第一步","item":"https://dumbgamelab.com/zh-Hans/blog/ios-new-users-all-stuck-safe-area/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么只有 iPhone 上游戏点击没反应？","acceptedAnswer":{"@type":"Answer","text":"在这个案例里，安全区域边距在第一次布局之后才填入，游戏画面因此变小，游戏却仍用旧的缩放比例计算触摸坐标。"}},{"@type":"Question","name":"为什么用窗口的 resize 事件抓不到？","acceptedAnswer":{"@type":"Answer","text":"如果只是内部边距增加、游戏的框变小，窗口大小并没有变，resize 就不会触发。需要用 ResizeObserver 直接监视这个框。"}},{"@type":"Question","name":"Android 为什么没事？","acceptedAnswer":{"@type":"Answer","text":"同一时期的 5 位 Android 新用户全都通过了第一步。边距迟到的现象，是在 iPhone App 的网页画面上确认到的。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/zh-Hans/games/">游戏</a><a href="/zh-Hans/blog/">博客</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/zh-Hans/blog/">博客</a> · 开发幕后</p>
+    <p class="kicker">单人开发踩坑记录</p>
+    <h1>6 个 iPhone 新玩家，全部卡在第一步</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-29">2026-12-29</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/compare-zh-Hans.jpg" alt="左边是按了“出战！”按钮却毫无变化的画面，右边是修复后按同一位置、战斗开始的画面" fetchpriority="high" decoding="async"></figure>
+    
+    <p class="tldr">Merge Stampede 的 iPhone 版在两周内来了 6 位新用户，6 位都没能走过教程第 1 步；Android 的 5 位则全部通过。原因是 iPhone 会在画面绘制过一次之后，才填入安全区域的数值。游戏画面变小了，游戏却还记着旧尺寸，触摸位置因此被识别到手指按下处的上方。</p>
+    <nav class="toc"><p>本文目录</p><ol><li><a href="#s1">只有 iPhone，6 人里 0 人通过</a></li><li><a href="#s2">录屏里，一根手指按了按钮 20 多次</a></li><li><a href="#s3">安全区域慢了一拍才填进来</a></li><li><a href="#s4">复现之后，偏了 89 格</a></li><li><a href="#s5">修复分两个方向</a></li><li><a href="#s6">事情还没结束</a></li></ol></nav>
+    <section id="s1"><h2>只有 iPhone，6 人里 0 人通过</h2>
+<p>我把 11 月 24 日到 12 月 8 日的记录按操作系统分开看。第一次从 iPhone 进来的有 6 人，Android 有 5 人。教程完全一样，结果却正好相反。</p>
+<p>App 并没有闪退，如果只盯着崩溃记录，根本发现不了。是因为分步骤的记录在第 1 步之后整片空白，才引起了我的注意。</p>
+<div class="tbl"><table><thead><tr><th>设备</th><th>新用户</th><th>通过第一步</th></tr></thead><tbody><tr><td>iPhone（2.0.9）</td><td>6 人</td><td>0 人</td></tr><tr><td>Android</td><td>5 人</td><td>5 人</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>录屏里，一根手指按了按钮 20 多次</h2>
+<p>打开录屏一看，是一部屏幕尺寸 402×874 的 iPhone。短短 8 秒里，屏幕上看得见的“出战！”按钮被点了 20 多次，战斗开始的记录却是 0 条。</p>
+<p>录屏里还能看出一件事：第一个场景的游戏画面是按高度 874 取的，之后画出来的画面却是 778，而查清消失的 96 去了哪里，就是解决这次问题的钥匙。图看上去好好的。</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/first-zh-Hans.jpg" alt="游戏画面上出现首关引导气泡“拖动后松手！”和手指图标" loading="lazy" decoding="async"><figcaption>首关引导画面。这是把修复前的代码放在 iPhone 条件下重新跑出来的。</figcaption></figure></section>
+<section id="s3"><h2>安全区域慢了一拍才填进来</h2>
+<p>iPhone App 里的网页画面，用来避开顶部刘海和底部 Home 指示条的边距值（safe-area-inset），有时要到第一次布局之后才会填入。在这款游戏里，顶部 62 和底部 34 迟到之后，游戏画面就从 874 缩成了 778。</p>
+<p>窗口大小没有变化，所以尺寸变更事件（resize）一直没有触发。游戏继续沿用最初量到的缩放比例 1.0308，可边距填入之后，正确的比例是 0.9218。结果图是压扁着画出来的，触摸坐标则向上偏移。</p>
+</section>
+<section id="s4"><h2>复现之后，偏了 89 格</h2>
+<p>今天我用 iPhone 尺寸的 WebKit 浏览器打开修复前的代码，再让边距晚一步填入。我按在看得见的“出战！”按钮正中间，游戏却判定我按在总高 844 中的 719 处。按钮在 808，也就是偏上了 89 格。</p>
+<p>放下第一只动物的操作，在我的复现里是能完成的。偏差越往屏幕下方越大，所以最底部的按钮最先失灵。</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/stuck-zh-Hans.jpg" alt="按下“出战！”按钮之后，仍有一只小鸡留在围栏里、战斗没有开始的画面" loading="lazy" decoding="async"><figcaption>怎么按都没反应的画面。表面上看一切正常。</figcaption></figure></section>
+<section id="s5"><h2>修复分两个方向</h2>
+<p>现在改为监视游戏画面本身的尺寸，不再只看窗口。尺寸一变就立刻重新测量。考虑到旧版 WebView，我还加了一段代码：触摸进来时，如果当前尺寸和量过的尺寸不一致，就再量一次。</p>
+<ul><li>用 ResizeObserver 监视 canvas 尺寸，一有变化就重新计算</li><li>触摸瞬间比较实际尺寸和保存的尺寸，不同就重新计算</li><li>复现相同条件，确认按下按钮后战斗确实开始</li></ul>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/fixed-zh-Hans.jpg" alt="修复后按下“出战！”按钮，小鸡和敌人正面相遇的战斗画面" loading="lazy" decoding="async"><figcaption>用修复后的代码按同一位置，战斗就开始了。</figcaption></figure></section>
+<section id="s6"><h2>事情还没结束</h2>
+<p>修复在 12 月 8 日就合并了，但 iPhone 的 2.0.9 版没办法不经审核直接替换。新版本正在等待 Apple 审核，因此截至 12 月 29 日，商店里仍是旧版。等通过之后，我会重新数一数新用户有没有过第一关。</p>
+<p>这件事让我改了检查顺序。新用户数字要按设备分开看。屏幕尺寸也不能只信窗口，要去量实际画出来的那个框。</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>为什么只有 iPhone 上游戏点击没反应？</summary><p>在这个案例里，安全区域边距在第一次布局之后才填入，游戏画面因此变小，游戏却仍用旧的缩放比例计算触摸坐标。</p></details><details><summary>为什么用窗口的 resize 事件抓不到？</summary><p>如果只是内部边距增加、游戏的框变小，窗口大小并没有变，resize 就不会触发。需要用 ResizeObserver 直接监视这个框。</p></details><details><summary>Android 为什么没事？</summary><p>同一时期的 5 位 Android 新用户全都通过了第一步。边距迟到的现象，是在 iPhone App 的网页画面上确认到的。</p></details></section>
+    
+    
+    
+    <section class="more"><h2>更多文章</h2><div class="cards"><a class="pcard" href="/zh-Hans/blog/mobile-gas-station-games-compared/"><img src="/blog/img/mobile-gas-station-games-compared/road.jpg" alt="" loading="lazy"><span class="pc-type"></span><b>三款加油站模拟经营手游实测，挂机一晚能收多少钱？</b><span class="pc-desc">隔了9小时21分钟再上线，保险柜里只攒了4小时的收入。</span></a><a class="pcard" href="/zh-Hans/blog/what-is-an-obby-game/"><img src="/blog/img/what-is-an-obby-game/course-cloud-14.png" alt="" loading="lazy"><span class="pc-type">攻略</span><b>Obby 是什么游戏？跑酷跳空了从哪儿接着玩？</b><span class="pc-desc">Obby 是一类跳平台、躲障碍的跑酷游戏。有的关卡挑战失败后会把你送回存档点，有的塔则要看你掉在哪儿，落地后再自己往上爬。</span></a><a class="pcard" href="/zh-Hans/blog/why-pc-bang-ramen-tastes-better/"><img src="/blog/img/why-pc-bang-ramen-tastes-better/carry.jpg" alt="" loading="lazy"><span class="pc-type">韩国文化</span><b>为什么韩国网吧的泡面比家里煮的更香？</b><span class="pc-desc">原本只是想起网吧泡面好吃的原因，结果算起了游戏里出四碗面的时间。员工一个人跑到最角落的座位再回来，还能剩多少时间呢？</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>其他语言</span><a href="/en/blog/ios-new-users-all-stuck-safe-area/" hreflang="en" lang="en">English</a><a href="/ko/blog/ios-new-users-all-stuck-safe-area/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/ios-new-users-all-stuck-safe-area/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/ios-new-users-all-stuck-safe-area/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>简体中文</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

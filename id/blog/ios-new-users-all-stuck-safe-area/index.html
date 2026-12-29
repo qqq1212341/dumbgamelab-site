@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone Tidak Bisa Disentuh: 6 Pemain Baru Macet karena Safe Area</title>
+<meta name="description" content="Enam pengguna iPhone baru di sebuah game merge semuanya macet di langkah 1 tutorial. Safe area terisi terlambat sehingga koordinat sentuhan bergeser. Ini sebab dan perbaikannya.">
+<link rel="canonical" href="https://dumbgamelab.com/id/blog/ios-new-users-all-stuck-safe-area/">
+<meta name="robots" content="noindex">
+
+<link rel="alternate" type="application/rss+xml" href="/id/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="iPhone Tidak Bisa Disentuh: 6 Pemain Baru Macet karena Safe Area">
+<meta property="og:description" content="Enam pengguna iPhone baru di sebuah game merge semuanya macet di langkah 1 tutorial. Safe area terisi terlambat sehingga koordinat sentuhan bergeser. Ini sebab dan perbaikannya.">
+<meta property="og:url" content="https://dumbgamelab.com/id/blog/ios-new-users-all-stuck-safe-area/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg">
+<meta property="og:locale" content="id">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Enam pemain baru di iPhone semuanya macet di langkah pertama","description":"Enam pengguna iPhone baru di sebuah game merge semuanya macet di langkah 1 tutorial. Safe area terisi terlambat sehingga koordinat sentuhan bergeser. Ini sebab dan perbaikannya.","inLanguage":"id","datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg","mainEntityOfPage":"https://dumbgamelab.com/id/blog/ios-new-users-all-stuck-safe-area/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dumbgamelab.com/id/blog/"},{"@type":"ListItem","position":3,"name":"Enam pemain baru di iPhone semuanya macet di langkah pertama","item":"https://dumbgamelab.com/id/blog/ios-new-users-all-stuck-safe-area/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kenapa sentuhan di game cuma bermasalah di iPhone?","acceptedAnswer":{"@type":"Answer","text":"Pada kasus ini, margin safe area masuk setelah tata letak pertama sehingga area game menyusut, sementara game masih menghitung koordinat sentuhan dengan skala lama."}},{"@type":"Question","name":"Kenapa event perubahan ukuran jendela tidak menangkapnya?","acceptedAnswer":{"@type":"Answer","text":"Kalau margin di dalam bertambah dan hanya kotak game yang mengecil, ukuran jendela tetap sama sehingga resize tidak datang. Diperlukan ResizeObserver yang mengawasi kotaknya langsung."}},{"@type":"Question","name":"Kenapa Android aman?","acceptedAnswer":{"@type":"Answer","text":"Pada periode yang sama, 5 pengguna Android baru semuanya melewati langkah pertama. Gejala margin yang terisi terlambat saya pastikan di layar web pada aplikasi iPhone."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/id/games/">Game</a><a href="/id/blog/">Blog</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/id/blog/">Blog</a> · Di balik layar</p>
+    <p class="kicker">Catatan kesalahan developer solo</p>
+    <h1>Enam pemain baru di iPhone semuanya macet di langkah pertama</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-29">2026-12-29</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg" alt="Di kiri layar tetap diam walau tombol Charge! ditekan, di kanan pertempuran mulai saat titik yang sama ditekan setelah diperbaiki" fetchpriority="high" decoding="async"></figure>
+    
+    <p class="tldr">Di Merge Stampede versi iPhone, ada 6 pengguna baru yang masuk selama 2 minggu dan keenamnya tidak bisa melewati langkah 1 tutorial. Di Android, 5 orang lolos semua. Penyebabnya, iPhone baru mengisi nilai safe area setelah layar digambar sekali. Area game menyusut, tapi game masih mengingat ukuran lama, sehingga sentuhan terbaca lebih ke atas daripada titik yang ditekan.</p>
+    <nav class="toc"><p>Isi artikel</p><ol><li><a href="#s1">Khusus iPhone, 0 dari 6 orang yang lolos</a></li><li><a href="#s2">Di rekaman, tombol itu ditekan lebih dari 20 kali</a></li><li><a href="#s3">Safe area terisi satu ketukan terlambat</a></li><li><a href="#s4">Saat direproduksi, selisihnya 89 unit</a></li><li><a href="#s5">Perbaikannya lewat dua jalur</a></li><li><a href="#s6">Urusannya belum selesai</a></li></ol></nav>
+    <section id="s1"><h2>Khusus iPhone, 0 dari 6 orang yang lolos</h2>
+<p>Data dari 24 November sampai 8 Desember saya pisahkan menurut sistem operasi. Orang yang pertama kali masuk lewat iPhone ada 6, lewat Android ada 5. Tutorialnya sama, hasilnya berkebalikan.</p>
+<p>Aplikasinya tidak crash, jadi kalau cuma melihat laporan crash, masalah ini tidak akan ketahuan. Yang membuatnya terlihat adalah data per langkah, karena semua yang ada setelah langkah 1 kosong.</p>
+<div class="tbl"><table><thead><tr><th>Perangkat</th><th>Pengguna baru</th><th>Lolos langkah pertama</th></tr></thead><tbody><tr><td>iPhone (2.0.9)</td><td>6 orang</td><td>0 orang</td></tr><tr><td>Android</td><td>5 orang</td><td>5 orang</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>Di rekaman, tombol itu ditekan lebih dari 20 kali</h2>
+<p>Rekaman layarnya saya buka, ternyata iPhone dengan layar 402×874. Selama 8 detik, ada lebih dari 20 ketukan di atas tombol Charge! yang jelas terlihat. Catatan mulai pertempuran tetap 0.</p>
+<p>Ada satu hal lagi di rekaman itu: adegan pertama memakai area game setinggi 874, tetapi layar yang digambar sesudahnya cuma 778, dan mencari ke mana perginya 96 itulah kunci dari seluruh urusan ini. Gambarnya sendiri terlihat baik-baik saja.</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/first-en.jpg" alt="Layar game dengan balon petunjuk Drag and drop! dan penunjuk jari di ronde pertama" loading="lazy" decoding="async"><figcaption>Layar petunjuk ronde pertama. Kode sebelum perbaikan dijalankan lagi dalam kondisi seperti iPhone.</figcaption></figure></section>
+<section id="s3"><h2>Safe area terisi satu ketukan terlambat</h2>
+<p>Layar web di dalam aplikasi iPhone kadang baru mengisi nilai margin untuk menghindari notch atas dan bilah home bawah (safe-area-inset) setelah tata letak pertama. Di game ini, 62 di atas dan 34 di bawah masuk belakangan, lalu area game menyusut dari 874 menjadi 778.</p>
+<p>Ukuran jendela tidak berubah, jadi sinyal perubahan ukuran (resize) tidak pernah datang. Game terus memakai skala 1.0308 yang diukur di awal. Padahal skala yang benar setelah margin masuk adalah 0.9218. Gambar tampil tergencet, koordinat sentuhan terdorong ke atas.</p>
+</section>
+<section id="s4"><h2>Saat direproduksi, selisihnya 89 unit</h2>
+<p>Hari ini kode sebelum perbaikan saya jalankan di browser WebKit seukuran iPhone, lalu margin saya masukkan belakangan. Saya tekan tepat di tengah tombol Charge! yang terlihat. Game membacanya sebagai sentuhan di posisi 719 dari tinggi 844. Tombolnya ada di 808, artinya sentuhan terbaca 89 unit lebih tinggi.</p>
+<p>Meletakkan hewan pertama masih bisa dalam reproduksi saya. Selisihnya makin besar ke arah bawah layar, sehingga tombol paling bawah yang mati duluan.</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/stuck-en.jpg" alt="Setelah tombol Charge! ditekan, seekor anak ayam masih ada di kandang dan pertempuran tidak mulai" loading="lazy" decoding="async"><figcaption>Layar yang ditekan tetapi tidak terjadi apa-apa. Dari luar terlihat normal.</figcaption></figure></section>
+<section id="s5"><h2>Perbaikannya lewat dua jalur</h2>
+<p>Sekarang yang diawasi adalah ukuran layar game itu sendiri, bukan jendela. Begitu ukurannya berubah, langsung diukur ulang. Untuk webview lama, saya juga menambahkan kode yang mengukur sekali lagi kalau saat disentuh ukuran sekarang berbeda dari ukuran yang tercatat.</p>
+<ul><li>Awasi ukuran canvas dengan ResizeObserver dan hitung ulang jika berubah</li><li>Saat disentuh, bandingkan ukuran asli dengan yang tersimpan dan hitung ulang jika beda</li><li>Reproduksi kondisi yang sama dan pastikan tombol ditekan membuat pertempuran mulai</li></ul>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/fixed-en.jpg" alt="Setelah diperbaiki, tombol Charge! ditekan lalu anak ayam dan musuh bertemu dalam pertempuran" loading="lazy" decoding="async"><figcaption>Dengan kode yang sudah diperbaiki, menekan titik yang sama memulai pertempuran.</figcaption></figure></section>
+<section id="s6"><h2>Urusannya belum selesai</h2>
+<p>Perbaikan digabungkan pada 8 Desember, tetapi versi 2.0.9 di iPhone tidak bisa diganti tanpa review. Versi baru masih menunggu review Apple, jadi per 29 Desember yang ada di toko tetap versi lama. Kalau sudah disetujui, saya akan hitung lagi apakah pengguna baru bisa melewati ronde pertama.</p>
+<p>Gara-gara ini urutan pengecekan saya ubah. Jumlah pengguna baru dilihat terpisah per perangkat. Ukuran layar tidak lagi dipercaya dari jendela saja, melainkan diukur dari kotak yang benar-benar digambar.</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>Kenapa sentuhan di game cuma bermasalah di iPhone?</summary><p>Pada kasus ini, margin safe area masuk setelah tata letak pertama sehingga area game menyusut, sementara game masih menghitung koordinat sentuhan dengan skala lama.</p></details><details><summary>Kenapa event perubahan ukuran jendela tidak menangkapnya?</summary><p>Kalau margin di dalam bertambah dan hanya kotak game yang mengecil, ukuran jendela tetap sama sehingga resize tidak datang. Diperlukan ResizeObserver yang mengawasi kotaknya langsung.</p></details><details><summary>Kenapa Android aman?</summary><p>Pada periode yang sama, 5 pengguna Android baru semuanya melewati langkah pertama. Gejala margin yang terisi terlambat saya pastikan di layar web pada aplikasi iPhone.</p></details></section>
+    
+    
+    
+    <section class="more"><h2>Artikel lain</h2><div class="cards"><a class="pcard" href="/id/blog/mobile-gas-station-games-compared/"><img src="/blog/img/mobile-gas-station-games-compared/road.jpg" alt="" loading="lazy"><span class="pc-type"></span><b>Mencoba 3 game pom bensin di Android, berapa hasilnya setelah ditinggal semalaman?</b><span class="pc-desc">Setelah 9 jam 21 menit, brankas saya cuma berisi penghasilan 4 jam.</span></a><a class="pcard" href="/id/blog/what-is-an-obby-game/"><img src="/blog/img/what-is-an-obby-game/course-cloud-14.png" alt="" loading="lazy"><span class="pc-type">Panduan</span><b>Apa itu game obby? Kalau gagal melompat, mulai dari mana?</b><span class="pc-desc">Obby adalah permainan melewati rintangan dengan berlari dan melompat. Kalau jatuh, kamu bisa kembali ke checkpoint terakhir atau harus memanjat lagi dari tempat mendarat, tergantung petanya.</span></a><a class="pcard" href="/id/blog/why-pc-bang-ramen-tastes-better/"><img src="/blog/img/why-pc-bang-ramen-tastes-better/carry.jpg" alt="" loading="lazy"><span class="pc-type">Budaya Korea</span><b>Kenapa mi instan warnet Korea lebih enak daripada masak di rumah?</b><span class="pc-desc">Sambil memikirkan alasan mi warnet Korea terasa enak, saya menghitung total waktu menyajikan empat mangkuk mi di dalam game. Kira-kira berapa sisa waktu bagi satu staf untuk bolak-balik ke meja paling ujung?</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>New games and small updates, about once a month.</p><input type="email" name="email" required placeholder="Email address" aria-label="Email address"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form></section>
+<div class="langs"><div class="langs-in"><span>Bahasa lain</span><a href="/en/blog/ios-new-users-all-stuck-safe-area/" hreflang="en" lang="en">English</a><a href="/ko/blog/ios-new-users-all-stuck-safe-area/" hreflang="ko" lang="ko">한국어</a><a href="/ja/blog/ios-new-users-all-stuck-safe-area/" hreflang="ja" lang="ja">日本語</a><a href="/zh-Hant/blog/ios-new-users-all-stuck-safe-area/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><b>Bahasa Indonesia</b></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>

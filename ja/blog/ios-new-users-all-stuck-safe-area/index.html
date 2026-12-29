@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhoneのセーフエリアでタップがずれた：新規6人全員が停止</title>
+<meta name="description" content="合体ゲームのiPhone新規ユーザー6人が全員、チュートリアル1段階目で止まりました。セーフエリアが遅れて反映されタッチ座標がずれた原因と、再現画面、直したコードの記録です。">
+<link rel="canonical" href="https://dumbgamelab.com/ja/blog/ios-new-users-all-stuck-safe-area/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="ko" href="https://dumbgamelab.com/ko/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="ja" href="https://dumbgamelab.com/ja/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="zh-TW" href="https://dumbgamelab.com/zh-Hant/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" hreflang="x-default" href="https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/">
+<link rel="alternate" type="application/rss+xml" href="/ja/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dumb Game Lab">
+<meta property="og:title" content="iPhoneのセーフエリアでタップがずれた：新規6人全員が停止">
+<meta property="og:description" content="合体ゲームのiPhone新規ユーザー6人が全員、チュートリアル1段階目で止まりました。セーフエリアが遅れて反映されタッチ座標がずれた原因と、再現画面、直したコードの記録です。">
+<meta property="og:url" content="https://dumbgamelab.com/ja/blog/ios-new-users-all-stuck-safe-area/">
+<meta property="og:image" content="https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg">
+<meta property="og:locale" content="ja">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021029">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"iPhoneの新規6人が、全員最初の段階で止まった","description":"合体ゲームのiPhone新規ユーザー6人が全員、チュートリアル1段階目で止まりました。セーフエリアが遅れて反映されタッチ座標がずれた原因と、再現画面、直したコードの記録です。","inLanguage":"ja","datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://dumbgamelab.com/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg","mainEntityOfPage":"https://dumbgamelab.com/ja/blog/ios-new-users-all-stuck-safe-area/","author":{"@type":"Person","name":"Justin Lee","jobTitle":"Founder","url":"https://dumbgamelab.com/about/","worksFor":{"@type":"Organization","name":"Dumb Game Lab","url":"https://dumbgamelab.com/"}},"publisher":{"@type":"Organization","name":"Dumb Game Lab","logo":{"@type":"ImageObject","url":"https://dumbgamelab.com/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dumb Game Lab","item":"https://dumbgamelab.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://dumbgamelab.com/ja/blog/"},{"@type":"ListItem","position":3,"name":"iPhoneの新規6人が、全員最初の段階で止まった","item":"https://dumbgamelab.com/ja/blog/ios-new-users-all-stuck-safe-area/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"iPhoneだけゲームのタッチが効かないのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"今回の事例では、セーフエリアの余白が最初のレイアウトの後に入ってゲーム画面が縮んだのに、ゲームが古い倍率でタッチ座標を計算していたことが原因でした。"}},{"@type":"Question","name":"resizeイベントで検知できないのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"内側の余白が増えてゲームの枠だけが小さくなる場合、ウィンドウのサイズは同じなのでresizeは来ません。枠を直接監視するResizeObserverが必要でした。"}},{"@type":"Question","name":"Androidはなぜ大丈夫だったのですか？","acceptedAnswer":{"@type":"Answer","text":"同じ期間のAndroidの新規ユーザー5人は、全員が最初の段階を越えました。余白が遅れて入る現象は、iPhoneアプリのWeb画面で確認しています。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-07GYE9HE5C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-07GYE9HE5C');</script>
+</head>
+<body>
+<header class="bnav"><div class="bnav-in">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34"><span>Dumb Game Lab</span></a>
+  <nav><a href="/ja/games/">ゲーム</a><a href="/ja/blog/">ブログ</a><a href="/press/">Press</a></nav>
+</div></header>
+<main class="post">
+  <div class="phead"><div class="phead-in">
+    <p class="crumb"><a href="/ja/blog/">ブログ</a> · 開発の裏側</p>
+    <p class="kicker">個人開発の失敗記録</p>
+    <h1>iPhoneの新規6人が、全員最初の段階で止まった</h1>
+    <p class="meta"><a href="/about/">Justin Lee</a>, Dumb Game Lab · <time datetime="2026-12-29">2026-12-29</time></p>
+  </div></div>
+  <article class="pbody">
+    <figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/compare-en.jpg" alt="左は「Charge!」ボタンを押しても変わらない画面、右は修正後に同じ場所を押して戦闘が始まった画面" fetchpriority="high" decoding="async"></figure>
+    
+    <p class="tldr">Merge StampedeのiPhone版では、2週間で来た新規ユーザー6人のうち、チュートリアル1段階目より先に進めた人が一人もいませんでした。Androidは5人全員が通過しています。原因は、iPhoneがセーフエリアの値を画面を一度描いた後で入れることでした。ゲーム画面は縮んだのにゲームは古いサイズを覚えたままで、タッチは押した場所より上だと読み取られていたのです。</p>
+    <nav class="toc"><p>目次</p><ol><li><a href="#s1">iPhoneだけ、6人中0人しか進めなかった</a></li><li><a href="#s2">録画には、ボタンを20回以上押す指が映っていた</a></li><li><a href="#s3">セーフエリアが一拍遅れて入っていた</a></li><li><a href="#s4">再現してみると、89ずれていた</a></li><li><a href="#s5">直したところは大きく二つ</a></li><li><a href="#s6">まだ終わっていない</a></li></ol></nav>
+    <section id="s1"><h2>iPhoneだけ、6人中0人しか進めなかった</h2>
+<p>11月24日から12月8日までの記録を、OS別に分けて見ました。iPhoneで初めて来た人は6人、Androidは5人です。チュートリアルは同じなのに、結果は正反対でした。</p>
+<p>アプリが落ちたわけでもないので、クラッシュの記録だけを見ていたら気づけなかったはずです。段階別の記録で1段階目より後が丸ごと空になっていたため、目に留まりました。</p>
+<div class="tbl"><table><thead><tr><th>端末</th><th>新規ユーザー</th><th>最初の段階を通過</th></tr></thead><tbody><tr><td>iPhone（2.0.9）</td><td>6人</td><td>0人</td></tr><tr><td>Android</td><td>5人</td><td>5人</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>録画には、ボタンを20回以上押す指が映っていた</h2>
+<p>画面の録画を開くと、画面サイズ402×874のiPhoneでした。8秒の間に、画面に見えている「Charge!」ボタンの上へ20回を超えるタップが記録されています。それなのに、戦闘開始の記録は0件でした。</p>
+<p>録画にはもう一つ見えたことがあります。最初の場面のゲーム画面は高さ874で取られていたのに、その後に描かれた画面は778で、消えた96がどこへ行ったのかを突き止めることが今回の作業の鍵でした。絵は何ともないように見えていました。</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/first-en.jpg" alt="最初のチュートリアルの吹き出し「Drag and drop!」と指のマークが出ているゲーム画面" loading="lazy" decoding="async"><figcaption>最初の案内画面です。修正前のコードをiPhoneの条件でもう一度動かしました。</figcaption></figure></section>
+<section id="s3"><h2>セーフエリアが一拍遅れて入っていた</h2>
+<p>iPhoneアプリ内のWeb画面では、上のノッチと下のホームバーを避ける余白の値（safe-area-inset）が、最初のレイアウトの後に入ることがあります。このゲームでは上62と下34が遅れて入り、ゲーム画面が874から778に縮みました。</p>
+<p>ウィンドウのサイズは変わらないので、画面サイズ変更の通知（resize）は来ません。ゲームは最初に測った倍率1.0308を使い続けましたが、余白が入った後の正しい倍率は0.9218でした。つまり絵は押しつぶされて描かれ、タッチ座標は上にずれていたのです。</p>
+</section>
+<section id="s4"><h2>再現してみると、89ずれていた</h2>
+<p>今日、修正前のコードをiPhoneサイズのWebKitブラウザで開き、余白を遅れて入れてみました。見えている「Charge!」ボタンのど真ん中を押すと、ゲームは高さ844のうち719の位置を押したと読み取りました。ボタンがあったのは808なので、89も上です。</p>
+<p>最初の動物を落とす操作は、私の再現ではできました。ずれは画面の下に行くほど大きくなるため、一番下にあるボタンから先に効かなくなる形でした。</p>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/stuck-en.jpg" alt="「Charge!」ボタンを押した後もひよこが1羽囲いに残ったままで、戦闘が始まらない画面" loading="lazy" decoding="async"><figcaption>押しても何も起きない画面です。見た目には何の問題もありません。</figcaption></figure></section>
+<section id="s5"><h2>直したところは大きく二つ</h2>
+<p>今はウィンドウではなく、ゲーム画面そのもののサイズを監視しています。サイズが変われば、すぐに測り直します。古いWebViewのために、タッチが来た時点のサイズと測ったサイズが違えばもう一度測るコードも入れました。</p>
+<ul><li>ResizeObserverでcanvasのサイズを監視し、変わったら再計算</li><li>タッチの瞬間に実際のサイズと保存したサイズを比べ、違えば再計算</li><li>同じ条件を再現し、ボタンを押すと戦闘が始まるところまで確認</li></ul>
+<figure><img src="/blog/img/ios-new-users-all-stuck-safe-area/fixed-en.jpg" alt="修正後に「Charge!」ボタンを押すと、ひよこと敵がぶつかる戦闘画面になった" loading="lazy" decoding="async"><figcaption>修正後のコードでは、同じ場所を押すと戦闘が始まります。</figcaption></figure></section>
+<section id="s6"><h2>まだ終わっていない</h2>
+<p>修正は12月8日にマージしましたが、iPhoneの2.0.9版は審査なしで差し替える手段がありませんでした。新しい版はAppleの審査待ちで、12月29日現在、ストアにあるのはまだ古い版です。承認されたら、新規ユーザーが最初のステージを越えられるかを改めて数えます。</p>
+<p>今回の件で、確認の順番を変えました。新規ユーザーの数は端末別に分けて見ます。画面サイズはウィンドウだけを信じず、実際に描かれる枠を測ります。</p>
+</section>
+    <section class="faq"><h2>FAQ</h2><details><summary>iPhoneだけゲームのタッチが効かないのはなぜですか？</summary><p>今回の事例では、セーフエリアの余白が最初のレイアウトの後に入ってゲーム画面が縮んだのに、ゲームが古い倍率でタッチ座標を計算していたことが原因でした。</p></details><details><summary>resizeイベントで検知できないのはなぜですか？</summary><p>内側の余白が増えてゲームの枠だけが小さくなる場合、ウィンドウのサイズは同じなのでresizeは来ません。枠を直接監視するResizeObserverが必要でした。</p></details><details><summary>Androidはなぜ大丈夫だったのですか？</summary><p>同じ期間のAndroidの新規ユーザー5人は、全員が最初の段階を越えました。余白が遅れて入る現象は、iPhoneアプリのWeb画面で確認しています。</p></details></section>
+    
+    
+    
+    <section class="more"><h2>ほかの記事</h2><div class="cards"><a class="pcard" href="/ja/blog/aso-queue-88-of-112/"><img src="/blog/img/aso-queue-88-of-112/ppijuk-coaster.jpg" alt="" loading="lazy"><span class="pc-type">開発の裏側</span><b>アプリのASO対策はずっと回っていたのに、必要なゲームには1枠もなかった</b><span class="pc-desc">個人開発のゲームでASO対策の文言実験を自動で回したら、112枠中88枠が上位4本に集中していました。順番を逆にして1か月で1,164枠を回した結果と、その実験を止めた理由を数字で書きます。</span></a><a class="pcard" href="/ja/blog/best-bathhouse-onsen-games/"><img src="/blog/img/best-bathhouse-onsen-games/start-en.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>温泉・銭湯が題材のゲーム8本、ストア表記で比べました</b><span class="pc-desc">温泉や銭湯が題材のゲームを、Steam、Google Play、App Storeの表記で1つの表にまとめました。価格、評価、放置系かどうか、韓国語・日本語対応を比べ、自社ゲームの弱点も書いています。</span></a><a class="pcard" href="/ja/blog/best-idle-tycoon-games-offline/"><img src="/blog/img/best-idle-tycoon-games-offline/hero-ja.jpg" alt="" loading="lazy"><span class="pc-type">比較</span><b>オフラインで遊べる放置系タイクーン、ストア表記で選んだ8本</b><span class="pc-desc">オフラインで遊べる放置系タイクーンを、Google Playとアプリストアの表記で選別しました。タグ、説明文、価格、広告を1つの表で比べ、自社ゲームの弱点も書いています。</span></a><a class="pcard" href="/ja/blog/best-kairosoft-alternatives/"><img src="/blog/img/best-kairosoft-alternatives/k1-ja.jpg" alt="" loading="lazy"><span class="pc-type">似ているゲーム</span><b>カイロソフトの次は何を遊ぶ？好きだった要素で選ぶおすすめ14本</b><span class="pc-desc">カイロソフトを遊び尽くした人向けに、次のゲームを「短く育てる楽しさ・お店と店員を育てる楽しさ・住人の人生を眺める楽しさ・配置パズル」の4つに分けて選びました。Steamの定価と評価、対応言語を確認した14本を載せています。</span></a></div></section>
+  </article>
+</main>
+<section class="subscribe"><form action="https://buttondown.com/api/emails/embed-subscribe/dumbgamelab" method="post" target="_blank"><p>新作ゲームと小さなお知らせを、月に1回ほどお届けします。</p><input type="email" name="email" required placeholder="メールアドレス" aria-label="メールアドレス"><input type="hidden" name="embed" value="1"><button type="submit">購読する</button></form></section>
+<div class="langs"><div class="langs-in"><span>他の言語</span><a href="/en/blog/ios-new-users-all-stuck-safe-area/" hreflang="en" lang="en">English</a><a href="/ko/blog/ios-new-users-all-stuck-safe-area/" hreflang="ko" lang="ko">한국어</a><b>日本語</b><a href="/zh-Hant/blog/ios-new-users-all-stuck-safe-area/" hreflang="zh-TW" lang="zh-Hant">繁體中文</a></div></div>
+<footer class="bfoot"><div class="bfoot-in">
+  <div class="links"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/paid/">Paid Service Policy</a><a href="/business/">Business Info</a><a href="mailto:info@dumbgamelab.com">info@dumbgamelab.com</a></div>
+  <p>© 2026 Dumb Game Lab · Seoul</p>
+</div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a||typeof gtag!=='function')return;gtag('event','store_click',{cta_pos:a.dataset.cta,game:a.dataset.game,store:a.dataset.store,transport_type:'beacon'});});</script>
+</body>
+</html>
