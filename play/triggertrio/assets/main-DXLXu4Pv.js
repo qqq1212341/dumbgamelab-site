@@ -4034,7 +4034,7 @@ uniform float uHue;
 .evoflash { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(0.6); font-family: var(--font-game); font-size: 40px; color: #8cf5b0; text-shadow: 0 4px 0 #1d1530, 3px 0 0 #1d1530, -3px 0 0 #1d1530; animation: evoin 0.9s ease-out forwards; pointer-events: none; z-index: 5; white-space: nowrap; }
 @keyframes evoin { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 .runpick .mine .slot.merge { animation: evom 0.6s ease-in forwards; } @keyframes evom { 0% { transform: scale(1); } 60% { transform: scale(1.8); filter: brightness(1.8) hue-rotate(80deg); } 100% { transform: scale(1.3); filter: brightness(1.3); } }
-/* 오른쪽 아래 «학습한 능력» 칸 */
+/* 오른쪽 아래 ‘학습한 능력’ 칸 */
 .runpick .mine { position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, 26px); gap: 3px; background: rgba(4,8,30,0.78); padding: 6px; border-radius: 14px; border: 2px solid rgba(120,200,255,0.4); } .runpick .mine .slot { width: 26px; height: 26px; border-radius: 7px; background: rgba(120,160,255,0.16); display: grid; place-items: center; }
 .runpick .mine .slot .aic { --s: 22px !important; }
 .hidebtn { position: absolute; right: max(14px, env(safe-area-inset-right)); top: max(6px, env(safe-area-inset-top)); width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: rgba(0,0,0,0.6); border: 3px solid #fff; border-radius: 50%; -webkit-tap-highlight-color: transparent; /* shape-ok: 카드 틀·상태 점·0.5초 번쩍 */ }
