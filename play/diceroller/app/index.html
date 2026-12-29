@@ -929,16 +929,44 @@
   if (document.getElementById('dgl-orientation-block')) return;
   var want = window.__DGL_ORIENT === 'landscape' ? 'landscape' : 'portrait';
   var wrong = want === 'portrait' ? 'landscape' : 'portrait';
-  var small = want === 'portrait' ? '(max-height:600px)' : '(max-width:600px)';
+  var touch = window.matchMedia('(pointer:coarse)');
+  var small = window.matchMedia(want === 'portrait' ? '(max-height:600px)' : '(max-width:600px)');
   var tilt = want === 'portrait' ? 90 : 0; // 눕혀 있던 폰이 세로로 서는 그림(가로 게임은 반대로)
   var css = '#dgl-orientation-block{display:none}' +
-    '@media (orientation:' + wrong + ') and (pointer:coarse) and ' + small + '{' +
-    '#dgl-orientation-block{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;' +
-    'background:rgba(16,19,27,.94);color:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}}' +
+    'html[data-dgl-turned] #dgl-orientation-block{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;' +
+    'background:rgba(16,19,27,.94);color:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}' +
     '#dgl-orientation-block svg{width:112px;height:112px;overflow:visible}' +
     '#dgl-orientation-block .ph{transform-origin:48px 44px;animation:dgl-orient-turn 2.4s cubic-bezier(.6,0,.3,1) infinite}' +
     '@keyframes dgl-orient-turn{0%,20%{transform:rotate(' + tilt + 'deg)}55%,100%{transform:rotate(' + (90 - tilt) + 'deg)}}' +
     '@media (prefers-reduced-motion:reduce){#dgl-orientation-block .ph{animation:none;transform:rotate(' + (90 - tilt) + 'deg)}}';
+  /** 기기가 지금 어느 쪽으로 들려 있나 — 키보드·분할 화면에 안 흔들리는 값만 쓴다 */
+  function held() {
+    var o = window.screen && window.screen.orientation;
+    if (o && typeof o.type === 'string' && o.type) return o.type.indexOf('landscape') === 0 ? 'landscape' : 'portrait';
+    if (typeof window.orientation === 'number') return Math.abs(window.orientation) === 90 ? 'landscape' : 'portrait';
+    return window.screen && window.screen.width > window.screen.height ? 'landscape' : 'portrait';
+  }
+  var typedAt = -1e9;
+  function typing() {
+    var e = document.activeElement;
+    while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
+    return !!e && (e.isContentEditable || /^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(e.tagName));
+  }
+  function check() {
+    var root = document.documentElement, on = root.hasAttribute('data-dgl-turned');
+    var now = held() === wrong && window.innerWidth > 0 && (window.innerWidth > window.innerHeight) === (wrong === 'landscape') && touch.matches && small.matches;
+    /* 글을 치는 중이면 새로 안 띄운다(기기가 방향을 틀리게 말하는 웹뷰까지 막는 둘째 그물) */
+    if (now && !on && (typing() || Date.now() - typedAt < 1000)) now = false;
+    if (now === on) return;
+    if (now) root.setAttribute('data-dgl-turned', ''); else root.removeAttribute('data-dgl-turned');
+    window.dispatchEvent(new CustomEvent('dgl-turned', { detail: now }));
+  }
+  function soon() { check(); setTimeout(check, 350); }
+  window.addEventListener('resize', soon);
+  window.addEventListener('orientationchange', soon);
+  if (window.screen && window.screen.orientation && window.screen.orientation.addEventListener) window.screen.orientation.addEventListener('change', soon);
+  document.addEventListener('focusin', check);
+  document.addEventListener('focusout', function () { typedAt = Date.now(); setTimeout(check, 1100); });
   function mount() {
     if (document.getElementById('dgl-orientation-block')) return;
     var st = document.createElement('style');
@@ -954,6 +982,7 @@
     el.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
     (document.head || document.documentElement).appendChild(st);
     document.body.appendChild(el);
+    check();
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();</script><!-- dgl-keyboard-guard --><script>(function () {
