@@ -101,6 +101,16 @@ Object.assign(Screens, {
       document.getElementById("scoreChip").remove();
       UI.root().querySelector('[data-act="next"]').textContent = __t('완료');
     }
+    /* 다음에 내가 할 말 — 미리 준비하게 대사 밑에 한 줄. 배역이 바뀌면 누구 말인지도 보인다 */
+    const up = lines[k + 1];
+    if (up && up.text) {
+      const who = Party.role(up.role);
+      const peek = document.createElement("p");
+      peek.className = "bz-peek";
+      peek.innerHTML = `<span class="gl gl-next" role="img" aria-label="${__t('다음 대사')}"></span><span class="bz-peek-t">${solo && up.role !== line.role ? `<i>${UI.esc(who.name)}</i>` : ""}${UI.esc(up.text)}</span>`;
+      document.getElementById("lineText").after(peek);
+    }
+
     const voices = document.createElement("div");
     if (take && P.mode !== "room") {
       voices.className = "bz-voices";
@@ -147,7 +157,7 @@ Object.assign(Screens, {
       const W = wave.width, H = wave.height, n = peaks.length, bw = W / n;
       const prog = Math.max(0, Math.min(1, (t - line.start) / (line.end - line.start)));
       g.clearRect(0, 0, W, H);
-      /* 게임 문법 — 두툼한 둥근 막대(칸 폭 60%) · 지난 몫은 녹음 빨강 + 남색 테 · 남은 몫은 흐린 보라 · 진행 선 = 남색 둥근 막대 */
+      /* 게임 문법 — 두툼한 둥근 막대(칸 폭 60%) · 지난 몫은 녹음 빨강 + 남색 테 · 남은 몫은 진한 보라(흰 카드에서도 말할 자리가 보인다) · 진행 선 = 남색 둥근 막대 */
       const bar = Math.max(6, bw * 0.6);
       for (let j = 0; j < n; j++) {
         const h = Math.max(bar, peaks[j] * (H - 10));
@@ -155,7 +165,7 @@ Object.assign(Screens, {
         const done = (j + 0.5) / n < prog;
         g.beginPath();
         g.roundRect(x, y, bar, h, bar / 2); // shape-ok: 원음 파형 막대
-        g.fillStyle = done ? "#F2323A" : "#CFCAF2";
+        g.fillStyle = done ? "#F2323A" : "#7D71DC";
         g.fill();
         if (done) { g.lineWidth = 2; g.strokeStyle = "#141038"; g.stroke(); }
       }

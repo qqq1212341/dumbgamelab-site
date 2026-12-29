@@ -3,25 +3,30 @@
 Object.assign(Screens, {
   /** 막 k(VS 면 2막까지) */
   premiere(k, replay = false, from = null) {
-    /* 첫 시사는 상대의 마지막 말부터 — 처음부터 틀면 내 목소리가 10초 뒤에야 나와 녹음한 958명 중 249명이 못 듣고 나갔다(PostHog 12-20~24) */
-    if (from === null) from = P.quick && P.partners && !replay && state.plays < 1 ? Math.max(0, P.clip.lines[P.clip.lines.length - 2].start - 0.1) : 0;
-    const room = P.mode === "room" && !replay;   // 친구 폰 — 모든 폰이 같이 돌고 막이 끝나면 저절로 넘어간다
     const clip = P.clip;
+    // 혼자 한 줄을 녹음하면 매번 질문과 내 대답부터. 전체 보기와 보관함은 처음부터 튼다.
+    if (from === null) {
+      const quick = P.mode === "solo" && P.quick && P.partners && !replay && !P.adlib && (!P.dare || !state.plays);
+      from = quick ? Math.max(0, clip.lines[clip.lines.length - 2].start - 0.1) : 0;
+    }
+    const room = P.mode === "room" && !replay;   // 친구 폰 — 모든 폰이 같이 돌고 막이 끝나면 저절로 넘어간다
+    const duration = clip.dur - from;
+    const time = (t) => room ? `${UI.fmt(t)} / ${UI.fmt(clip.dur)}` : `${UI.fmt(t - from)} / ${UI.fmt(duration)}`;
     const acts = Party.acts();
     let cancelResume;
     UI.show("premiere", `
       ${UI.plaque(__t('시사'))}
-      ${P.auto ? "" : UI.steps(3)}
-      <div class="body">
+      ${P.auto || (P.quick && replay) ? "" : UI.steps(3)}
+      <div class="body${P.quick ? " quick-show" : ""}">
         ${UI.marquee(`<img class="scene" id="sceneImg" src="${IMG(clip.cuts[0].img)}" alt="">
           <div class="scene-hud"><span class="chip">${acts > 1 ? __t('{0}막 VS', k + 1) : UI.esc(clip.title)}</span><span class="speaker" id="speaker" hidden></span></div>`)}
-        <div class="playbar">${UI.icon("play")}<span id="timeTag">${UI.fmt(0)} / ${UI.fmt(clip.dur)}</span><div class="bar"><i id="playFill" style="width:0%"></i></div></div>
+        <div class="playbar">${UI.icon("play")}<span id="timeTag">${time(from)}</span><div class="bar"><i id="playFill" style="width:0%"></i></div></div>
         <div class="sub-line gm-card" id="subLine"></div>
         ${Audience.html()}
         <div class="cast-row" id="castRow">${P.auto ? "" : (P.quick ? [Party.role(clip.lines[clip.lines.length - 1].role)] : clip.roles).map((r) => { const p = P.players[Party.speaker({ role: r.id }, k)]; return `<span class="cast" data-role="${r.id}">${UI.av(p, "sm")}${UI.esc(p.name)}<span>${UI.esc(r.short)}</span></span>`; }).join("")}</div>
       </div>
       <footer class="foot">
-        ${room ? "" : __t('<button class="btn btn-blue" data-act="again">다시 보기</button>')}
+        ${room ? "" : `<button class="btn btn-blue" data-act="again">${from > 0 ? __t('전체 보기') : __t('다시 보기')}</button>`}
         <button class="btn btn-gold ${room ? "btn-wide" : ""}" data-act="go" id="goBtn" aria-disabled="true">${k + 1 < acts ? __t('다음 막') : replay || P.mode === "solo" ? __t('커튼콜') : __t('투표하기')}</button>
       </footer>`, {
       back: () => {
@@ -62,8 +67,8 @@ Object.assign(Screens, {
           funnelTrack("first_playback", { mode: P.mode });
         }
         position = t;
-        timeTag.textContent = `${UI.fmt(t)} / ${UI.fmt(clip.dur)}`;
-        fill.style.width = `${((t - from) / (clip.dur - from)) * 100}%`;
+        timeTag.textContent = time(t);
+        fill.style.width = `${((t - from) / duration) * 100}%`;
         const line = clip.lines.find((l) => t >= l.start - 0.1 && t <= l.end + 0.2);
         if (line !== shown) {
           shown = line;
@@ -73,7 +78,7 @@ Object.assign(Screens, {
             speaker.hidden = false;
             sub.classList.toggle("mine", mine(line) && !!line.text);
             if (mine(line)) sub.innerHTML = Caption.words(__t(line.text)); else sub.textContent = line.text;
-            castRow.querySelectorAll(".cast").forEach((c) => c.classList.toggle("on", !(P.partners && P.partners[line.id]) && c.dataset.role === line.role));
+            castRow.querySelectorAll(".cast").forEach((c) => c.classList.toggle("on", !(P.partners && P.partners[line.id]) && c.getAttribute("data-role") === line.role));
           } else {
             speaker.hidden = true;
             if (!punch || t < punch.end) { sub.textContent = ""; sub.classList.remove("mine"); }   // 마지막 내 대사는 객석이 웃는 동안 그대로 둔다

@@ -60,23 +60,29 @@ Object.assign(Screens, {
       + `<span class="tomorrow-txt"><small>${__t('내일 무료 개봉')}</small><b>${UI.esc(__t(clip.title))}</b></span>`
       + (got ? `<span class="tomorrow-gem"><small>${__t('출석')}</small><span>${UI.icon("gem")}+${got}</span></span>` : "");
     const here = UI.token(), img = root.querySelector(".marquee .scene"), chip = root.querySelector(".scene-hud .chip"), who = root.querySelector(".scene-hud .speaker, .scene-hud .voice-chip");
-    let on = false;
-    const end = () => {
-      if (UI.token() !== here || !on) return;
-      on = false;
+    let active = null, timer = 0;
+    // 내 더빙을 다시 들으면 예고편이 아직 로딩 중이어도 제목과 조작을 함께 되돌린다.
+    const restore = () => {
+      active = null;
+      clearTimeout(timer);
       el.classList.remove("on");
       const tag = root.querySelector(".once-more"); if (tag) tag.remove();
       chip.textContent = __t(P.clip.title); who.hidden = false;
+    };
+    if (Screens._loop) img.parentElement.addEventListener("click", () => { if (active) restore(); }, true);
+    const end = () => {
+      if (UI.token() !== here || !active) return;
+      restore();
       if (Screens._loop) Screens._loop(false);
       else { Scene.stop(); Scene.paint(img, P.clip, P.clip.dur); }
     };
     el.addEventListener("click", async () => {
-      if (on) return end();
-      on = true;
+      if (active) return end();
+      const attempt = active = {};
       el.classList.add("on");
       Shop.track("guest_trailer", { clip: clip.id });
       const sounds = (await Promise.all(clip.lines.filter((l) => l !== last).map(async (l) => ({ t: l.start, buffer: await AudioKit.loadGuide(clip.id, l.id) })))).filter((s) => s.buffer);
-      if (UI.token() !== here || !on) return;
+      if (UI.token() !== here || active !== attempt) return;
       chip.textContent = __t(clip.title); who.hidden = true;
       Scene.play(clip, 0, Math.max(ask.end, last.start - 0.05), {
         img, sounds, onAbort: end,
@@ -85,7 +91,7 @@ Object.assign(Screens, {
           tag.className = "once-more";
           tag.textContent = __t('내일 이어서!');
           img.parentElement.append(tag);
-          setTimeout(end, 1900);
+          timer = setTimeout(end, 1900);
         },
       });
     });

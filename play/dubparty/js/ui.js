@@ -8,7 +8,7 @@ const UI = (() => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /** 게임 UI 문법(docs/UI-DIRECTION.md · src/stage-game.css)으로 옮긴 화면 — 한 회차에 한 화면씩 늘린다 */
-  const GAME_UI = new Set(["relay", "adlib", "booth", "premiere", "curtain", "save", "home", "clips", "roles", "handoff", "greenroom", "popcorn", "vote", "room-vote", "room-wait", "shop", "settings", "pack", "daily", "daily-done", "room-menu", "room-lobby", "dare", "my-intro", "my-cut", "my-mark", "my-lines", "my-scene", "scene-menu", "scene-share"]);
+  const GAME_UI = new Set(["relay", "adlib", "quick-load", "booth", "premiere", "curtain", "save", "home", "clips", "roles", "handoff", "greenroom", "popcorn", "vote", "room-vote", "room-wait", "shop", "settings", "pack", "daily", "daily-done", "room-menu", "room-lobby", "dare", "my-intro", "my-cut", "my-mark", "my-lines", "my-scene", "scene-menu", "scene-share"]);
 
   /** 화면 하나를 그린다 — handlers = { 이름: (el, ev) => … } */
   function show(name, html, handlers = {}) {
@@ -40,7 +40,7 @@ const UI = (() => {
   function back() {
     if (window.__DGL_MODAL_DISMISS_API && window.__DGL_MODAL_DISMISS_API.closeTop()) return;
     const screen = root().dataset.screen;
-    const btn = root().querySelector('[data-act="back"], [data-act="leave"]');
+    const btn = /** @type {HTMLElement} */ (root().querySelector('[data-act="back"], [data-act="leave"]'));
     if (btn) { if (btn.getAttribute("aria-disabled") !== "true") btn.click(); return; }
     if (acts.back) return acts.back();
     if (screen === "home" || !screen) return;
@@ -60,7 +60,8 @@ const UI = (() => {
     }
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.repeat) back(); });
     root().addEventListener("click", (ev) => {
-      const el = ev.target.closest("[data-act]");
+      if (!(ev.target instanceof Element)) return;
+      const el = /** @type {HTMLElement & {disabled?: boolean}} */ (ev.target.closest("[data-act]"));
       if (!el || el.disabled) return;
       if (el.getAttribute("aria-disabled") === "true") { if (el.dataset.why === "gems") { toast(__t('젬이 모자라요')); Screens.gemChip(el.dataset.act); } return; }   // 젬이 모자란 단추는 까닭을 말한다
       if (typeof Sound !== "undefined") Sound.tap(el.dataset.act);

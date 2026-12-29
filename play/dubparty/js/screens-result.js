@@ -2,6 +2,37 @@
 /* 더빙 파티 — 한 줄 더빙 결과. 커튼콜 틀(screens-show.js curtain)을 그린 뒤 이 화면으로 바꾼다.
  * 위에서부터: 내 대사가 되풀이되는 장면(누르면 내 목소리) → 연기 이름 카드 + 도감 칸 → 목소리 바꾸기·보내기 → 다음 장면(앞 배우가 던지는 말까지만 보여 준다). */
 Object.assign(Screens, {
+  /** 첫 원음이 늦으면 같은 장면의 질문을 먼저 보여 준다. 이때는 마이크를 열지 않는다. */
+  quickLoad(clip, failed) {
+    const ask = clip.lines[clip.lines.length - 2];
+    UI.show("quick-load", `
+      ${UI.plaque(__t(clip.title))}
+      <div class="body center">
+        ${UI.marquee(`<img class="scene" src="${IMG(Scene.cutAt(clip, ask.start))}" alt="">`)}
+        <div class="sub-line gm-card">${UI.esc(__t(ask.text))}</div>
+        <span class="gm-out" role="status">${failed ? __t('원음을 불러오지 못했어요') : __t('잠시만요')}</span>
+      </div>
+      <footer class="foot">
+        <button class="btn btn-ghost" data-act="back">${__t('뒤로')}</button>
+        ${failed ? `<button class="btn btn-gold" data-act="retry">${__t('다시 시도')}</button>` : ""}
+      </footer>`, {
+      back: Game.home,
+      retry: () => Game.quick(clip, true),
+    });
+  },
+
+  nextStatus(clip, failed) {
+    const button = UI.root().querySelector('[data-act="next"]');
+    if (!button) return;
+    button.setAttribute("aria-busy", String(!failed));
+    button.setAttribute("aria-disabled", String(!failed));
+    const label = button.querySelector(".next-go span") || button.querySelector("span") || button;
+    label.textContent = failed ? __t('다시 시도') : __t('잠시만요');
+    const quote = button.querySelector(".next-txt b");
+    if (quote) quote.textContent = failed ? __t('원음을 불러오지 못했어요') : __t(clip.lines[clip.lines.length - 2].text);
+    else if (failed) UI.toast(__t('원음을 불러오지 못했어요'), 2400);
+  },
+
   quickResult() {
     const root = UI.root(), clip = P.clip, line = clip.lines[clip.lines.length - 1], tk = Party.take(line, 0);
     const here = UI.token(), $ = (s) => root.querySelector(s);
@@ -35,8 +66,10 @@ Object.assign(Screens, {
       card.classList.toggle("fresh", a.fresh);
       card.innerHTML = `<span class="act-say">“${UI.esc(__t(line.text))}”</span>
         <b class="act-name">${UI.esc(a.name)}</b>
-        <span class="act-dots" aria-label="${a.have}/${a.total}">${Acting.LIST.map((x) => `<i class="${state.acts[x.id] ? "on" : ""}${x.id === a.id ? " now" : ""}"></i>`).join("")}</span>
-        <span class="act-count">${a.fresh ? `<b>NEW</b>` : ""}</span>`;
+        <span class="act-count">
+          <span class="act-dots" aria-label="${a.have}/${a.total}">${Acting.LIST.map((x) => `<i class="${state.acts[x.id] ? "on" : ""}${x.id === a.id ? " now" : ""}"></i>`).join("")}</span>
+          ${a.fresh ? `<b>NEW</b>` : ""}
+        </span>`;
       if (tk && tk.beat && tk.beat.score) beat(tk.beat, a.fresh || tk.beat.live);
     };
     /* 박자 막대 — 1초 동안 차오른다. 트로피 = 이 장면의 지난 최고(넘어야 할 자리) · 넘으면 NEW. 박자가 0 이면(말이 없거나 크게 어긋남) 안 보인다 */
@@ -82,11 +115,13 @@ Object.assign(Screens, {
     /* 다음 장면 — 상대가 던지는 말까지만. 내 대답은 녹음실에서 처음 본다 */
     const up = Game.nextQuickClip(clip), foot = $(".foot");
     if (!up) return;
-    const ask = up.lines[up.lines.length - 2], face = Party.roleIn(up, ask.role);
+    const ask = up.lines[up.lines.length - 2];
     foot.innerHTML = `<button class="next-card" data-act="next">
       <span class="next-art"><img src="${IMG(Scene.cutAt(up, ask.start))}" alt=""></span>
-      <span class="next-txt"><small>${UI.esc(__t(face.name))}</small><b>${UI.esc(__t(ask.text))}</b></span>
-      <span class="next-go">${UI.icon("mic")}<span>${__t('대답하기')}</span></span></button>`;
+      <span class="next-txt">
+        <span class="next-go"><span>${__t('대답하기')}</span>${UI.icon("next")}</span>
+        <b>${UI.esc(__t(ask.text))}</b>
+      </span></button>`;
     foot.classList.add("foot-next");
   },
 });

@@ -47,7 +47,7 @@ Object.assign(Screens, {
      * ★ 2026-12-17 비정상 종료(t-261217-761z · 램 2.7GB lowram 안드로이드 · 설정 화면 «듣는 중» 채로 의견 창 → 저메모리 강제 종료):
      *   막대는 끌 길이 없었고 의견 창·앱 내림·오래 둠에도 마이크 잡음 처리 + 매 프레임 루프를 계속 돌렸다.
      *   → 다시 누르면 끈다 · 의견 창을 열거나 앱을 내리면 끈다 · 30초 뒤 저절로 끈다 · 끌 때 마이크 트랙도 놓는다. */
-    let meter = null;
+    let meter = null, opening = false;
     const MIC_METER_MS = 30000;
     function micOff() {
       if (!meter) return;
@@ -63,14 +63,16 @@ Object.assign(Screens, {
       if (fill) fill.style.width = "0%";
     }
     async function micOn() {
-      if (meter) return;
+      if (meter || opening) return;   // 여는 중에 또 누른 것은 같은 «켜기»다
       const btn = document.getElementById("micBtn");
       if (!btn.dataset.onLabel) btn.dataset.onLabel = btn.textContent;
       const here = UI.token();
-      try { await AudioKit.ensureMic(); } catch (e) { if (UI.token() === here) UI.micHelp(e, btn.closest(".set-row")); return; }
-      if (UI.token() !== here || meter) return;
+      let stream;
+      opening = true;
+      try { stream = await AudioKit.ensureMic(); } catch (e) { if (UI.token() === here) UI.micHelp(e, btn.closest(".set-row")); return; } finally { opening = false; }
+      if (UI.token() !== here || meter || !stream) return;   // stream 없음 = 여는 사이 마이크를 놓았다
       const c = AudioKit.ac();
-      const src = c.createMediaStreamSource(AudioKit.stream());
+      const src = c.createMediaStreamSource(stream);
       const an = c.createAnalyser();
       an.fftSize = 1024;
       src.connect(an);

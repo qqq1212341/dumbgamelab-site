@@ -4,6 +4,25 @@
 .aud img[hidden] { display: none; }
 
 .gm[data-screen="premiere"] .sub-line { min-height: 104px; display: block; align-content: center; }
+/* 한 줄 시사 — 바로 녹음한 판에는 단계 줄이 없다. 보관함에는 배역 줄까지 들어갈 자리를 남긴다. */
+.screen.gm:has(.quick-show):not(:has(.steps)) { grid-template-rows: auto minmax(0, 1fr) auto; }
+.gm .quick-show {
+  grid-template-rows: minmax(112px, min(66vw, 344px));
+  grid-auto-rows: max-content;
+  overflow-y: auto;
+}
+.gm .quick-show .marquee {
+  justify-self: center; height: 100%; width: auto; aspect-ratio: 1.5;
+  min-width: min(100%, 230px); max-width: 100%;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.gm .quick-show .marquee-in { grid-template-rows: minmax(0, 1fr); }
+.gm .quick-show .scene-hud .chip { display: block; }
+.gm:has(.quick-show) .foot .btn { padding-inline: 8px; font-size: clamp(16px, 5.2vw, 20px); line-height: 1.15; }
+@media (max-width: 360px) {
+  .gm:has(.quick-show) .steps-names { font-size: 12px; }
+  .gm:has(.quick-show) .steps-names .on { font-size: 14px; }
+}
 
 /* 내 대사 — 목소리에 맞춰 낱말이 튀어나온다 */
 .gm .sub-line.mine { background: linear-gradient(180deg, #FFE36B, #FFC21F); font-size: clamp(24px, 7.4vw, 31px); color: var(--bz-ink); }
@@ -17,8 +36,26 @@
 .gm .once-more { z-index: 2; align-self: end; justify-self: center; margin-bottom: 10px; padding: 2px 16px 4px; border-radius: 12px; background: #F2323A; border: 3px solid var(--bz-ink); color: #fff; font: 400 26px/1.25 var(--bz-pop); transform: rotate(-3deg); animation: once-in .22s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes once-in { from { transform: rotate(-3deg) scale(1.7); opacity: 0 } }
 
-/* 결과 */
-.gm.quick-result .marquee.sm { width: 100%; }
+/* 첫 장면 원음을 받는 동안 */
+.screen.gm[data-screen="quick-load"] { grid-template-rows: auto minmax(0, 1fr) auto; }
+.gm[data-screen="quick-load"] .sub-line { width: 100%; text-align: center; align-content: center; }
+.gm[data-screen="quick-load"] .body { gap: 18px; max-width: min(100%, 53dvh); justify-self: center; width: 100%; }
+.gm[data-screen="quick-load"] .foot .btn { padding-inline: 8px; font-size: 17px; }
+
+/* 결과 — 카드와 단추 높이를 먼저 확보하고 장면만 남은 높이에 맞춘다. */
+.gm.quick-result[data-screen="curtain"] .body {
+  grid-template-rows: minmax(112px, min(64vw, 332px));
+  grid-auto-rows: max-content;
+}
+.gm.quick-result .marquee.sm {
+  height: 100%; width: auto; aspect-ratio: 1.65;
+  min-width: min(100%, 220px); max-width: 100%;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.gm.quick-result .marquee-in { grid-template-rows: minmax(0, 1fr); }
+.gm.quick-result .marquee-in .scene-hud .chip.voice-chip { max-width: calc(100% - 50px); padding-inline: 8px; }
+.gm.quick-result .marquee-in .scene-hud .voice-chip[hidden] { display: none; }
+.gm.quick-result .voice-chip span { overflow: hidden; text-overflow: ellipsis; }
 .gm.quick-result .tap-play { cursor: pointer; }
 .gm .tap-ic { /* shape-ok: 다시 듣기 단추 바탕(아이콘은 ic-speaker 그림) */ z-index: 2; align-self: end; justify-self: end; margin: 8px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--bz-yel); border: 3px solid var(--bz-ink); }
 .gm .tap-ic .ic { width: 26px; height: 26px; }
@@ -36,24 +73,24 @@
 .gm.quick-result .result-tools .btn { min-width: 0; font-size: 16px; padding-inline: 8px; }
 
 .gm .foot.foot-next { display: block; }
-.gm .next-card { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 78px; padding: 6px 10px 8px 6px; text-align: left; border: 3px solid var(--bz-ink); border-radius: 18px; background: linear-gradient(180deg, #4FB4FF, #1F7BE8); box-shadow: 0 2px 0 var(--bz-ink), inset 0 -5px 0 #1355AE; color: #fff; }
+.gm .next-card { display: grid; grid-template-columns: 28% minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; min-height: 78px; padding: 6px 10px 8px 6px; text-align: left; border: 3px solid var(--bz-ink); border-radius: 18px; background: linear-gradient(180deg, #2B97F8, #166ACF); box-shadow: 0 2px 0 var(--bz-ink), inset 0 -5px 0 #124994, inset 0 3px 0 #78CFFF; color: #fff; }
 .gm .next-card:active { transform: translateY(2px); box-shadow: inset 0 -3px 0 #1355AE; }
 .gm .next-art { display: block; height: 62px; border-radius: 11px; overflow: hidden; border: 2px solid var(--bz-ink); }
 .gm .next-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.gm .next-txt { display: grid; gap: 2px; min-width: 0; }
-.gm .next-txt small { font: 400 12px var(--bz-pop); opacity: .7; }
+.gm .next-txt { display: grid; gap: 3px; min-width: 0; text-shadow: 0 2px 0 #123F8B; }
 .gm .next-card .next-txt b { display: block; font: 400 clamp(14px, 4.2vw, 17px)/1.2 var(--bz-pop); white-space: normal; overflow: visible; word-break: keep-all; overflow-wrap: anywhere; }
 :lang(ja) .gm .sub-line, :lang(ja) .gm .next-card .next-txt b, :lang(ja) .gm .act-say, :lang(ja) .gm .act-name { word-break: normal; }
-.gm .next-go { display: grid; justify-items: center; gap: 1px; font: 400 13px var(--bz-pop); white-space: nowrap; }
-.gm .next-go .ic { width: 32px; height: 32px; }
+.gm .next-go { display: flex; align-items: center; gap: 6px; font: 400 clamp(16px, 5vw, 20px)/1.1 var(--bz-pop); color: #FFE36B; -webkit-text-stroke: 3px var(--bz-ink); paint-order: stroke fill; }
+.gm .next-go .ic { width: 22px; height: 22px; object-fit: contain; }
+.gm .next-card[aria-busy="true"] .next-go .ic { display: none; }
+.gm .next-card[aria-busy="true"] { background: #18479A; }
 .gm .cast-row:empty { display: none; }
 @media (max-height: 700px) {
   .aud { aspect-ratio: 3.6 / 1; }
   .gm[data-screen="premiere"] .body { gap: 8px; }
   .gm[data-screen="premiere"] .sub-line { min-height: 76px; padding-block: 6px; }
-  .gm.quick-result .body { gap: 8px; }
-  .gm.quick-result .marquee.sm { width: 74%; }
-  .gm .act-card { min-height: 0; padding-block: 8px; gap: 4px; }
+  .gm.quick-result[data-screen="curtain"] .body { gap: 8px; }
+  .gm .act-card { min-height: 0; padding-block: 6px 8px; gap: 3px; }
   .gm .act-say { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .gm .sub-line.mine span.on, .gm .once-more, .gm .act-name { animation: none; } }
@@ -93,11 +130,10 @@
 .gm .tomorrow-gem span { display: flex; align-items: center; gap: 2px; }
 .gm .tomorrow-gem .ic { width: 20px; height: 20px; }
 /* 첫 결과 뒤 저절로 이어지기 — 단추가 왼쪽부터 차오른다 */
-.gm .next-card.filling { background: linear-gradient(90deg, #0F4FA8 50%, #2F93F5 50%) 100% 0 / 200% 100%; animation: next-fill 7s linear forwards; }
+.gm .next-card.filling { background: linear-gradient(90deg, #0F4FA8 50%, #1974D4 50%) 100% 0 / 200% 100%; animation: next-fill 7s linear forwards; }
 .gm .btn.filling { background: linear-gradient(90deg, #1E8BFF 50%, #6CC4FF 50%) 100% 0 / 200% 100%; animation: next-fill 7s linear forwards; }
 .gm .foot.foot-next.chaining { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
-.gm .chaining .next-go, .gm .chaining .btn .ic { display: none; }
-.gm .chaining .next-card { grid-template-columns: 92px minmax(0, 1fr); }
+.gm .chaining .btn .ic { display: none; }
 .gm .next-stop { /* shape-ok: 작은 멈춤 단추 몸 */ min-width: 60px; min-height: 52px; padding: 0 10px 3px; border: 3px solid var(--bz-ink); border-radius: 16px; background: linear-gradient(180deg, #7E78FF, #4B3FD6); box-shadow: 0 2px 0 var(--bz-ink), inset 0 -5px 0 #33158F; color: #fff; font: 400 17px var(--bz-pop); }
 .gm .next-stop:active { transform: translateY(2px); box-shadow: inset 0 -3px 0 #33158F; }
 @keyframes next-fill { to { background-position: 0 0; } }
@@ -105,10 +141,9 @@
   .gm .tomorrow { min-height: 56px; padding: 4px 10px 6px 5px; grid-template-columns: 74px minmax(0, 1fr) auto; }
   .gm .tomorrow-art { height: 44px; }
   .gm .tomorrow-txt b { font-size: 15px; }
-  .gm .next-card { min-height: 62px; grid-template-columns: 74px minmax(0, 1fr) auto; }
+  .gm .next-card { min-height: 62px; gap: 7px; padding: 4px 8px 7px 5px; }
   .gm .next-art { height: 48px; }
-  .gm.quick-result .marquee.sm { width: 62%; }
-  .gm .act-card { flex: none; }
+  .gm .next-go .ic { width: 18px; height: 18px; }
   .gm .act-name { font-size: 24px; }
 }
 /* 커튼콜 — 안 연 장면 묶음 한 칸(js/screens-offer.js) · 막힌 순간 칩 */
@@ -126,8 +161,6 @@
 .gm .pack-offer.opened .po-art { animation: act-stamp .3s cubic-bezier(.2, 1.4, .4, 1) backwards; }
 .gm .po-stamp { width: 44px; height: 44px; animation: act-stamp .3s .2s cubic-bezier(.2, 1.4, .4, 1) backwards; }
 @media (max-width: 380px) { .gm .pack-offer, .gm .pack-offer.opened { grid-template-columns: 96px minmax(0, 1fr); } .gm .pack-offer.opened { grid-template-columns: 96px minmax(0, 1fr) auto; } .gm.quick-result .body .po-btns .btn, .gm .po-btns .btn { padding-inline: 6px; } .gm .po-btns .ic { width: 19px; height: 19px; } }
-@media (max-height: 800px) { .gm.quick-result .body:has(.pack-offer) .marquee.sm { width: 74%; } }
-@media (max-height: 700px) { .gm.quick-result .body:has(.pack-offer) .marquee.sm { width: 62%; } }
 /* 순위 커튼콜 — 묶음 칸이 접히지 않게 단상을 줄인다(스타터 띠 때와 같은 문법) */
 .gm[data-screen="curtain"]:not(.quick-result) .body:has(.pack-offer) { gap: 8px; }
 .gm[data-screen="curtain"]:not(.quick-result) .body:has(.pack-offer) .marquee.sm { width: 52%; }
@@ -158,11 +191,22 @@
 @media (max-height: 700px) { .gm .btn-send { min-height: 54px; } .gm.quick-result .result-tools .btn-send { min-height: 50px; } .gm .get-app .tomorrow-art { width: 44px; } }
 /* 묶음 칸·보내기가 같이 선 결과 화면 — 연기 카드가 눌려 글이 잘리지 않게 대사 줄을 접고, 단추 글은 한 줄로 */
 @media (max-height: 800px) {
-  .gm.quick-result .body:has(.pack-offer) { gap: 8px; }
+  .gm.quick-result[data-screen="curtain"] .body:has(.pack-offer) { gap: 8px; }
   .gm.quick-result .body:has(.pack-offer) .act-say { display: none; }
   .gm.quick-result .body:has(.pack-offer) .act-card { min-height: 0; padding-block: 8px; gap: 4px; }
   .gm.quick-result .body:has(.pack-offer) .act-name { font-size: clamp(24px, 7vw, 30px); }
   .gm.quick-result .body:has(.pack-offer) .btn-send { min-height: 52px; }
+}
+@media (max-height: 660px) {
+  .screen.gm:is(.quick-result, :has(.quick-show)) { gap: 8px; padding-bottom: 10px; }
+  .gm:is(.quick-result, :has(.quick-show)) .head { min-height: 44px; padding-block: 5px; }
+  .gm:is(.quick-result, :has(.quick-show)) .plaque-title { font-size: 22px; }
+  .gm[data-screen="premiere"] .quick-show .sub-line { min-height: 66px; }
+  .gm .quick-show:has(.cast) .aud { justify-self: center; max-width: 40dvh; }
+  .gm.quick-result .body .result-tools .btn { min-height: 48px; }
+  .gm.quick-result .body .act-card, .gm.quick-result .body:has(.pack-offer) .act-card { padding: 5px 10px 7px; gap: 2px; }
+  .gm.quick-result .body .act-name, .gm.quick-result .body:has(.pack-offer) .act-name { font-size: 21px; }
+  .gm.quick-result .act-dots i { width: 12px; height: 12px; }
 }
 .gm[data-screen="curtain"]:not(.quick-result) .foot .btn { min-width: 0; padding-inline: 8px; gap: 6px; font-size: clamp(14px, 4.4vw, 20px); white-space: nowrap; }
 .gm[data-screen="curtain"]:not(.quick-result) .foot .btn .ic { width: 24px; height: 24px; flex: none; }

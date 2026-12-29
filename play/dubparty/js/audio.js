@@ -23,10 +23,21 @@ const AudioKit = (() => {
     if (MyClips.get(clipId) || clipId.startsWith("pub")) return MyClips.guide(clipId, lineId);   // 내 장면 = 영상에서 떼어 낸 그 대사의 원래 소리
     const key = clipId + "/" + lineId;
     if (!guide[key]) {
-      guide[key] = fetch(ClipLocale.guideUrl(clipId, lineId))
-        .then((r) => r.arrayBuffer())
+      // 웹에서 한 파일이 무응답이어도 첫 화면과 다음 장면이 계속 기다리지 않게 한다.
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 8000);
+      const job = fetch(ClipLocale.guideUrl(clipId, lineId), { signal: abort.signal })
+        .then((r) => {
+          if (!r.ok) throw new Error("guide " + r.status);
+          return r.arrayBuffer();
+        })
         .then(decode)
-        .catch(() => { delete guide[key]; return null; });   // 못 받은 것은 들고 있지 않는다 — 다음에 다시 받는다
+        .catch(() => {
+          if (guide[key] === job) delete guide[key];   // 메모리 경고 뒤 새로 받은 것까지 지우지 않는다
+          return null;
+        })
+        .finally(() => clearTimeout(timer));
+      guide[key] = job;
     }
     return guide[key];
   }
@@ -99,9 +110,17 @@ const AudioKit = (() => {
     } catch (x) { /* 계측 실패는 녹음과 무관 */ }
   }
 
-  async function ensureMic() {
-    if (stream && stream.active) return stream;
-    const session = micSession;
+  /* 여는 중에 또 부르면 같은 요청을 기다린다 — 따로 열면 먼저 온 것을 끈 뒤 늦은 요청이 빈 스트림(null)으로 돌아온다(t-261229-tcat).
+   * 돌려주는 값은 여는 사이 releaseMic 이 불렸으면 null 일 수 있다. */
+  let opening = null;
+  function ensureMic() {
+    if (stream && stream.active) return Promise.resolve(stream);
+    if (opening && opening.session === micSession) return opening.job;
+    const mine = opening = { session: micSession, job: null };
+    mine.job = openMic(mine.session).finally(() => { if (opening === mine) opening = null; });
+    return mine.job;
+  }
+  async function openMic(session) {
     /* ★ 계측(2026-12-13): 클립 고른 188명 중 71명이 녹음 전에 사라졌다 — 마이크 허락에서 막히는지 센다. 켤 때마다 첫 번 한 번만 */
     const t0 = Date.now();
     let input;

@@ -146,20 +146,32 @@ const Game = {
   home() { Screens.home(); },
   clips(mode) { Party.create(mode); Screens.clips(); },
   async quick(clip, auto = false, dare = null) {   // dare = 목소리 대결에 답하는 판(dare.js)
-    const here = UI.token();
+    let here = UI.token();
+    const screen = UI.root().dataset.screen;
+    const preview = () => {
+      if (UI.token() !== here) return;
+      Screens.quickLoad(clip, false);
+      here = UI.token();
+    };
+    // 번들 원음이 바로 열릴 때는 화면을 한 번 더 그리지 않는다.
+    if (screen === "quick-load") preview();
+    const timer = !screen && setTimeout(preview, 250);
     /* 상대 원음을 받는 동안엔 판(P)을 안 바꾼다 — 그 사이 커튼콜 «목소리 바꾸기»가 빈 배역 판으로 녹음실을 열어
        linesOf(0)[0] 이 undefined → screens-booth «reading 'role'»(지문 c784572687aa8968). 다 받은 뒤 한 번에 갈아 끼운다 */
     const got = { clip };
     const quick = await Party.partners(got);
+    if (timer) clearTimeout(timer);
     if (UI.token() !== here) return;
-    if (dare && !quick) { UI.toast(__t('다시 시도')); return; }   // 상대 원음을 못 받았다 — 순위판에 그대로 둔다
+    // 한 줄을 고른 사람에게 원음 한 파일이 없다고 모든 배역을 맡기지 않는다.
+    if (!quick) {
+      if (!screen || screen === "quick-load") Screens.quickLoad(clip, true);
+      else if (!P || !P.advance || P.advance.here !== here) UI.toast(__t('원음을 불러오지 못했어요'), 2400);
+      return false;
+    }
     const p = Party.create("solo");
-    p.dare = dare;
-    p.clip = clip;
-    p.partners = got.partners;
-    p.quick = quick;
-    p.auto = quick && auto;
+    Object.assign(p, { dare, clip, partners: got.partners, quick, auto });
     Game.pickClip(clip);
+    return true;
   },
   /** 한 줄 더빙 줄 — 열린 장면을 팩 순서로 돌며 방금 장면 다음 것(이번 실행에서 한 장면은 한 번씩) */
   nextQuickClip(cur) {
@@ -244,12 +256,27 @@ const Game = {
     if (P.dub) { Dubs.back(); return; }   // 내 더빙 다시 보기는 판이 아니다(광고·보상 없음)
     /* 한 줄 더빙 다음 = 다음 장면 한 줄(같은 크기의 판). 예전엔 클립 목록(7~8줄 전부 녹음)으로 튀어
        다음 클립을 누른 사람 284명 중 63명만 둘째 장면을 골랐다(PostHog 12-10~15) — 첫날 둘째 판은 D1 5%→18%+ 갈림길 */
-    const chain = (P.quick || chainOn) && P.mode === "solo" && !P.daily && !P.adlib ? Game.nextQuickClip(P.clip) : null;
-    funnelTrack("next_clip", { mode: P.mode, plays: state.plays, quick: chain ? 1 : 0 });
     const here = UI.token();
-    await ADS.afterCurtain();
+    // 같은 화면에서 연타하거나 원음만 다시 받아도 판 경계(광고·계측)는 한 번이다.
+    const retry = P.advance && P.advance.here === here;
+    if (retry && !P.advance.failed) return;
+    const canChain = (P.quick || chainOn) && P.mode === "solo" && !P.daily && !P.adlib;
+    const chain = retry ? P.advance.clip : canChain ? Game.nextQuickClip(P.clip) : null;
+    const step = P.advance = { here, clip: chain, failed: false };
+    if (chain) Screens.nextStatus(chain, false);
+    if (!retry) {
+      funnelTrack("next_clip", { mode: P.mode, plays: state.plays, quick: chain ? 1 : 0 });
+      await ADS.afterCurtain();
+    }
     if (UI.token() !== here) return;
-    if (chain) return Game.quick(chain, true);
+    if (chain) {
+      const started = await Game.quick(chain, true);
+      if (!started && UI.token() === here) {
+        step.failed = true;
+        Screens.nextStatus(chain, true);
+      }
+      return;
+    }
     if (P.clip.pub) return Hub.open("discover");   // 손님 장면 다음 = 손님 장면 목록
     const mode = P.mode;
     const players = P.players;
@@ -271,7 +298,7 @@ async function boot() {
   Shop.on(() => {
   const g = document.getElementById("gemCount"); if (g) g.textContent = Number(state.gems).toLocaleString("ko-KR");
   /* 가격은 켠 뒤 늦게 온다 — 홈이 먼저 그려져 스타터 입구가 빠진 채 남았다. 가격이 오면 홈을 한 번 다시 그린다 */
-  const scr = document.querySelector("#screen");
+  const scr = UI.root();
   if (scr && scr.dataset.screen === "home" && scr.dataset.hub === "mine" && !document.querySelector(".starter-entry") && Shop.forSale(SHOP.starter) && !Shop.owned("starter") && state.plays >= 1) Hub.back();
 });
   window.DGL && (window.DGL.ctx = () => ({ screen: UI.root().dataset.screen, mode: P && P.mode, clip: clipTag(P && P.clip), plays: state.plays }));
