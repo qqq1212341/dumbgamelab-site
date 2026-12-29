@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>The stink was so bad, Parliament soaked its curtains in chemicals</title>
+    <link>https://dumbgamelab.com/en/blog/great-stink-1858/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/great-stink-1858/</guid>
+    <pubDate>Tue, 29 Dec 2026 15:00:00 GMT</pubDate>
+    <description>In 1858 the Thames stank so badly that Parliament soaked its curtains in chloride of lime and weighed moving. A law then passed in 18 days, giving London the sewers it still uses.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/great-stink-1858.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>All 6 new iPhone players got stuck on the very first step</title>
     <link>https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/ios-new-users-all-stuck-safe-area/</guid>
@@ -217,13 +225,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/games-like-cats-and-soup-free-mobile/</guid>
     <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
     <description>Looking for games like Cats &amp; Soup? We installed five cozy free mobile games on a Galaxy Z Flip5, relaunched them in airplane mode and compared install size, ads and offline play.</description>
-  </item>
-  <item>
-    <title>Cozy idle games that keep going while your phone is in your pocket, compared on four things</title>
-    <link>https://dumbgamelab.com/en/blog/healing-games-mobile-idle-camp-compared/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/healing-games-mobile-idle-camp-compared/</guid>
-    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
-    <description>Four cozy idle games for your phone in the same columns: what piles up while the app is closed (store text), offline launch and install size (measured on a Galaxy Z Flip5), and where the ads show up.</description>
   </item>
 </channel>
 </rss>
