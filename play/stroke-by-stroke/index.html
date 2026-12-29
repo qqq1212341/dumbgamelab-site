@@ -2,7 +2,7 @@
 <html lang="en" data-feedback="menu">
   <head>
     <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"strokeswap","build":"5c85e7e921","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"strokeswap","build":"bb7fd51cb2","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -576,7 +576,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"5c85e7e921","game":"strokeswap"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"bb7fd51cb2","game":"strokeswap"};</script>
 <meta name="description" content="Take turns with a stranger, one stroke each. · 知らないだれかと一画ずつ、ひとつの字を書き上げる · 모르는 사람과 한 획씩 번갈아 글자 하나를 완성">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Stroke by Stroke · かわりばんこ習字 · 한 획씩">
@@ -601,8 +601,8 @@
     <!-- 소리 환경(로컬 무음 · 배포 유음) · 계측(GA4 — 앱에서는 Firebase) -->
     <script src="js/audio-env.js"></script>
     <script src="js/analytics.js"></script>
-    <script type="module" crossorigin src="./assets/index-B4O_2kuA.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Br1I_Njw.css">
+    <script type="module" crossorigin src="./assets/index-DPG1J8rB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BqtTa94e.css">
   </head>
   <body>
     <div id="app"></div>
@@ -689,7 +689,7 @@
       pl: { id: player.id || "", days: player.first ? Math.floor((Date.now() - player.first) / 864e5) + 1 : 0, runs: player.runs || 0, fbn: player.fbn || 0 },
       se: { sec: Math.round((Date.now() - (CR.t0 || T0)) / 1000), sid: CR.sid || "" },
       err: errs.slice(), b: typeof CR.crumbs === "function" ? CR.crumbs().slice(-30) : [],
-      dev: { os: osName(), w: screen.width || 0, h: screen.height || 0, dpr: Math.round((window.devicePixelRatio || 1) * 10) / 10, lang: short(n.language, 12), tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })(), mem: n.deviceMemory || 0, cpu: n.hardwareConcurrency || 0, net: short(n.connection && n.connection.effectiveType, 8), on: n.onLine === false ? 0 : 1, orient: innerWidth > innerHeight ? "가로" : "세로" },
+      dev: { os: osName(), w: screen.width || 0, h: screen.height || 0, dpr: Math.round((window.devicePixelRatio || 1) * 10) / 10, lang: short(n.language, 12), tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })(), mem: n.deviceMemory || 0, cpu: n.hardwareConcurrency || 0, net: short(n.connection && n.connection.effectiveType, 8), on: n.onLine === false ? 0 : 1, orient: /^landscape/.test((screen.orientation && screen.orientation.type) || (Math.abs(window.orientation || 0) === 90 ? 'landscape' : '')) ? "가로" : "세로" },
       ph: { did: short(did, 64), rep: short(rep, 300) },
     };
   }
