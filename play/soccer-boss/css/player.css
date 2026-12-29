@@ -1,0 +1,92 @@
+/* 선수 정보와 협상 */
+.spx-card{width:14rem;height:19rem;position:relative;background:#203d77 url(../assets/card_blue.webp) center/cover;border-radius:.9rem;overflow:hidden;text-align:center;color:white;flex:none}
+.spx-card.gold{background-image:url(../assets/card_gold.webp);color:#151c32}
+.spx-card .fc{display:block;width:12.9rem;height:12.9rem;margin:.1rem auto 0}
+.spx-card>b,.spx-card .fl,.spx-card .cr{position:absolute}
+.spx-card>b{font-size:2.2rem;left:.65rem;top:.35rem;text-shadow:0 0 .3rem #10193644}
+.spx-card .fl{right:.5rem;top:9.9rem}
+.spx-card .cr{left:.45rem;top:8.8rem;width:3.2rem;height:3.2rem}
+.spx-card strong{display:block;line-height:2.3rem;background:#09162f;color:#fff;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 .4rem;font-size:1.5rem}
+.spx-card>div,.spx-card small{font-size:1.3rem;font-weight:700;line-height:1.7rem}
+.spx-card .st{font-size:1.6rem;color:#ffcf49;vertical-align:top}
+.spx-card.gold .st{color:#1f3458}
+.spx-card.gold .st .o{color:#b88735}
+.spx-id{touch-action:none;padding:0 .55rem}
+.spx-detail{padding:1rem}
+.spx-profile{padding:.3rem 0 0;display:grid;grid-template-rows:19rem 4.4rem 1fr}
+.spx-over{display:grid;grid-template-columns:15.1rem 1.32fr 1fr;gap:1.25rem;min-width:0}
+.spx-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,1fr);gap:0;padding:.4rem;background:var(--pn);border:1px solid var(--ln);border-radius:.5rem}
+.spx-facts>*{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.25rem}
+.spx-facts .spx-int,.spx-facts>:nth-child(6){grid-column:span 2}
+.spx-facts .spx-int{flex-direction:row;gap:1rem}
+.spx-facts button{color:var(--tx)}
+.spx-facts .nm{flex:none;max-width:96%}
+.spx-facts small{color:#aebed4;font-size:1.35rem}
+.spx-pitch{width:100%;height:15.5rem;position:relative;background:url(../assets/half.webp) center/100% 100%}
+.spx-pitch i{position:absolute;width:1.3rem;height:1.3rem;margin:-.65rem 0 0 -.65rem;border-radius:50%} /* shape-ok: 포지션 적합도 표시점 */
+.spx-pitch .spot0{background:#1fd13a}.spx-pitch .spot1{background:#9ad63a}.spx-pitch .spot2{background:#f2cf2e}.spx-pitch .spot3{background:#f0920f}.spx-pitch .spot4{background:#6c7586}
+.spx-feet{display:flex;align-items:center;justify-content:center;height:3.5rem;gap:2rem}
+.spx-feet span{font-size:2.35rem}
+.spx-feet span:first-child{transform:scaleX(-1)}
+.spx-role{display:flex;align-items:center;justify-content:space-between;padding:0 1rem 0 0;color:#c7d3ec}
+.spx-role button{height:4.4rem;color:#95deff;padding:0 1rem;font-size:1.85rem}
+.spx-attrs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;min-height:0}
+.spx-attrs section{display:grid;grid-template-rows:repeat(7,1fr);background:var(--pn);border-radius:.6rem;overflow:hidden}
+.spx-attrs section>div{display:flex;align-items:center;justify-content:space-between;padding:0 .65rem 0 1rem;min-height:0}
+.spx-attrs .key{background:#193e61;color:#9fe9ff;font-weight:700}
+.spx-attrs .at{height:2.5rem}
+.spx-attrs span:not(.at){font-size:1.4rem}
+.spx .bt,.spx .rw,.spx .tab,.spx input.tx{min-height:4.4rem}
+.spx .bt{min-width:4.4rem}
+.spx .rw small{display:block;font-size:1.35rem}
+.spx .rw b{text-align:right}
+.spx-neg{display:grid;gap:.6rem}
+.spx-field{display:grid;align-items:center;grid-template-columns:1fr 4.4rem 17rem 4.4rem;gap:.6rem}
+.spx-field b{text-align:center}
+.spx-field .bt{padding:0}
+.spx-field .bt[data-a^="dstep"]{font-size:2.2rem}
+.spx .sc{flex:1}
+.spx .ln2{flex:none;gap:.7rem}
+.spx .ln2>.tab{flex:1}
+.spx .ln2 .bt{padding:.5rem .85rem}
+.spx .rw .cr{margin-right:.3rem}
+.spx .rw .fc{width:3.9rem;height:3.9rem}
+.spx .rw .nm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spx .rw .nm{text-align:left}
+.spx .rw .spx-num{text-align:center;flex:none;width:6rem}
+.spx .rw .spx-money{width:10rem;text-align:right}
+.spx .rw .spx-score{text-align:center;width:10rem;color:#98daff}
+.spx .spx-table{display:grid;grid-template-columns:4rem 1fr repeat(8,4.5rem) 17rem;gap:.25rem;text-align:center}
+.spx .spx-table b{text-align:center}
+.spx .spx-table .nm{display:flex;align-items:center;gap:.7rem}
+.spx .spx-table .wdl{justify-content:center}
+.spx .spx-pair{display:flex;gap:1rem;align-items:center;flex:1;min-width:0}
+.spx .spx-pair:first-of-type .nm{text-align:right}
+.spx .spx-link{min-height:4.4rem}
+.spx .spx-hero{display:flex;justify-content:space-around;align-items:center;gap:1rem;padding:2rem;background:#10213b;font-size:2rem}
+.spx .spx-hero>b{font-size:3.2rem;color:#97dbff}
+.spx .spx-hero button{flex:1;min-height:5rem}
+.spx .spx-hero .cr{width:5rem;height:5rem;vertical-align:middle}
+.spx.spx-side{width:27rem;flex:none}
+.spx.spx-side .kv{padding:.85rem}
+.spx.spx-side .bt{width:100%}
+.spx .spx-scan{padding:1.2rem}
+.spx .spx-scan .bt{white-space:normal}
+.spx-player .ft{height:5rem}
+.spx-player .ft button{height:4.4rem}
+.spx .spx-table strong.gr{background:#154639}
+.spx .spx-table strong.or{background:#553519}
+.spx .spx-table strong.re{background:#572036}
+.spx .spx-table strong{line-height:3.2rem;border-radius:.35rem}
+.spx .spx-hero .fc{width:8rem;height:8rem}
+.spx .spx-link{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spx-league.col{gap:0}
+.spx-league>.ln2{margin-bottom:.6rem}
+.spx .th.spx-table{height:3.2rem}
+.spx .th.spx-table span:nth-child(2){text-align:left}
+.spx-ranks{scroll-snap-type:y mandatory}
+.spx .spx-ranks .rw{height:12.5%;scroll-snap-align:start}
+.spx .spx-rating{display:grid;grid-template-columns:minmax(0,1fr) 8.8rem 3rem 3rem 4rem;text-align:center;gap:.35rem}
+.spx .spx-rating b{text-align:center}
+.spx .spx-stat{justify-content:space-between}
+.spx .spx-stat b{width:9rem;text-align:center;color:#b6e9ff}
