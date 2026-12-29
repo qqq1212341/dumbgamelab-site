@@ -28,6 +28,8 @@ export function roll(D) {
     D.club = c; D.cand = out.sort((a, b) => rateAt(b, D.sl[fits(D, b)[0]][0]) - rateAt(a, D.sl[fits(D, a)[0]][0])); return;
   }
 }
+// 돈으로도 살 수 있는 뽑기라 확률을 적는다. 같은 확률 = 위 r.pick
+export const rollOdds = D => { const n = D.pool.length - 1; return '이번 구단을 뺀 ' + n + '곳 가운데 한 곳이 같은 확률(각 ' + +(100 / n).toFixed(1) + '%)로 나옵니다. 빈자리에 맞는 선수가 세 명이 안 되는 구단은 빠집니다.'; };
 export function reroll(D) { if (!D.re) return false; D.re--; D.k++; roll(D); return true; }
 export function take(D, p, i) { if (!D.cand.includes(p) || !fits(D, p).includes(i)) return false; D.xi[i] = p; D.from[p.id] = D.club; if (D.names.length) D.nick[p.id] = D.names.shift(); D.n++; D.cand = []; if (D.n < 11) roll(D); return true; }
 // 호흡: 같은 구단에서 온 짝 1점, 같은 나라 짝 0.5점, 12점까지

@@ -1,7 +1,9 @@
 // 선수단 · 훈련 · 팀 리포트 · 다이내믹스 · 의무실 · 2군
 import { G, reg, go, draw, dlg, menu, close, toast, esc, crest, face, flag, star, form, bar, heat, btn, tabs, empty, ic, nameOf, marks, att } from './core.js';
+import { offer, md } from './shop.js';
+import { SHOP } from '../config-shop.js';
 import { my, squad, level, autoPick, LINEKO, canPlay, league } from '../sim/world.js';
-import { age, apps, avgR, value, listName, posText, prof, rateAt, stars, bestRole } from '../sim/player.js';
+import { full, age, apps, avgR, value, listName, posText, prof, rateAt, stars, bestRole } from '../sim/player.js';
 import { coachView, staffOf } from '../sim/people.js';
 import { nextFx } from '../sim/day.js';
 import { eur, dfull, dstr } from '../sim/money.js';
@@ -18,7 +20,7 @@ const natural = p => POS[p.m][0];
 const attrs = p => p.m ? ATTR : GKATTR.concat(ATTR.slice(7));
 const label = (t, r = '') => '<div class="bh">' + t + '<span class="r">' + r + '</span></div>';
 const row = (p, h) => '<button class="rw" data-a="ps:' + p.id + '">' + h + '</button>';
-const player = p => '<span class="nm">' + nameOf(p) + '<small>' + natural(p) + '</small></span>';
+const player = p => '<span class="nm">' + nameOf(p) + '<small>' + natural(p) + ' · ' + age(p, G.S.day) + '세</small></span>';
 const scroll = h => '<div class="sc pn grow">' + h + '</div>';
 const section = (t, h) => '<div class="col grow">' + label(t) + scroll(h) + '</div>';
 const refresh = () => { close(); draw(); };
@@ -45,23 +47,20 @@ function columns(S, k) {
     return i >= 0 ? i : j >= 0 ? 11 + j : 20 + p.m;
   };
   const base = [
-    ['선발', 5.8, position, p => {
+    ['', 5, position, p => {
       const i = position(p);
-      return i < 20 ? '<span class="pos' + (i < 11 ? ' s' : '') + '">' + (i < 11 ? POS[T.sl[i][0]][0] : 'S' + (i - 10)) + '</span>' : '–';
+      return i < 20 ? '<span class="pos' + (i < 11 ? ' s' : '') + '">' + (i < 11 ? POS[T.sl[i][0]][0] : '교체' + (i - 10)) + '</span>' : '<span class="mu">–</span>';
     }],
-    ['번호', 5.4, p => p.no || 0],
-    ['선수', '1.6fr', listName, p => '<b class="nm">' + nameOf(p) + '</b>' + marks(S, p)],
-    ['포지션', '1.1fr', p => p.m, posText]
+    ['선수', '1fr', listName, p => face(p) + '<span class="nm"><b>' + nameOf(p) + '</b><small>' + (marks(S, p) || posText(p) + ' · ' + age(p, S.day) + '세') + '</small></span>']
   ];
-  const years = ['나이', 5.6, p => age(p, S.day)], rating = ['평점', 6.4, p => avgR(p.s), p => apps(p.s) ? avgR(p.s).toFixed(2) : '–'];
-  const price = ['몸값', 11, p => value(p, S.day, my(S).rep), (p, v) => eur(v)];
-  const stat = (n, key) => [n, 5.6, p => p.s[key]];
-  if (k === 0) return base.concat([years, ['사기', 8.6, p => p.mor, morale], ['상태', 7, p => p.cond, condition], ['출전', 5.6, p => apps(p.s)], stat('득점', 'g'), stat('도움', 'as'), rating]);
-  if (k === 1) return base.concat([['국적', 5.6, p => p.nat, p => flag(p.nat)], years, ['키', 5.6, p => p.ht], ['주발', 6, p => p.ft[0] - p.ft[1], p => Math.min(...p.ft) >= 15 ? '양발' : p.ft[0] === 20 ? '왼발' : '오른발'], ['기량', 11, p => p.ca, p => star(stars(p.ca, ref))], ['잠재력', 11, p => p.pa, p => star(stars(p.pa, ref))]]);
-  if (k === 2) return base.concat([['위상', 10, p => p.st, p => STATUS[p.st]], price, ['주급', 10, p => p.w, p => eur(p.w)], ['만료일', 17, p => p.ex, p => dfull(p.ex)]]);
-  if (k === 3) return base.concat([stat('선발 수', 'ap'), stat('교체', 'sb'), ['분', 6.5, p => p.s.min], stat('득점', 'g'), stat('도움', 'as'), stat('경고', 'y'), stat('퇴장', 'r'), stat('MVP', 'mo'), rating]);
+  const rating = ['평점', 5, p => avgR(p.s), p => apps(p.s) ? '<b>' + avgR(p.s).toFixed(1) + '</b>' : '–'];
+  const stat = (n, key) => [n, 4, p => p.s[key]];
+  if (k === 0) return base.concat([['기량', 9.6, p => p.ca, p => star(stars(p.ca, ref))], ['사기', 5.4, p => p.mor, morale], ['체력', 5, p => p.cond, condition]]);
+  if (k === 1) return base.concat([['국적', 4, p => p.nat, p => flag(p.nat)], ['주발', 4.6, p => p.ft[0] - p.ft[1], p => Math.min(...p.ft) >= 15 ? '양발' : p.ft[0] === 20 ? '왼발' : '오른발'], ['잠재력', 9.6, p => p.pa, p => star(stars(p.pa, ref))]]);
+  if (k === 2) return base.concat([['몸값', 7, p => value(p, S.day, my(S).rep), (p, v) => eur(v)], ['주급', 7, p => p.w, p => eur(p.w)], ['만료', 5.4, p => p.ex, p => dfull(p.ex).split(' ')[0]]]);
+  if (k === 3) return base.concat([['출전', 4, p => apps(p.s)], stat('골', 'g'), stat('도움', 'as'), rating]);
   const from = [0, 7, 14, 0][group], names = group === 3 ? GKATTR : ATTR.slice(from, from + 7);
-  return base.concat(names.map((n, i) => [n, 7, p => p.a[from + i], (p, v) => att(v)]));
+  return [['선수', '1fr', listName, p => '<b class="nm">' + nameOf(p) + '</b>']].concat(names.map((n, i) => [n, 4, p => p.a[from + i], (p, v) => att(v)]));
 }
 function table(S, k) {
   const cols = columns(S, k), sort = G.ui.sqSort || [0, 1], by = (cols[sort[0]] || cols[0])[2], g = G.ui.sqAttr || 0;
@@ -79,7 +78,7 @@ screen('squad', '선수단', views, table, {
   sqTab(v) { G.ui.sq_squad = +v; G.ui.sqSort = null; draw(0); },
   sqSort(v) {
     const a = G.ui.sqSort || [0, 1];
-    G.ui.sqSort = [+v, a[0] === +v ? -a[1] : +v < 4 ? 1 : -1]; draw(0);
+    G.ui.sqSort = [+v, a[0] === +v ? -a[1] : +v < 2 ? 1 : -1]; draw(0);
   },
   sqFilter() { menu('포지션', filters.map((n, i) => ['sqPos:' + i, n, i === (G.ui.sqFilter || 0) ? 'on' : ''])); },
   sqPos(v) { G.ui.sqFilter = +v; close(); draw(0); },
@@ -89,7 +88,7 @@ screen('squad', '선수단', views, table, {
     autoPick(G.S, G.S.T); G.ui.sqSort = null; G.ui.sqFilter = 0; G.ui.sq_squad = 0; draw(0);
     toast('선발 ' + G.S.T.xi.filter(i => i >= 0).length + '명 · 교체 ' + G.S.T.be.length + '명');
   }
-}, () => [['sqFilter', ic('filter') + ' ' + filters[G.ui.sqFilter || 0]], G.ui.sq_squad === 4 ? ['sqSkills', skillGroups[G.ui.sqAttr || 0] + ' 능력'] : ['go:reserves', '2군 · 유망주'], ['go:training', '훈련'], ['go:tactics', '전술'], ['sqPick', '자동 선발', 'ac']]);
+}, () => [['sqFilter', filters[G.ui.sqFilter || 0]], G.ui.sq_squad === 4 ? ['sqSkills', skillGroups[G.ui.sqAttr || 0] + ' 능력'] : ['go:reserves', '2군'], ['sqPick', '자동 선발', 'ac']]);
 
 // 팀 중점은 개인 훈련의 중점 능력에 일괄 적용한다.
 const intensity = ['가볍게', '보통', '강하게'];
@@ -114,12 +113,12 @@ function individual(S, k) {
   return scroll(label(k === 2 ? '멘티와 멘토' : '개인 훈련', ps.length + '명') + ps.map(p => {
     const tf = training(p), m = mentor(S, p);
     return '<div class="rw"><button class="sb-name" data-a="ps:' + p.id + '">' + face(p) + player(p) + '</button>' +
-      (k === 2 ? '<span class="n w">' + age(p, S.day) + '세</span><span class="nm">' + PERSON[p.pe] + '</span>' +
+      (k === 2 ?
         btn('sqEdit:mn:' + p.id, m ? nameOf(m) + ' · 리더십 ' + m.a[10] : '멘토 지정', 'sb-wide', !m && !ps.some(q => q.b < p.b)) :
-        btn('sqEdit:role:' + p.id, tf.role ? roleOf(tf.role).ko : '기본 역할', 'sb-wide') +
+        '<span class="sb-tr">' + btn('sqEdit:role:' + p.id, tf.role ? roleOf(tf.role).ko : '기본 역할', 'sb-wide') +
         btn('sqEdit:at:' + p.id, tf.at >= 0 && tf.at != null ? attrs(p)[tf.at] + ' · ' + p.a[tf.at] : '균형', 'sb-medium') +
         btn('sqEdit:it:' + p.id, intensity[tf.it == null ? 1 : tf.it], 'sb-short') +
-        btn('sqEdit:pos:' + p.id, p.rt && p.rt.pos != null ? POS[p.rt.pos][0] + ' · ' + prof(p, p.rt.pos) : '새 포지션', 'sb-medium', !p.m)) + '</div>';
+        btn('sqEdit:pos:' + p.id, p.rt && p.rt.pos != null ? POS[p.rt.pos][0] + ' · ' + prof(p, p.rt.pos) : '새 포지션', 'sb-medium', !p.m) + '</span>') + '</div>';
   }).join(''));
 }
 function editTraining(v) {
@@ -187,7 +186,7 @@ function comparison(S, k, ps) {
   }
   const list = ATTR.map((n, i) => ({ n, ...compare(p => p.m !== 0, p => p.a[i]) })).sort(desc(x => x.delta));
   return split(...['강점', '약점'].map((n, i) => section('필드 선수 ' + n + ' · 리그 대비', (i ? list.slice().reverse() : list).filter(x => i ? x.delta < 0 : x.delta > 0).map(x =>
-    meter(x.n, x.mine * 5, (i ? '' : '+') + x.delta.toFixed(2), i ? '#ec9b4b' : '#39bc87')).join('') || empty('해당 항목이 없다.'))));
+    meter(x.n, x.mine * 5, (i ? '' : '+') + x.delta.toFixed(2), i ? '#db7a1f' : '#3f8f4a')).join('') || empty('해당 항목이 없다.'))));
 }
 screen('report', '팀 리포트', ['전력 비교', '장단점', '포지션 뎁스', '나이 분포', '코치 의견'], (S, k) => {
   const ps = first(S).sort(desc(p => p.ca));
@@ -195,14 +194,14 @@ screen('report', '팀 리포트', ['전력 비교', '장단점', '포지션 뎁�
   if (k === 2) return scroll(label('출전 가능 선수 · 포지션 기량순', '가용 인원 / 선발 자리') + POS.map(([n], i) => {
     const list = ps.filter(p => available(S, p) && prof(p, i) >= 10).sort(desc(p => rateAt(p, i)));
     const need = S.T.sl.filter(x => x[0] === i).length;
-    return '<div class="rw"><b class="pos">' + n + '</b>' + list.slice(0, 4).map(p => '<button class="nm" data-a="ps:' + p.id + '">' + nameOf(p) + ' <small>' + bestRole(p, i).ko + '</small></button>').join('') + '<span class="grow"></span><b class="n x ' + (list.length < need ? 're' : list.length === need && need ? 'ye' : 'mu') + '">' + list.length + ' / ' + need + '</b></div>';
+    return '<div class="rw"><b class="pos">' + n + '</b>' + list.slice(0, 3).map(p => '<button class="nm" data-a="ps:' + p.id + '">' + nameOf(p) + '</button>').join('') + '<b class="n w ' + (list.length < need ? 're' : list.length === need && need ? 'ye' : 'mu') + '">' + list.length + ' / ' + need + '</b></div>';
   }).join(''));
   if (k === 3) {
     const young = ps.filter(p => age(p, S.day) <= 21).sort(desc(p => p.pa));
     return split(section('평균 ' + mean(ps, p => age(p, S.day)).toFixed(1) + '세', [0, 19, 22, 25, 28, 31, 34].map((lo, i, a) => {
       const hi = a[i + 1] || 100, n = ps.filter(p => age(p, S.day) >= lo && age(p, S.day) < hi).length;
-      return meter(!lo ? '18세 이하' : hi === 100 ? '34세 이상' : lo + '–' + (hi - 1) + '세', n * 100 / (ps.length || 1), n + '명', '#418bea');
-    }).join('')), section('21세 이하 · 잠재력', young.map(p => row(p, face(p) + player(p) + age(p, S.day) + '세' + star(stars(p.pa, level(S, S.me.club))))).join('') || empty('해당 선수가 없다.')));
+      return meter(!lo ? '18세 이하' : hi === 100 ? '34세 이상' : lo + '–' + (hi - 1) + '세', n * 100 / (ps.length || 1), n + '명', '#2f5a9c');
+    }).join('')), section('21세 이하 · 잠재력', young.map(p => row(p, face(p) + player(p) + star(stars(p.pa, level(S, S.me.club))))).join('') || empty('해당 선수가 없다.')));
   }
   const coach = staffOf(S, S.me.club, 0)[0] || staffOf(S, S.me.club, 1)[0];
   return scroll(label(coach ? esc(coach.n.join(' ')) + ' 코치' : '선수 평가', '현재 기량순') + ps.map(p => {
@@ -232,19 +231,22 @@ screen('medical', '의무실', ['부상 선수', '부상 위험', '부상 기록
   const ps = all(S);
   if (!k) {
     const hurt = ps.filter(p => p.inj).sort((a, b) => a.inj.d - b.inj.d);
-    return scroll(label('치료 중 ' + hurt.length + '명', '예상 복귀일') + (hurt.map(p => row(p, face(p) + player(p) + '<span class="nm">' + esc(p.inj.n) + '</span>' + condition(p) + '<b class="n x or">' + (p.inj.d - S.day) + '일 뒤</b>' + dfull(p.inj.d))).join('') || empty('치료 중인 선수가 없다.')));
+    return scroll(label('치료 중 ' + hurt.length + '명', '예상 복귀일') + (hurt.map(p => '<div class="rw"><button class="sb-name" data-a="ps:' + p.id + '">' + face(p) + player(p) + '</button><span class="nm">' + esc(p.inj.n) + '<small class="or">' + (p.inj.d - S.day) + '일 뒤 복귀</small></span>' + btn('sqHeal:' + p.id, md + SHOP.cost.heal) + '</div>').join('') || empty('치료 중인 선수가 없다.')));
   }
   if (k === 1) return scroll(label('몸 상태와 부상 성향에 따른 상대 위험', '몸 상태 · 위험도') + ps.filter(p => !p.inj).sort(desc(risk)).map(p => {
     const v = risk(p), col = v >= 5 ? 're' : v >= 3.5 ? 'or' : 'gr';
-    return row(p, face(p) + player(p) + bar((v - 1) * 10, col === 'gr' ? '#39bc87' : col === 'or' ? '#efa036' : '#ef4246') + condition(p) + '<b class="n x ' + col + '">' + (v >= 5 ? '높음' : v >= 3.5 ? '보통' : '낮음') + '</b>');
+    return row(p, face(p) + player(p) + bar((v - 1) * 10, col === 'gr' ? '#3f8f4a' : col === 'or' ? '#db7a1f' : '#c8402f') + condition(p) + '<b class="n x ' + col + '">' + (v >= 5 ? '높음' : v >= 3.5 ? '보통' : '낮음') + '</b>');
   }).join(''));
   const history = [];
   for (const p of ps) for (const [d, n, length] of p.ij || []) history.push({ p, d, n, length });
-  return scroll(label('최근 부상 기록', '진단 기간') + (history.sort(desc(x => x.d)).map(x => row(x.p, dfull(x.d) + player(x.p) + '<span class="nm">' + esc(x.n) + '</span>' + x.length + '일')).join('') || empty('부상 기록이 없다.')));
-}, {}, () => [['go:training', '훈련 강도 관리'], ['go:staff', '코칭 스태프']]);
+  return scroll(label('최근 부상 기록', '진단 기간') + (history.sort(desc(x => x.d)).map(x => row(x.p, '<span class="mu">' + dfull(x.d) + '</span>' + player(x.p) + '<span class="nm">' + esc(x.n) + '</span>' + x.length + '일')).join('') || empty('부상 기록이 없다.')));
+}, {
+  sqHeal(v) { const p = G.S.P[v]; if (!p || !p.inj) return; offer({ t: '바로 복귀', b: esc(full(p)) + ' 선수가 특별 치료를 받고 오늘부터 뜁니다. 몸 상태는 85%에서 시작합니다.', n: SHOP.cost.heal, item: 'heal', f() { p.inj = null; p.cond = 85; draw(); toast('부상에서 돌아왔습니다.'); } }); },
+  sqRest() { offer({ t: '선수단 체력 회복', b: '선수단 모두의 몸 상태를 100%로 되돌립니다.', n: SHOP.cost.rest, item: 'rest', ad: 1, f() { all(G.S).forEach(p => { if (!p.inj) p.cond = 100; }); draw(); toast('선수단이 다시 가뿐해졌습니다.'); } }); }
+}, () => [['sqRest', '체력 회복', 'ac'], ['go:training', '훈련 강도'], ['go:staff', '스태프']]);
 screen('reserves', '2군 · 유망주', ['2군', '21세 이하', '1군'], (S, k) => {
   const ref = level(S, S.me.club), ps = all(S).filter(p => !k ? p.rs : k === 1 ? age(p, S.day) <= 21 : !p.rs).sort(desc(p => p.pa));
-  return scroll(label(ps.length + '명 · 잠재력순', '기량 / 잠재력') + (ps.map(p => '<div class="rw"><button class="sb-name" data-a="ps:' + p.id + '">' + face(p) + player(p) + '</button><span class="n w">' + age(p, S.day) + '세</span><span class="nm">' + (p.rs ? '2군' : '1군') + ' · ' + STATUS[p.st] + '</span>' + star(stars(p.ca, ref)) + star(stars(p.pa, ref)) + btn('sqMove:' + p.id, p.rs ? '1군 승격' : '2군 강등', p.rs ? 'on' : '') + '</div>').join('') || empty(k ? '해당 선수가 없다.' : '2군 선수가 없다. 1군 탭에서 선수를 이동할 수 있다.')));
+  return scroll(label(ps.length + '명 · 잠재력순', '기량 / 잠재력') + (ps.map(p => '<div class="rw"><button class="sb-name" data-a="ps:' + p.id + '">' + face(p) + player(p) + '</button><span class="n w">' + age(p, S.day) + '세</span><span class="nm">' + (p.rs ? '2군' : '1군') + ' · ' + STATUS[p.st] + '</span>' + star(stars(p.ca, ref)) + star(stars(p.pa, ref)) + btn('sqMove:' + p.id, p.rs ? '승격' : '강등', p.rs ? 'on' : '') + '</div>').join('') || empty(k ? '해당 선수가 없다.' : '2군 선수가 없다. 1군 탭에서 선수를 이동할 수 있다.')));
 }, {
   sqMove(v) {
     const S = G.S, p = S.P[v];

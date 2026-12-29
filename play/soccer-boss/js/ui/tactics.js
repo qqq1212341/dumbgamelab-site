@@ -2,13 +2,13 @@
 // o.live = {on:[지금 뛰는 선수 id], used:교체한 수, max:5, off:[나간 id]}.
 // S.T(또는 o.T)의 xi, be를 편집한다. on과의 차이가 미확정 교체다. 확정과 경기 반영은 match.js가 맡는다.
 // o.live는 읽기 전용이다. 퇴장 자리는 -1로 두고 be에는 실제 교체 후보만 넘긴다.
-import { G, reg, ACT, draw, dlg, menu, close, toast, esc, btn, tabs, ic, nameOf, empty, heat, att } from './core.js';
+import { G, reg, ACT, face, ink, draw, dlg, menu, close, toast, esc, btn, tabs, ic, nameOf, empty, heat, att } from './core.js';
 import { my, squad, canPlay, newTac, autoPick, slotsOf } from '../sim/world.js';
 import { last, prof, roleScore, rateAt, posText } from '../sim/player.js';
 import { nextFx } from '../sim/day.js';
 import { MORALE, POS, FORMS, TAC, STYLES, roleOf, rolesAt, ATTR, GKATTR } from '../data/football.js';
 
-const tabNames = ['포메이션', '팀 형태', '수비', '공격', '세트피스', '주장'];
+const tabNames = ['선발', '형태', '수비', '공격', '세트피스', '주장'];
 const columns = ['현재 역할', '사기', '최근 평점', '적합도'];
 const jobs = { pen: '페널티킥', fk: '프리킥', cor: '코너킥', cap: '주장단' };
 const copy = x => JSON.parse(JSON.stringify(x));
@@ -28,7 +28,7 @@ function fit(p, s) {
   const v = skill(p, s);
   return v >= 19 ? 0 : v >= 14 ? 1 : v >= 10 ? 2 : v >= 6 ? 3 : 4;
 }
-const badge = (p, s, text = s[2]) => '<span class="role" style="background-position:' + (fit(p, s) * 20) + '% 0">' + text + '</span>';
+const badge = (p, s, text = s[2]) => '<span class="tkr f' + fit(p, s) + '">' + text + '</span>';
 const direction = r => {
   const t = r.t;
   return (t.run || 0) > .1 ? 'up' : t.drop || t.run < 0 ? 'down' : '';
@@ -66,18 +66,18 @@ function board(S, T, u) {
   const cap = firstCaptain(T);
   return '<div class="board" data-drag="1">' + (u.pairs ? pairs(S, T) : '') + T.sl.map((s, i) => {
     const p = S.P[T.xi[i]], k = 'x' + i, r = roleOf(s[2]), missing = !eligible(S, p);
-    const x = Math.max(10, Math.min(90, s[1] * 100));
+    const x = Math.max(11, Math.min(89, s[1] * 100));
     const label = u.roles ? s[2] : POS[s[0]][0];
     return '<button class="tk' + selected(u, k) + (missing ? ' hole' : '') + '" style="left:' + x + '%;top:' + posY[s[0]] + '%"' + selectable(k) +
       ' aria-label="' + POS[s[0]][1] + ' ' + (p ? nameOf(p) : '빈자리') + '">' +
-      badge(p, s, label + (u.roles ? movement(r, s[1]) : '')) +
-      '<b>' + (p ? esc(last(p)) : POS[s[0]][0]) + '</b>' +
+      '<span class="tkf" style="--cc:' + my(S).a + '">' + (p ? face(p) : ic('plus')) + '</span><span class="tkr f' + fit(p, s) + '">' + label + (u.roles ? arrow(r) : '') + '</span>' +
+      '<b>' + (p ? esc(last(p)) : '비었음') + '</b>' +
       (p && cap === p.id ? '<span class="sb-cap">C</span>' : '') + '</button>';
   }).join('') + '<div class="brow"><b>' + FORMS[T.f].n + '</b><b>' + TAC.shape[0][2][T.t.men] + '</b></div></div>';
 }
 function detail(p, s, col) {
   if (!p && !s) return '';
-  if (col === 0) return s ? badge(null, s) : ic('right');
+  if (col === 0) return s ? '<span class="tkr f5">' + s[2] + '</span>' : ic('right');
   if (!p) return '–';
   if (col === 1) return '<b style="color:' + heat(p.mor * 100 / 6) + '">' + MORALE[p.mor] + '</b>';
   if (col === 2) {
@@ -97,26 +97,20 @@ function roster(S, T, u, live) {
   return '<div class="col grow sb-list">' + caption(title, btn('tcList', columns[u.column] + ' ' + ic('down'))) +
     '<div class="sb-scroll grow"><div class="sc" data-drag="1">' + rows.concat(rest).map((id, i) => {
       const p = S.P[id], xi = i < 11, bench = !xi && i < rows.length, key = xi ? 'x' + i : 'p' + id;
-      const tag = xi ? POS[slot(T, i)][0] : bench ? 'S' + (i - 10) : '–';
+      const tag = xi ? POS[slot(T, i)][0] : bench ? '교' + (i - 10) : '–';
       const playing = lineup.find(q => q.p.id === id);
       const condition = playing ? playing.cond : p ? p.cond : 0;
       const warning = playing && playing.hurt || p && p.inj ? '부상' : p && p.sus ? '정지' : p && !eligible(S, p) ? '제외' : '';
       const name = p ? nameOf(p) : live ? '퇴장' : '빈자리';
       const target = u.column === 3 && chosen ? chosen : T.sl[i];
-      const ring = '<span class="cnd" style="border-color:' + (p ? heat((condition - 45) * 2) : '#48556d') + '" title="몸 상태 ' + Math.round(condition) + '%"></span>';
+      const ring = '<span class="cnd" style="border-color:' + (p ? heat((condition - 45) * 2) : '#b9a98a') + '" title="몸 상태 ' + Math.round(condition) + '%"></span>';
       return '<div class="rw' + selected(u, key) + '" data-sb-key="' + key + '">' +
-        '<button class="sb-pick"' + selectable(key) + '><span class="pos' + (xi ? ' s' : '') + '">' + tag + '</span>' + ring +
-        '<span class="nm">' + name + (p ? '<small>' + posText(p) + '</small>' : '') + '</span>' +
+        '<button class="sb-pick"' + selectable(key) + '><span class="pos' + (xi ? ' s' : '') + '">' + tag + '</span>' + (p ? face(p) : '') +
+        '<span class="nm">' + name + (p ? '<small>' + posText(p) + '</small>' : '') + '</span>' + ring +
         (warning ? '<span class="tg r">' + warning + '</span>' : '') + '</button>' +
         '<button class="sb-role-btn" aria-label="' + (xi ? roleOf(T.sl[i][2]).ko : name) + '" data-a="' + (xi ? 'tcRole:' + i : 'tcPlayer:' + id) + '">' +
         detail(p, target, u.column) + '</button></div>';
-    }).join('') + '</div><i class="sb-thumb" aria-hidden="true"></i></div></div>';
-}
-function scrollMarker(list) {
-  if (!list || !list.isConnected || !list.scrollHeight) return;
-  const thumb = list.nextElementSibling;
-  thumb.style.height = list.clientHeight * 100 / list.scrollHeight + '%';
-  thumb.style.top = list.scrollTop * 100 / list.scrollHeight + '%';
+    }).join('') + '</div></div></div>';
 }
 function formation(T) {
   return '<div class="sb-dialog">' + caption('포메이션') + '<div class="sb-forms">' + FORMS.map((f, i) =>
@@ -147,10 +141,10 @@ function controls(T, u, live) {
   if (sel) return btn('tcCancel', ic('close') + ' 선택 해제') + (x ? btn('tcRole:' + sel.slice(1), '역할 · 움직임') : '') +
     (x && !live && id >= 0 ? btn('tcClear:' + sel.slice(1), '선발 제외') : '') +
     (!live && id >= 0 && (!x || T.be.length < 9) ? btn('tcBench:' + id, T.be.includes(id) ? '명단 제외' : '교체 명단에 추가') : '') +
-    (id >= 0 && !live ? btn('ps:' + id, '선수 정보') : '') + '<span class="nm mu">바꿀 선수를 선택하세요</span>';
-  return btn('tcBuild', '전술 만들기') + btn('tcList', '보기') +
-    (live ? btn('tcAuto', '포지션 정리') + btn('tcSubs', '교체 명단') : btn('go:report', '팀 리포트') + btn('go:reserves', '2군')) +
-    btn('tcActions', '동작', 'a');
+    (id >= 0 && !live ? btn('ps:' + id, '선수 정보') : '') + '';
+  return btn('tcBuild', '전술 바꾸기') + (live ? '' : btn('tcList', '보기')) +
+    (live ? btn('tcAuto', '포지션 정리') + btn('tcSubs', '교체 명단') : btn('tcAuto', '자동 선발')) +
+    btn('tcActions', '더 보기', 'a');
 }
 export function tacticsView(S, o = {}) {
   const live = o.live || null, T = o.T || S.T;
@@ -163,10 +157,9 @@ export function tacticsView(S, o = {}) {
   if (!live && S.TS[0] === T) S.TS[0] = copy(T);
   if (u.pick && u.pick[0] === 'p' && !team(S).some(p => p.id === idOf(T, u.pick) && !T.xi.includes(p.id))) u.pick = null;
   const k = u.tab;
-  if (!k && typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(() => scrollMarker(document.querySelector('.sb-scroll>.sc')));
-  return '<div class="sb-tac grow col">' + tabs(tabNames, k, 'tcTab') + '<div class="sb-split grow">' +
+    return '<div class="sb-tac grow col">' + tabs(tabNames, k, 'tcTab') + (k ? '' : '<div class="sb-controls">' + controls(T, u, live) + '</div>') + '<div class="sb-split grow">' +
     (k === 0 ? board(S, T, u) + roster(S, T, u, live) : k >= 4 ? setPieces(S, T, u) : instructions(T, ['shape', 'def', 'att'][k - 1])) +
-    '</div><div class="sb-controls">' + controls(T, u, live) + '</div></div>';
+    '</div></div>';
 }
 
 // 명단 밖 선수를 교체 후보와 바꾸거나 후보를 선발에 투입한다.
@@ -261,7 +254,7 @@ export const tacticsActions = {
   tcSubs() {
     tacticsActions.tcTab(0);
     const list = document.querySelector('.sb-scroll>.sc');
-    if (list && list.children[11]) list.scrollTop = list.children[11].offsetTop - list.children[0].offsetTop;
+    if (list && list.children[11]) list.children[11].scrollIntoView();
     else toast('남은 교체 선수가 없다.');
   },
   tcList() {
@@ -409,7 +402,7 @@ function dragStart(e) {
     if (!active && Math.hypot(dx, dy) < 7) return;
     if (!active && !token && Math.abs(dy) > Math.abs(dx)) return finish(ev, true);
     active = true;
-    src.classList.add('drag'); src.style.transform = (token ? 'translate(-50%,-40%) ' : '') + 'translate(' + dx + 'px,' + dy + 'px)';
+    src.classList.add('drag'); src.style.transform = (token ? 'translate(-50%,-50%) ' : '') + 'translate(' + dx + 'px,' + dy + 'px)';
     const el = document.elementFromPoint(ev.clientX, ev.clientY);
     if (target) target.classList.remove('sb-drop');
     target = el && el.closest('.sb-tac [data-sb-key]');
@@ -437,9 +430,6 @@ function dragStart(e) {
 }
 if (typeof document !== 'undefined') {
   document.addEventListener('pointerdown', dragStart);
-  document.addEventListener('scroll', e => {
-    if (e.target.matches && e.target.matches('.sb-scroll>.sc')) scrollMarker(e.target);
-  }, true);
 }
 Object.assign(ACT, tacticsActions);
 reg('tactics', { g: 'club', t: S => esc(my(S).n), nm: '전술', s: S => '전술 - ' + tabNames[ui() && ui().T === S.T ? ui().tab : 0], v: tacticsView, a: tacticsActions,

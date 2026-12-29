@@ -1,23 +1,24 @@
-// 자랑하기: 결과를 그림 한 장(1080×1080)으로 그려 공유 창에 넘긴다. 공유 창이 없으면 내려받는다
+// 자랑하기: 결과를 그림 한 장(1080×1350)으로 그려 공유 창에 넘긴다. 공유 창이 없으면 내려받는다
 import { toast } from './core.js';
 import { posY } from './tactics.js';
 import { called } from '../sim/draft.js';
 export const HOME = 'dumbgamelab.com/play/soccer-boss';
 export const linkOf = (d, z) => 'https://' + HOME + '/?c=' + d.seed + '&r=' + z.w + '.' + z.d + '.' + z.l;
 const pic = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-const COL = { W: '#3fbf45', D: '#d9a406', L: '#ef4246' };
+const COL = { W: '#3f8f4a', D: '#c99a08', L: '#c8402f' };
 export async function cardCanvas(d, z, title) {
-  const c = document.createElement('canvas'), W = c.width = c.height = 1080, x = c.getContext('2d'), fs = [...new Set(d.xi.map(p => p.f))], im = {}; const [bg, bd] = await Promise.all([pic('assets/stadium.webp'), pic('assets/board.webp')].concat(fs.map(f => pic('assets/face_' + f + '.webp').then(i => { im[f] = i; }))));
-  if (document.fonts) await Promise.all([document.fonts.load('700 40px PT'), document.fonts.load('400 40px PT')]);
-  const k = Math.max(W / bg.width, W / bg.height); x.drawImage(bg, (W - bg.width * k) / 2, 0, bg.width * k, bg.height * k); x.fillStyle = 'rgba(5,9,24,.84)'; x.fillRect(0, 0, W, W);   // shape-ok: 배경 어둡게
-  const T = (t, px, py, s, col, al, w) => { x.font = (w || 700) + ' ' + s + 'px PT,sans-serif'; x.fillStyle = col; x.textAlign = al || 'left'; x.fillText(t, px, py); };
-  T('축구 감독 · 무패 도전', 60, 82, 34, '#9ba6bd'); T(title, 1020, 82, 34, '#9ba6bd', 'right'); T(z.g, 60, 178, 78, z.l ? '#ffffff' : '#f7e23b'); T(z.w + '승 ' + z.d + '무 ' + z.l + '패', 1020, 178, 78, '#ffffff', 'right');
-  const bx = 60, by = 215, bw = 960, bh = 610; x.drawImage(bd, bx, by, bw, bh);
-  d.xi.forEach((p, i) => { const s = d.sl[i], cx = bx + bw * Math.max(.09, Math.min(.91, s[1])), cy = by + bh * posY[s[0]] / 100, n = p.f === 'mix' ? 24 : 48, f = p.fi % n, g = im[p.f], q = g.width / 8; x.drawImage(g, f % 8 * q, Math.floor(f / 8) * q, q, q, cx - 34, cy - 50, 68, 68); x.lineWidth = 6; x.strokeStyle = 'rgba(0,20,10,.8)'; x.textAlign = 'center'; x.font = '700 24px PT,sans-serif'; const gl = d.run.st[i][0], t = called(d, p) + (gl ? ' ' + gl + '골' : ''); x.strokeText(t, cx, cy + 40); T(t, cx, cy + 40, 24, '#ffffff', 'center'); });
-  const w = 960 / 19; d.run.log.forEach((e, i) => { x.fillStyle = COL[e.w]; x.fillRect(60 + i % 19 * w + 2, 846 + Math.floor(i / 19) * 52, w - 4, 46); T({ W: '승', D: '무', L: '패' }[e.w], 60 + i % 19 * w + w / 2, 846 + Math.floor(i / 19) * 52 + 33, 26, '#ffffff', 'center'); });   // shape-ok: 경기 결과 칸
-  const fitT = (t, y, col) => { let q = 34; do { x.font = '700 ' + q + 'px PT,sans-serif'; } while (x.measureText(t).width > 960 && --q > 20); T(t, 60, y, q, col); };
-  fitT(z.bad ? z.bad.n + '번째 경기, ' + called(d, z.bad.p) + ' 때문에 무패가 깨졌다: ' + z.bad.why : '최다 득점 ' + called(d, z.top[0]) + ' ' + z.top[1] + '골 · 최다 도움 ' + called(d, z.ast[0]) + ' ' + z.ast[1] + '개', 992, z.bad ? '#ff9a9c' : '#f7e23b');
-  T(z.rk + '위 · 승점 ' + z.pts, 60, 1046, 34, '#ffffff'); T(HOME, 1020, 1046, 30, '#9ba6bd', 'right'); return c;
+  const c = document.createElement('canvas'), W = c.width = 1080, H = c.height = 1350, x = c.getContext('2d'), fs = [...new Set(d.xi.map(p => p.f))], im = {}; const [bd] = await Promise.all([pic('assets/pitch.webp')].concat(fs.map(f => pic('assets/face_' + f + '.webp').then(i => { im[f] = i; }))));
+  if (document.fonts) await Promise.all([document.fonts.load('700 40px PT'), document.fonts.load('400 40px PT'), document.fonts.load('400 40px BH')]);
+  const INK = '#1d1a16', PAPER = '#fffaee', win = !z.l; x.fillStyle = '#f1e6cd'; x.fillRect(0, 0, W, H);   // shape-ok: 종이 바탕
+  const T = (t, px, py, s, col, al, f) => { x.font = (f || '700') + ' ' + s + 'px ' + (f === '400' ? 'BH,PT' : 'PT,sans-serif'); x.fillStyle = col; x.textAlign = al || 'left'; x.fillText(t, px, py); };
+  const box = (bx, by, bw, bh, col) => { x.fillStyle = INK; x.fillRect(bx - 5, by - 5, bw + 10, bh + 10); x.fillStyle = col; x.fillRect(bx, by, bw, bh); };   // shape-ok: 먹선 두른 스티커 칸
+  box(45, 45, 990, 200, win ? '#ecb636' : '#22365e'); const hc = win ? INK : PAPER; T('무패 도전 · ' + title, 75, 98, 32, hc); T(z.g, 75, 205, 84, hc, 'left', '400'); T(z.w + '승 ' + z.d + '무 ' + z.l + '패', 1005, 135, 58, hc, 'right', '400'); T(z.rk + '위 · 승점 ' + z.pts, 1005, 205, 38, hc, 'right'); // shape-ok: 결과 글자가 앉는 판
+  const bx = 45, by = 275, bw = 990, bh = 760; box(bx, by, bw, bh, '#1f5a3c'); x.drawImage(bd, 0, 0, bd.width, bd.height, bx, by, bw, bh); // shape-ok: 경기장 그림 테두리
+  d.xi.forEach((p, i) => { const s = d.sl[i], cx = bx + bw * Math.max(.1, Math.min(.9, s[1])), cy = by + bh * posY[s[0]] / 100, n = p.f === 'mix' || p.f === 'staff' ? 24 : 48, f = p.fi % n, g = im[p.f], q = g.width / 8, cl = d.S.C[p.c]; box(cx - 46, cy - 62, 92, 92, cl ? cl.a : '#b9a98a'); x.drawImage(g, f % 8 * q, Math.floor(f / 8) * q, q, q, cx - 46, cy - 62, 92, 92); const gl = d.run.st[i][0], t = called(d, p) + (gl ? ' ' + gl + '골' : ''); x.font = '700 25px PT,sans-serif'; const w = x.measureText(t).width + 20; box(cx - w / 2, cy + 32, w, 32, PAPER); T(t, cx, cy + 57, 25, INK, 'center'); }); // shape-ok: 선수 얼굴 스티커 테두리
+  const w = 990 / 19; d.run.log.forEach((e, i) => { x.fillStyle = COL[e.w]; x.fillRect(45 + i % 19 * w + 2, 1065 + Math.floor(i / 19) * 54, w - 4, 48); T({ W: '승', D: '무', L: '패' }[e.w], 45 + i % 19 * w + w / 2, 1099 + Math.floor(i / 19) * 54, 27, '#ffffff', 'center'); });   // shape-ok: 경기 결과 칸
+  const fitT = (t, y, col) => { let q = 36; do { x.font = '700 ' + q + 'px PT,sans-serif'; } while (x.measureText(t).width > 990 && --q > 20); T(t, 45, y, q, col); };
+  fitT(z.bad ? z.bad.n + '번째 경기, ' + called(d, z.bad.p) + ' 때문에 무패가 깨졌다: ' + z.bad.why : '최다 득점 ' + called(d, z.top[0]) + ' ' + z.top[1] + '골 · 최다 도움 ' + called(d, z.ast[0]) + ' ' + z.ast[1] + '개', 1232, z.bad ? '#b23a22' : INK);
+  T('경질 직전', 45, 1306, 44, INK, 'left', '400'); T(HOME, 1035, 1304, 30, '#776b59', 'right'); return c;
 }
 export async function shareCard(d, z, title) {
   let c; try { c = await cardCanvas(d, z, title); } catch (e) { return toast('그림을 만들지 못했습니다. 다시 눌러 주세요.'); }   // shape-ok: 구장·얼굴 그림을 합친 결과 카드

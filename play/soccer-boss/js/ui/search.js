@@ -10,20 +10,18 @@ const u = () => top().p;
 const limit = 60;
 const sortLabels = ['평가액','나이','주급','능력','평점','이름','계약 만료'];
 const contract = ['전체','무소속','6개월 이내 만료','1년 이내 만료','이적 명단','임대 명단'];
-const shell = (tools,body) => '<div class="spx col grow"><div class="ln2">' + tools + '</div><div class="pn sc">' + body + '</div></div>';
+const shell = (tools,body) => '<div class="spx col"><div class="ln2 wrp">' + tools + '</div><div class="pn sc">' + body + '</div></div>';
 function pager(p,n) {
   p.offset = Math.min(p.offset || 0,Math.max(0,Math.ceil(n / limit) - 1));
-  return '<span class="grow"></span><span>' + (n ? p.offset * limit + 1 + '–' + Math.min(n,(p.offset + 1) * limit) + ' / ' : '') + n + '명</span>' +
+  return '<span class="grow"></span><span class="mu">' + (n ? p.offset * limit + 1 + '–' + Math.min(n,(p.offset + 1) * limit) + ' / ' : '') + n + '명</span>' +
     btn('snext:-1','이전','',!p.offset) + btn('snext:1','다음','',(p.offset + 1) * limit >= n);
 }
 const reset = () => { u().offset = 0; close(); draw(0); };
 function row(S,x) {
   const { p,y,k,v,ca } = x;
   const report = top().n === 'scouts';
-  return '<button class="rw" data-a="' + (report ? 'sreport:' : 'ps:') + p.id + '">' + face(p) + flag(p.nat) + '<span class="nm"><b>' + nameOf(p) + '</b> ' + marks(S,p) +
-    '<small>' + (report ? '관찰 ' + (S.scout.know[p.id] || 0) + '% · ' : '') + (p.c < 0 ? '무소속' : esc(S.C[p.c].n)) + (p.c >= 0 ? ' · ' + dfull(p.ex) : '') + '</small></span><span class="spx-num">' + POS[p.m][0] +
-    '</span><span class="spx-num">' + y + '세</span><span class="spx-money">' + eur(v) + '</span><span class="spx-money">' + eur(p.w) +
-    '</span><span style="width:10rem;text-align:center">' + (k >= 60 ? star(ca) : att(0,0)) + '</span><span class="spx-num">' + (apps(p.s) ? avgR(p.s).toFixed(2) : '–') + '</span></button>';
+  return '<button class="rw sr" data-a="' + (report ? 'sreport:' : 'ps:') + p.id + '">' + face(p) + '<span class="nm"><b>' + nameOf(p) + '</b> ' + marks(S,p) +
+    '<small>' + POS[p.m][0] + ' · ' + y + '세 · ' + (report ? '관찰 ' + (S.scout.know[p.id] || 0) + '%' : p.c < 0 ? '무소속' : esc(S.C[p.c].n)) + '</small>' + (k >= 60 ? star(ca) : '<small>능력 미확인</small>') + '</span><span class="srm"><b>' + (p.c < 0 ? '자유 계약' : eur(v)) + '</b><small>주급 ' + eur(p.w) + '</small></span></button>';
 }
 function players(S,list,f,tools) {
   const ref = my(S) ? level(S,S.me.club) : 100, data = [], order = u().order || 0;
@@ -45,8 +43,6 @@ function players(S,list,f,tools) {
   const nav = pager(p,data.length);
   const rows = data.slice(p.offset * limit,(p.offset + 1) * limit);
   return shell(tools + btn('ssort',sortLabels[order] + ' ▾') + btn('srev',!!p.rev !== (order === 5) ? '오름차순' : '내림차순') + nav,
-    '<div class="rw mu"><span class="nm">선수 · 소속 / 계약 만료</span>' + ['포지션','나이','평가액','주급','능력','평점'].map((t,i) =>
-      '<span class="' + (i >= 2 && i <= 4 ? 'spx-money' : 'spx-num') + '">' + t + '</span>').join('') + '</div>' +
     (rows.map(x => row(S,x)).join('') || empty('표시할 선수가 없습니다.')));
 }
 const input = (k,t,v,type = 'number') => '<label class="col">' + t + '<input class="tx" type="' + type + '" min="0" data-i="sedit" name="' + k + '" placeholder="제한 없음" value="' + esc(v) + '"></label>';
@@ -158,8 +154,7 @@ search('clubs','구단 찾기',(S,p) => {
   const cs = S.C.filter(c => (!l || c.lg === l.id) && (!p.q || c.n.toLowerCase().includes(p.q.toLowerCase()))).sort((a,b) => b.rep - a.rep);
   const nav = pager(p,cs.length).replace('명','개');
   return shell(btn('sleague',l ? l.ko : '모든 리그') + btn('sclub',esc(p.q ? p.q.slice(0,15) : '구단 이름')) + nav,cs.slice(p.offset * limit,(p.offset + 1) * limit).map(c =>
-    '<button class="rw" data-a="club:' + c.id + '">' + crest(c) + '<b class="nm">' + esc(c.n) + '</b>' + flag(c.nat) + '<span class="nm">' + natName(c.nat) +
-    '</span><span class="nm">' + esc(c.st) + '</span><span>' + c.pl.length + '명</span></button>').join('') || empty('검색 결과가 없습니다.'));
+    '<button class="rw" data-a="club:' + c.id + '">' + crest(c) + '<b class="nm">' + esc(c.n) + '</b>' + '<span class="mu">' + natName(c.nat) + '</span>' + flag(c.nat) + '</button>').join('') || empty('검색 결과가 없습니다.'));
 },{ snext:sortActions.snext, sleague() { menu('리그 선택',[['slg:','모든 리그']].concat(G.S.L.map(l => ['slg:' + l.id,l.ko]))); },
   slg(v) { u().lg = v; reset(); },
   sclub() { G.ui.filters = {q:u().q}; dlg('구단 찾기',input('q','구단 이름',u().q,'text'),btn('sclubgo','검색','p')); },

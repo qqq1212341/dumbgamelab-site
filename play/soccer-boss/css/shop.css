@@ -1,0 +1,8 @@
+.mdl{display:inline-block;width:2.2rem;height:2.2rem;background:url(../assets/medal.webp) center/contain no-repeat;flex:none}
+.wal{display:flex;align-items:center;gap:.5rem;height:4.8rem;padding:0 1.1rem 0 .5rem;border:var(--bw) solid var(--ink);border-radius:2rem;background:var(--card);color:var(--ink);flex:none;font-size:1.6rem;font-variant-numeric:tabular-nums}.wal .mdl{width:2.8rem;height:2.8rem}.wal:active{background:var(--sel)}
+.pic.shop{background-image:url(../assets/shop.webp);background-size:300% 200%}
+.prc{font:700 1.6rem/1 PT!important;color:var(--ink);white-space:nowrap;flex:none}
+.gmc{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:var(--card);border:var(--bw) solid var(--ink);border-radius:1rem;overflow:hidden;padding-bottom:1rem}.gmc:active{background:var(--sel)}.gmc .pic{width:100%;aspect-ratio:1;border-bottom:var(--bw) solid var(--ink)}.gmc>b{font:400 2rem/1.3 BH,PT}.gmc small{color:var(--red);font-weight:700}
+.sten{background:var(--sel)}
+.ttl .tops{display:flex;justify-content:flex-end;gap:.8rem;margin-bottom:1rem;align-items:center}
+.ttl .sten .pic{width:6.6rem;height:6.6rem}

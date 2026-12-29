@@ -2,7 +2,7 @@
 import { esc, nameOf, crest, face, form, kv, empty, btn, ic } from './core.js';
 import { FORMS, TAC, POS, ATTR, MORALE } from '../data/football.js';
 import { lineup } from '../sim/world.js';
-import { rateAt } from '../sim/player.js';
+import { rateAt, last } from '../sim/player.js';
 import { dstr } from '../sim/money.js';
 import { compName } from '../sim/day.js';
 import { liveTable, comp, agg } from '../sim/comps.js';
@@ -16,9 +16,9 @@ export const possession = M => {
   return a+b ? pct(a,a+b) : 50;
 };
 const row = h => '<div class="rw">'+h+'</div>';
-const col = (t,h) => '<section class="col pn grow"><div class="bh">'+t+'</div><div class="sc grow">'+h+'</div></section>';
+const col = (t,h) => '<section class="pn"><div class="bh">'+t+'</div>'+h+'</section>';
 const value = v => '<span class="n w">'+v+'</span>';
-const line = (p,pos) => row(value(POS[pos][0])+'<b class="nm">'+(p ? nameOf(p) : '<span class="re">선수 필요</span>')+'</b>'+value(p ? Math.round(p.cond)+'%' : ''));
+const line = (p,pos) => '<div class="rw">'+(p ? face(p) : '')+'<span class="nm"><b>'+(p ? esc(last(p)) : '<span class="re">빈자리</span>')+'</b><small>'+POS[pos][0]+(p && p.cond<85 ? ' · 체력 '+Math.round(p.cond) : '')+'</small></span></div>';
 export function pre(S,D) {
   const f=D.f, teams=D.clubs, match=agg(S,f);
   const list=teams.map((c,s)=>{
@@ -26,20 +26,20 @@ export function pre(S,D) {
     const xi=own ? lineup(S,S.T).xi.map((p,i)=>line(p,S.T.sl[i][0])) : D.sides[s].xi.map(q=>line(q.p,q.slot[0]));
     return col(crest(c)+esc(c.n)+'<span class="r">'+esc(fm)+'</span>',xi.join(''));
   });
-  const badge=c=>'<div>'+crest(c,'bigc')+'<b>'+esc(c.n)+'</b>'+form(c.fo)+'</div>';
-  return '<div class="md-pre">'+list[0]+'<section class="md-centre sc"><b>'+esc(compName(S,f.c))+' · '+dstr(f.d)+'</b><div class="md-pair">'+badge(teams[0])+'<strong>VS</strong>'+badge(teams[1])+'</div>'+
+  const badge=c=>'<button data-a="x">'+crest(c,'bigc')+'<b>'+esc(c.n)+'</b>'+form(c.fo)+'</button>';
+  return '<section class="pn nxt"><div class="gnd"><span>'+esc(compName(S,f.c))+'</span><span>'+dstr(f.d)+'</span></div><div class="duel">'+badge(teams[0])+'<i>대</i>'+badge(teams[1])+'</div><div class="ph">'+
     (match ? kv('1차전',match.join(' – ')) : '')+kv('경기장',f.n ? '중립 구장' : esc(teams[0].st))+kv('주심',nameOf(D.ref))+kv('날씨',D.sky)+
-    btn('ma',ic('search')+' 상대 분석','p')+'</section>'+list[1]+'</div>';
+    btn('ma',ic('search')+'상대 분석')+'</div></section><div class="g2 md-xi">'+list.join('')+'</div>';
 }
 export function report(S,D) {
   const opp=D.sides[1-D.me], xi=opp.xi.slice().sort((a,b)=>rateAt(b.p,b.slot[0])-rateAt(a.p,a.slot[0]));
   const delta=strength(opp)-strength(D.sides[D.me]);
   const field=xi.filter(q=>q.slot[0]);
   const avg=[0,1,2,3,4,5,14,16].map(i=>[i,field.reduce((v,q)=>v+q.p.a[i],0)/field.length]).sort((a,b)=>b[1]-a[1]);
-  return '<div class="g2"><div>'+kv('예상 전력',delta>6?'상대 우세':delta< -6?'우리 우세':'대등')+
+  return '<div>'+kv('예상 전력',delta>6?'상대 우세':delta< -6?'우리 우세':'대등')+
     kv('경기 성향',styles[opp.tac.men])+kv('압박',TAC.def[1][2][opp.tac.clo])+kv('수비 라인',TAC.def[0][2][opp.tac.lin])+
-    kv('강점',ATTR[avg[0][0]])+kv('약점',ATTR[avg[avg.length-1][0]])+'</div><div><div class="bh">경계할 선수</div>'+
-    xi.slice(0,3).map(q=>row(face(q.p)+'<b class="nm">'+nameOf(q.p)+'</b>'+POS[q.slot[0]][1])).join('')+'</div></div>';
+    kv('강점',ATTR[avg[0][0]])+kv('약점',ATTR[avg[avg.length-1][0]])+'<div class="bh" style="margin-top:1.4rem">경계할 선수</div>'+
+    xi.slice(0,3).map(q=>row(face(q.p)+'<b class="nm">'+nameOf(q.p)+'</b>'+POS[q.slot[0]][1])).join('')+'</div>';
 }
 export function describe(e) {
   const n=e.n || '';

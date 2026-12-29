@@ -1,8 +1,7 @@
 // 엔진의 직전 두 표본 사이에서 공과 선수 위치를 함께 보간한다.
 import { last } from '../sim/player.js';
-import { ink } from './core.js';
-const stadium = typeof Image==='undefined' ? null : new Image();
-if (stadium) stadium.src = 'assets/stadium.webp';
+const img = n => { if (typeof Image==='undefined') return null; const i = new Image(); i.src = 'assets/' + n; return i; };
+const field = img('pitch.webp'), men = img('runner.webp');
 export function kits(clubs) {
   const a = clubs[0].a;
   const rgb = c => [1,3,5].map(i => parseInt(c.slice(i,i+2),16));
@@ -34,86 +33,67 @@ export function sample(M, goal) {
     }) };
 }
 const bound = (v,min,max) => Math.max(min,Math.min(max,v));
-const X = v => 262 + v * 674 / 105, Y = v => 16 + v * 441 / 68;
-export function paint(canvas, colors, a, b, k, zoom) {
+// 세로 경기장: 엔진의 길이 방향(x)이 아래에서 위로, 너비 방향(y)이 왼쪽에서 오른쪽으로 간다. 그림 크기 1024×1536 안의 경기선에 맞춘다.
+const LX0 = 34, LX1 = 988, LY0 = 70, LY1 = 1464;
+const PW = 1024, PH = 1536, X = y => LX0 + y * (LX1 - LX0) / 68, Y = x => LY1 - x * (LY1 - LY0) / 105;
+// 선수 그림(assets/runner.webp): 가로 12칸(달리기 8·서기 1·차기 3) × 8방향 × 모습 4. 자홍 유니폼을 구단 색으로 바꿔 한 번만 굽는다.
+const C = 72, sheets = {};
+function sheet(color, look) {
+  const k = color + look; if (sheets[k]) return sheets[k];
+  if (!men.naturalWidth) return null;
+  const o = document.createElement('canvas'); o.width = 12 * C; o.height = 8 * C;
+  const g = o.getContext('2d', { willReadFrequently: true }); g.drawImage(men, 0, -look * 8 * C);
+  const d = g.getImageData(0, 0, o.width, o.height), a = d.data, t = [1,3,5].map(i => parseInt(color.slice(i,i+2),16));
+  for (let i = 0; i < a.length; i += 4) { const m = Math.min(a[i],a[i+2]), w = m - a[i+1]; if (w > 24) { const f = m / 255, n = 1 - w / Math.max(1,m); for (let j = 0; j < 3; j++) a[i+j] = Math.min(255,t[j] * f * (1-n) + a[i+1] * n + 10 * f); } }
+  g.putImageData(d, 0, 0); return sheets[k] = o;
+}
+const lookOf = p => p.f === 'black' ? 1 + p.fi % 2 * 2 : p.f === 'north' ? p.fi % 3 ? 2 : 0 : p.f === 'south' ? p.fi % 4 ? 0 : 1 : 0;
+const pose = new WeakMap();
+// soft = 빨리 감는 중: 자리를 순간이동시키지 않고 뛰어서 따라가게 한다
+export function paint(canvas, colors, a, b, k, zoom, soft) {
   if (!canvas || !b) return;
   if (!a || a.h !== b.h) a = b;
-  const c = canvas.getContext('2d'), w = canvas.offsetWidth, h = canvas.offsetHeight;
+  const c = canvas.getContext('2d'), w = canvas.offsetWidth, h = canvas.offsetHeight, now = performance.now();
   if (!w || !h) return;
-  const ratio = Math.min(2, Math.max(1200/w, window.devicePixelRatio || 1));
-  if (canvas.width !== Math.round(w*ratio) || canvas.height !== Math.round(h*ratio)) {
-    canvas.width = Math.round(w*ratio); canvas.height = Math.round(h*ratio);
+  const ratio = Math.min(2.5, window.devicePixelRatio || 1), cw = Math.round(w*ratio), ch = Math.round(h*ratio);
+  if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+  if (!field.naturalWidth || !men.naturalWidth) { field.onload = men.onload = () => { if (canvas.isConnected) paint(canvas,colors,a,b,k,zoom); }; return; }
+  const st = pose.get(canvas) || { at: now, ball: null }; pose.set(canvas, st);
+  const dt = Math.min(.1,(now - st.at) / 1000); st.at = now;
+  const mix = (x,y) => x + (y-x)*k, far = Math.abs(a.x-b.x) > 10 || Math.abs(a.y-b.y) > 10;
+  let bx = X(far ? b.y : mix(a.y,b.y)), by = Y(far ? b.x : mix(a.x,b.x));
+  if (soft && st.ball) { const e = 1 - Math.exp(-dt * 4); bx = st.ball[0] + (bx - st.ball[0]) * e; by = st.ball[1] + (by - st.ball[1]) * e; }
+  st.ball = [bx,by];
+  const scale = zoom ? 1.65 : 1, sx = cw / PW, sy = Math.min(ch / PH, sx * 1.16), vw = PW / scale, vh = ch / sy / scale;
+  const cx = bound(bx,vw/2,PW-vw/2), cy = vh >= PH ? PH/2 : bound(by,vh/2,PH-vh/2);
+  c.setTransform(1,0,0,1,0,0); c.fillStyle = '#17582f'; c.fillRect(0,0,cw,ch); // shape-ok: 경기장 밖 잔디 바탕
+  const T = (x,y) => [cw/2 + (x-cx)*sx*scale, ch/2 + (y-cy)*sy*scale], q0 = T(0,0), q1 = T(PW,PH);
+  c.imageSmoothingQuality = 'high'; c.drawImage(field,q0[0],q0[1],q1[0]-q0[0],q1[1]-q0[1]);
+  const S = 122 * sx * (zoom ? 1.4 : 1), list = [];
+  const add = (key,x,y,ang,color,look,own,name) => {
+    let o = pose.get(key); if (!o) { o = { x, y, ph: Math.random()*8, dir: 0, kick: 0 }; pose.set(key,o); }
+    let nx = x, ny = y; if (soft) { const dx = x-o.x, dy = y-o.y, d = Math.hypot(dx,dy), m = Math.min(d,Math.max(150,d*2.2)*dt); if (d > 0) { nx = o.x + dx/d*m; ny = o.y + dy/d*m; } }
+    const dx = nx-o.x, dy = ny-o.y, d = Math.hypot(dx,dy), v = dt > 0 ? d/dt : 0; o.x = nx; o.y = ny; if (d < 90) o.ph = (o.ph + d/11) % 8;
+    const g = d > .2 && v > 22 ? Math.atan2(dx,dy) : soft ? null : Math.atan2(Math.sin(ang),-Math.cos(ang)); if (g != null) o.dir = (Math.round(g/(Math.PI/4))+8) % 8;
+    if (o.own && !own && !soft) o.kick = now + 260; o.own = own; o.run = o.run*.7 + (v > 14 ? .3 : 0) || 0;
+    list.push({ o, color, look, own, name, col: o.kick > now ? 9 + Math.min(2,Math.floor((260-(o.kick-now))/87)) : o.run > .35 ? Math.floor(o.ph) : 8 });
+  };
+  for (let i=0; i<b.players.length; i++) { const p=b.players[i], v=a.players[i] || p, q=p.q; if (!p.off) add(q,X(mix(v.y,p.y)),Y(mix(v.x,p.x)),p.angle,p.keeper ? (q.tm ? '#e88fc0' : '#f0c63a') : colors[q.tm],lookOf(q.p),q===b.owner,last(q.p)); }
+  add(canvas.ref || (canvas.ref = {}),X(mix(a.ry,b.ry)),Y(mix(a.rx,b.rx)),0,'#2b2b2b',0,false,'');
+  list.sort((m,n) => m.o.y - n.o.y);
+  const blob = (x,y,r) => { c.beginPath(); c.ellipse(x,y,r,r*.5,0,0,2*Math.PI); c.fillStyle='rgba(8,34,18,.42)'; c.fill(); }; // shape-ok: 발밑 그림자
+  for (const m of list) { const [x,y] = T(m.o.x,m.o.y); blob(x,y+S*.02,S*.2); } // shape-ok: 선수 발밑 접지 그림자
+  const height = soft ? 0 : mix(a.z,b.z), [ux,uy] = T(bx,by), R = S*.075*(1+height*.05), drawBall = () => {
+    blob(ux,uy+R*.6,R*1.1); const y = uy - height*S*.13; // shape-ok: 공 아래 접지 그림자
+    c.beginPath(); c.arc(ux,y,R,0,2*Math.PI); c.fillStyle='#fffaee'; c.fill(); c.lineWidth=Math.max(1,R*.34); c.strokeStyle='#1d1a16'; c.stroke(); // shape-ok: 공
+    c.save(); c.translate(ux,y); c.rotate((bx+by)/26); for (let i=0;i<3;i++) { c.rotate(2*Math.PI/3); c.beginPath(); c.arc(R*.55,0,R*.24,0,2*Math.PI); c.fillStyle='#1d1a16'; c.fill(); } c.restore(); // shape-ok: 공이 구르는 무늬
+  };
+  let done = false;
+  for (const m of list) {
+    if (!done && m.o.y > by) { drawBall(); done = true; }
+    const g = sheet(m.color,m.look), [x,y] = T(m.o.x,m.o.y); if (g) c.drawImage(g,m.col*C,m.o.dir*C,C,C,x-S/2,y-S*.86,S,S);
   }
-  const mix = (x,y) => x + (y-x)*k;
-  const x = X(Math.abs(a.x-b.x)>10 ? b.x : mix(a.x,b.x)), y = Y(Math.abs(a.y-b.y)>10 ? b.y : mix(a.y,b.y));
-  const scale = zoom ? 1.52 : 1, cw = canvas.width, ch = canvas.height;
-  const cx = zoom ? bound(x,600/scale,1200-600/scale) : 600;
-  const cy = zoom ? bound(y,237/scale,474-237/scale) : 237;
-  // 확대 시에도 경기선과 표본의 기준점을 일치시킨다.
-  const sx = Math.min(cw/980,ch/474), sy = ch/474;
-  c.setTransform(sx*scale,0,0,sy*scale,cw/2-cx*sx*scale,ch/2-cy*sy*scale);
-  if (!stadium.naturalWidth) {
-    stadium.onload = () => { if (canvas.isConnected) paint(canvas,colors,a,b,k,zoom); };
-    return;
-  }
-  c.drawImage(stadium,0,0,1200,474);
-  function disc(px,py,r,color,edge) { // shape-ok: 경기장 위 등번호 말과 공
-    c.beginPath(); c.arc(px,py,r,0,2*Math.PI); c.fillStyle = color; c.fill(); // shape-ok: 선수와 심판, 공의 위치
-    if (edge) { c.lineWidth = 1.5; c.strokeStyle = edge; c.stroke(); }
-  }
-  function shadow(px,py,r) { // shape-ok: 경기장 위 등번호 말과 공
-    c.beginPath(); c.ellipse(px+2,py+4,r,r*.62,0,0,2*Math.PI); c.fillStyle='rgba(0,0,0,.38)'; c.fill(); // shape-ok: 지면 그림자
-  }
-  c.textAlign='center'; c.textBaseline='middle';
-  function official(px,py,letter) {
-    shadow(px,py,10); disc(px,py,10,'#69ff39','#12220d'); // shape-ok: 심판의 실시간 위치
-    c.font='700 14px PT,sans-serif'; c.fillStyle='#071507'; c.fillText(letter,px,py+1);
-  }
-  official(X(mix(a.rx,b.rx)),Y(mix(a.ry,b.ry)),'R');
-  official(X(mix(a.assistants[0],b.assistants[0])),12,'A');
-  official(X(mix(a.assistants[1],b.assistants[1])),462,'A');
-  let label;
-  const positions=[];
-  for (let i=0; i<b.players.length; i++) {
-    const p=b.players[i], prev=a.players[i], q=p.q;
-    if (p.off) continue;
-    const px=X(mix(prev.x,p.x)), py=Y(mix(prev.y,p.y));
-    const color=p.keeper ? (q.tm ? '#ff78bf' : '#ffe050') : colors[q.tm];
-    const delta=p.angle-prev.angle;
-    c.save(); c.translate(px,py); c.rotate(prev.angle+k*Math.atan2(Math.sin(delta),Math.cos(delta)));
-    c.fillStyle='#101318';
-    c.beginPath(); c.moveTo(10,-4.4); c.lineTo(18,0); c.lineTo(10,4.4); c.fill(); // shape-ok: 선수의 진행 방향
-    c.restore();
-    shadow(px,py,11); // shape-ok: 경기장 위 등번호 말과 공
-    disc(px,py,11.6,color,'#111821'); // shape-ok: 경기장 위 등번호 말과 공
-    c.font='700 15px PT,sans-serif'; c.fillStyle=ink(color);
-    c.fillText(q.p.no || q.i+1,px,py+1);
-    positions.push([px,py]);
-    if (q===b.owner) label={px,py,name:last(q.p)};
-  }
-  if (label) {
-    // 이름이 인근 등번호나 공을 가리면 빈 쪽으로 옮긴다.
-    c.font='700 16px PT,sans-serif'; c.lineJoin='round'; c.lineWidth=3.5;
-    const half=Math.min(116,c.measureText(label.name).width)/2;
-    let py=label.py, penalty=Infinity;
-    for (const dy of [24,-24,40,-40]) {
-      const candidate=label.py+dy;
-      if (Math.abs(candidate-cy)>237/scale-10) continue;
-      let cost=Math.abs(dy);
-      for (const [u,v] of positions) if (Math.abs(u-label.px)<half+13 && Math.abs(v-candidate)<22) cost+=60;
-      if (Math.abs(x-label.px)<half+7 && Math.abs(y-candidate)<16) cost+=40;
-      if (cost<penalty) { py=candidate; penalty=cost; }
-    }
-    c.strokeStyle='#102014'; c.fillStyle='#fff';
-    c.strokeText(label.name,label.px,py,116); c.fillText(label.name,label.px,py,116);
-  }
-  const height=mix(a.z,b.z), size=5.3+height*.16;
-  shadow(x,y,size); disc(x,y-height*2,size,'white','#181a22'); // shape-ok: 공과 그림자
-  c.save(); c.translate(x,y-height*2); c.rotate((x+y)/size);
-  disc(0,0,size*.28,'#182032'); // shape-ok: 공의 회전을 보여 주는 무늬
-  for (let i=0;i<5;i++) {
-    c.rotate(2*Math.PI/5);
-    disc(size*.79,0,size*.19,'#182032'); // shape-ok: 공의 회전을 보여 주는 무늬
-  }
-  c.restore();
+  if (!done) drawBall();
+  const own = list.find(m => m.own);
+  if (own && !soft) { const [x,y] = T(own.o.x,own.o.y), f = Math.round(S*.27); c.font = '700 ' + f + 'px PT,sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.lineJoin='round'; c.lineWidth=f*.3; c.strokeStyle='#1d1a16'; c.fillStyle='#fffaee'; const t = Math.max(f, y-S*.95), hw = c.measureText(own.name).width/2+4, tx = bound(x,hw,cw-hw); c.strokeText(own.name,tx,t); c.fillText(own.name,tx,t); }
 }

@@ -1,6 +1,6 @@
 // 화면 틀: 화면 등록부·이동·창·알림과, 어디서나 쓰는 작은 조각(문장·얼굴·국기·능력치 칸·별).
 import { natIdx } from '../data/clubs.js';
-import { dateOf, listName } from '../sim/player.js';
+import { dateOf, full, last } from '../sim/player.js';
 import { my } from '../sim/world.js';
 import { todayFx } from '../sim/day.js';
 import { dow } from '../sim/money.js';
@@ -16,16 +16,19 @@ export const att = (v, known = 100) => known >= 60 ? '<span class="at ' + (v >= 
 export const star = v => { let o = ''; for (let i = 1; i <= 5; i++) o += v >= i ? ic('star') : v >= i - .5 ? ic('half') : '<i class="i i-star o"></i>'; return '<span class="st">' + o + '</span>'; };
 export const form = (a, n = 5) => '<span class="wdl">' + a.slice(-n).reverse().map(x => '<i class="' + x + '">' + ({ W: '승', D: '무', L: '패' }[x]) + '</i>').join('') + '</span>';
 export const bar = (v, col) => '<span class="bar"><i style="width:' + Math.max(0, Math.min(100, v)) + '%' + (col ? ';background:' + col : '') + '"></i></span>';
-export const heat = v => v >= 70 ? '#3fbf45' : v >= 45 ? '#d6b126' : v >= 25 ? '#f0920f' : '#ef4246';
+export const heat = v => v >= 70 ? '#3f8f4a' : v >= 45 ? '#e0a92a' : v >= 25 ? '#db7a1f' : '#c8402f';
 export const btn = (a, t, cls = '', dis) => '<button class="bt ' + cls + '" data-a="' + a + '"' + (dis ? ' disabled' : '') + '>' + t + '</button>';
 export const tabs = (list, cur, a) => '<div class="tab">' + list.map((t, i) => '<button class="' + (i === cur ? 'on' : '') + '" data-a="' + a + ':' + i + '">' + t + '</button>').join('') + '</div>';
 export const kv = (k, v) => '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>';
 export const empty = t => '<div class="em">' + t + '</div>';
 export const ord = n => n + '위';
 export const lum = c => { const v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return (v[0] * .3 + v[1] * .59 + v[2] * .11) / 255; };
-export const ink = c => lum(c) > .6 ? '#10182c' : '#fff';
+export const ink = c => lum(c) > .6 ? '#1d1a16' : '#fffaf0';
+// 스티커 한 장: 구단 색 바탕 + 얼굴 + 이름 띠
+export const stk = (S, p, sub = '', big = '') => { const c = S && p.c >= 0 && S.C[p.c], bg = c ? c.a : '#b9a98a'; return '<button class="stk ' + big + '" style="--cc:' + bg + '" data-a="ps:' + p.id + '">' + face(p) + (c ? crest(c) : '') + '<b>' + esc(p.nk || (p.n && last(p)) || '') + '</b><small>' + sub + '</small></button>'; };
+export const pic = (k, i, cls = '') => '<i class="pic ' + k + ' ' + cls + '" style="background-position:' + pc(i % 3, 3) + ' ' + pc(Math.floor(i / 3), k === 'place' ? 3 : 2) + '"></i>';
 // 선수 한 줄 이름(상태 표시 붙임)
-export const nameOf = p => esc(listName(p));
+export const nameOf = p => esc(full(p));
 export function marks(S, p) {
   const o = [], me = p.c === S.me.club; if (p.inj) o.push(['부상', 'r']); if (p.sus) o.push(['정지', 'r']); if (p.ln) o.push([p.ln.to === S.me.club ? '임대생' : '임대', 'b']); if (p.lst) o.push(['명단', 'y']); if (p.un) o.push(['불만', 'r']); if (p.pre) o.push(['이적 예정', 'b']); if (S.bids.some(b => b.p === p.id && (b.st === 'ask' || b.st === 'wait' || b.st === 'counter' || b.st === 'talk'))) o.push(['제안', 'g']); if (me && !p.ln && p.ex - S.day < 183) o.push(['계약', 'y']); if (!me && S.short.includes(p.id)) o.push(['관심', 'b']); return o.slice(0, 2).map(x => '<span class="tg ' + x[1] + '">' + x[0] + '</span>').join('');
 }
@@ -39,14 +42,18 @@ export function back() { if (layer().children.length) return close(); if (SC[top
 const layer = () => $('#lay');
 export function draw(keep) {
   const S = G.S, c = top(); if (!c) return; const s = SC[c.n], pos = keep !== 0 ? [...document.querySelectorAll('#ui .sc')].map(e => e.scrollTop) : [], same = G.last === c.n + JSON.stringify(c.p.id == null ? '' : c.p.id); G.last = c.n + JSON.stringify(c.p.id == null ? '' : c.p.id);
-  $('#ui').innerHTML = s.full ? s.v(S, c.p) : shell(S, c, s); if (same) document.querySelectorAll('#ui .sc').forEach((e, i) => { e.scrollTop = pos[i] || 0; }); if (s.after) s.after(S, c.p);
+  if (G.bed) G.bed(c.n); $('#ui').innerHTML = s.full ? s.v(S, c.p) : shell(S, c, s); if (same) document.querySelectorAll('#ui .sc').forEach((e, i) => { e.scrollTop = pos[i] || 0; }); const on = $('.strip .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.offsetWidth - on.offsetWidth) / 2; if (s.after) s.after(S, c.p);
 }
 const unread = S => S.mail.filter(m => !m.rd).length;
+export const NM = { home: '홈', fixtures: '일정', news: '소식', mail: '편지', squad: '선수단', tactics: '전술', training: '훈련', report: '분석', dynamics: '분위기', medical: '의무실', reserves: '2군', finance: '재정', board: '이사회', staff: '코치', manager: '감독', jobs: '구직', league: '순위', cups: '컵', results: '결과', leaders: '기록', moves: '이적', history: '역대', search: '선수 찾기', shortlist: '관심', scouts: '스카우트', bids: '제안', clubs: '구단 찾기' };
+const TAB = { home: ['home', '홈'], mail: ['mail', '편지'], club: ['shirt', '구단'], me: ['whistle', '감독'], search: ['swap', '영입'], world: ['world', '세계'] };
 function shell(S, c, s) {
-  const M = my(S), g = grp(s, S, c.p), un = unread(S), gs = (GROUPS[g] || []).filter(n => !SC[n].h || !SC[n].h(S)), idx = gs.indexOf(c.n), d = dateOf(S.day), must = S.mail.some(m => m.req && !m.dn), f = todayFx(S);
-  const nv = (k, h, cls = '') => '<button class="nv ' + cls + (g === k ? ' on' : '') + '" data-a="nav:' + k + '" aria-label="' + { mail: '받은 편지함', home: '홈', club: '구단', me: '감독', world: '세계', search: '검색' }[k] + '"><span>' + h + '</span>' + (k === 'mail' && un ? '<em>' + (un > 99 ? 99 : un) + '</em>' : '') + '</button>';
-  const foot = s.f ? s.f(S, c.p) : null, dots = s.dots ? s.dots(S, c.p) : [gs.length, idx], cr = s.cr ? s.cr(S, c.p) : M;
-  return '<nav class="rail"' + (M ? ' style="--cc:' + M.a + '"' : '') + '><button class="bk" data-a="back" aria-label="뒤로">' + ic('back') + '</button>' + nv('mail', ic('mail')) + (M ? nv('home', ic('home')) + nv('club', crest(M, 'x'), 'cb') : '') + nv('me', ic('user')) + nv('world', ic('world')) + nv('search', ic('search')) + '</nav><div class="main"><header class="hd">' + crest(cr) + (s.ud ? '<div class="ud"><button data-a="ud:-1" aria-label="이전 선수">' + ic('up') + '</button><button data-a="ud:1" aria-label="다음 선수">' + ic('down') + '</button></div>' : '') + '<div class="tt"><b>' + s.t(S, c.p) + '</b><div><span>' + (s.s ? s.s(S, c.p) : '') + '</span>' + (dots[0] > 1 ? '<span class="dots" data-a="pages">' + Array.from({ length: dots[0] }, (_, i) => '<i class="' + (i === dots[1] ? 'on' : '') + '"></i>').join('') + '</span>' : '') + '</div></div><button class="sq info" data-a="info" aria-label="도움말">' + ic('info') + '</button><button class="sq" data-a="menu" aria-label="메뉴">' + ic('menu') + '</button><div class="date"><span>' + dow(S.day) + '요일</span><b>' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일</b><span>' + d.getUTCFullYear() + '</span></div><button class="go' + (must ? ' must' : '') + '" data-a="cont">' + (must ? '응답 필요' : f ? '경기 시작' : '계속') + '</button></header><div class="bd">' + s.v(S, c.p) + '</div>' + (foot ? '<footer class="ft">' + foot.map(x => '<button data-a="' + x[0] + '" class="' + (x[2] || '') + '"' + (x[3] ? ' disabled' : '') + '>' + x[1] + '</button>').join('') + '</footer>' : '') + '</div>';
+  const M = my(S), g = grp(s, S, c.p), un = unread(S), gs = (GROUPS[g] || []).filter(n => !SC[n].h || !SC[n].h(S)), idx = gs.indexOf(c.n), must = S.mail.some(m => m.req && !m.dn), f = todayFx(S), d = dateOf(S.day), cr = s.cr ? s.cr(S, c.p) : M, cc = cr ? cr.a : '#1f5a3c', foot = s.f ? s.f(S, c.p) : null;
+  const nv = k => '<button class="nv' + (g === k ? ' on' : '') + '" data-a="nav:' + k + '">' + ic(TAB[k][0]) + '<span>' + TAB[k][1] + '</span>' + (k === 'mail' && un ? '<em>' + (un > 99 ? 99 : un) + '</em>' : '') + '</button>';
+  return '<div class="main s-' + c.n + '"><header class="hd" style="--cc:' + cc + ';color:' + ink(cc) + '">' + (c.n !== 'home' && G.stack.length > 1 ? '<button class="bk" data-a="back" aria-label="뒤로">' + ic('back') + '</button>' : '') + (cr ? crest(cr) : '') + '<div class="tt"><b>' + s.t(S, c.p) + '</b><span>' + (s.s ? s.s(S, c.p) : '') + '</span></div>' + (s.ud ? '<div class="ud"><button data-a="ud:-1" aria-label="이전 선수">' + ic('up') + '</button><button data-a="ud:1" aria-label="다음 선수">' + ic('down') + '</button></div>' : '') + (c.n === 'home' && G.wal ? G.wal() : '') + '<button class="sq" data-a="menu" aria-label="메뉴">' + ic('menu') + '</button></header>'
+    + (s.pg ? '<nav class="strip">' + s.pg.map((t, i) => '<button data-a="ppg:' + i + '"' + (i === (c.p.pg || 0) ? ' class="on"' : '') + '>' + t + '</button>').join('') + '</nav>' : gs.length > 1 && idx >= 0 ? '<nav class="strip">' + gs.map(n => '<button data-a="go:' + n + '"' + (n === c.n ? ' class="on"' : '') + '>' + NM[n] + '</button>').join('') + '</nav>' : '')
+    + '<div class="bd sc">' + s.v(S, c.p) + '</div>' + (foot ? '<footer class="ft">' + foot.filter(x => x[0] !== 'cont').map(x => '<button data-a="' + x[0] + '" class="' + (x[2] || '') + '"' + (x[3] ? ' disabled' : '') + '>' + x[1] + '</button>').join('') + '</footer>' : '')
+    + '<div class="dock"><button class="go' + (must ? ' must' : f ? ' day' : '') + '" data-a="cont"><span class="dt">' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 ' + dow(S.day) + '요일</span><b class="gt">' + (must ? '편지에 답하기' : f ? '경기 시작' : '진행하기') + '</b>' + ic(f && !must ? 'whistle' : 'play') + '</button><nav class="tabs">' + (M ? ['home', 'mail', 'club', 'search', 'world'] : ['mail', 'me', 'search', 'world']).map(nv).join('') + '</nav></div></div>';
 }
 const grp = (s, S, p) => typeof s.g === 'function' ? s.g(S, p) : s.g;
 export function page(d) { const s = SC[top().n]; if (s.turn) return s.turn(d); const gs = (GROUPS[s.g] || []).filter(n => !SC[n].h || !SC[n].h(G.S)), i = gs.indexOf(top().n); if (i < 0) return; go(gs[(i + d + gs.length) % gs.length], {}, 1); }

@@ -1,6 +1,7 @@
 // 경기 당일에만 쓰는 상태. 정산 전까지 선수 기록과 저장된 전술은 그대로 둔다.
-import { G, $, ACT, reg, go, draw, top, dlg, menu, close, toast, btn, ic, esc, crest, nameOf, ink, kv } from './core.js';
+import { G, $, ACT, reg, go, draw, top, dlg, menu, close, toast, btn, ic, esc, crest, nameOf, ink, kv, pic } from './core.js';
 import { optOf } from './menu.js';
+import * as store from '../store.js';
 import { tacticsView } from './tactics.js';
 import { wrap, side, others, settle, todayFx } from '../sim/day.js';
 import { fromEngine } from '../sim/quick.js';
@@ -10,6 +11,8 @@ import { clamp } from '../sim/rng.js';
 import { last } from '../sim/player.js';
 import { createMatch, clockText, DT, runAll } from '../sim/engine.js';
 import { kits, paint, sample } from './pitch.js';
+import { sfx } from '../sfx.js';
+import { matchDone } from '../hooks.js';
 import { pre, report, panel, styles, pages, possession, describe } from './match2.js';
 
 const day = () => G.ui.match;
@@ -58,11 +61,11 @@ function kickoff(D) {
   // 다른 경기의 난수 소비가 끝난 뒤 이 경기 전용 난수 상태를 이어 간다.
   D.M=wrap(S,r=>createMatch(r,D.sides[0],D.sides[1],{ko:!!f.k,agg:agg(S,f),neutral:f.n}));
   G.live=1; D.phase='play'; D.msg=''; D.slow=12;
-  D.frame=sample(D.M); settings(D); close(); draw();
+  D.frame=sample(D.M); settings(D); close(); draw(); sfx('whistle');
 }
 function finish(D) {
   cancelAnimationFrame(D.raf); G.live=0; D.paused=true; D.phase='post'; D.page=1; D.goal=null; D.pending=null;
-  D.frame=sample(D.M); D.prev=null; D.fast=false; draw(0);
+  D.frame=sample(D.M); D.prev=null; D.fast=false; draw(0); sfx('whistle_end'); if (D.M.T[D.me].g>D.M.T[1-D.me].g) setTimeout(()=>sfx('win'),1600);
 }
 function settleOnce(D) {
   const {S,M,f}=D;
@@ -79,7 +82,7 @@ function settleOnce(D) {
       if (!q.off && before.has(q) && t.leadership && q.p.mor<before.get(q) && r()<.25*t.leadership) q.p.mor++;
     }
   });
-  leave(); G.save();
+  const won=M.T[D.me].g>M.T[1-D.me].g; leave(); G.save(); matchDone(won);
 }
 function instant(D) {
   close();
@@ -96,7 +99,7 @@ function talk(D) {
   const options=phase==='post'?['이 정도로는 부족하다.','다음 경기에 집중하자.','오늘 정말 잘했다.']:['더 적극적으로 뛰자.','계획대로 하자.','부담 없이 즐기자.'];
   const tones=['단호하게','차분하게','편안하게'];
   D.rec=rec;
-  dlg('팀 토크','<p>수석 코치 추천 · '+tones[rec]+'</p>'+options.map((t,i)=>btn('mtone:'+i,tones[i]+'　'+t,i===rec?'p':'')).join(''),btn('mtone:3','건너뛰기'));
+  dlg('팀 토크','<p>수석 코치 추천 · '+tones[rec]+'</p>'+options.map((t,i)=>btn('mtone:'+i,'<span><b>'+tones[i]+'</b><br>'+t+'</span>',i===rec?'p':'')).join(''),btn('mtone:3','건너뛰기'));
 }
 function tone(D,i) {
   const phase=D.phase;
@@ -183,61 +186,51 @@ function switchPage(D,p) {
   if (!D.M || D.edit) return;
   close(); D.page=(p+pages.length)%pages.length; draw(0);
 }
-const pauseLabel=D=>D.phase==='post'?'경기 후 토크':D.phase==='break'?(D.M.mode==='ht'?'팀 토크':'계속'):
-  D.paused?ic('play')+' 재개':ic('pause')+' 일시정지';
+const pauseLabel=D=>D.phase==='post'?'마무리':D.phase==='break'?(D.M.mode==='ht'?'팀 토크':'계속'):
+  D.paused?ic('play')+'재개':ic('pause')+'멈춤';
+const SPD=['느리게','보통','빠르게'];
+const strip=D=>'<nav class="strip">'+pages.map((p,i)=>'<button data-a="mp:'+i+'"'+(i===D.page?' class="on"':'')+'>'+p+'</button>').join('')+'</nav>';
+const bar=(t,l,r)=>'<header class="hd md-hd">'+l+'<div class="tt"><b>'+t+'</b></div>'+r+'</header>';
 function view(S) {
   const D=day(), M=D.M;
   if (!M) {
     preview(S,D);
-    return '<div class="main md-room"><div class="md-head">'+btn('mleave',ic('back')+' 홈')+'<b class="grow">경기 전 · 예상 선발 명단</b>'+btn('mskip','바로 결과 보기')+'</div>'+
-      pre(S,D)+'<div class="md-foot">'+btn('mauto','자동 선발')+btn('mtactic',ic('board')+' 전술')+btn('mtoggle','라인업 확인 · 팀 토크','p')+'</div></div>';
+    return '<div class="main md-room">'+bar('경기 준비','<button class="bk" data-a="mleave" aria-label="홈">'+ic('back')+'</button>',btn('mskip','결과만 보기'))+
+      '<div class="bd sc">'+pre(S,D)+'</div><div class="dock"><div class="ln2">'+btn('mauto','자동 선발','grow')+btn('mtactic',ic('board')+'전술','grow')+'</div>'+
+      '<button class="go day" data-a="mtoggle"><b class="gt">경기장으로</b>'+ic('whistle')+'</button></div></div>';
   }
   if (D.edit) {
     const P=S.P.slice();
     for (const q of team(D).u) P[q.p.id]={...q.p,cond:q.cond};
-    return '<div class="main md-edit"><div class="md-head">'+btn('mcancel','취소')+'<b class="grow">전술과 교체</b>'+btn('mapply','변경 확정','p')+'</div>'+
-    tacticsView({...S,P},{T:D.edit,live:live(D)})+'</div>';
+    return '<div class="main md-edit">'+bar('전술과 교체','<button class="bk" data-a="mcancel" aria-label="취소">'+ic('back')+'</button>','')+
+    '<div class="bd sc">'+tacticsView({...S,P},{T:D.edit,live:live(D)})+'</div><div class="dock"><button class="go day" data-a="mapply"><b class="gt">변경 확정</b>'+ic('swap')+'</button></div></div>';
   }
-  const kit=i=>'background:'+D.colors[i]+';color:'+ink(D.colors[i]);
-  const tag=i=>'<span class="md-team" style="'+kit(i)+'"><b>'+esc(short(D.clubs[i].n))+'</b><strong id="md-g'+i+'"></strong></span>';
-  const dots=pages.map((p,i)=>'<i class="'+(i===D.page?'on':'')+'"></i>').join('');
-  return '<div class="main mt md-live"><div class="tp"><button class="mn" data-a="mmenu" aria-label="경기 메뉴">'+ic('menu')+'</button>'+
-    '<button class="md-score" data-a="mp:1" aria-label="'+esc(D.clubs[0].n+' 대 '+D.clubs[1].n)+'"><span id="md-clock"></span>'+tag(0)+crest(D.clubs[0])+tag(1)+'</button>'+
-    '<button class="dots" data-a="mnext" aria-label="다음 화면"><b>'+pages[D.page]+'</b>'+dots+'</button><button class="mn" data-a="mset" aria-label="경기 설정">'+ic('cog')+'</button>'+
-    '<button class="pz" data-a="mtoggle">'+pauseLabel(D)+'</button></div>'+
-    '<div class="fld"><canvas aria-label="경기장"></canvas><div id="md-goal"></div>'+
-    (D.page?'<div class="ov"><div class="md-pages">'+pages.map((p,i)=>btn('mp:'+i,p,i===D.page?'p':'')).join('')+'</div><div id="md-panel">'+panel(S,D)+'</div></div>':'')+'</div>'+
-    '<div class="bm">'+(D.phase==='post'?btn('ma',ic('search')+' 분석'):'<button data-a="mtactic" aria-label="전술">'+ic('board')+'</button>')+
-    '<button class="md-feed" data-a="mp:3" aria-label="경기 통계"><span id="md-pos"><b style="'+kit(0)+'"></b><b style="'+kit(1)+'"></b></span><span id="md-comment"></span></button>'+
-    (D.phase==='post'?btn('mp:2','평점')+btn('mp:3','통계'):'<button data-a="mtactic" aria-label="교체">'+ic('swap')+'<span id="md-sub"></span></button><button data-a="mstyle">'+ic('target')+'<span id="md-style"></span></button>')+
-    '<button data-a="mp:1" aria-label="개요">'+ic('chart')+'</button></div></div>';
+  const side=i=>'<span class="md-side" style="--cc:'+D.colors[i]+';color:'+ink(D.colors[i])+'">'+crest(D.clubs[i])+'<b>'+esc(short(D.clubs[i].n))+'</b></span>';
+  return '<div class="main md-live"><header class="md-top"><button class="mn" data-a="mmenu" aria-label="경기 메뉴">'+ic('menu')+'</button>'+
+    '<button class="md-score" data-a="mp:1" aria-label="'+esc(D.clubs[0].n+' 대 '+D.clubs[1].n)+'">'+side(0)+'<span class="md-num"><b><i id="md-g0"></i>:<i id="md-g1"></i></b><small id="md-clock"></small></span>'+side(1)+'</button>'+
+    '<button class="mn" data-a="mset" aria-label="경기 설정">'+ic('cog')+'</button></header>'+strip(D)+
+    '<div class="fld"><canvas aria-label="경기장"></canvas><div id="md-goal"></div>'+(D.page?'<div class="ov sc" id="md-panel">'+panel(S,D)+'</div>':'')+'</div>'+
+    '<div class="md-line"><div id="md-comment"></div><button id="md-pos" data-a="mp:3" aria-label="점유율"><b style="background:'+D.colors[0]+';color:'+ink(D.colors[0])+'"></b><b style="background:'+D.colors[1]+';color:'+ink(D.colors[1])+'"></b></button></div>'+
+    '<div class="dock md-dock">'+(D.phase==='post'?btn('ma',ic('search')+'상대 분석','grow'):
+      '<button class="bt" data-a="mtactic">'+ic('swap')+'<span>교체 <i id="md-sub"></i></span></button><button class="bt" data-a="mstyle">'+ic('target')+'<span id="md-style"></span></button><button class="bt" data-a="mspd">'+ic('play')+'<span>'+SPD[D.spd]+'</span></button>')+
+    '<button class="bt p pz" data-a="mtoggle">'+pauseLabel(D)+'</button></div></div>';
 }
 function set(q,v) { const el=$(q); if (el && el.textContent!==v) el.textContent=v; }
 function comment(D,msg,tm=-1,ms=1450) {
   D.msg=msg; D.msgTeam=tm; D.commentUntil=performance.now()+ms;
 }
 function feed(D,fast,p) {
-  const M=D.M, pos=$('#md-pos'), line=$('#md-comment');
+  const M=D.M, line=$('#md-comment');
   const status=D.phase==='post' ? (M.pens?'승부차기 '+M.pens.s.join(' – '):'경기 종료') :
     D.phase==='break' ? {ht:'하프타임',et:'연장전',et2:'연장 하프타임'}[M.mode] : '';
   const msg=status || (D.clip.length || D.goal || D.commentUntil>performance.now() ? D.msg : '');
-  const text=fast ? '빠른 진행　·　'+(msg || D.clubs[M.poss].n+' 공격 전개') : msg;
-  if (pos.hidden!==!!text) pos.hidden=!!text;
-  if (line.hidden!==!text) line.hidden=!text;
-  if (text) {
-    const tm=status ? -1 : msg ? D.msgTeam : M.poss;
-    const color=D.colors[tm] || '#352248';
-    line.style.backgroundColor=color; line.style.color=ink(color);
-    if (line.textContent!==text) line.textContent=text;
-  } else {
-    if (pos.dataset.home!==String(p)) {
-      pos.dataset.home=String(p); pos.style.setProperty('--share',p+'%');
-      pos.classList.toggle('md-edge',p<9 || p>91);
-      pos.setAttribute('aria-label',p+'%　/　'+(100-p)+'%');
-    }
-    set('#md-pos b:first-child',p+'%'); set('#md-pos b:last-child',(100-p)+'%');
-  }
+  const text=msg || (M.b.own ? last(M.b.own.p)+', 공을 몰고 갑니다' : D.clubs[M.poss].n+' 공격');
+  const tm=status ? -1 : msg ? D.msgTeam : M.poss, color=D.colors[tm] || '#1d1a16', at=performance.now();
+  if (line.textContent!==text && (msg || at>(D.lineAt||0))) { line.textContent=text; line.style.borderColor=color; D.lineAt=at+900; }
+  set('#md-pos b:first-child',p+'%'); set('#md-pos b:last-child',(100-p)+'%');
+  $('#md-pos').style.setProperty('--share',bound(p)+'%');
 }
+const bound=p=>Math.max(14,Math.min(86,p));
 function update(D) {
   const M=D.M, frame=D.frame, p=possession(M);
   const fast=D.fast && !D.paused && !D.goal;
@@ -246,19 +239,14 @@ function update(D) {
   set('#md-clock',clockText(M,stamp.t,stamp.h));
   set('#md-g0',String(M.T[0].g)); set('#md-g1',String(M.T[1].g));
   set('#md-style',styles[plans(D).t.men]+(D.pending?' · 예약':''));
-  set('#md-sub',(5-team(D).used)+'/5');
+  set('#md-sub',(5-team(D).used)+'장');
   const pause=$('.md-live .pz'); if (pause && pause.dataset.flag!==String(D.paused)) { pause.innerHTML=pauseLabel(D); pause.dataset.flag=String(D.paused); }
-  if (!D.page && (!fast || !D.freeze)) {
-    if (fast) D.freeze=true;
-    paint($('.md-live canvas'),D.colors,D.prev,frame,D.paused || D.fast || D.goal ? 1 : Math.min(1,D.elapsed/DT),D.cam);
-  }
-  if (!fast) D.freeze=null;
+  if (!D.page) paint($('.md-live canvas'),D.colors,fast?null:D.prev,frame,D.paused || D.fast || D.goal ? 1 : Math.min(1,D.elapsed/DT),D.cam,fast);
   const goal=$('#md-goal');
-  if (goal && D.goal && !goal.children.length) goal.innerHTML='<div class="goalc">'+crest(D.clubs[D.goal.tm],'bigc')+'<b>골!</b><span>'+esc(D.goal.n)+' · '+D.goal.m+'′</span></div>';
-  if (goal && !D.goal && goal.children.length) goal.innerHTML='';
+  if (goal && D.goal && !D.page && !goal.children.length) goal.innerHTML='<div class="goalc" style="--cc:'+D.colors[D.goal.tm]+';color:'+ink(D.colors[D.goal.tm])+'">'+(D.goal.tm===D.me?'<div class="gpic">'+pic('scene',0)+'</div>':crest(D.clubs[D.goal.tm],'bigc'))+'<b>골!</b><span>'+D.goal.m+'분 '+esc(D.goal.n)+'</span></div>';
+  if (goal && (!D.goal || D.page) && goal.children.length) goal.innerHTML='';
   if (D.page && performance.now()>(D.refresh || 0)) {
-    const el=$('#md-panel'), pos=[...el.querySelectorAll('.sc')].map(e=>e.scrollTop);
-    el.innerHTML=panel(D.S,D); el.querySelectorAll('.sc').forEach((e,i)=>{e.scrollTop=pos[i]||0;});
+    const el=$('#md-panel'), pos=el.scrollTop; el.innerHTML=panel(D.S,D); el.scrollTop=pos;
     D.refresh=performance.now()+500;
   }
 }
@@ -294,9 +282,9 @@ function tick(D) {
     if (e.type==='red' && e.tm===D.me) {
       const i=D.plan.xi.indexOf(e.p); if (i>=0) D.plan.xi[i]=-1;
     }
+    if (e.type==='goal') sfx(e.tm===D.me?'goal':'goal_against'); else if (e.type==='shot') sfx('kick');
     if (e.type==='goal') { D.goal=e; D.hold=1650; D.slow=0; }
   }
-  if (D.fast && !fresh.length && M.b.own && performance.now()>(D.commentUntil||0)) comment(D,last(M.b.own.p)+' · '+D.clubs[M.poss].n+' 점유',M.poss,650);
   if (M.mode!=='play') {
     D.clip=[]; D.history=[]; D.paused=true; D.prev=null; D.fast=false;
     if (M.over) {
@@ -344,7 +332,7 @@ function loop(D,now) {
 function after() {
   const D=day();
   if (!D || !D.M || D.edit) return;
-  cancelAnimationFrame(D.raf); D.freeze=null; update(D);
+  cancelAnimationFrame(D.raf); D.lineAt=0; update(D);
   if (!D.paused) D.raf=requestAnimationFrame(t=>loop(D,t));
 }
 const priorOpt=G.onOpt;
@@ -377,6 +365,7 @@ reg('match',{full:true,v:view,after,size:after,
     mset(){ pauseMatch(); ACT.open_settings(); },
     mmenu:()=>openMenu(day()),mp:v=>switchPage(day(),+v),mnext:()=>switchPage(day(),day().page+1),
     mtactic:()=>edit(day()),mapply:()=>queue(day(),day().edit),mcancel(){ day().edit=null; draw(); },
+    mspd(){ const o=store.opt.get(), D=day(); o.spd=(optOf('spd')+1)%3; store.opt.set(o); D.spd=o.spd; draw(); },
     mstyle(){ pauseMatch(); menu('경기 성향',[...styles.map((s,i)=>['mmen:'+i,s,i===plans(day()).t.men?'p':'']),['mcall',ic('whistle')+' 터치라인 외침']]); },
     mmen(v){ const P=copy(plans(day())); P.t.men=+v; queue(day(),P); },
     mcall(){ pauseMatch(); menu('터치라인 외침',['힘을 내자!','침착하게 지키자!','거친 태클은 피하자!'].map((s,i)=>['mshout:'+i,s])); },

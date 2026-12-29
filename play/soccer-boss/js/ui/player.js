@@ -1,4 +1,4 @@
-import { G, ACT, reg, top, draw, close, menu, dlg, btn, esc, face, flag, crest, nameOf, star, att, kv, empty, bar, heat, ic } from './core.js';
+import { G, ACT, ink, reg, top, draw, close, menu, dlg, btn, esc, face, flag, crest, nameOf, star, att, kv, empty, bar, heat, ic } from './core.js';
 import { POS, LINE, ATTR, GKATTR, STATUS, PERSON, MORALE, rolesAt, roleOf } from '../data/football.js';
 import { my, level, canPlay, natName, squad, LINEKO, league } from '../sim/world.js';
 import { age, full, dateOf, bestRole, stars, avgR, apps } from '../sim/player.js';
@@ -19,7 +19,7 @@ const role = (p,k) => k && rolesAt(p.m).some(r => r.id === k) ? roleOf(k) : best
 
 const date = d => dateOf(d).toISOString().slice(0,10);
 const longPos = i => POS[i][1].replace(/^(오른쪽|왼쪽) (.+)$/,'$2($1)');
-const footColor = n => n >= 18 ? '#57e599' : n >= 13 ? '#c4e369' : n >= 9 ? '#ffd166' : '#fb955a';
+const footColor = n => n >= 18 ? '#2f7a41' : n >= 13 ? '#7e9a2c' : n >= 9 ? '#d99a1c' : '#c0592b';
 
 export const person = (S,p) => {
   const ref = my(S) ? level(S,S.me.club) : 100;
@@ -36,17 +36,22 @@ function pitch(p) {
       '%;top:' + (91 - x * 84) + '%"></i>';
   }).join('') + '</div>';
 }
+function hero(S,p) {
+  const c = S.C[p.c], ref = my(S) ? level(S,S.me.club) : 100, k = know(S,p);
+  return '<div class="spx-id spx-top" style="--cc:' + (c ? c.a : '#b9a98a') + ';color:' + ink(c ? c.a : '#b9a98a') + '">' + face(p) + '<div class="grow"><span>' + (p.no ? p.no + '번 · ' : '') + longPos(p.m) + '</span><h2>' + esc(full(p)) +
+    '</h2><span>' + flag(p.nat) + ' ' + natName(p.nat) + ' · ' + age(p,S.day) + '세</span><div class="spx-lv">' + (k >= 60 ? '<span>기량 ' + star(stars(p.ca,ref)) + '</span><span>잠재 ' + star(stars(p.pa,ref)) + '</span>' : '<span>아직 잘 모르는 선수</span>') + '</div></div>' + (p.st === 0 && c ? '<em>핵심</em>' : '') + '</div>';
+}
 function overview(S,p) {
   const c = S.C[p.c], l = c && league(S,c.lg);
   const cell = (v,label) => '<div><b>' + v + '</b><small>' + label + '</small></div>';
   const shoe = i => '<span style="color:' + footColor(p.ft[i]) + '">' + ic('shoe') + '</span>';
   const foot = Math.min(...p.ft) >= 16 ? '양발' : p.ft[0] > p.ft[1] ? '왼발' : '오른발';
-  return '<div class="spx-over"><div class="spx-id">' + person(S,p) + '</div>' +
-    '<div class="pn spx-facts">' + cell(age(p,S.day) + '세',date(p.b)) + cell(eur(val(S,p)),'가치') + cell(eur(p.w),'주급') +
-    '<div class="spx-int"><b>' + flag(p.nat) + ' ' + natName(p.nat) + '</b><small>' + p.caps + '경기 ' + p.ig + '골</small></div>' +
-    cell(c ? date(p.ex) : '–','계약 만료') +
+  return '<div class="spx-over">' + hero(S,p) +
+    '<div class="pn spx-facts">' + cell(eur(val(S,p)),'가치') + cell(eur(p.w),'주급') +
+    
+    cell(c ? dateOf(p.ex).getUTCFullYear() + '년' : '–','계약 만료') +
     (c ? '<button data-a="club:' + p.c + '"><b class="nm">' + clubName(S,p.c) + '</b><small>' + (l ? l.ko : natName(c.nat)) + '</small></button>' : cell('무소속','자유 계약')) +
-    cell('<span class="ye">' + ic('star') + '</span> ' + (c ? STATUS[p.st] : '–'),'팀 내 지위') + '</div>' +
+    cell(c ? STATUS[p.st] : '–','팀 내 지위') + cell(p.ht + 'cm','키') + '</div>' +
     '<button class="spx-map" data-a="ppg:2">' + pitch(p) + '<div class="spx-feet">' + shoe(0) + foot + shoe(1) + '</div></button></div>';
 }
 function profile(S,p,u,k) {
@@ -128,7 +133,7 @@ reg('player', {
   g:(S,u) => mine(S,S.P[u.id]) ? 'club' : 'search', cr:(S,u) => S.C[S.P[u.id].c], t:(S,u) => {
     const p = S.P[u.id]; return (p.no ? p.no + '. ' : '') + esc(full(p));
   }, s:() => pages[page()],
-  ud:true, dots:() => [pages.length,page()], turn:d => show(page() + d),
+  ud:true, pg:pages, turn:d => show(page() + d),
   v(S,u) {
     const p = S.P[u.id];
     const prev = G.stack[G.stack.length - 2];
@@ -137,33 +142,17 @@ reg('player', {
       if (ids.includes(p.id)) u.ids = [...new Set(ids)];
     }
     if (!page()) return '<div class="spx grow spx-detail spx-profile">' + detail(S,p,u) + '</div>';
-    return '<div class="spx-id">' + person(S,p) + '</div><div class="spx grow pn sc spx-detail"><div class="bh">' +
+    return '<div class="spx spx-over">' + hero(S,p) + '</div><div class="spx grow pn sc spx-detail"><div class="bh">' +
       pages[page()] + '</div>' + detail(S,p,u) + '</div>';
   },
   f(S,u) {
     const p = S.P[u.id];
-    return mine(S,p) ? [['pstatus','이적 상태','',!!p.ln],['prenew','계약 제안','',!!(p.ln || p.pre)],['pres',p.rs ? '1군으로' : '2군으로'],['pactions','동작','ac']] :
-      [['poffer',p.c < 0 ? '계약 제안' : '이적 제안','ac',!my(S) || !!(p.ln || p.pre)],['pscout','스카우트','',!my(S)],['pshort',S.short.includes(p.id) ? '관심 해제' : '관심 목록'],['pcomp','비교','',!my(S)]];
+    return mine(S,p) ? [['pstatus','이적 상태','',!!p.ln],['prenew','재계약','',!!(p.ln || p.pre)],['pres',p.rs ? '1군으로' : '2군으로'],['pactions','더 보기','ac']] :
+      [['poffer',p.c < 0 ? '계약 제안' : '이적 제안','ac',!my(S) || !!(p.ln || p.pre)],['pscout','관찰','',!my(S)],['pshort',S.short.includes(p.id) ? '관심 해제' : '관심 목록'],['pcomp','비교','',!my(S)]];
   },
   after() {
     const el = document.querySelector('.spx-id');
     el.closest('.main').classList.add('spx-player');
-    const detail = document.querySelector('.spx-detail');
-    let start;
-    el.onpointerdown = e => { start = G.pt(e); };
-    el.onpointerup = e => {
-      if (!start) return;
-      const end = G.pt(e), dy = end.y - start.y;
-      if (Math.abs(dy) > G.H * .14 && Math.abs(dy) > Math.abs(end.x - start.x) * 2) {
-        G.drag = 1; setTimeout(() => { G.drag = 0; },80); switchPlayer(dy < 0 ? 1 : -1);
-      }
-    };
-    if (!page() || detail.scrollHeight <= detail.clientHeight + 1) {
-      if (detail.contains(el)) el.onpointerdown = el.onpointerup = null;
-      detail.style.touchAction = 'none';
-      detail.onpointerdown = el.onpointerdown;
-      detail.onpointerup = el.onpointerup;
-    }
   },
   a:{
     pages() { menu('선수 정보',pages.map((t,i) => ['ppg:' + i,t,i === page() ? 'on' : ''])); },

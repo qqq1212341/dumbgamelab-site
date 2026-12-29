@@ -13,7 +13,7 @@ const cup = (S,u) => comp(S,u.cup) || comp(S,'C' + (my(S) ? my(S).nat : 'EN'));
 const club = (S,id) => S.C[id] ? esc(S.C[id].n) : '무소속';
 const compName = (S,id) => id === 'FR' ? '친선 경기' : comp(S,id).n;
 const leagueBtn = (S,u) => btn('wpick:lg',league(S,choose(S,u)).ko + ' ▾','on');
-const list = (tools,body) => '<div class="spx col grow">' + (tools ? '<div class="ln2">' + tools + '</div>' : '') + '<div class="sc pn">' + body + '</div></div>';
+const list = (tools,body) => '<div class="spx col">' + (tools ? '<div class="ln2">' + tools + '</div>' : '') + '<div class="sc pn">' + body + '</div></div>';
 const header = (t,r = '') => '<div class="bh">' + t + '<span class="r">' + r + '</span></div>';
 const compIds = (S,k) => S.K.filter(l => k === 'lg' ? l.t === 'lg' : k === 'cup' ? l.t !== 'lg' : true);
 const actions = {
@@ -66,9 +66,9 @@ const round = f => f.lb || (f.gr != null ? String.fromCharCode(65 + f.gr) + '조
 function fixture(S,f) {
   const tag = f.g ? 'button' : 'div', compact = top().n === 'club';
   return '<' + tag + ' class="rw' + ([f.h,f.a].includes(S.me.club) ? ' my' : '') + '"' + (f.g ? ' data-a="fx:' + f.i + '"' : '') + '>' +
-    (compact ? '' : '<span class="spx-money mu">' + dstr(f.d) + '</span>') + '<span class="spx-pair"><span class="nm" style="text-align:right">' + club(S,f.h) + '</span>' + crest(S.C[f.h]) +
+    '' + '<span class="spx-pair"><span class="nm" style="text-align:right">' + club(S,f.h) + '</span>' + crest(S.C[f.h]) +
     '</span><strong class="spx-score">' + score(f) + '</strong><span class="spx-pair">' + crest(S.C[f.a]) + '<span class="nm">' + club(S,f.a) +
-    '</span></span>' + (compact ? '' : '<span class="mu" style="width:16rem">' + round(f) + '</span>') + '</' + tag + '>';
+    '</span></span>' + '' + '</' + tag + '>';
 }
 const ordered = (S,fn) => S.FX.filter(fn).sort((a,b) => a.d - b.d);
 world('cups',1,(S,u) => {
@@ -76,7 +76,7 @@ world('cups',1,(S,u) => {
   const tools = btn('wpick:cup',K.n + ' ▾','on') + (K.gr ? tabs(['대진','조별 순위'],u.tab || 0,'wtab') : '');
   if (K.gr && u.tab) return list(tools,K.gr.map((a,i) => header(String.fromCharCode(65 + i) + '조','상위 2팀 진출') + standings(S,K,i)).join(''));
   const groups = [...new Set(fx.map(f => f.lb || f.rd + '라운드'))];
-  return list(tools,groups.reverse().map(t => header(t) + fx.filter(f => (f.lb || f.rd + '라운드') === t).map(f => fixture(S,f)).join('')).join('') || empty('대진 추첨 전입니다.'));
+  return list(tools,groups.reverse().map(t => header(t,dstr(fx.find(f => (f.lb || f.rd + '라운드') === t).d)) + fx.filter(f => (f.lb || f.rd + '라운드') === t).map(f => fixture(S,f)).join('')).join('') || empty('대진 추첨 전입니다.'));
 });
 const dates = (S,u) => [...new Set(S.FX.filter(f => !u.filter || u.filter === f.c).map(f => f.d))].sort((a,b) => a - b);
 world('results',2,(S,u) => {
@@ -87,7 +87,7 @@ world('results',2,(S,u) => {
   if (u.date == null) return list(filter,empty('등록된 경기 없음'));
   const i = days.indexOf(u.date), fx = byDay(S,u.date).filter(f => !u.filter || f.c === u.filter);
   const date = btn('wday:' + days[i - 1],'이전','',!i) + btn('wdates',dfull(u.date) + ' (' + dow(u.date) + ')') + btn('wday:' + days[i + 1],'다음','',i === days.length - 1);
-  return list(filter + '<span class="grow"></span>' + date,[...new Set(fx.map(f => f.c))].map(id =>
+  return list(date + filter,[...new Set(fx.map(f => f.c))].map(id =>
     header(compName(S,id)) + fx.filter(f => f.c === id).map(f => fixture(S,f)).join('')).join(''));
 });
 world('leaders',3,(S,u) => {
@@ -95,9 +95,9 @@ world('leaders',3,(S,u) => {
   const players = L.cl.reduce((a,id) => a.concat(squad(S,id)),[]).filter(p => stat(p.s) && (j !== 3 || p.m === 0)).sort((a,b) => stat(b.s) - stat(a.s) || apps(a.s) - apps(b.s));
   const [ps,nav] = paginate(u,players);
   u.ids = players.map(p => p.id);
-  return list(leagueBtn(S,u) + tabs(['득점','도움','평점','클린시트'],j,'wtab') + nav,header('소속 선수 · 시즌 전체 대회','출전 / 기록') +
-    (ps.map((p,i) => '<button class="rw" data-a="ps:' + p.id + '"><span class="spx-num">' + (i + 1) + '</span>' + face(p) + '<span class="nm">' + nameOf(p) +
-      '</span>' + crest(S.C[p.c]) + '<span class="nm">' + club(S,p.c) + '</span><span class="spx-num">' + apps(p.s) + '</span><b class="spx-num ye">' +
+  return list(leagueBtn(S,u) + tabs(['득점','도움','평점','무실점'],j,'wtab') + nav,header('소속 선수 · 시즌 전체 대회','출전 / 기록') +
+    (ps.map((p,i) => '<button class="rw" data-a="ps:' + p.id + '"><span class="spx-num">' + (i + 1) + '</span>' + face(p) + '<span class="nm"><b>' + nameOf(p) +
+      '</b><small>' + club(S,p.c) + '</small></span>' + crest(S.C[p.c]) + '<span class="spx-num">' + apps(p.s) + '</span><b class="spx-num ye">' +
       (j === 2 ? stat(p.s).toFixed(2) : stat(p.s)) + '</b></button>').join('') || empty('아직 기록이 없습니다.')));
 });
 world('moves',4,(S,u) => {
@@ -106,13 +106,12 @@ world('moves',4,(S,u) => {
   const [rows,nav] = paginate(u,all);
   u.ids = [...new Set(rows.map(a => a[1]))];
   return list(tabs(['최근 이적','최고 이적료'],u.tab || 0,'wtab') + nav,rows.map(([d,id,n,fr,to,x,l]) =>
-    '<div class="rw"><span class="mu spx-money">' + dstr(d) + '</span>' + (S.P[id] ? '<button class="nm spx-link" data-a="ps:' + id + '">' + esc(n) + '</button>' : '<span class="nm">' + esc(n) + '</span>') +
-    '<span class="nm">' + club(S,fr) + '</span> → ' + crest(S.C[to]) + '<span class="nm">' + club(S,to) + '</span><b class="spx-money ye">' + (l ? '임대' : x ? eur(x) : '자유 계약') + '</b></div>').join('') || empty('아직 이적 기록이 없습니다.'));
+    '<div class="rw">' + (S.P[id] ? face(S.P[id]) : '') + '<button class="nm spx-link"' + (S.P[id] ? ' data-a="ps:' + id + '"' : ' disabled') + '><b>' + esc(n) + '</b><small>' + dstr(d) + ' · ' + club(S,fr) + '에서 ' + club(S,to) + '</small></button>' +
+    crest(S.C[to]) + '<b class="spx-money ye">' + (l ? '임대' : x ? eur(x) : '자유 계약') + '</b></div>').join('') || empty('아직 이적 기록이 없습니다.'));
 });
 world('history',5,(S,u) => list(btn('wpick:history',(u.history ? compName(S,u.history) : '모든 대회') + ' ▾') + (u.history ? btn('wset:history:','전체 보기') : ''),
   header('시즌 · 대회','우승 / 준우승') + (S.hist.win.filter(a => !u.history || u.history === a[4]).map(([y,n,id,r]) =>
-    '<button class="rw" data-a="club:' + id + '"><span>' + y + '</span><span class="nm">' + esc(n) + '</span>' + crest(S.C[id]) + '<b class="nm ye">' + club(S,id) +
-    '</b><span class="nm">' + (S.C[r] ? club(S,r) : '–') + '</span></button>').join('') || empty('아직 우승 기록이 없습니다.'))));
+    '<button class="rw" data-a="club:' + id + '">' + crest(S.C[id]) + '<span class="nm"><b>' + club(S,id) + '</b><small>' + y + ' ' + esc(n) + '</small></span><span class="mu">' + (S.C[r] ? club(S,r) : '–') + '</span></button>').join('') || empty('아직 우승 기록이 없습니다.'))));
 
 reg('club',{ g:'world', cr:(S,u) => S.C[u.id], t:(S,u) => club(S,u.id), s:() => '구단 정보', a:actions,
   v(S,u) {
@@ -126,9 +125,7 @@ reg('club',{ g:'world', cr:(S,u) => S.C[u.id], t:(S,u) => club(S,u.id), s:() => 
     if (j === 3) body = '<div class="spx-hero">' + (own ? esc(S.me.n) : face(m) + esc(m.n.join(' '))) + '</div><div class="spx-scan">' +
       kv('국적',natName(own ? S.me.nat : m.nat)) + kv('나이',(own ? S.me.by + S.sn - 2026 : m.age) + '세') +
       kv('포메이션',own ? S.T.n : FORMS[m.fm].n) + (own ? kv('부임일',dfull(S.me.since)) : kv('전술 성향',STYLES[m.st][0])) + '</div>';
-    return '<div class="spx spx-side pn sc"><div class="spx-hero">' + crest(c) + flag(c.nat) + '</div>' + (c.lg ? btn('wleague:' + c.lg,league(S,c.lg).ko) : '') +
-      kv('창단',c.yr + '년') + kv('홈구장',esc(c.st)) + kv('수용 인원',c.cap.toLocaleString() + '명') + kv('훈련 시설',c.tf + ' / 20') + kv('유소년 시설',c.yf + ' / 20') +
-      '</div>' + list(tabs(['선수단','일정','트로피','감독'],j,'wtab'),body || empty('등록된 기록이 없습니다.'));
+    return (j ? '' : '<div class="cap clb" style="--cc:' + c.a + '">' + crest(c,'bigc') + '<div class="pn">' + kv('홈구장',esc(c.st)) + kv('수용 인원',c.cap.toLocaleString() + '명') + kv('창단',c.yr + '년') + '</div></div><div class="g2">' + kv('훈련 시설',c.tf + ' / 20') + kv('유소년 시설',c.yf + ' / 20') + '</div>' + (c.lg ? btn('wleague:' + c.lg,flag(c.nat) + league(S,c.lg).ko + ' 순위 보기') : '')) + list(tabs(['선수단','일정','트로피','감독'],j,'wtab'),body || empty('등록된 기록이 없습니다.'));
   }
 });
 // 경기 당시 저장된 기록만 사용한다.
