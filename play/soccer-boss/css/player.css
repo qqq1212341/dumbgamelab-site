@@ -34,8 +34,8 @@
 .spx-field .bt{padding:0}
 .spx-field .bt[data-a^="dstep"]{font-size:2.2rem}
 .spx .sc{flex:1}
-.spx .ln2{flex:none;gap:.7rem}
-.spx .ln2>.tab{flex:1}
+.spx .ln2{flex:none;gap:.7rem}.spx .ln2.wr{flex-wrap:wrap}
+.spx .ln2>.tab{flex:1}.spx .wr>.tab{flex:1 0 auto}.spx .wr>.tab button{min-width:4.8rem}.pgn{display:flex;gap:.7rem;flex:1}.pgn .bt{flex:1}
 .spx .ln2 .bt{padding:.5rem .85rem}
 .spx .rw .cr{margin-right:.3rem}
 .spx .rw .fc{width:3.9rem;height:3.9rem}

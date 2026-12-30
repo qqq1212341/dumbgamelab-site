@@ -35,7 +35,7 @@ b,h1,h2,h3{font-weight:700}
 .go.must{background:var(--red);color:#fffaee}.go.day{background:var(--green);color:#fffaee}
 .go:active{transform:translateY(.3rem);box-shadow:0 .05rem 0 var(--ink)}
 .tabs{display:flex;margin-top:.5rem}
-.nv{flex:1;height:5.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.4rem;color:#8a7d68;position:relative;gap:.1rem;font-weight:700}
+.nv{flex:1;height:5.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.4rem;color:#8a7d68;position:relative;gap:.1rem;font-weight:700;padding-top:.4rem}
 .nv .i{font-size:2.5rem}.nv.on{color:var(--ink)}
 .nv.on .i{color:var(--red)}
 .nv em{position:absolute;top:.2rem;left:calc(50% + .6rem);font:700 1.25rem/1.8rem PT;min-width:1.8rem;height:1.8rem;border-radius:1rem;background:var(--red);color:#fff;text-align:center;padding:0 .4rem/* shape-ok: 안 읽은 편지 숫자 딱지 */}

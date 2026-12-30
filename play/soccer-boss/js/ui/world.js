@@ -13,7 +13,7 @@ const cup = (S,u) => comp(S,u.cup) || comp(S,'C' + (my(S) ? my(S).nat : 'EN'));
 const club = (S,id) => S.C[id] ? esc(S.C[id].n) : '무소속';
 const compName = (S,id) => id === 'FR' ? '친선 경기' : comp(S,id).n;
 const leagueBtn = (S,u) => btn('wpick:lg',league(S,choose(S,u)).ko + ' ▾','on');
-const list = (tools,body) => '<div class="spx col">' + (tools ? '<div class="ln2">' + tools + '</div>' : '') + '<div class="sc pn">' + body + '</div></div>';
+const list = (tools,body) => '<div class="spx col">' + (tools ? '<div class="ln2 wr">' + tools + '</div>' : '') + '<div class="sc pn">' + body + '</div></div>';
 const header = (t,r = '') => '<div class="bh">' + t + '<span class="r">' + r + '</span></div>';
 const compIds = (S,k) => S.K.filter(l => k === 'lg' ? l.t === 'lg' : k === 'cup' ? l.t !== 'lg' : true);
 const actions = {
@@ -32,7 +32,7 @@ const actions = {
 function paginate(u,items) {
   u.offset = Math.min(u.offset || 0,Math.max(0,Math.ceil(items.length / 60) - 1));
   const start = u.offset * 60;
-  const tools = items.length <= 60 ? '' : btn('wnext:-1','이전','',!start) + btn('wnext:1','다음','',start + 60 >= items.length);
+  const tools = items.length <= 60 ? '' : '<span class="pgn">' + btn('wnext:-1','이전','',!start) + btn('wnext:1','다음','',start + 60 >= items.length) + '</span>';
   return [items.slice(start,start + 60),tools];
 }
 function world(n,i,view) {

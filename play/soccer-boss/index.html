@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"soccerboss","build":"e9b2df494c","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"soccerboss","build":"8168b4380e","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -67,6 +67,7 @@
   /* ── 오류 ── */
   window.addEventListener("error", function (e) {
     if (!e || (!e.message && !e.error)) return; /* 이미지·소리 못 불러옴(리소스 오류)은 브레드크럼으로만 */
+    if (window.__DGL_BOOT_RETRY) return; /* 스크립트를 못 받아 다시 받는 중 — 빠진 파일 때문에 난 연쇄 오류다. 끝내 못 받으면 boot-retry.js 가 한 건으로 알린다(더빙 파티 · t-261230-poqd) */
     report("error", e.message || (e.error && e.error.message), e.error && e.error.stack, e.filename, e.lineno, e.colno);
   });
   window.addEventListener("error", function (e) { var t = e && e.target; if (t && t !== window && (t.src || t.href)) crumb("못 불러옴 " + String(t.src || t.href).split("/").pop()); }, true);
@@ -404,6 +405,111 @@
     });
     if (window.Document) def(window.Document.prototype, 'getAnimations', function () { return this.documentElement ? this.documentElement.getAnimations({ subtree: true }) : []; });
   }
+  /* ResizeObserver(Chrome 64·iOS 13.4) — 옛 웹뷰는 첫 화면을 붙이다 «ResizeObserver is not defined» 로 죽어 로딩에서 안 넘어간다(두부 피하기 app.ts · t-261230-nya0).
+   * 0.1초마다(창 크기가 바뀌면 바로) 안쪽 크기를 재서 달라진 칸만 알린다 · 지켜보는 칸이 없으면 시계도 멈춘다.
+   * ★ 표준처럼 observe 뒤 첫 알림이 한 번 온다(크기 0 이면 안 온다) */
+  if (typeof window.ResizeObserver !== 'function') {
+    var watching = [], timer = 0;
+    var inner = function (el) {
+      var c = window.getComputedStyle(el), n = function (k) { return parseFloat(c[k]) || 0; };
+      var l = n('paddingLeft'), t = n('paddingTop'), w = el.clientWidth, h = el.clientHeight;
+      if (window.SVGElement && el instanceof window.SVGElement) { var b = el.getBoundingClientRect(); w = b.width; h = b.height; }
+      return { l: l, t: t, w: Math.max(0, w - l - n('paddingRight')), h: Math.max(0, h - t - n('paddingBottom')), bw: el.offsetWidth || w, bh: el.offsetHeight || h };
+    };
+    var look = function () {
+      watching.slice().forEach(function (ro) {
+        var out = [];
+        ro._w.forEach(function (r) {
+          var s = inner(r.el), w = r.border ? s.bw : s.w, h = r.border ? s.bh : s.h;
+          if (w === r.w && h === r.h) return;
+          r.w = w; r.h = h;
+          out.push({ target: r.el, contentRect: { x: s.l, y: s.t, left: s.l, top: s.t, width: s.w, height: s.h, right: s.l + s.w, bottom: s.t + s.h },
+            contentBoxSize: [{ inlineSize: s.w, blockSize: s.h }], borderBoxSize: [{ inlineSize: s.bw, blockSize: s.bh }] });
+        });
+        /* 하나가 던져도 나머지는 알린다 — 오류는 그대로 수집기로 */
+        if (out.length) try { ro._f.call(ro, out, ro); } catch (e) { setTimeout(function () { throw e; }); }
+      });
+    };
+    var clock = function () {
+      if (watching.length && !timer) { timer = setInterval(look, 100); window.addEventListener('resize', look); }
+      else if (!watching.length && timer) { clearInterval(timer); timer = 0; window.removeEventListener('resize', look); }
+    };
+    var RO = function (f) {
+      if (typeof f !== 'function') throw new TypeError('ResizeObserver: callback is not a function');
+      this._f = f; this._w = [];
+    };
+    RO.prototype.observe = function (el, o) {
+      this.unobserve(el);
+      this._w.push({ el: el, border: !!o && o.box === 'border-box', w: 0, h: 0 });
+      if (watching.indexOf(this) < 0) watching.push(this);
+      clock();
+    };
+    RO.prototype.unobserve = function (el) {
+      this._w = this._w.filter(function (r) { return r.el !== el; });
+      if (!this._w.length) this.disconnect();
+    };
+    RO.prototype.disconnect = function () {
+      var me = this; this._w = []; watching = watching.filter(function (r) { return r !== me; }); clock();
+    };
+    def(window, 'ResizeObserver', RO);
+  }
+})();
+</script>
+<script>/* 부팅 재시도 — 게임 스크립트를 네트워크 때문에 못 받으면 다시 받아 새로 연다. 굽는 도구가 site 판 head 의 오류 수집기 바로 뒤에 심는다(web/lib/inject.mjs).
+ * 왜: <script src> 를 수십 개 늘어놓은 게임은 연결이 한 번 끊기면 몇십 개만 빠진 채 나머지가 돌아 «UI is not defined» 로 죽고
+ *   플레이어는 멈춘 화면만 봤다(더빙 파티 웹 · 한 판에서 24개 실패 · t-261230-poqd). 브라우저는 실패한 스크립트를 다시 안 부른다.
+ * 하는 일: 못 받은 것을 다시 받아 본다(1·2·4초) → 받아지면 새로 연다(최대 2번) → 그래도 안 되면 안내 + «다시 시도»(인터넷이 돌아오면 저절로).
+ *   서버가 404 등으로 «없다»고 답하면 연결 문제가 아니다 — 건드리지 않고 오류로 알린다.
+ * 그동안의 연쇄 오류(__DGL_BOOT_RETRY)는 수집기가 안 센다. 코드가 나중에 붙인 스크립트(async)와 남의 도메인은 대상이 아니다.
+ * 시험 = node --test core/tools/web/shim/boot-retry.test.mjs */
+(function () {
+  if (window.__DGL_BOOT_RETRY_ON || !window.fetch) return;
+  window.__DGL_BOOT_RETRY_ON = 1;
+  var KEY = "dgl.bootRetry:" + location.pathname, MAX = 2, WAIT = window.__DGL_BOOT_WAIT || [1000, 2000, 4000];
+  var failed = [], started = false, busy = false, box = null;
+  function count(v) { try { if (v == null) return +sessionStorage.getItem(KEY) || 0; if (v) sessionStorage.setItem(KEY, v); else sessionStorage.removeItem(KEY); return v; } catch (e) { return MAX; } } /* 못 적으면 끝없이 새로 열 수 있다 — 저절로는 안 연다 */
+  function names() { return failed.slice(0, 5).map(function (u) { return u.split("?")[0].split("/").pop(); }).join(", ") + (failed.length > 5 ? " 외 " + (failed.length - 5) : ""); }
+  function report(m) { try { window.__DGL_CRASH && window.__DGL_CRASH.report(m, ""); } catch (e) { /* 게임을 막지 않는다 */ } }
+  function get(u) {
+    var c = window.AbortController ? new AbortController() : null, t = c && setTimeout(function () { c.abort(); }, 15000);
+    return fetch(u, { cache: "reload", signal: c ? c.signal : undefined }).then(function (r) { return r.blob().then(function () { clearTimeout(t); return r.ok; }); }, function (e) { clearTimeout(t); throw e; });
+  }
+  function reopen() { try { window.__DGL_CRASH && window.__DGL_CRASH.leaving(); } catch (e) { /* 그만 */ } location.reload(); }
+  function attempt(i, byHand) {
+    busy = true;
+    Promise.all(failed.map(get)).then(function (oks) {
+      if (oks.indexOf(false) >= 0) { window.__DGL_BOOT_RETRY = 0; busy = false; if (box) box.remove(); report("스크립트가 서버에 없음: " + names()); return; }
+      if (byHand) { count(0); reopen(); return; }
+      if (count() < MAX) { count(count() + 1); reopen(); return; }
+      ask();
+    }, function () {
+      if (byHand || i >= WAIT.length) ask(); else setTimeout(function () { attempt(i + 1); }, WAIT[i]);
+    });
+  }
+  function ask() {
+    busy = false;
+    if (box) { box.lastChild.disabled = false; box.lastChild.style.opacity = 1; return; }
+    report("스크립트를 끝내 못 받음: " + names());
+    var l = (navigator.language || "en").slice(0, 2);
+    var T = { ko: ["인터넷 연결이 끊겼어요", "다시 시도"], ja: ["インターネット接続が切れました", "再試行"] }[l] || ["Connection lost", "Try again"];
+    box = document.createElement("div"); box.id = "dgl-boot-retry"; box.setAttribute("role", "alert");
+    box.style.cssText = "position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#1b1b22;color:#fff;font:600 18px/1.4 system-ui,sans-serif;text-align:center";
+    var p = document.createElement("div"); p.textContent = T[0];
+    var b = document.createElement("button"); b.type = "button"; b.textContent = T[1];
+    b.style.cssText = "min-width:160px;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#ffd23f;color:#1b1b22;font:700 18px system-ui,sans-serif";
+    b.onclick = again; box.appendChild(p); box.appendChild(b); (document.body || document.documentElement).appendChild(box);
+  }
+  function again() { if (busy) return; box.lastChild.disabled = true; box.lastChild.style.opacity = .5; attempt(0, true); }
+  function start() { if (!started) { started = true; attempt(0); } }
+  window.addEventListener("error", function (e) {
+    var t = e && e.target;
+    if (!t || t.tagName !== "SCRIPT" || !t.src || t.async || t.src.indexOf(location.origin + "/") !== 0 || started) return;
+    window.__DGL_BOOT_RETRY = 1; failed.push(t.src);
+    /* 나머지 스크립트까지 받아 캐시에 넣은 뒤 시작한다 — 오래 끌리면 4초에 시작 */
+    if (failed.length === 1) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); setTimeout(start, 4000); }
+  }, true);
+  window.addEventListener("online", function () { if (box) again(); });
+  window.addEventListener("load", function () { if (!failed.length) count(0); });
 })();
 </script>
 <script id="dgl-posthog-cfg">/* DGL PostHog 층(GA 옆 두 번째 싱크) — 굽는 도구가 index.html <head> 앞쪽(오류 수집기 바로 뒤)에 심는다. SOT = core/docs/tracking-playbook.md «PostHog»
@@ -576,7 +682,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"soccerboss","build":"e9b2df494c","target":"site","links":{"web":"https://dumbgamelab.com/play/soccer-boss/"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"soccerboss","build":"8168b4380e","target":"site","links":{"web":"https://dumbgamelab.com/play/soccer-boss/"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1189,7 +1295,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"e9b2df494c","game":"soccerboss"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"8168b4380e","game":"soccerboss"};</script>
 <meta name="description" content="구단을 열한 번 뽑아 팀을 만들고 한 시즌을 치릅니다. 친구 이름을 넣으면 누가 골을 넣고 누가 무패를 깼는지 나옵니다. 설치도 가입도 없습니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="무패 도전 | 친구 이름으로 38경기 무패에 도전하는 축구 게임">
