@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>スマホのキャンプゲームは、いったい何をするゲームなのか</title>
+    <link>https://dumbgamelab.com/ja/blog/what-is-a-cozy-camping-game/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-is-a-cozy-camping-game/</guid>
+    <pubDate>Tue, 29 Dec 2026 15:00:00 GMT</pubDate>
+    <description>「キャンプ ゲーム」で検索すると、遊びの記事やSwitch・PCのゲームも一緒に出てきます。スマホでテントを張り、動物のお客さんを迎えるキャンプゲームは何をするジャンルなのか、選ぶときにどこを見ればいいのかを実際の画面でまとめました。</description>
+  </item>
+  <item>
     <title>臭すぎて、国会がカーテンを薬品に浸した</title>
     <link>https://dumbgamelab.com/ja/blog/great-stink-1858/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/great-stink-1858/</guid>
@@ -222,13 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/</guid>
     <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
     <description>スライムのゲームをUnityからGodotへ移行し、同じシナリオを両エンジンで走らせて比べました。画角が51.67と51.99でずれ、原因は移行先ではなく元の保存データにありました。</description>
-  </item>
-  <item>
-    <title>スマホのガソリンスタンド経営ゲーム3本を再開。留守中の売上、何時間分もらえる？</title>
-    <link>https://dumbgamelab.com/ja/blog/mobile-gas-station-games-compared/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/mobile-gas-station-games-compared/</guid>
-    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
-    <description>9時間21分ぶりに店を開いたら、金庫に入っていたのは4時間分の売上でした。</description>
   </item>
 </channel>
 </rss>
