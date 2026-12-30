@@ -26,7 +26,7 @@ reg('load', { full: 1, bk: () => { emit('back'); return 1; }, v: () => '<div cla
   after() { if (!G.ui.sv) store.list().then(L => { G.ui.sv = L; draw(); }); }, a: { lslot: loadSlot, dslot(k) { dlg('저장 지우기', '<p>이 저장을 지울까요? 되돌릴 수 없습니다.</p>', btn('close', '취소') + btn('dslot2:' + k, '지운다', 'd')); }, dslot2(k) { store.del(k).then(() => { G.ui.sv = null; G.last0 = null; close(); draw(); }); }, back() { G.ui.sv = null; G.stack = []; go('title'); } } });
 // ── 마법사 ────────────────────────────────────
 const steps = () => ({ career: ['감독', '구단', '설정'], ch: ['도전', '감독', '구단', '설정'], my: ['감독', '우리 구단', '자리', '설정'] }[wz().mode]);
-const field = (l, h) => '<label class="kv" style="align-items:center;min-height:5.6rem"><span>' + l + '</span><span>' + h + '</span></label>';
+const field = (l, h) => '<label class="kv" style="align-items:center;min-height:5.6rem"><span style="flex:none;white-space:nowrap">' + l + '</span><span>' + h + '</span></label>';
 const inp = (k, v, m) => '<input class="in1" data-i="wi:' + k + '" value="' + esc(v) + '" maxlength="' + (m || 12) + '" autocomplete="off">';
 const step = (l, k, t) => field(l, '<span class="stp">' + btn('ws:' + k + ',-1', ic('back')) + '<b style="min-width:12.4rem;font-size:1.6rem">' + t + '</b>' + btn('ws:' + k + ',1', '<i class="i i-back" style="transform:scaleX(-1)"></i>') + '</span>');
 const CHP = [[1, 3], [1, 2], [1, 4], [0, 4], [1, 0], [1, 1], [1, 5]].map(x => x[0] ? ['scene', x[1]] : ['place', x[1]]);
