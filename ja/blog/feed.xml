@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>生まれて数か月の鳥が、11日間一度も降りずに飛んだ</title>
+    <link>https://dumbgamelab.com/ja/blog/godwit-nonstop/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/godwit-nonstop/</guid>
+    <pubDate>Wed, 30 Dec 2026 15:00:00 GMT</pubDate>
+    <description>2022年、衛星発信機をつけた若いオオソリハシシギが、アラスカからタスマニアまで約13,560kmを11日と1時間、一度も降りずに飛び、鳥の無着陸移動の最長記録を作った。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/godwit-nonstop.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>スマホのキャンプゲームは、いったい何をするゲームなのか</title>
     <link>https://dumbgamelab.com/ja/blog/what-is-a-cozy-camping-game/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-is-a-cozy-camping-game/</guid>
@@ -222,13 +230,6 @@
     <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
     <description>ヤップ島では大きな石の輪をお金にし、取引しても石はたいてい動かさず持ち主だけが変わった。嵐で海に沈んだ石も失われていないとみんなで決め、その一家の財産のままだった。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/yap-stone-money-sunken.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>UnityからGodotへ移行したら画角が51.67と51.99に割れた</title>
-    <link>https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/godot-migration-diff-found-unity-was-wobbling/</guid>
-    <pubDate>Tue, 15 Dec 2026 15:00:00 GMT</pubDate>
-    <description>スライムのゲームをUnityからGodotへ移行し、同じシナリオを両エンジンで走らせて比べました。画角が51.67と51.99でずれ、原因は移行先ではなく元の保存データにありました。</description>
   </item>
 </channel>
 </rss>
