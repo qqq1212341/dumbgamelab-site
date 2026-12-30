@@ -66,7 +66,8 @@ const Scene = (() => {
     /* 램 적은 폰·메모리 경고 뒤엔 그림(입 여닫이)만 — 영상 디코더가 마이크와 겹치는 녹음실에서 OS 가 앱을 껐다(t-261225-09g7 · RAM 1.8GB).
      * 앞 화면에서 네이티브 크래시로 꺼졌던 폰(FELL)도 7일은 그림만 — 화웨이 Kirin 710 한 기종만 녹음실·홈에서 켠 지 3~16초에 꺼졌다(스택이 없어 영상 디코더 탓은 추정).
      * 손님 영상(sync)은 영상이 곧 장면이라 그대로 튼다 */
-    if ((LOW_MEM || FELL) && !cut.sync) {
+    if ((FELL || (cut.vid && !v ? lowMem() : LOW_MEM)) && !cut.sync) {
+      if (LOW_MEM && !film.saved && window.__DGL_CRASH && __DGL_CRASH.crumb) { film.saved = true; __DGL_CRASH.crumb("메모리 아낌"); }   // 다음 표본이 «아끼고도 꺼졌나»를 말해 준다
       if (FELL && !film.told && window.__DGL_CRASH && __DGL_CRASH.crumb) { film.told = true; __DGL_CRASH.crumb("장면 영상 끔"); }   // 이래도 꺼지면 다음 기록이 영상 탓이 아니라고 말해 준다
       if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); if (filmEl === v) filmEl = null; }
       return;

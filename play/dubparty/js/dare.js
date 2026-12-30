@@ -81,6 +81,8 @@ const Dare = (() => {
           if (UI.token() === here) { el.removeAttribute("aria-busy"); label.textContent = __t('다시 시도'); say(e); }
           return;
         }
+        /* 올리는 사이 뒤로 갔으면 공유창을 띄우지 않는다 — 떠난 뒤 결과 화면 위로 뒤늦게 떠서 앱을 가렸다(램 1.8GB 폰이 가려진 지 2초 뒤 메모리 부족 종료 · t-261230-olz2). 다시 누르면 바로 뜬다 */
+        if (UI.token() !== here) return;
         const how = await share(tk.dare, clip, tk, false);
         if (UI.token() !== here) return;
         el.removeAttribute("aria-busy"); label.textContent = __t('링크 보내기');
@@ -227,6 +229,7 @@ const Dare = (() => {
       voices.delete(d.code + "/" + j.at);
       track("dare_reply", { ok: 1, clip: clip.id, n: j.dare.voices.length, win: Math.round((g.tk.score || 0) * 100) > (d.voices[0] || {}).score ? 1 : 0 });
       const next = { ...g, d: j.dare, sent: true };
+      if (UI.token() !== here) return;   // 답장은 갔다 — 떠난 화면에서 공유창을 띄우지 않는다
       const how = await share(d.code, clip, g.tk, true);
       if (UI.token() !== here) return;
       board(next);

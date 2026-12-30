@@ -79,7 +79,7 @@ const Export = (() => {
     const failed = Fell.count() > 0;
     const still = () => !clip.my && (LOW_MEM || FELL || failed);
     // 지금 컷과 다음에 쓸 영상만 열어 디코더를 둘 이하로 유지한다.
-    const openFilm = (n) => films[n] ? null : new Promise((ok) => {
+    const openFilm = (n) => films[n] || (!clip.my && lowMem()) ? null : new Promise((ok) => {
       const v = document.createElement("video");
       v.muted = true; v.playsInline = true; v.preload = "auto";
       v.oncanplaythrough = () => ok(); v.onerror = () => { if (films[n] === v) delete films[n]; ok(); };
