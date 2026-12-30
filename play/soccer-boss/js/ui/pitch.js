@@ -37,7 +37,7 @@ const bound = (v,min,max) => Math.max(min,Math.min(max,v));
 const LX0 = 34, LX1 = 988, LY0 = 70, LY1 = 1464;
 const PW = 1024, PH = 1536, X = y => LX0 + y * (LX1 - LX0) / 68, Y = x => LY1 - x * (LY1 - LY0) / 105;
 // 선수 그림(assets/runner.webp): 가로 12칸(달리기 8·서기 1·차기 3) × 8방향 × 모습 4. 자홍 유니폼을 구단 색으로 바꿔 한 번만 굽는다.
-const C = 72, sheets = {};
+const C = 128, sheets = {};
 function sheet(color, look) {
   const k = color + look; if (sheets[k]) return sheets[k];
   if (!men.naturalWidth) return null;
@@ -64,12 +64,15 @@ export function paint(canvas, colors, a, b, k, zoom, soft) {
   let bx = X(far ? b.y : mix(a.y,b.y)), by = Y(far ? b.x : mix(a.x,b.x));
   if (soft && st.ball) { const e = 1 - Math.exp(-dt * 4); bx = st.ball[0] + (bx - st.ball[0]) * e; by = st.ball[1] + (by - st.ball[1]) * e; }
   st.ball = [bx,by];
-  const scale = zoom ? 1.65 : 1, sx = cw / PW, sy = Math.min(ch / PH, sx * 1.16), vw = PW / scale, vh = ch / sy / scale;
-  const cx = bound(bx,vw/2,PW-vw/2), cy = vh >= PH ? PH/2 : bound(by,vh/2,PH-vh/2);
+  const want = zoom ? 1.45 : 1; st.zoom = st.zoom ? st.zoom + (want - st.zoom) * (1 - Math.exp(-dt * 3)) : want; if (Math.abs(want - st.zoom) < .002) st.zoom = want;
+  const scale = st.zoom, sx = cw / PW, sy = Math.min(ch / PH, sx * 1.16), vw = PW / scale, vh = ch / sy / scale;
+  // 카메라는 공보다 한 박자 늦게 따라간다(긴 패스에 화면이 튀지 않게)
+  if (!st.cam) st.cam = [bx,by]; else { const e = 1 - Math.exp(-dt * 2.6); st.cam = [st.cam[0] + (bx-st.cam[0]) * e, st.cam[1] + (by-st.cam[1]) * e]; }
+  const cx = bound(st.cam[0],vw/2,PW-vw/2), cy = vh >= PH ? PH/2 : bound(st.cam[1],vh/2,PH-vh/2);
   c.setTransform(1,0,0,1,0,0); c.fillStyle = '#17582f'; c.fillRect(0,0,cw,ch); // shape-ok: 경기장 밖 잔디 바탕
   const T = (x,y) => [cw/2 + (x-cx)*sx*scale, ch/2 + (y-cy)*sy*scale], q0 = T(0,0), q1 = T(PW,PH);
   c.imageSmoothingQuality = 'high'; c.drawImage(field,q0[0],q0[1],q1[0]-q0[0],q1[1]-q0[1]);
-  const S = 122 * sx * (zoom ? 1.4 : 1), list = [];
+  const S = 132 * sx * (1 + (scale - 1) * .72), list = [];
   const add = (key,x,y,ang,color,look,own,name) => {
     let o = pose.get(key); if (!o) { o = { x, y, ph: Math.random()*8, dir: 0, kick: 0 }; pose.set(key,o); }
     let nx = x, ny = y; if (soft) { const dx = x-o.x, dy = y-o.y, d = Math.hypot(dx,dy), m = Math.min(d,Math.max(150,d*2.2)*dt); if (d > 0) { nx = o.x + dx/d*m; ny = o.y + dy/d*m; } }
@@ -91,9 +94,18 @@ export function paint(canvas, colors, a, b, k, zoom, soft) {
   let done = false;
   for (const m of list) {
     if (!done && m.o.y > by) { drawBall(); done = true; }
-    const g = sheet(m.color,m.look), [x,y] = T(m.o.x,m.o.y); if (g) c.drawImage(g,m.col*C,m.o.dir*C,C,C,x-S/2,y-S*.86,S,S);
+    const g = sheet(m.color,m.look), [x,y] = T(m.o.x,m.o.y); if (g) c.drawImage(g,m.col*C,m.o.dir*C,C,C,x-S/2,y-S*.82,S,S);
   }
   if (!done) drawBall();
-  const own = list.find(m => m.own);
-  if (own && !soft) { const [x,y] = T(own.o.x,own.o.y), f = Math.round(S*.27); c.font = '700 ' + f + 'px PT,sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.lineJoin='round'; c.lineWidth=f*.3; c.strokeStyle='#1d1a16'; c.fillStyle='#fffaee'; const t = Math.max(f, y-S*.95), hw = c.measureText(own.name).width/2+4, tx = bound(x,hw,cw-hw); c.strokeText(own.name,tx,t); c.fillText(own.name,tx,t); }
+  // 이름: 공 가진 선수는 이름표로 크게, 가까이 볼 때는 공 주변 세 명도 작게 붙인다. 이름끼리 겹치거나 공 가진 선수와 포개진 선수는 뺀다
+  if (soft) return; const own = list.find(m => m.own), boxes = [];
+  const tag = (m,f,plate) => {
+    const [x,y] = T(m.o.x,m.o.y); c.font = '700 ' + f + 'px PT,sans-serif'; const hw = c.measureText(m.name).width/2 + f*.42, tx = bound(x,hw,cw-hw), ty = plate ? Math.max(f*.8,y-S*.98) : y + S*.2, bx0 = [tx-hw,ty-f*.72,tx+hw,ty+f*.72];
+    if (x < 0 || x > cw || y < 0 || ty > ch-f || boxes.some(o => o[0] < bx0[2] && o[2] > bx0[0] && o[1] < bx0[3] && o[3] > bx0[1])) return; boxes.push(bx0);
+    c.textAlign='center'; c.textBaseline='middle'; c.lineJoin='round';
+    if (plate) { c.beginPath(); c.roundRect(bx0[0],bx0[1],hw*2,f*1.44,f*.3); c.fillStyle='#fffaee'; c.fill(); c.lineWidth=f*.13; c.strokeStyle='#1d1a16'; c.stroke(); c.fillStyle='#1d1a16'; c.fillText(m.name,tx,ty+f*.04); } // shape-ok: 이름표 바탕(글자 길이만큼 늘어난다)
+    else { c.lineWidth=f*.28; c.strokeStyle='rgba(20,30,20,.85)'; c.fillStyle='#fffaee'; c.strokeText(m.name,tx,ty); c.fillText(m.name,tx,ty); }
+  };
+  if (own) tag(own,Math.round(16*ratio),true);
+  if (scale > 1.2) list.filter(m => m.name && m !== own && !(own && Math.hypot(...T(m.o.x,m.o.y).map((v,i) => v - T(own.o.x,own.o.y)[i])) < S*.6)).sort((m,n) => Math.hypot(m.o.x-bx,m.o.y-by) - Math.hypot(n.o.x-bx,n.o.y-by)).slice(0,3).forEach(m => tag(m,Math.round(12.5*ratio),false));
 }

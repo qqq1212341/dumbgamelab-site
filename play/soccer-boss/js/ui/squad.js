@@ -3,7 +3,7 @@ import { G, reg, go, draw, dlg, menu, close, toast, esc, crest, face, flag, star
 import { offer, md } from './shop.js';
 import { SHOP } from '../config-shop.js';
 import { my, squad, level, autoPick, LINEKO, canPlay, league } from '../sim/world.js';
-import { full, age, apps, avgR, value, listName, posText, prof, rateAt, stars, bestRole } from '../sim/player.js';
+import { full, last, age, apps, avgR, value, listName, posText, prof, rateAt, stars, bestRole } from '../sim/player.js';
 import { coachView, staffOf } from '../sim/people.js';
 import { nextFx } from '../sim/day.js';
 import { eur, dfull, dstr } from '../sim/money.js';
@@ -51,7 +51,7 @@ function columns(S, k) {
       const i = position(p);
       return i < 20 ? '<span class="pos' + (i < 11 ? ' s' : '') + '">' + (i < 11 ? POS[T.sl[i][0]][0] : '교체' + (i - 10)) + '</span>' : '<span class="mu">–</span>';
     }],
-    ['선수', '1fr', listName, p => face(p) + '<span class="nm"><b>' + nameOf(p) + '</b><small>' + (marks(S, p) || posText(p) + ' · ' + age(p, S.day) + '세') + '</small></span>']
+    ['선수', '1fr', listName, p => face(p) + '<span class="nm"><b>' + esc(last(p) === p.n[1] ? p.n[1] : nameOf(p)) + '</b><small>' + (marks(S, p) || (position(p) > 10 ? posText(p).split(',')[0] + ' · ' : last(p) === p.n[1] ? esc(p.n[0]) + ' · ' : '') + age(p, S.day) + '세') + '</small></span>']
   ];
   const rating = ['평점', 5, p => avgR(p.s), p => apps(p.s) ? '<b>' + avgR(p.s).toFixed(1) + '</b>' : '–'];
   const stat = (n, key) => [n, 4, p => p.s[key]];

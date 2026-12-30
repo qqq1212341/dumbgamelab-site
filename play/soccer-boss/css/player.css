@@ -1,12 +1,12 @@
 /* 선수 정보와 협상 */
 .spx-card{width:11rem;position:relative;border:var(--bw) solid var(--ink);border-radius:.8rem;background:#c9b993;overflow:hidden;text-align:center;flex:none}
 .spx-card .fc{width:10rem;height:10rem;display:block;margin:0 auto}.spx-card>b{display:none}.spx-card .fl{display:none}.spx-card .cr{position:absolute;left:.3rem;top:.3rem;width:2.4rem;height:2.4rem;/* abs-ok: 카드 문장 */}
-.spx-card strong,.spx-card>div,.spx-card small{display:block;background:var(--card);padding:0 .3rem;font-size:1.3rem}
+.spx-card strong,.spx-card>div,.spx-card small{display:block;background:var(--card);padding:0 .3rem;font-size:1.45rem}
 .spx-top{background:var(--cc);border:var(--bw) solid var(--ink);border-radius:1rem;display:flex;align-items:flex-end;overflow:hidden;position:relative}
 .spx-top>.fc{width:15rem;height:15rem;margin:.6rem 0 0 .2rem}
 .spx-top>.grow{padding:1rem 1.2rem 1.1rem .6rem;font-size:1.45rem;align-self:center}
 .spx-top h2{font:400 2.7rem/1.15 BH,PT;margin:.2rem 0}
-.spx-lv{display:flex;flex-direction:column;margin-top:.6rem;align-items:flex-start;gap:.3rem}.spx-lv span:not(.st){background:var(--card);color:var(--ink);border-radius:.5rem;padding:0 .7rem;font-size:1.3rem;font-weight:700;display:inline-flex;align-items:center;gap:.4rem}
+.spx-lv{display:flex;flex-direction:column;margin-top:.6rem;align-items:flex-start;gap:.3rem}.spx-lv span:not(.st){background:var(--card);color:var(--ink);border-radius:.5rem;padding:0 .7rem;font-size:1.45rem;font-weight:700;display:inline-flex;align-items:center;gap:.4rem}
 .spx-top em{position:absolute;right:.8rem;top:.8rem;background:var(--must);color:var(--ink);border:1px solid var(--ink);font:700 1.25rem/2rem PT;border-radius:.4rem;padding:0 .7rem;/* abs-ok: 핵심 딱지 *//* shape-ok: 글자 길이대로 늘어나는 딱지 */}
 .spx-over{display:flex;flex-direction:column;gap:1rem}
 .spx-profile{display:flex;flex-direction:column;gap:1rem}

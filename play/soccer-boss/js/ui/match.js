@@ -241,7 +241,7 @@ function update(D) {
   set('#md-style',styles[plans(D).t.men]+(D.pending?' · 예약':''));
   set('#md-sub',(5-team(D).used)+'장');
   const pause=$('.md-live .pz'); if (pause && pause.dataset.flag!==String(D.paused)) { pause.innerHTML=pauseLabel(D); pause.dataset.flag=String(D.paused); }
-  if (!D.page) paint($('.md-live canvas'),D.colors,fast?null:D.prev,frame,D.paused || D.fast || D.goal ? 1 : Math.min(1,D.elapsed/DT),D.cam,fast);
+  if (!D.page) paint($('.md-live canvas'),D.colors,fast?null:D.prev,frame,D.paused || D.fast || D.goal ? 1 : Math.min(1,D.elapsed/DT),!D.paused&&!fast,fast);
   const goal=$('#md-goal');
   if (goal && D.goal && !D.page && !goal.children.length) goal.innerHTML='<div class="goalc" style="--cc:'+D.colors[D.goal.tm]+';color:'+ink(D.colors[D.goal.tm])+'">'+(D.goal.tm===D.me?'<div class="gpic">'+pic('scene',0)+'</div>':crest(D.clubs[D.goal.tm],'bigc'))+'<b>골!</b><span>'+D.goal.m+'분 '+esc(D.goal.n)+'</span></div>';
   if (goal && (!D.goal || D.page) && goal.children.length) goal.innerHTML='';
