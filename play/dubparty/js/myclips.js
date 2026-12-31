@@ -6,8 +6,9 @@
  * 게임 쪽 모양 = CLIPS 의 클립과 같다(my:true · 컷 하나 · cut.vid 는 영상 이름 · cut.from = 원본에서 시작하는 초 · cut.sync = 소리와 맞춘다). */
 const MyClips = (() => {
   const BUILD_IOS = 18;     // iOS 는 «비디오 찍기»에 카메라 문구가 든 빌드부터 — 없는 빌드에서 누르면 앱이 죽는다(app/scripts/configure-mic.cjs)
+  const BUILD_ANDROID = 24; // 안드 «지금 찍기»는 카메라 앱 질의(<queries>)가 든 빌드부터 — 없는 빌드는 Capacitor 가 말없이 선택기로 넘긴다
   const FADE = 0.012, BGM = 0.1;
-  let list = [], dbp = null, opened = null, able = true;
+  let list = [], dbp = null, opened = null, able = true, camera = false;
 
   function db() {
     if (!dbp) dbp = new Promise((ok, no) => {
@@ -29,8 +30,10 @@ const MyClips = (() => {
     list.forEach(stills);
     try {
       const C = window.Capacitor;
-      if (C && C.getPlatform && C.getPlatform() === "ios") able = +(await C.Plugins.App.getInfo()).build >= BUILD_IOS;
-    } catch (e) { able = false; }
+      const on = C && C.getPlatform ? C.getPlatform() : "web";
+      if (on === "ios") able = +(await C.Plugins.App.getInfo()).build >= BUILD_IOS;
+      else camera = on === "android" ? +(await C.Plugins.App.getInfo()).build >= BUILD_ANDROID : /Android/i.test(navigator.userAgent);
+    } catch (e) { const c = window.Capacitor; if (c && c.getPlatform && c.getPlatform() === "ios") able = false; }
   }
   /** 대표 그림을 그림 이름으로 읽히게 — IMG(이름) 이 그대로 통한다 */
   function stills(m) { m.stills.forEach((s, i) => { LOCAL_MEDIA[`${m.id}-${i}`] = s.src; }); }
@@ -138,7 +141,7 @@ const MyClips = (() => {
     b.getChannelData(0).set(part);
     return b;
   }
-  return { load, open, guest, create, put, remove, get, guide, clipOf, bed, sound, hold, able: () => able, get list() { return list; } };
+  return { load, open, guest, create, put, remove, get, guide, clipOf, bed, sound, hold, able: () => able, camera: () => camera, get list() { return list; } };
 })();
 
 /** 번호로 클립 찾기 — 우리 장면 먼저, 없으면 내 장면 */

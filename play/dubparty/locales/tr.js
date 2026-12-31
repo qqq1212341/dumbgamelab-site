@@ -671,6 +671,7 @@ window.__DGL_STRINGS = {
 "배역 {0}":"Rol {0}",
 "비워도 돼요":"Boş kalabilir",
 "영상 고르기":"Video seç",
+"지금 찍기":"Video çek",
 "이 영상은 열 수 없어요. 다른 영상을 골라 주세요":"Bu video açılamıyor. Başka bir video seç",
 "장면 담는 중":"Sahne hazırlanıyor",
 "장면 이름":"Sahne adı",

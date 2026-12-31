@@ -671,6 +671,7 @@ window.__DGL_STRINGS = {
 "배역 {0}":"Papel {0}",
 "비워도 돼요":"Opcional",
 "영상 고르기":"Escolher vídeo",
+"지금 찍기":"Gravar vídeo",
 "이 영상은 열 수 없어요. 다른 영상을 골라 주세요":"Não foi possível abrir este vídeo. Escolha outro",
 "장면 담는 중":"Preparando a cena",
 "장면 이름":"Nome da cena",

@@ -472,6 +472,7 @@ window.__DGL_STRINGS = {
 "연차 사유":"Motivo del día libre",
 "연차에도 사유가 필요해요?":"¿Hasta para las vacaciones hay que dar un motivo?",
 "영상 고르기":"Elegir video",
+"지금 찍기":"Grabar video",
 "영상 저장":"Guardar video",
 "영상을 못 만들었어요. 다시 눌러 주세요":"No se pudo crear el video. Toca de nuevo.",
 "옆집 대소동 팩":"Pack Caos entre vecinos",

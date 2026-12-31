@@ -9,7 +9,7 @@ const Maker = (() => {
   const track = (n, p) => funnelTrack("myclip_" + n, p);
   const $ = (s) => UI.root().querySelector(s);
   const muted = () => !!(window.DGL_AUDIO && DGL_AUDIO.muted(false));
-  let M = null, input = null, leave = null, picks = 0, wake = null;
+  let M = null, input = null, leave = null, picks = 0, wake = null, how = null;   // how = «지금 찍기»로 들어온 영상이면 camera
 
   const btn = (act, text, color, icon = "", extra = "") => `<button class="btn btn-${color}" data-act="${act}" ${extra}>${icon ? UI.icon(icon) : ""}<span>${UI.esc(text)}</span></button>`;
   const view = (inner = "") => `<div class="my-view gm-panel"><div class="my-screen" id="myScreen"></div>${inner}</div>`;
@@ -58,8 +58,8 @@ const Maker = (() => {
         <div class="my-track" id="track"></div>
         <p class="my-step" id="demoStep"></p>
       </div>
-      <footer class="foot">${btn("back", __t("뒤로"), "ghost")}${btn("choose", __t("영상 고르기"), "gold", "next")}</footer>`, {
-      back: () => quit(), choose: () => { rest(); choose(place); },
+      <footer class="foot">${btn("back", __t("뒤로"), "ghost")}${MyClips.camera() ? btn("shoot", __t("지금 찍기"), "blue") : ""}${btn("choose", __t("영상 고르기"), "gold", MyClips.camera() ? "" : "next")}</footer>`, {
+      back: () => quit(), choose: () => { rest(); choose(place); }, shoot: () => { rest(); choose(place, true); },
       onLeave: () => { dead = true; wake = null; rest(); if (off) off(); },
     });
     const rest = () => { held = true; clearTimeout(timer); Scene.stop(); };
@@ -86,16 +86,18 @@ const Maker = (() => {
       .then((v) => { voices = v; if (!held) pass(false); });
   }
 
-  /** 선택기는 누른 손길 안에서 바로 연다 */
-  function choose(place) {
+  /** 선택기는 누른 손길 안에서 바로 연다 · shoot = 선택기 대신 카메라(안드 input capture) */
+  function choose(place, shoot = false) {
     if (!input) {
       input = document.createElement("input");
       input.type = "file"; input.accept = "video/*"; input.hidden = true; input.id = "myFile";
       input.addEventListener("change", () => { const f = input.files[0]; input.value = ""; if (f) take(f); });
-      input.addEventListener("cancel", () => { track("pick", { result: "cancel" }); if (wake) wake(); });
+      input.addEventListener("cancel", () => { track("pick", { result: "cancel", how }); if (wake) wake(); });
       document.body.append(input);
     }
-    track("start", { place });
+    how = shoot ? "camera" : "file";
+    if (shoot) input.setAttribute("capture", "environment"); else input.removeAttribute("capture");
+    track("start", { place, how });
     input.click();
   }
 
@@ -107,10 +109,10 @@ const Maker = (() => {
     const info = await MyMedia.probe(v);
     if (turn !== picks || UI.root().dataset.screen !== screen || !info) {   // 화면 번호로 재면 홈이 혼자 다시 그려질 때 고른 영상을 버린다
       v.removeAttribute("src"); URL.revokeObjectURL(url);
-      if (!info) { track("pick", { result: "fail", reason: "open" }); UI.toast(__t("이 영상은 열 수 없어요. 다른 영상을 골라 주세요")); if (wake) wake(); }
+      if (!info) { track("pick", { result: "fail", reason: "open", how }); UI.toast(__t("이 영상은 열 수 없어요. 다른 영상을 골라 주세요")); if (wake) wake(); }
       return;
     }
-    track("pick", { result: "ok" });
+    track("pick", { result: "ok", how });
     drop();
     M = { file, raw, url, v, ...info, from: 0, len: Math.min(MAX, info.dur), lines: [], media: null, meta: null };
     cut(info.dur <= MAX + 0.5);   // 다 쓸 만큼 짧으면 자를 것이 없다

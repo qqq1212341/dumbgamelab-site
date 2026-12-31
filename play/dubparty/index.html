@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dubparty","build":"fed2ed8d9e","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dubparty","build":"0184c1dfb1","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -402,9 +402,37 @@
     var live = function (el) {
       return el.__dglAnims = (el.__dglAnims || []).filter(function (r) { var s = r.a.playState; return s !== 'idle' && (s !== 'finished' || r.keep); });
     };
+    /* 같은 웹뷰(Chrome 84 미만)는 첫·끝 칸에 빠진 속성이 있으면 animate() 가 «Partial keyframes are not supported.» 로 던진다
+     * (정리왕 t-261211-yrbm · 두부 피하기 셰프 판 t-261231-w715). 표준은 빠진 값을 지금 모습으로 읽는다 → 지금 계산된 값을 담은 칸을 0·1 자리에 더한다 */
+    var META = { offset: 1, easing: 1, composite: 1 };
+    var whole = function (el, frames) {
+      if (!frames || typeof frames !== 'object') return frames;
+      var cs = null, now = function (k) { cs = cs || window.getComputedStyle(el); return k.indexOf('--') === 0 ? cs.getPropertyValue(k) : cs[k]; };
+      var copy = function (o) { var r = {}; for (var k in o) r[k] = o[k]; return r; };
+      if (!Array.isArray(frames)) { /* { opacity: 0 } · { opacity: [0] } = 끝값만 준 꼴 */
+        var one = copy(frames);
+        for (var p in one) if (!META[p]) { var v = Array.isArray(one[p]) ? one[p] : [one[p]], from = v.length === 1 ? now(p) : null; if (from) one[p] = [from, v[0]]; }
+        return one;
+      }
+      if (!frames.length) return frames;
+      var out = frames.map(copy), last = out.length - 1, head = {}, tail = {}, addHead = false, addTail = false;
+      if (out[last].offset == null) out[last].offset = 1;
+      if (last && out[0].offset == null) out[0].offset = 0;
+      var has = function (k, at) { return out.some(function (f) { return f.offset === at && f[k] != null; }); };
+      out.forEach(function (f) {
+        for (var k in f) {
+          if (META[k] || f[k] == null) continue;
+          if (!has(k, 0) && !(k in head)) { head[k] = now(k); if (head[k]) addHead = true; else delete head[k]; }
+          if (!has(k, 1) && !(k in tail)) { tail[k] = now(k); if (tail[k]) addTail = true; else delete tail[k]; }
+        }
+      });
+      if (addHead) { head.offset = 0; out.unshift(head); }
+      if (addTail) { tail.offset = 1; out.push(tail); }
+      return addHead || addTail ? out : frames;
+    };
     var animate = EP.animate;
     if (animate) EP.animate = function (frames, opt) {
-      var a = animate.apply(this, arguments), fill = opt && opt.fill;
+      var a = animate.call(this, whole(this, frames), opt), fill = opt && opt.fill;
       live(this).push({ a: a, keep: fill === 'forwards' || fill === 'both' });
       return a;
     };
@@ -416,6 +444,56 @@
     });
     if (window.Document) def(window.Document.prototype, 'getAnimations', function () { return this.documentElement ? this.documentElement.getAnimations({ subtree: true }) : []; });
   }
+  /* AbortController(Chrome 66·iOS 11.3) — 옛 웹뷰는 첫 원음을 받다 «AbortController is not defined» 로 첫 화면이 안 뜬다(더빙 파티 audio.js · t-261231-j0mv).
+   * 그런 판은 fetch 도 signal 을 모르니 같이 감싼다 — 끊으면 답 기다림과 본문 읽기를 AbortError 로 놓는다(통신 자체는 못 끊고 결과만 버린다).
+   * AbortSignal.timeout(Chrome 103·iOS 16)은 진짜 AbortController 가 있는 판에도 없을 수 있어 따로 채운다 */
+  if (typeof window.AbortController !== 'function') {
+    var abortError = function () { var e = new Error('The operation was aborted.'); e.name = 'AbortError'; return e; };
+    var Sig = function () { this.aborted = false; this.reason = undefined; this.onabort = null; this._l = []; };
+    Sig.prototype.addEventListener = function (t, f, o) {
+      if (t === 'abort' && f && !this._l.some(function (r) { return r.f === f; })) this._l.push({ f: f, once: !!o && o.once === true });
+    };
+    Sig.prototype.removeEventListener = function (t, f) { if (t === 'abort') this._l = this._l.filter(function (r) { return r.f !== f; }); };
+    Sig.prototype.dispatchEvent = function (e) {
+      var me = this, call = function (f) { try { if (typeof f === 'function') f.call(me, e); else f.handleEvent(e); } catch (x) { setTimeout(function () { throw x; }); } };
+      if (e.type !== 'abort') return true;
+      if (me.onabort) call(me.onabort);
+      me._l.slice().forEach(function (r) { if (r.once) me.removeEventListener('abort', r.f); call(r.f); });
+      return true;
+    };
+    Sig.prototype.throwIfAborted = function () { if (this.aborted) throw this.reason; };
+    var AC = function () { this.signal = new Sig(); };
+    AC.prototype.abort = function (why) {
+      var s = this.signal; if (s.aborted) return;
+      s.aborted = true; s.reason = why === undefined ? abortError() : why;
+      s.dispatchEvent({ type: 'abort', target: s, currentTarget: s });
+    };
+    def(window, 'AbortSignal', Sig); def(window, 'AbortController', AC);
+    var until = function (s, p) {
+      return new Promise(function (ok, no) {
+        var stop = function () { no(s.reason); };
+        if (s.aborted) { p.catch(function () {}); return stop(); }
+        s.addEventListener('abort', stop);
+        p.then(function (v) { s.removeEventListener('abort', stop); ok(v); }, function (e) { s.removeEventListener('abort', stop); no(e); });
+      });
+    };
+    var rawFetch = window.fetch;
+    if (rawFetch) window.fetch = function (u, o) {
+      var s = o && o.signal;
+      if (!(s instanceof Sig)) return rawFetch.apply(window, arguments);
+      if (s.aborted) return Promise.reject(s.reason);
+      var bare = {}; Object.keys(o).forEach(function (k) { if (k !== 'signal') bare[k] = o[k]; });   // 진짜 fetch 가 우리 신호를 보면 «Failed to convert value to 'AbortSignal'» 로 거절할 수 있다
+      return until(s, rawFetch.call(window, u, bare)).then(function (r) {
+        ['arrayBuffer', 'blob', 'formData', 'json', 'text'].forEach(function (k) { var f = r[k]; if (f) Object.defineProperty(r, k, { configurable: true, writable: true, value: function () { return until(s, f.call(r)); } }); });
+        return r;
+      });
+    };
+  }
+  if (window.AbortSignal) def(window.AbortSignal, 'timeout', function (ms) {
+    var c = new window.AbortController();
+    setTimeout(function () { var e = new Error('signal timed out'); e.name = 'TimeoutError'; c.abort(e); }, ms);
+    return c.signal;
+  });
   /* ResizeObserver(Chrome 64·iOS 13.4) — 옛 웹뷰는 첫 화면을 붙이다 «ResizeObserver is not defined» 로 죽어 로딩에서 안 넘어간다(두부 피하기 app.ts · t-261230-nya0).
    * 0.1초마다(창 크기가 바뀌면 바로) 안쪽 크기를 재서 달라진 칸만 알린다 · 지켜보는 칸이 없으면 시계도 멈춘다.
    * ★ 표준처럼 observe 뒤 첫 알림이 한 번 온다(크기 0 이면 안 온다) */
@@ -693,7 +771,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"dubparty","build":"fed2ed8d9e","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.dubparty","ios":"https://apps.apple.com/app/id6845386659"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"dubparty","build":"0184c1dfb1","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.dubparty","ios":"https://apps.apple.com/app/id6845386659"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1306,7 +1384,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"fed2ed8d9e","game":"dubparty"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"0184c1dfb1","game":"dubparty"};</script>
 <meta name="description" content="Dubbing game: friends record lines without hearing each other, then laugh!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dubbing Party: Voice Acting">

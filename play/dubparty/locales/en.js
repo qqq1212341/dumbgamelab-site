@@ -671,6 +671,7 @@ window.__DGL_STRINGS = {
 "배역 {0}":"Role {0}",
 "비워도 돼요":"Optional",
 "영상 고르기":"Pick a video",
+"지금 찍기":"Record video",
 "이 영상은 열 수 없어요. 다른 영상을 골라 주세요":"Couldn't open this video. Please choose another",
 "장면 담는 중":"Preparing your scene",
 "장면 이름":"Scene name",

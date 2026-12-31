@@ -93,6 +93,9 @@
 .gm .my-pair .btn { min-width: 0; font-size: 18px; padding-inline: 6px; }
 .gm .my-drop { justify-self: center; }
 .gm[data-screen^="my-"] .foot .btn { min-width: 0; padding-inline: 10px; font-size: clamp(16px, 5vw, 21px); }
+/* 단추 셋(뒤로·지금 찍기·영상 고르기) — 뒤로는 제 글자만큼, 남는 폭을 둘이 나눈다 */
+.gm[data-screen="my-intro"] .foot:has([data-act="shoot"]) [data-act="back"] { flex: 0 0 auto; }
+.gm[data-screen="my-intro"] .foot:has([data-act="shoot"]) .btn { gap: 4px; padding-inline: 8px; font-size: clamp(14px, 4.4vw, 19px); line-height: 1.15; word-break: keep-all; }
 
 :lang(ja) .gm[data-screen^="my-"] .foot .btn { font-size: 15px; }
 
