@@ -2,7 +2,7 @@
 <html lang="ko" data-feedback="menu">
 <head>
   <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"onelife","build":"9c292cd320","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"onelife","build":"699c942fdd","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -84,8 +84,8 @@
   window.addEventListener("load", function () { if (run.cut) { run.cut = 0; store(run); } });
   window.addEventListener("unhandledrejection", function (e) {
     var r = e && e.reason;
-    /* 화면 전환 애니메이션이 취소된 것뿐 — 페이지는 그대로 넘어간다. 게임이 삼켜도 수집기가 <head> 맨 앞이라 먼저 받는다 → 여기서 거른다(합사주 · t-261223-jz3u) */
-    if (r && /^(Abort|InvalidState)Error$/.test(r.name) && /^(Transition was (skipped|aborted because of invalid state)|Skipping view transition because )/.test(r.message)) return;
+    /* 화면 전환 애니메이션이 취소된 것뿐 — 페이지는 그대로 넘어간다. 게임이 삼켜도 수집기가 <head> 맨 앞이라 먼저 받는다 → 여기서 거른다(합사주 · t-261223-jz3u · 다음 화면이 4초 안에 안 떠 애니메이션만 포기한 TimeoutError 도 t-261231-lahq) */
+    if (r && /^(Abort|InvalidState|Timeout)Error$/.test(r.name) && /^(Transition was (skipped|aborted because of (invalid state|timeout in DOM update))|Skipping view transition because )/.test(r.message)) return;
     /* 배포 뒤 옛 묶음 — 페이지가 이미 새 판으로 새로 여는 중이면(HapSaju stale-chunk.inline.js) 고쳐지는 중이라 안 센다 · 새로 열고도 또 못 부르면 그대로 온다(t-261226-qszh) */
     if (window.__DGL_STALE_RELOAD && /dynamically imported module|Importing a module script failed|Unable to preload CSS/i.test(String(r && r.message || r))) return;
     report("promise", (r && (r.message || r)) || "unhandled rejection", r && r.stack, "", 0, 0);
@@ -693,7 +693,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"onelife","build":"9c292cd320","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.onelife","ios":"https://apps.apple.com/app/id6825928024","web":"https://dumbgamelab.com/play/one-life/"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"onelife","build":"699c942fdd","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.onelife","ios":"https://apps.apple.com/app/id6825928024","web":"https://dumbgamelab.com/play/one-life/"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1306,7 +1306,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"9c292cd320","game":"onelife"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"699c942fdd","game":"onelife"};</script>
 <meta name="description" content="80억 명 중 어디에 태어날지는 고를 수 없다. 나라·집안·성별이 실제 확률로 정해지고, 한 해 한 줄씩 인생이 흘러간다. · Where you're born out of 8 billion is not up to you. Your country, family and odds are drawn from real numbers, and your life unfolds one line a year.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="한 번뿐인 인생 · One Life">
