@@ -122,7 +122,7 @@ Object.assign(Screens, {
         if (UI.token() !== here) return;
         cover = document.createElement("canvas"); cover.width = cv.width; cover.height = cv.height;
         cover.getContext("2d").drawImage(cv, 0, 0);
-        document.querySelector('.gm[data-screen="save"] .marquee')?.remove();
+        const marquee = document.querySelector('.gm[data-screen="save"] .marquee'); if (marquee) marquee.remove();
         reel.hidden = false; reel.replaceChildren(cv);
       };
       funnelTrack("result_bake", { step: "start", kind, how });

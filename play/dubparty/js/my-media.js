@@ -121,13 +121,15 @@ const MyMedia = (() => {
   /** 고른 구간 → 저장할 것 { video, type, from, pcm, rate } · 실패 null. raw = grab 의 약속 */
   async function prep({ file, raw, url, watched, from, len, dur, alive, onProgress }) {
     const bytes = await raw, type = file.type || "video/mp4", src = bytes ? new Blob([bytes], { type }) : file;
-    let heard = hasSound(watched) === false ? { pcm: null, rate: 48000 } : await MyMp4.sound(src, from, len);
+    /* 파일 읽기가 막힌 폰(NotReadableError)이라도 화면엔 돌고 있다 — 못 읽으면 고른 구간을 한 번 돌려 담는다 */
+    const readable = !!bytes || await file.slice(0, 16).arrayBuffer().then(() => true, () => false);
+    let heard = hasSound(watched) === false ? { pcm: null, rate: 48000 } : await MyMp4.sound(src, from, len).catch(() => null);
     if (!heard && bytes && dur <= LONG && alive()) {
       const all = await AudioKit.decodeBlob(src);
       if (all) heard = { pcm: mono(all, from, len), rate: all.sampleRate };
     }
     if (!alive()) return null;
-    const keep = bytes || (heard && file.size <= HOLD ? file : null);   // 소리를 꺼냈다 = 읽히는 파일이다
+    const keep = bytes || (readable && heard && file.size <= HOLD ? file : null);   // 소리를 꺼냈다 = 읽히는 파일이다
     if (keep && heard) return box(keep, type, from, heard.pcm, heard.rate);
     const shot = await shoot({ url, from, len, pic: !keep, alive, onProgress });
     if (!alive()) return null;
@@ -136,7 +138,7 @@ const MyMedia = (() => {
   }
   /** 공개용으로 작게 굽는다 — 긴 변 960 · mp4 만(서버가 그것만 받는다) · 대사 글·더빙 없이 영상과 원래 소리만. 못 구우면 null */
   async function pack(clip, { alive, onProgress }) {   // 소리 64kbps 는 AAC 녹화기가 오류로 멈춘다(12-23 실측) — 96 밑으로 내리지 않는다
-    const type = ["video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4"].find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+    const type = ["video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4"].find((m) => window.MediaRecorder && !Export.badMp4() && MediaRecorder.isTypeSupported(m));
     const v = player(LOCAL_MEDIA["v:" + clip.id]), from = clip.cuts[0].from, c = AudioKit.ac(), dest = c.createMediaStreamDestination();
     let src = null;
     try {

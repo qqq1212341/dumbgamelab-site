@@ -29,8 +29,14 @@ const Export = (() => {
     return { count, mark: (on) => { count(); const { n, at } = read(); write(n ? { on, n, at } : { on }); } };
   })();
 
+  /* mp4 녹화가 갓 들어간 안드로이드 웹뷰(126~132)는 mp4 로 안 굽는다 — 126 이 첫 판이고, 그 판 폰(레드미 12 · 126.0.6478)은 굽기 두 번이 다 웹뷰째 꺼졌다(159 는 88번 중 82번 끝까지).
+   * 실제 폰에서 mp4 저장이 끝난 가장 낮은 판이 133(에뮬레이터)·138(폰)이라 그 밑은 못 믿는다(t-261227-qiou · 2026-12-31 실측) */
+  function badMp4() {
+    const m = /Android.*Chrome\/(\d+)/.exec(navigator.userAgent);
+    return !!m && +m[1] >= 126 && +m[1] < 133;
+  }
   function mime() {
-    if (Fell.count() >= 2) for (const m of ["video/webm;codecs=vp8,opus", "video/webm"]) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+    if (badMp4() || Fell.count() >= 2) for (const m of ["video/webm;codecs=vp8,opus", "video/webm"]) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
     for (const m of ["video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"]) {
       if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
     }
@@ -59,7 +65,7 @@ const Export = (() => {
 
   /** 굽기 → Blob. party = 구울 판(보내기를 누른 순간의 판) · watermark = 장면 위 로고 · card = 끝 카드 · onProgress(0~1) · onCanvas(그리는 캔버스 · 영상 초) = 굽는 화면에 세운다 */
   async function render(job) {
-    const hide = () => { if (document.hidden) Fell.mark(0); };
+    const hide = () => Fell.mark(document.hidden ? 0 : 1);   // 돌아오면 다시 세운다 — 내렸다 돌아온 굽기에서 죽은 것을 못 세어 다음 굽기가 또 무거운 길로 갔다
     Fell.mark(document.hidden ? 0 : 1);
     document.addEventListener("visibilitychange", hide);
     let release = () => {};
@@ -361,5 +367,5 @@ const Export = (() => {
     try { return !!(navigator.canShare && navigator.canShare({ files: [new File([blob], "a.mp4", { type: blob.type })] })); } catch (e) { return false; }
   }
 
-  return { supported, mime, render, keep, deliver, needsTap, paid, pay };
+  return { supported, mime, badMp4, render, keep, deliver, needsTap, paid, pay };
 })();
