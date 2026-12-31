@@ -7,6 +7,13 @@
   <description>韓國日常場所、療癒放置經營遊戲，以及首爾小型遊戲工作室的紀錄。</description>
   <language>zh-TW</language>
   <item>
+    <title>史萊姆 ASMR 為什麼療癒？</title>
+    <link>https://dumbgamelab.com/zh-Hant/blog/why-slime-asmr-feels-good/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/why-slime-asmr-feels-good/</guid>
+    <pubDate>Wed, 30 Dec 2026 15:00:00 GMT</pubDate>
+    <description>把史萊姆 ASMR 讓人舒服的原因拆成按壓、拉伸和聲音來看。整理 2015 年 475 人問卷與 2018 年心跳實驗實際查到哪裡，也收錄研究者「史萊姆可能不算 ASMR」的說法。</description>
+  </item>
+  <item>
     <title>手機上的露營遊戲，到底在玩什麼？</title>
     <link>https://dumbgamelab.com/zh-Hant/blog/what-is-a-cozy-camping-game/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/what-is-a-cozy-camping-game/</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/games-like-keyboard-asmr-tower-mobile/</guid>
     <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
     <description>把8款鍵盤塔類型的Android遊戲和我們自家的瓦普塔裝進工作手機開啟。比較第一個畫面、斷網能不能開，還有是不是真的在爬塔。</description>
-  </item>
-  <item>
-    <title>新增玩家差不多，廣告收益卻差了7倍的原因</title>
-    <link>https://dumbgamelab.com/zh-Hant/blog/same-users-7x-ad-revenue/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/zh-Hant/blog/same-users-7x-ad-revenue/</guid>
-    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
-    <description>兩款手遊28天的新增玩家分別是2,353人和2,902人，數字很接近，廣告收益卻是 $41.6 對 $6.1。次日留存(D1)29%對8.6%的差距出在哪裡，一位獨立開發者用數字寫下來。</description>
   </item>
 </channel>
 </rss>

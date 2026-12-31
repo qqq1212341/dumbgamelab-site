@@ -7,6 +7,13 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>スライムASMRはなぜ落ち着くのか</title>
+    <link>https://dumbgamelab.com/ja/blog/why-slime-asmr-feels-good/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/why-slime-asmr-feels-good/</guid>
+    <pubDate>Wed, 30 Dec 2026 15:00:00 GMT</pubDate>
+    <description>スライムASMRが気持ちいい理由を、押す・伸ばす・音に分けて調べました。2015年の475人アンケートと2018年の心拍実験が実際に確かめた範囲、スライムはASMRではないかもしれないという研究者の話までまとめています。</description>
+  </item>
+  <item>
     <title>生まれて数か月の鳥が、11日間一度も降りずに飛んだ</title>
     <link>https://dumbgamelab.com/ja/blog/godwit-nonstop/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/godwit-nonstop/</guid>
@@ -222,14 +229,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-is-an-obby-game/</guid>
     <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
     <description>オビー（obby）は足場を飛び移りながら障害物を越えるゲームです。落ちたらチェックポイントに戻るコースもあれば、着地した場所から登り直すタワーもあります。</description>
-  </item>
-  <item>
-    <title>海の底で誰も見ていない石が、一家の財産だった</title>
-    <link>https://dumbgamelab.com/ja/blog/yap-stone-money-sunken/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/yap-stone-money-sunken/</guid>
-    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
-    <description>ヤップ島では大きな石の輪をお金にし、取引しても石はたいてい動かさず持ち主だけが変わった。嵐で海に沈んだ石も失われていないとみんなで決め、その一家の財産のままだった。</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/yap-stone-money-sunken.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
