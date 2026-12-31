@@ -1,0 +1,83 @@
+{
+  "id": "stapp-rocket-sled",
+  "contentNotice": null,
+  "day": 107,
+  "category": "몸",
+  "title": "의사가 로켓 썰매에 자기 몸을 묶고 시속 1,017km에서 1.4초 만에 멈췄다",
+  "hook": "자원자가 있었는데도 직접 탔다",
+  "open": {
+    "title": "의사가 자기 몸을 로켓 썰매에 묶은 이유",
+    "cover": "m10",
+    "line": "1954년 한 미국 공군 의사가 로켓 썰매에 올라탔다."
+  },
+  "summary": "존 스탭은 직접 로켓 썰매를 타고 사람이 급정거를 어디까지 견디는지 쟀다.",
+  "cover": "stapp-rocket-sled",
+  "sources": [
+    {
+      "title": "U.S. Air Force: The Fastest Man on Earth",
+      "url": "https://www.af.mil/News/Article-Display/Article/555822/60-years-later-earning-the-title-the-fastest-man-on-earth/"
+    },
+    {
+      "title": "New Mexico Museum of Space History: John P. Stapp",
+      "url": "https://nmspacemuseum.dca.nm.gov/inductee/john-p-stapp"
+    },
+    {
+      "title": "Wikipedia: John Stapp",
+      "url": "https://en.wikipedia.org/wiki/John_Stapp"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "stapp-rocket-sled",
+      "text": [
+        "1954년 12월, 존 스탭은 로켓 썰매를 타고 시속 1,017킬로미터까지 달렸다.",
+        "그리고 1.4초 만에 멈췄다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "몸이 받은 힘은 중력의 46.2배였다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "눈은 괜찮았어?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "눈의 모세혈관이 거의 다 터져서 눈에 피가 가득 찼다.",
+        "다음 날 시력이 상당히 돌아와 퇴원할 수 있었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "stapp-rocket-sled-face",
+      "text": [
+        "앞선 실험들에서는 갈비뼈가 부러지고 치아 때운 것이 빠지기도 했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "자원자는 있었지만 남을 위험에 두기 싫어 자기가 탔다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "stapp-rocket-sled-track",
+      "text": [
+        "원래 꿈은 의사가 아니라 작가였다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "스탭은 나중에 새 자동차의 안전벨트 의무화로 이어진 1966년 안전법 서명식에도 참석했다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

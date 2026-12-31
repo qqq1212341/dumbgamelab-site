@@ -1,0 +1,52 @@
+{
+  "category": "Sains",
+  "title": "Sebuah gunung pernah dijadikan timbangan untuk mengukur berat Bumi",
+  "hook": "Saat pesta perayaan berlangsung, konon sebuah biola ikut terbakar",
+  "open": {
+    "title": "Cara mengukur berat Bumi dengan menggantung bandul di sisi gunung",
+    "line": "Pada tahun 1774, para astronom menggantung bandul di sisi sebuah gunung di Skotlandia."
+  },
+  "summary": "Kepadatan Bumi berhasil dihitung dari seberapa jauh Gunung Schiehallion menarik bandul tersebut.",
+  "panels": [
+    {
+      "text": [
+        "Saat digantung di dekat gunung, bandul akan miring sedikit sekali ke arah gunung.",
+        "Dengan mengukur kemiringannya, berat Bumi bisa diketahui."
+      ]
+    },
+    {
+      "text": [
+        "Newton menganggap kemiringan bandul akibat gunung sungguhan terlalu kecil untuk bisa diukur."
+      ]
+    },
+    {
+      "text": [
+        "Astronom Maskelyne mengamati 43 bintang sebanyak 337 kali untuk menangkap kemiringan tersebut."
+      ]
+    },
+    {
+      "text": [
+        "Setelah dihitung, kepadatan rata-rata Bumi hampir dua kali lipat dari gunung tersebut.",
+        "Anggapan bahwa bagian dalam Bumi kosong pun melemah."
+      ]
+    },
+    {
+      "text": "Terus, siapa yang menghitungnya?"
+    },
+    {
+      "text": [
+        "Matematikawan Hutton menghubungkan titik-titik berketinggian sama dengan garis untuk menghitung volume gunung. Itulah metode garis kontur yang digunakan sekarang."
+      ]
+    },
+    {
+      "text": [
+        "Konon saat pesta perayaan, pondoknya terbakar hingga biola sang pemusik ikut hilang."
+      ]
+    },
+    {
+      "text": [
+        "Ada juga cerita bahwa Maskelyne mengirimkan Stradivarius dari London untuk menggantinya."
+      ]
+    }
+  ]
+}

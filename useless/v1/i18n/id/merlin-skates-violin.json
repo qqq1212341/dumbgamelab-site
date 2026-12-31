@@ -1,0 +1,52 @@
+{
+  "category": "Musik",
+  "title": "Seorang penemu yang meluncur sambil bermain biola menabrak cermin",
+  "hook": "Ia tidak membuat cara untuk berhenti",
+  "open": {
+    "title": "Alasan seorang penemu menabrak cermin saat bermain biola",
+    "line": "Seorang pria yang memakai sepatu beroda muncul di pesta dansa London abad ke-18."
+  },
+  "summary": "Peragaan sepatu roda John Joseph Merlin berakhir dengan pecahnya sebuah cermin.",
+  "panels": [
+    {
+      "text": [
+        "John Joseph Merlin adalah penemu yang membuat jam dan alat musik.",
+        "Ia disebut sebagai pembuat sepatu roda satu baris pada tahun 1760-an."
+      ]
+    },
+    {
+      "text": [
+        "Ia meluncur masuk ke sebuah pesta topeng sambil memakai sepatu roda dan bermain biola."
+      ]
+    },
+    {
+      "text": "Cara berhentinya gimana?"
+    },
+    {
+      "text": [
+        "Ia tidak membuat alat untuk memperlambat laju atau mengubah arah."
+      ]
+    },
+    {
+      "text": [
+        "Ia melaju menabrak cermin seharga lebih dari 500 pound hingga hancur berkeping-keping.",
+        "Biolanya ikut hancur dan ia dikabarkan mengalami luka parah."
+      ]
+    },
+    {
+      "text": [
+        "Angsa perak yang mekanisme leher dan kepalanya ia buat masih bergerak di museum hingga kini."
+      ]
+    },
+    {
+      "text": [
+        "Di London, ia juga membuka museum yang berisi kumpulan alat musik dan mesinnya."
+      ]
+    },
+    {
+      "text": [
+        "Organ baru yang ikut diselesaikan Merlin bahkan pernah dimainkan oleh Mozart saat berusia delapan tahun."
+      ]
+    }
+  ]
+}

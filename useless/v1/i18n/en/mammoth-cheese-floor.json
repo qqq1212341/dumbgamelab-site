@@ -1,0 +1,56 @@
+{
+  "category": "Food",
+  "title": "They sent a 10-ton cheese to an expo, and the floor collapsed",
+  "hook": "That accident turned into the best publicity possible",
+  "open": {
+    "title": "Why a cheese that broke an expo floor became a hit",
+    "line": "In 1893, a massive block of cheese boarded a train in Canada."
+  },
+  "summary": "Canada's giant cheese became famous after crashing through the floor at the Chicago expo.",
+  "panels": [
+    {
+      "text": [
+        "In 1892, a cheese 9 feet across, about 2.7 meters, was made in Perth, Canada."
+      ]
+    },
+    {
+      "text": [
+        "It took 207,200 pounds of milk, or about 94 tons."
+      ]
+    },
+    {
+      "text": [
+        "Sent off by a brass band, it rode a special train to the Chicago expo."
+      ]
+    },
+    {
+      "text": [
+        "While being moved, it fell right through the building's floor."
+      ]
+    },
+    {
+      "text": "Didn't that ruin everything?"
+    },
+    {
+      "text": [
+        "The floor collapse actually kicked off huge publicity.",
+        "It even won a bronze medal and a certificate."
+      ]
+    },
+    {
+      "text": [
+        "Lipton, the British merchant who bought the cheese, canceled the contract, likely due to rumors it had spoiled."
+      ]
+    },
+    {
+      "text": [
+        "It was never put on a scale, so the roughly 10-ton weight is an estimate."
+      ]
+    },
+    {
+      "text": [
+        "The Perth Museum still has a piece of that cheese today."
+      ]
+    }
+  ]
+}

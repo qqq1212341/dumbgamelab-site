@@ -1,0 +1,79 @@
+{
+  "id": "merlin-skates-violin",
+  "contentNotice": null,
+  "day": 111,
+  "category": "음악",
+  "title": "바이올린을 켜며 스케이트를 타던 발명가가 거울로 돌진했다",
+  "hook": "멈추는 법을 안 만들었다",
+  "open": {
+    "title": "바이올린을 켜던 발명가가 거울로 돌진한 이유",
+    "cover": "m3",
+    "line": "18세기 런던의 무도회에 바퀴 달린 신발을 신은 남자가 나타났다."
+  },
+  "summary": "존 조지프 멀린의 스케이트 시연은 거울을 깨며 끝났다.",
+  "cover": "merlin-skates-violin",
+  "sources": [
+    {
+      "title": "Wikipedia: John Joseph Merlin",
+      "url": "https://en.wikipedia.org/wiki/John_Joseph_Merlin"
+    },
+    {
+      "title": "The Bowes Museum: The Silver Swan",
+      "url": "https://thebowesmuseum.org.uk/collections/the-silver-swan/"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "merlin-skates-violin",
+      "text": [
+        "존 조지프 멀린은 시계와 악기를 만드는 발명가였다.",
+        "바퀴가 한 줄인 스케이트를 1760년대에 만든 사람으로 꼽힌다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "어느 가면무도회에 스케이트를 신고 바이올린을 켜며 미끄러져 들어갔다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "어떻게 멈춰?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "속도를 줄이거나 방향을 바꿀 장치를 안 만들었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "merlin-skates-violin-mirror",
+      "text": [
+        "값이 500파운드가 넘는 거울에 돌진해 산산조각을 냈다.",
+        "바이올린도 부서지고 크게 다쳤다고 전해진다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "merlin-skates-violin-swan",
+      "text": [
+        "그가 목과 머리 장치를 만든 은백조는 지금도 박물관에서 움직인다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "런던에는 자신의 악기와 기계를 모은 박물관도 열었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "멀린이 완성을 도운 새 오르간은 여덟 살 모차르트도 쳐 봤다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

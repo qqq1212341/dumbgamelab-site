@@ -1,0 +1,83 @@
+{
+  "id": "schiehallion-fiddle",
+  "contentNotice": null,
+  "day": 113,
+  "category": "과학",
+  "title": "산 하나를 저울 삼아 지구의 무게를 쟀다",
+  "hook": "뒤풀이에서는 바이올린이 불탔다고 전해진다",
+  "open": {
+    "title": "산 옆에 추를 매달아 지구 무게를 알아낸 방법",
+    "cover": "m1",
+    "line": "1774년 천문학자들은 스코틀랜드의 한 산 옆에 추를 매달았다."
+  },
+  "summary": "시할리온 산이 추를 당긴 정도로 지구의 밀도를 계산해 냈다.",
+  "cover": "schiehallion-fiddle",
+  "sources": [
+    {
+      "title": "Royal Society: Song of Schiehallion",
+      "url": "https://royalsociety.org/blog/2022/08/song-of-schiehallion/"
+    },
+    {
+      "title": "National Museums Scotland: How to weigh the world",
+      "url": "https://nms.ac.uk/discover-catalogue/how-to-weigh-the-world-with-a-mountain-and-a-clock"
+    },
+    {
+      "title": "Wikipedia: Schiehallion experiment",
+      "url": "https://en.wikipedia.org/wiki/Schiehallion_experiment"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "schiehallion-fiddle",
+      "text": [
+        "산이 옆에 있으면 매달린 추가 산 쪽으로 아주 조금 기운다.",
+        "그 기울기를 재면 지구의 무게를 알 수 있다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "뉴턴은 실제 산으로는 추가 너무 조금 기울어 잴 수 없을 거라고 봤다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "schiehallion-fiddle-portrait",
+      "text": [
+        "천문학자 매스켈라인은 별 43개를 337번 관측해 그 기울기를 잡아냈다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "계산해 보니 지구의 평균 밀도는 산의 거의 두 배였다.",
+        "속이 텅 비었다는 생각이 힘을 잃었다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "계산은 누가 했어?"
+    },
+    {
+      "type": "image",
+      "img": "schiehallion-fiddle-sketch",
+      "text": [
+        "수학자 허턴은 산의 부피를 계산하려고 높이가 같은 점을 선으로 이었다. 지금의 등고선 방식이다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "전해지기로는 뒤풀이 때 오두막이 불타 악사의 바이올린이 사라졌다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "매스켈라인이 런던에서 스트라디바리우스를 보내 갚았다는 이야기도 있다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

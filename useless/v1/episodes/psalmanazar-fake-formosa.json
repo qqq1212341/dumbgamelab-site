@@ -1,0 +1,83 @@
+{
+  "id": "psalmanazar-fake-formosa",
+  "contentNotice": null,
+  "day": 110,
+  "category": "말",
+  "title": "대만에 가 본 적 없는 금발 청년이 대만 사람 행세를 하며 언어까지 지어냈다",
+  "hook": "런던이 속아 넘어갔다",
+  "open": {
+    "title": "런던을 속인 금발 청년의 가짜 대만 글자",
+    "cover": "m1",
+    "line": "300년 전 런던에 자칭 대만 사람이 나타났다."
+  },
+  "summary": "살마나자르는 대만 이야기를 통째로 지어내 18세기 런던을 속였다.",
+  "cover": "psalmanazar-fake-formosa",
+  "sources": [
+    {
+      "title": "Public Domain Review: Made in Taiwan",
+      "url": "https://publicdomainreview.org/essay/made-in-taiwan-how-a-frenchman-fooled-18th-century-london"
+    },
+    {
+      "title": "Samuel Johnson's Birthplace: George Psalmanazar",
+      "url": "https://samueljohnsonbirthplace.org.uk/the-notorious-george-psalmanazar-samuel-johnsons-unlikely-friend/"
+    },
+    {
+      "title": "Wikipedia: George Psalmanazar",
+      "url": "https://en.wikipedia.org/wiki/George_Psalmanazar"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "psalmanazar-fake-formosa",
+      "text": [
+        "조지 살마나자르는 자기가 대만에서 유럽에 온 첫 원주민이라고 했다.",
+        "사실은 대만에 가 본 적 없는 프랑스인이었다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "얼굴 보면 티 안 나?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "금발에 흰 피부였는데, 상류층은 땅속에 살아서 하얗다고 답했다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "psalmanazar-fake-formosa-map",
+      "text": [
+        "1704년에는 풍습까지 담은 책을 냈다.",
+        "전부 지어낸 것이었다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "psalmanazar-fake-formosa-alphabet",
+      "text": [
+        "글자와 언어도 직접 만들었고, 그 말을 가르치라며 옥스퍼드에 보내지기까지 했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그가 지어낸 글자는 거짓이 들통난 뒤에도 오랫동안 언어책에 실렸다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "훗날에는 지리책에 대만의 실제 모습을 쓰며 자기 사기를 비판했다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그의 진짜 이름은 지금도 아무도 모른다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

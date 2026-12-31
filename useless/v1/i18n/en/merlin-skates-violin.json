@@ -1,0 +1,52 @@
+{
+  "category": "Music",
+  "title": "An inventor playing the violin on skates crashed into a mirror",
+  "hook": "He never built a way to stop",
+  "open": {
+    "title": "Why a violin-playing inventor crashed into a mirror",
+    "line": "A man wearing shoes with wheels rolled into an 18th-century London ball."
+  },
+  "summary": "John Joseph Merlin's skate demo ended in a shattered mirror.",
+  "panels": [
+    {
+      "text": [
+        "John Joseph Merlin was an inventor who made clocks and musical instruments.",
+        "He is credited with creating skates with a single row of wheels in the 1760s."
+      ]
+    },
+    {
+      "text": [
+        "He glided into a masquerade ball on skates while playing the violin."
+      ]
+    },
+    {
+      "text": "How do you stop?"
+    },
+    {
+      "text": [
+        "He hadn't built anything to slow down or steer."
+      ]
+    },
+    {
+      "text": [
+        "He crashed into a mirror worth over 500 pounds and shattered it.",
+        "His violin reportedly broke too, and he was badly hurt."
+      ]
+    },
+    {
+      "text": [
+        "The silver swan whose neck and head mechanism he built still moves in a museum today."
+      ]
+    },
+    {
+      "text": [
+        "He also opened a museum in London showcasing his instruments and machines."
+      ]
+    },
+    {
+      "text": [
+        "An eight-year-old Mozart even played a new organ that Merlin helped finish."
+      ]
+    }
+  ]
+}

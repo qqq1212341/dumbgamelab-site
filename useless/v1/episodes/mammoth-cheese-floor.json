@@ -1,0 +1,83 @@
+{
+  "id": "mammoth-cheese-floor",
+  "contentNotice": null,
+  "day": 109,
+  "category": "음식",
+  "title": "10톤짜리 치즈를 박람회에 보냈더니 바닥이 무너졌다",
+  "hook": "그 사고가 최고의 광고가 됐다",
+  "open": {
+    "title": "박람회 바닥을 뚫은 치즈가 오히려 대박 난 이유",
+    "cover": "m17",
+    "line": "1893년 캐나다에서 거대한 치즈 한 덩이가 기차에 올랐다."
+  },
+  "summary": "캐나다의 거대 치즈는 시카고 박람회에서 바닥을 뚫으며 유명해졌다.",
+  "cover": "mammoth-cheese-floor",
+  "sources": [
+    {
+      "title": "Lanark County Genealogical Society: The Mammoth Cheese",
+      "url": "https://lanarkgenealogy.com/lcgs-online-resource-library/articles/the-mammoth-cheese/"
+    },
+    {
+      "title": "TVO: Perth's mammoth cheese",
+      "url": "https://www.tvo.org/article/roadside-attraction-showdown-perths-mammoth-cheese"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "mammoth-cheese-floor",
+      "text": [
+        "1892년 캐나다 퍼스에서 지름 9피트, 약 2.7미터짜리 치즈를 만들었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "우유가 207,200파운드, 약 94톤이나 들었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "관악대의 배웅을 받으며 특별 열차를 타고 시카고 박람회로 갔다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "옮기던 중에 건물 바닥을 뚫고 떨어졌다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "망한 거 아니야?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "바닥이 무너진 일이 오히려 홍보의 문을 활짝 열었다.",
+        "동메달과 상장도 받았다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "mammoth-cheese-floor-hall",
+      "text": [
+        "치즈를 샀던 영국 상인 립턴은 계약을 깼는데, 상했다는 소문 때문으로 보인다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "한 번도 저울에 올린 적이 없어서 무게 약 10톤은 추정치다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "퍼스 박물관은 지금도 그 치즈 한 조각을 갖고 있다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

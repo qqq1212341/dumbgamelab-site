@@ -1,0 +1,80 @@
+{
+  "id": "markets-lighthouse-border",
+  "contentNotice": null,
+  "day": 112,
+  "category": "지리",
+  "title": "등대를 남의 나라 땅에 지어서 국경을 지그재그로 다시 그었다",
+  "hook": "건물 대신 국경을 옮겼다",
+  "open": {
+    "title": "바위섬 국경이 뒤집힌 S자가 된 이유",
+    "cover": "m1",
+    "line": "발트해의 작은 바위섬에는 구불구불한 국경이 있다."
+  },
+  "summary": "메르켓섬은 잘못 지은 등대 때문에 넓이는 그대로 두고 국경만 구부렸다.",
+  "cover": "markets-lighthouse-border",
+  "sources": [
+    {
+      "title": "Wikipedia: Märket",
+      "url": "https://en.wikipedia.org/wiki/M%C3%A4rket"
+    },
+    {
+      "title": "Sveriges riksdag: LU 1984/85:16",
+      "url": "https://data.riksdagen.se/dokument/G801LU16.html"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "markets-lighthouse-border",
+      "text": [
+        "메르켓은 스웨덴과 핀란드가 나눠 가진 3.3헥타르짜리 무인 바위섬이다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "1809년 조약 뒤 1811년 경계를 정하면서 국경은 섬 한가운데를 지났다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "markets-lighthouse-border-paint",
+      "text": [
+        "1885년, 핀란드는 섬의 가장 높은 곳에 등대를 지었다.",
+        "하필 스웨덴 쪽이었다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "그럼 등대를 옮겨?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "1985년에 두 나라는 등대 대신 국경을 고쳤다.",
+        "서로 땅이 늘거나 줄지 않게 선을 구부렸다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "그래서 국경이 뒤집힌 S자 모양이 됐다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "markets-lighthouse-border-plan",
+      "text": [
+        "표지는 바위에 구멍을 뚫어 새겼다.",
+        "튀어나온 표지는 떠다니는 얼음이 깎아 버리기 때문이다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "아마추어 무선가들은 핀란드 쪽 메르켓을 핀란드와 다른 지역으로 따로 센다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

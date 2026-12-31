@@ -1,0 +1,85 @@
+{
+  "id": "crash-at-crush",
+  "contentNotice": null,
+  "day": 108,
+  "category": "역사",
+  "title": "철도회사가 구경거리로 기관차 두 대를 정면충돌시켰다",
+  "hook": "4만 명이 모인 쇼에서 보일러가 터졌다",
+  "open": {
+    "title": "철도회사가 기관차 두 대를 일부러 들이받게 한 이유",
+    "cover": "m6",
+    "line": "1896년 미국 텍사스의 들판에 기관차 두 대가 마주 섰다."
+  },
+  "summary": "1896년 텍사스에서 손님을 끌려고 벌인 기차 충돌 쇼는 보일러 폭발로 끝났다.",
+  "cover": "crash-at-crush",
+  "sources": [
+    {
+      "title": "TSHA Handbook of Texas: Crash at Crush",
+      "url": "https://www.tshaonline.org/handbook/entries/crash-at-crush"
+    },
+    {
+      "title": "Wikipedia: Crash at Crush",
+      "url": "https://en.wikipedia.org/wiki/Crash_at_Crush"
+    }
+  ],
+  "panels": [
+    {
+      "type": "image",
+      "img": "crash-at-crush",
+      "text": [
+        "철도회사 직원 윌리엄 크러시가 낡은 기관차 두 대를 정면충돌시키자고 했다.",
+        "손님을 모으려는 생각이었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "한 대는 밝은 초록, 한 대는 새빨갛게 칠해 텍사스를 돌며 광고했다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "crash-at-crush-crowd",
+      "text": [
+        "1896년 9월 15일, 4만 명 넘게 몰려왔다."
+      ]
+    },
+    {
+      "type": "say",
+      "text": "터지면 어떡해?"
+    },
+    {
+      "type": "text",
+      "text": [
+        "기술자들은 보일러는 아마 안 터질 거라고 했다."
+      ]
+    },
+    {
+      "type": "image",
+      "img": "crash-at-crush-boom",
+      "text": [
+        "부딪치자마자 두 보일러가 함께 터졌고 쇳조각이 관중에게 날아갔다.",
+        "사망자도 나왔다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "사진을 찍던 조 딘은 날아온 볼트에 한쪽 눈을 잃었다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "회사는 그날 저녁 크러시를 해고했다가 다음 날 다시 뽑았다."
+      ]
+    },
+    {
+      "type": "text",
+      "text": [
+        "이 사고는 작곡가 스콧 조플린의 행진곡으로도 남았다."
+      ]
+    }
+  ],
+  "status": "approved"
+}

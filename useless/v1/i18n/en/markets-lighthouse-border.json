@@ -1,0 +1,53 @@
+{
+  "category": "Geography",
+  "title": "They built a lighthouse on another country's land, so they redrew the border in a zigzag",
+  "hook": "They moved the border instead of the building",
+  "open": {
+    "title": "Why a rocky island's border became a backwards S",
+    "line": "A small rocky island in the Baltic Sea has a winding border."
+  },
+  "summary": "Because of a misplaced lighthouse, Märket Island's border was bent without changing either country's land area.",
+  "panels": [
+    {
+      "text": [
+        "Märket is an uninhabited 3.3-hectare rocky island shared by Sweden and Finland."
+      ]
+    },
+    {
+      "text": [
+        "After an 1809 treaty, the boundary drawn in 1811 ran straight through the middle of the island."
+      ]
+    },
+    {
+      "text": [
+        "In 1885, Finland built a lighthouse on the island's highest point.",
+        "Only problem was, that spot was on Sweden's side."
+      ]
+    },
+    {
+      "text": "So did they move the lighthouse?"
+    },
+    {
+      "text": [
+        "In 1985, the two countries adjusted the border instead of the lighthouse.",
+        "They curved the line so neither side gained or lost any land."
+      ]
+    },
+    {
+      "text": [
+        "That left the border shaped like a backwards S."
+      ]
+    },
+    {
+      "text": [
+        "The markers were carved into holes drilled into the rock.",
+        "Markers sticking out get scraped away by drifting ice."
+      ]
+    },
+    {
+      "text": [
+        "Amateur radio operators count the Finnish side of Märket as a separate region from Finland."
+      ]
+    }
+  ]
+}

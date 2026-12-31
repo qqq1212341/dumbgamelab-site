@@ -1,0 +1,52 @@
+{
+  "category": "Science",
+  "title": "They weighed Earth using a single mountain as a scale",
+  "hook": "Word has it a violin burned at the afterparty",
+  "open": {
+    "title": "Why they hung a weight next to a mountain to weigh Earth",
+    "line": "In 1774, astronomers hung a weight next to a mountain in Scotland."
+  },
+  "summary": "They calculated Earth's density from how much Mount Schiehallion pulled the weight.",
+  "panels": [
+    {
+      "text": [
+        "A hanging weight tilts very slightly toward a nearby mountain.",
+        "Measuring that tilt lets you find Earth's weight."
+      ]
+    },
+    {
+      "text": [
+        "Newton figured a real mountain would tilt the weight too little to measure."
+      ]
+    },
+    {
+      "text": [
+        "Astronomer Maskelyne observed 43 stars 337 times to catch that tilt."
+      ]
+    },
+    {
+      "text": [
+        "Their math showed Earth's average density was nearly twice the mountain's.",
+        "The idea of a hollow Earth lost ground."
+      ]
+    },
+    {
+      "text": "So who did the math?"
+    },
+    {
+      "text": [
+        "To calculate the mountain's volume, mathematician Hutton connected points of equal height. That became today's contour lines."
+      ]
+    },
+    {
+      "text": [
+        "As the story goes, a hut caught fire at the afterparty and a musician's violin was lost."
+      ]
+    },
+    {
+      "text": [
+        "Some say Maskelyne sent a Stradivarius from London to replace it."
+      ]
+    }
+  ]
+}

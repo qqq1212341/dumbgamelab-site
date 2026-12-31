@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "complete": true,
- "version": "106-b124027608",
+ "version": "113-08d719ec2f",
  "epoch": "2026-10-12",
  "credits": "credits.json",
  "episodes": [
@@ -1275,6 +1275,90 @@
     "ja": "i18n/ja/six-day-walking-craze.json",
     "id": "i18n/id/six-day-walking-craze.json",
     "zh": "i18n/zh/six-day-walking-craze.json"
+   }
+  },
+  {
+   "id": "stapp-rocket-sled",
+   "day": 107,
+   "hash": "e137f12b8f64a7c0",
+   "ep": "episodes/stapp-rocket-sled.json",
+   "i18n": {
+    "en": "i18n/en/stapp-rocket-sled.json",
+    "ja": "i18n/ja/stapp-rocket-sled.json",
+    "id": "i18n/id/stapp-rocket-sled.json",
+    "zh": "i18n/zh/stapp-rocket-sled.json"
+   }
+  },
+  {
+   "id": "crash-at-crush",
+   "day": 108,
+   "hash": "722a6c0a80999491",
+   "ep": "episodes/crash-at-crush.json",
+   "i18n": {
+    "en": "i18n/en/crash-at-crush.json",
+    "ja": "i18n/ja/crash-at-crush.json",
+    "id": "i18n/id/crash-at-crush.json",
+    "zh": "i18n/zh/crash-at-crush.json"
+   }
+  },
+  {
+   "id": "mammoth-cheese-floor",
+   "day": 109,
+   "hash": "df80e02e80f27557",
+   "ep": "episodes/mammoth-cheese-floor.json",
+   "i18n": {
+    "en": "i18n/en/mammoth-cheese-floor.json",
+    "ja": "i18n/ja/mammoth-cheese-floor.json",
+    "id": "i18n/id/mammoth-cheese-floor.json",
+    "zh": "i18n/zh/mammoth-cheese-floor.json"
+   }
+  },
+  {
+   "id": "psalmanazar-fake-formosa",
+   "day": 110,
+   "hash": "4485cf5516505fec",
+   "ep": "episodes/psalmanazar-fake-formosa.json",
+   "i18n": {
+    "en": "i18n/en/psalmanazar-fake-formosa.json",
+    "ja": "i18n/ja/psalmanazar-fake-formosa.json",
+    "id": "i18n/id/psalmanazar-fake-formosa.json",
+    "zh": "i18n/zh/psalmanazar-fake-formosa.json"
+   }
+  },
+  {
+   "id": "merlin-skates-violin",
+   "day": 111,
+   "hash": "ed9aa80e12ec5baa",
+   "ep": "episodes/merlin-skates-violin.json",
+   "i18n": {
+    "en": "i18n/en/merlin-skates-violin.json",
+    "ja": "i18n/ja/merlin-skates-violin.json",
+    "id": "i18n/id/merlin-skates-violin.json",
+    "zh": "i18n/zh/merlin-skates-violin.json"
+   }
+  },
+  {
+   "id": "markets-lighthouse-border",
+   "day": 112,
+   "hash": "6453eeb6276737f4",
+   "ep": "episodes/markets-lighthouse-border.json",
+   "i18n": {
+    "en": "i18n/en/markets-lighthouse-border.json",
+    "ja": "i18n/ja/markets-lighthouse-border.json",
+    "id": "i18n/id/markets-lighthouse-border.json",
+    "zh": "i18n/zh/markets-lighthouse-border.json"
+   }
+  },
+  {
+   "id": "schiehallion-fiddle",
+   "day": 113,
+   "hash": "db8e01e2921e1b5a",
+   "ep": "episodes/schiehallion-fiddle.json",
+   "i18n": {
+    "en": "i18n/en/schiehallion-fiddle.json",
+    "ja": "i18n/ja/schiehallion-fiddle.json",
+    "id": "i18n/id/schiehallion-fiddle.json",
+    "zh": "i18n/zh/schiehallion-fiddle.json"
    }
   }
  ]
