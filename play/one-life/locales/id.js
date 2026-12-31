@@ -1196,7 +1196,7 @@ window.__DGL_STRINGS = {
 "손주들이 와서 집 안이 시끌벅적해졌고, 오래 닫아 두었던 건넌방 문이 하루 종일 활짝 열려 있었다":"Rumah jadi ramai saat cucu-cucu datang, dan pintu kamar seberang yang lama tertutup terbuka lebar seharian.",
 "손주를 무릎에 앉히고, 어릴 적 할머니가 들려주던 옛이야기를 목소리까지 흉내 내 한 편 통째로 들려줬다":"Kududukkan cucuku di pangkuan, lalu kuceritakan utuh kisah lama dari nenekku dulu lengkap dengan tiruan suaranya.",
 "송별회에서 받은 꽃다발을 안고 버스로 퇴근하며, 내일부터는 아침 알람을 맞추지 않아도 된다는 게 낯설었다":"Naik bus pulang sambil memeluk buket dari pesta perpisahan, terasa asing tak perlu menyetel alarm besok pagi.",
-"수단":"Cara",
+"수단":"Sudan",
 "수돗물이 끊긴 날, 양동이 두 개를 들고 먼 공동 수도까지 줄을 서러 갔다가 어두워서야 돌아왔다":"Di hari air keran mati, kubawa dua ember ke keran umum yang jauh, mengantre, dan baru pulang setelah gelap.",
 "수술 자국 위로 털이 다시 자란 어느 저녁, {0}이/가 계단을 나보다 먼저 뛰어 올라갔다":"Suatu sore saat bulu mulai tumbuh lagi di atas bekas operasinya, {0} berlari menaiki tangga mendahuluiku.",
 "수술실 앞 차가운 의자에서 밤을 새운 끝에 마취에서 깬 {0}이/가 천천히 눈을 떴다":"Setelah semalaman di kursi dingin depan ruang operasi, {0} yang sadar dari bius perlahan membuka matanya.",

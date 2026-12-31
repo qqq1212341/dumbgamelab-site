@@ -1196,7 +1196,7 @@ window.__DGL_STRINGS = {
 "손주들이 와서 집 안이 시끌벅적해졌고, 오래 닫아 두었던 건넌방 문이 하루 종일 활짝 열려 있었다":"Lũ cháu sang chơi làm cả nhà rộn ràng hẳn lên, cánh cửa phòng đối diện đóng kín bao lâu nay được mở toang suốt cả ngày.",
 "손주를 무릎에 앉히고, 어릴 적 할머니가 들려주던 옛이야기를 목소리까지 흉내 내 한 편 통째로 들려줬다":"Ôm cháu vào lòng, tôi bắt chước cả giọng điệu để kể trọn vẹn câu chuyện cổ tích ngày xưa bà ngoại hay kể cho tôi.",
 "송별회에서 받은 꽃다발을 안고 버스로 퇴근하며, 내일부터는 아침 알람을 맞추지 않아도 된다는 게 낯설었다":"Ôm bó hoa nhận ở tiệc chia tay đi xe buýt về nhà, tự dưng thấy lạ lẫm vì từ mai không cần đặt báo thức sáng nữa.",
-"수단":"Phương thức",
+"수단":"Sudan",
 "수돗물이 끊긴 날, 양동이 두 개를 들고 먼 공동 수도까지 줄을 서러 갔다가 어두워서야 돌아왔다":"Hôm mất nước máy, tôi xách hai chiếc xô đi xếp hàng tận vòi nước công cộng xa lắc, tối mịt mới về tới nhà.",
 "수술 자국 위로 털이 다시 자란 어느 저녁, {0}이/가 계단을 나보다 먼저 뛰어 올라갔다":"Một buổi chiều khi lông đã mọc lại trên vết sẹo phẫu thuật, {0} phóng vọt lên cầu thang trước cả tôi.",
 "수술실 앞 차가운 의자에서 밤을 새운 끝에 마취에서 깬 {0}이/가 천천히 눈을 떴다":"Sau một đêm thức trắng trên chiếc ghế lạnh trước phòng mổ, {0} tỉnh thuốc mê rồi từ từ mở mắt.",

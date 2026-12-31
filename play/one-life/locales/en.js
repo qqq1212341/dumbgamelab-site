@@ -408,7 +408,7 @@ window.__DGL_STRINGS = {
 "손주를 처음 안았다":"Held my grandchild for the first time",
 "손주에게 옛이야기를 들려줬다":"Told my grandchild old stories",
 "손주와 화상 통화를 했다":"Had a video call with my grandchild",
-"수단":"Means",
+"수단":"Sudan",
 "수업을 빼먹고 놀러 갔다":"Skipped class to go out and play",
 "수입이 들쭉날쭉했다":"My income fluctuated.",
 "수학여행 버스에서 노래했다":"Sang on the school trip bus",
