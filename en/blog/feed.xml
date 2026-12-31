@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>It was an Olympic event, and one person bought a ticket</title>
+    <link>https://dumbgamelab.com/en/blog/croquet-1900-olympics/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/croquet-1900-olympics/</guid>
+    <pubDate>Thu, 31 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Croquet was an official Olympic event only once, in Paris 1900. All 10 players were French, and the official report said an Englishman from Nice was probably the only paying spectator.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/croquet-1900-olympics.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Games like Super Slime Simulator: what opened on our phone</title>
     <link>https://dumbgamelab.com/en/blog/games-like-super-slime-simulator/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/games-like-super-slime-simulator/</guid>
@@ -217,14 +225,6 @@
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/what-are-augments-in-roguelike-games/</guid>
     <pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate>
     <description>What are augments in roguelike games? See how rarities and evolution pairs work, using all 66 augments from the mobile roguelike shooter Trigger Trio.</description>
-  </item>
-  <item>
-    <title>France wrote ‘Paris time minus 9 minutes 21 seconds’ into law instead of saying Greenwich</title>
-    <link>https://dumbgamelab.com/en/blog/france-paris-time-minus-9min21s/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/france-paris-time-minus-9min21s/</guid>
-    <pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate>
-    <description>In 1911 France set legal time as Paris mean time minus 9 minutes 21 seconds: Greenwich time without the name.</description>
-    <enclosure url="https://dumbgamelab.com/useless/v1/img/france-paris-time-minus-9min21s.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

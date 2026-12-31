@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>オリンピックなのに、チケットを買った観客は1人だった</title>
+    <link>https://dumbgamelab.com/ja/blog/croquet-1900-olympics/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/croquet-1900-olympics/</guid>
+    <pubDate>Thu, 31 Dec 2026 15:00:00 GMT</pubDate>
+    <description>クロッケーが五輪の正式種目だったのは1900年パリ大会の一度だけ。選手10人は全員フランス人で、公式報告書はニースから来たイギリス人1人がたぶん唯一の有料観客だったと書いた。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/croquet-1900-olympics.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>スライムASMRはなぜ落ち着くのか</title>
     <link>https://dumbgamelab.com/ja/blog/why-slime-asmr-feels-good/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/why-slime-asmr-feels-good/</guid>
@@ -222,13 +230,6 @@
     <pubDate>Thu, 17 Dec 2026 15:00:00 GMT</pubDate>
     <description>とがった図形と丸い図形にブーバとキキの名前をつけさせると、ほとんどの人が丸い方をブーバにする。文字を使わないナミビアのヒンバの人たちも同じだったが、味と形の結びつけ方は西洋人と違った。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/bouba-kiki-himba.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>オビーとは？ ジャンプに失敗したらどこからやり直す？</title>
-    <link>https://dumbgamelab.com/ja/blog/what-is-an-obby-game/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/what-is-an-obby-game/</guid>
-    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
-    <description>オビー（obby）は足場を飛び移りながら障害物を越えるゲームです。落ちたらチェックポイントに戻るコースもあれば、着地した場所から登り直すタワーもあります。</description>
   </item>
 </channel>
 </rss>
