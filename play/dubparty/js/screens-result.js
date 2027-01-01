@@ -36,6 +36,7 @@ Object.assign(Screens, {
   quickResult() {
     const root = UI.root(), clip = P.clip, line = clip.lines[clip.lines.length - 1], tk = Party.take(line, 0);
     const here = UI.token(), $ = (s) => root.querySelector(s);
+    const first = state.plays === 1 && P.mode === "solo";   // 첫 세션 첫 공연 — 점수를 크게, 단추를 덜
     root.classList.add("quick-result");
     $(".plaque-title").textContent = __t('내 더빙 완성!');
 
@@ -61,7 +62,7 @@ Object.assign(Screens, {
 
     /* 연기 이름 — 판마다 한 번만 센다(다시 보기로 돌아와도 같은 이름) */
     const card = document.createElement("div");
-    card.className = "act-card gm-card";
+    card.className = first ? "act-card gm-card act-first" : "act-card gm-card";
     const paint = (a) => {
       card.classList.toggle("fresh", a.fresh);
       card.innerHTML = `<span class="act-say">“${UI.esc(__t(line.text))}”</span>
@@ -78,7 +79,7 @@ Object.assign(Screens, {
       row.className = "act-beat";
       row.innerHTML = `${UI.icon("clock")}<span class="act-bar"><i></i>${prev ? `<img src="${IMG("ic-trophy")}" alt="" style="left:${prev}%">` : ""}</span><b>${score}%</b>${record ? `<em>NEW</em>` : ""}`;
       card.querySelector(".act-name").after(row);
-      const fill = row.querySelector("i"), num = row.querySelector("b"), t0 = performance.now(), dur = live ? 1000 : 0;
+      const fill = row.querySelector("i"), num = row.querySelector("b"), t0 = performance.now(), dur = live ? (first ? 1400 : 1000) : 0;
       row.classList.toggle("done", !dur);
       const step = (now) => {
         if (UI.token() !== here || !row.isConnected) return;
@@ -123,5 +124,11 @@ Object.assign(Screens, {
         <b>${UI.esc(__t(ask.text))}</b>
       </span></button>`;
     foot.classList.add("foot-next");
+    /* 첫 결과는 금색이 «대답하기» — 첫날 공연을 한 번만 하고 끝낸 사람이 45%였다(PostHog 12-25~31). 보내기는 파랑으로 한 단 내린다 */
+    if (first) {
+      foot.classList.add("foot-first");
+      const send = tools.querySelector(".btn-send");
+      if (send) send.classList.replace("btn-gold", "btn-blue");
+    }
   },
 });

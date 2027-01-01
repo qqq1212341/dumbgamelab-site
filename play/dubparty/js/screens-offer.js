@@ -12,6 +12,8 @@ Object.assign(Screens, {
   },
 
   curtainOffer() {
+    /* 첫 결과엔 돈 내는 줄을 안 세운다 — 누를 것이 여덟이라 «대답하기»가 묻혔다. 둘째 결과부터는 그대로 */
+    if (state.plays === 1 && P.mode === "solo" && P.auto && !P.dub) return "";
     const opened = P.offered && Shop.pack(P.offered), p = opened || Screens.offerPack();
     if (!p) return Screens.starterEntry("curtain");
     const scenes = p.clips.map((id) => CLIPS.find((c) => c.id === id)).filter(Boolean).slice(0, 3)

@@ -51,15 +51,15 @@ const Dare = (() => {
       <div class="body dare-send">
         ${UI.marquee(`<img class="scene" src="${IMG(Scene.cutAt(clip, line.start))}" alt="">`, "sm")}
         <div class="act-say">“${UI.esc(__t(line.text))}”</div>
-        <div class="room-box gm-panel"><div class="room-me">
-          <button class="player-face" data-act="face" aria-label="${__t('얼굴 바꾸기')}">${UI.av(me, "xl")}</button>
-          <input class="player-name" id="meName" maxlength="8" value="${UI.esc(state.nick || "")}" placeholder="${__t('내 이름')}" aria-label="${__t('내 이름')}">
-        </div></div>
-        <p class="dare-note">${__t('링크를 받은 사람은 내 목소리를 들을 수 있어요. 7일 뒤 지워져요.')}</p>
         <button class="btn btn-gold btn-xl" data-act="go">${UI.icon("share")}<span>${__t('링크 보내기')}</span></button>
+        <p class="dare-note">${__t('링크를 받은 사람은 내 목소리를 들을 수 있어요. 7일 뒤 지워져요.')}</p>
+        <div class="dare-me">
+          <button class="player-face" data-act="face" aria-label="${__t('얼굴 바꾸기')}">${UI.av(me, "lg")}</button>
+          <input class="player-name" id="meName" maxlength="8" value="${UI.esc(state.nick || "")}" placeholder="${__t('내 이름')}" aria-label="${__t('내 이름')}">
+        </div>
       </div>
       <footer class="foot"><button class="btn btn-ghost" data-act="back">${__t('뒤로')}</button></footer>`, {
-      face: (el) => { me.av = (me.av + 1) % AVATARS.length; el.innerHTML = UI.av(me, "xl"); },
+      face: (el) => { me.av = (me.av + 1) % AVATARS.length; el.innerHTML = UI.av(me, "lg"); },
       back,
       go: async (el) => {
         if (el.getAttribute("aria-busy")) return;

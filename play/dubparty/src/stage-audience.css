@@ -75,6 +75,10 @@
 .gm .foot.foot-next { display: block; }
 .gm .next-card { display: grid; grid-template-columns: 28% minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; min-height: 78px; padding: 6px 10px 8px 6px; text-align: left; border: 3px solid var(--bz-ink); border-radius: 18px; background: linear-gradient(180deg, #2B97F8, #166ACF); box-shadow: 0 2px 0 var(--bz-ink), inset 0 -5px 0 #124994, inset 0 3px 0 #78CFFF; color: #fff; }
 .gm .next-card:active { transform: translateY(2px); box-shadow: inset 0 -3px 0 #1355AE; }
+.gm .foot-first .next-card { background: linear-gradient(180deg, #FFE27A, var(--gold) 60%); box-shadow: 0 2px 0 var(--bz-ink), inset 0 -5px 0 var(--gold-deep), inset 0 3px 0 #FFF2B0; color: #fff; }
+/* 금색 위 글자는 옆 금색 «보내기»와 같은 규칙(흰 글자 + 검은 외곽선) — 먹색 글자에 외곽선이 겹치면 뭉개진다 */
+.gm .foot-first .next-card .next-go, .gm .foot-first .next-card .next-txt b { color: #fff; -webkit-text-stroke: 4px var(--bz-ink); paint-order: stroke fill; text-shadow: 0 2px 0 var(--bz-ink); }
+.gm .foot-first .next-card .next-go .ic { filter: drop-shadow(0 2px 0 var(--bz-ink)); }
 .gm .next-art { display: block; height: 62px; border-radius: 11px; overflow: hidden; border: 2px solid var(--bz-ink); }
 .gm .next-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gm .next-txt { display: grid; gap: 3px; min-width: 0; text-shadow: 0 2px 0 #123F8B; }
@@ -113,6 +117,11 @@
 .gm .act-bar img { position: absolute; /* abs-ok: 막대 위 기록 자리(값 좌표) */ top: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); }
 .gm .act-beat em { padding: 1px 7px 2px; border-radius: 8px; background: #F2323A; color: #fff; font: 400 13px var(--bz-pop); visibility: hidden; }
 .gm .act-beat.done em { visibility: visible; }
+/* 첫 결과 — 점수가 카드의 주인공. 시계(무슨 점수인지)와 큰 숫자 한 줄, 그 밑에 막대 */
+.gm .act-card.act-first .act-beat { grid-auto-flow: row; grid-template-columns: auto auto; justify-content: center; column-gap: 10px; row-gap: 4px; }
+.gm .act-card.act-first .act-beat > .ic { grid-area: 1 / 1; width: clamp(34px, 6vh, 46px); height: clamp(34px, 6vh, 46px); }
+.gm .act-card.act-first .act-beat > b { grid-area: 1 / 2; min-width: 2.6em; font: 400 clamp(40px, 8vh, 64px)/1 var(--bz-pop); text-align: center; color: var(--bz-ink); }
+.gm .act-card.act-first .act-beat > .act-bar { grid-area: 2 / 1 / 3 / 3; width: min(250px, 66vw); }
 /* 내일의 장면(js/guest.js) — 극장 간판 + 예고편 */
 .gm .tomorrow { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 74px; padding: 6px 10px 8px 6px; text-align: left; border: 3px solid var(--bz-ink); border-radius: 18px; background: linear-gradient(180deg, #7C4DFF, #4B25C9); box-shadow: 0 2px 0 var(--bz-ink), inset 0 -5px 0 #33158F; color: #fff; }
 .gm .tomorrow:active { transform: translateY(2px); }
@@ -131,6 +140,7 @@
 .gm .tomorrow-gem .ic { width: 20px; height: 20px; }
 /* 첫 결과 뒤 저절로 이어지기 — 단추가 왼쪽부터 차오른다 */
 .gm .next-card.filling { background: linear-gradient(90deg, #0F4FA8 50%, #1974D4 50%) 100% 0 / 200% 100%; animation: next-fill 7s linear forwards; }
+.gm .foot-first .next-card.filling { background: linear-gradient(90deg, var(--gold) 50%, #FFE27A 50%) 100% 0 / 200% 100%; }
 .gm .btn.filling { background: linear-gradient(90deg, #1E8BFF 50%, #6CC4FF 50%) 100% 0 / 200% 100%; animation: next-fill 7s linear forwards; }
 .gm .foot.foot-next.chaining { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
 .gm .chaining .btn .ic { display: none; }

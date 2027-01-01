@@ -11,8 +11,8 @@
 .gm .dare-send, .gm .dare-board { overflow-y: auto; scrollbar-width: none; gap: 10px; align-content: safe center; }
 .gm .dare-send > *, .gm .dare-board > * { justify-self: center; }
 .gm .dare-send .btn-xl, .gm .dare-board .btn-xl { width: 100%; }
-.gm .dare-send .room-box { width: 100%; padding: 12px 16px 14px; }
-.gm .dare-send .room-me .av { width: 96px; height: 96px; }
+.gm .dare-send .dare-me { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; }
+.gm .dare-send .dare-me .player-name { width: 100%; }
 .gm .dare-send .act-say, .gm .dare-board .act-say { color: #fff; opacity: 1; font-size: 18px; text-align: center; }
 .gm .dare-note { margin: 0; font: 400 14px/1.35 var(--bz-pop); color: #CFCBFF; text-align: center; text-wrap: balance; word-break: keep-all; }
 .gm .dare-wait { gap: 16px; }

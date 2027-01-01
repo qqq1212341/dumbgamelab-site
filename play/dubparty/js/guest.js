@@ -91,7 +91,8 @@ Object.assign(Screens, {
           tag.className = "once-more";
           tag.textContent = __t('내일 이어서!');
           img.parentElement.append(tag);
-          timer = setTimeout(end, 1900);
+          /* 내일 장면을 끝까지 본 사람 = 알림 허락을 물을 자리(둘째 결과까지 안 간 사람은 한 번도 안 물었다) */
+          timer = setTimeout(() => { end(); if (UI.token() === here && typeof NOTIFY !== "undefined" && NOTIFY) NOTIFY.ask("guest_trailer"); }, 1900);
         },
       });
     });
