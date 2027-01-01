@@ -7,6 +7,14 @@
   <description>Korean everyday places, cozy idle tycoons, and notes from a tiny game studio in Seoul.</description>
   <language>en</language>
   <item>
+    <title>The same face looks a little better in a group photo</title>
+    <link>https://dumbgamelab.com/en/blog/cheerleader-effect/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/cheerleader-effect/</guid>
+    <pubDate>Fri, 01 Jan 2027 15:00:00 GMT</pubDate>
+    <description>In a UC San Diego study published in 2013, people rated the same face a little more attractive in a group photo than alone. It&#39;s called the cheerleader effect, after a line from a TV show.</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/cheerleader-effect.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>Best Mobile Roguelikes: Start With How Busy Your Hands Can Be</title>
     <link>https://dumbgamelab.com/en/blog/mobile-roguelike-games-picks-by-play-style/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/en/blog/mobile-roguelike-games-picks-by-play-style/</guid>
@@ -218,13 +226,6 @@
     <pubDate>Tue, 22 Dec 2026 15:00:00 GMT</pubDate>
     <description>In Luray Caverns, Virginia, an organ key makes a rubber mallet strike a stalactite. Guinness calls it the largest instrument.</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/stalacpipe-organ-cave.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Short games for a break: pick one you can stop without losing anything</title>
-    <link>https://dumbgamelab.com/en/blog/short-games-to-play-on-a-break/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/en/blog/short-games-to-play-on-a-break/</guid>
-    <pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate>
-    <description>Short games to play on a break: what makes a game fit a 5-minute gap, a checklist to test any game, and how a one-life roguelike shooter like Trigger Trio holds up.</description>
   </item>
 </channel>
 </rss>

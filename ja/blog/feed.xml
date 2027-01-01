@@ -7,6 +7,14 @@
   <description>韓国の身近な場所、ゆるい放置系経営ゲーム、ソウルの小さなゲームスタジオの記録。</description>
   <language>ja</language>
   <item>
+    <title>同じ顔でも、集合写真の中だと少しよく見える</title>
+    <link>https://dumbgamelab.com/ja/blog/cheerleader-effect/</link>
+    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/cheerleader-effect/</guid>
+    <pubDate>Fri, 01 Jan 2027 15:00:00 GMT</pubDate>
+    <description>2013年に発表されたUCサンディエゴの研究で、人は同じ顔を1人で見るより集合写真の中で見るほうを少し魅力的と評価した。この効果はドラマのセリフから取った「チアリーダー効果」と呼ばれる。</description>
+    <enclosure url="https://dumbgamelab.com/useless/v1/img/cheerleader-effect.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>スマホのローグライクおすすめは、手の忙しさから選ぼう</title>
     <link>https://dumbgamelab.com/ja/blog/mobile-roguelike-games-picks-by-play-style/</link>
     <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/mobile-roguelike-games-picks-by-play-style/</guid>
@@ -222,13 +230,6 @@
     <pubDate>Fri, 18 Dec 2026 15:00:00 GMT</pubDate>
     <description>大小の粒が混ざった容器を振ると、大きい粒が上がる。1987年の論文は大きい粒が重い素材でも同じだと示し、2001年の実験は容器の中の空気の圧力も結果を変えるとした。</description>
     <enclosure url="https://dumbgamelab.com/useless/v1/img/brazil-nuts-on-top-paper.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>韓国のPCバンで食べるラーメンは、なぜ家よりおいしい？</title>
-    <link>https://dumbgamelab.com/ja/blog/why-pc-bang-ramen-tastes-better/</link>
-    <guid isPermaLink="true">https://dumbgamelab.com/ja/blog/why-pc-bang-ramen-tastes-better/</guid>
-    <pubDate>Thu, 17 Dec 2026 15:00:00 GMT</pubDate>
-    <description>PCバンのラーメンが美味しい理由を思い返しているうちに、ゲーム内でラーメンを4杯出す時間を計算してみました。店員1人で一番奥の席まで往復する時間は、どれくらい残るでしょうか。</description>
   </item>
 </channel>
 </rss>
