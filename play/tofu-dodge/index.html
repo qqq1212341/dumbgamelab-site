@@ -2,7 +2,7 @@
 <html lang="en" data-feedback="menu">
   <head>
     <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"tofudodge","build":"1e2d07001f","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"tofudodge","build":"fb77fa364a","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -94,6 +94,7 @@
   /* ── 브레드크럼 ── */
   function label(el) {
     if (!el || !el.tagName) return "?";
+    if (el.closest && el.closest(".ph-no-capture")) return "(가림)"; /* 녹화에서 빼는 자리(PostHog 와 같은 이름)는 누른 글도 안 적는다 — 민감한 답을 고르는 단추 */
     var s = el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className ? "." + el.className.split(/\s+/).slice(0, 2).join(".") : "");
     var tx = (el.innerText || el.getAttribute && el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 20);
     return s + (tx ? " «" + tx + "»" : "");
@@ -772,7 +773,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"1e2d07001f","game":"tofudodge"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"fb77fa364a","game":"tofudodge"};</script>
 <meta name="description" content="You are the tofu. The chef is your friend. · 두부가 되어 친구의 칼을 피한다 · 豆腐になって友だちの包丁をよける">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tofu Dodge">
@@ -804,8 +805,8 @@
     <script src="js/audio-env.js"></script>
     <script src="js/splash.js"></script>
     <script src="js/analytics.js"></script>
-    <script type="module" crossorigin src="./assets/index-DtBYLp7m.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-PVqTALcL.css">
+    <script type="module" crossorigin src="./assets/index-CE0DxVo-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CAvp-f0w.css">
   </head>
   <body>
     <div id="app"></div>
