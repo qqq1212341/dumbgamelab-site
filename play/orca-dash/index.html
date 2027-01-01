@@ -2,7 +2,7 @@
 <html lang="en" data-feedback="menu">
   <head>
     <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"orcadash","build":"0a87eca5ee","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"orcadash","build":"e3921705e9","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -94,6 +94,7 @@
   /* ── 브레드크럼 ── */
   function label(el) {
     if (!el || !el.tagName) return "?";
+    if (el.closest && el.closest(".ph-no-capture")) return "(가림)"; /* 녹화에서 빼는 자리(PostHog 와 같은 이름)는 누른 글도 안 적는다 — 민감한 답을 고르는 단추 */
     var s = el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className ? "." + el.className.split(/\s+/).slice(0, 2).join(".") : "");
     var tx = (el.innerText || el.getAttribute && el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 20);
     return s + (tx ? " «" + tx + "»" : "");
@@ -772,7 +773,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"0a87eca5ee","game":"orcadash"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"e3921705e9","game":"orcadash"};</script>
 <meta name="description" content="You are a penguin. Dodge hungry orcas and swim 1,200 m to the far ice. · 펭귄이 되어 범고래 바다 1,200m 건너기. · ペンギンになってシャチの海を1,200m。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Orca Dash: Penguin Game">
@@ -790,7 +791,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#062b3f" />
     <!-- 공유 링크(?to=app · src/share.ts) — 안드로이드는 Play 로 넘긴다. 아이폰·컴퓨터는 그대로 웹에서 한 판 -->
-    <script>var PLAY_LIVE = false; /* Play 심사 전 — 공개되면 true 로 바꾸고 deploy.mjs orcadash 다시 */
+    <script>var PLAY_LIVE = true; /* 2027-01-01 Play 공개 */
     if (PLAY_LIVE && /[?&]to=app(&|$)/.test(location.search) && /Android/.test(navigator.userAgent) && !window.Capacitor) location.replace('https://play.google.com/store/apps/details?id=com.dumbgamelab.orcadash&referrer=utm_source%3Dshare%26utm_medium%3Dapp');</script>
     <title>Orca Dash: Penguin Game</title>
     <!-- 공장 기본 폰트(core/brand/fonts/fonts.json body) — stamp.mjs 가 원본 OTF 를 public/fonts 로 복사(무변형 · 고지 = fonts/FONT-LICENSES.md)
