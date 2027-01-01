@@ -186,7 +186,7 @@ const ADS = (() => {
     const shown = !!(await a.showInterstitial(place).catch(() => false));
     if (window.DGL_PAUSE) DGL_PAUSE.set("ad", false);
     busy = false;
-    if (!shown) { state.sinceInter = due; saveState(); }   // 못 띄웠으면 다음 커튼콜에서 다시
+    if (!shown) { state.sinceInter = due; saveState(); if (window.XP) XP.house(); }   // 못 띄웠으면 다음 커튼콜에서 다시 · 빈 자리엔 우리 다른 게임 한 장
     if (shown && typeof Screens !== "undefined" && Screens.afterAdChip) Screens.afterAdChip(back);
     return shown;
   }

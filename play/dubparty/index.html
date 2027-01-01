@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dubparty","build":"0184c1dfb1","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"dubparty","build":"a00c17fdf8","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -15,6 +15,7 @@
   var native = !!(C && C.isNativePlatform && C.isNativePlatform());
   if (!CFG.game || /^(localhost|127\.|192\.168\.)/.test(location.hostname) && !native) return; /* 로컬 미리보기는 안 보낸다 */
   if (!native && typeof navigator !== "undefined" && navigator.webdriver === true) return; /* 자동 조종 브라우저(배포 점검·촬영)는 플레이어가 아니다 — 판 수를 부풀리고 수집 서버 하루 한도를 먹는다(2026-12-27). 앱 웹뷰(실기기 QA)는 그대로 */
+  if (native && location.protocol === "http:" && location.port) return; /* 앱 화면을 맥에서 띄운 시험 — 가짜 Capacitor 를 심은 http://localhost:<포트>. 진짜 앱은 capacitor://localhost · https://localhost 라 포트가 없다(단둘이 1.9.0 가짜 S1 · t-270101-68eg) */
   var URL_ = "https://e.dumbgamelab.com";
   var plat = C && C.getPlatform ? C.getPlatform() : "web";
   var ver = String(CFG.build || "").replace(/^[a-z]+:/, "") || "?";
@@ -771,7 +772,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"dubparty","build":"0184c1dfb1","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.dubparty","ios":"https://apps.apple.com/app/id6845386659"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"dubparty","build":"a00c17fdf8","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.dubparty","ios":"https://apps.apple.com/app/id6845386659"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1384,7 +1385,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"0184c1dfb1","game":"dubparty"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"a00c17fdf8","game":"dubparty"};</script>
 <meta name="description" content="Dubbing game: friends record lines without hearing each other, then laugh!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dubbing Party: Voice Acting">
@@ -1474,6 +1475,7 @@ window.DGLInvite = {
 <script src="js/invite.js"></script>
 <script src="js/share.js"></script>
 <script src="js/dare.js"></script>
+<script type="module" src="js/xpromo-boot.js"></script>
 <script>"use strict";
 /* 피드백 버튼 — 모든 게임의 모든 빌드에 심는다(2026-10-20 사장님 «1점 리뷰 전에 파악»). SOT = core/tools/feedback/README.md
  *   웹 빌드 = build.mjs(`--target site`) · 스토어 앱 번들 = core/tools/feedback/inject.mjs(build.sh 가 sync 직후) · 베타 = beta/inject.mjs.

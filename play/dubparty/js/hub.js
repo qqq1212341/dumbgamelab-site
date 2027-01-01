@@ -144,7 +144,7 @@ const Hub = (() => {
     const actions={
       tab:el=>open(el.dataset.tab),
       back:()=>{if(current!=="home") Game.home();},
-      shop:()=>Screens.shop(back,"chip"), settings:()=>Screens.settings(back),
+      shop:()=>Screens.shop(back,"chip"), settings:()=>Screens.settings(back), more:()=>XP.more(),
       daily:()=>Screens.daily(), starter:()=>Screens.shop(back,"entry"),
       dub:el=>Dubs.play(+el.dataset.id,"mine"), darenews:el=>Dare.open(el.dataset.code,back),
       feature:el=>{Screens._feature=+el.dataset.i; open("home");},
@@ -174,6 +174,8 @@ const Hub = (() => {
           preview:el=>{ cancel(); preview(el,c,w); }
         });
       cancel=silentPreview(c);
+      /* 맨 아래 = 우리 다른 게임 한 줄(js/xpromo-boot.js) — 처음 온 사람에겐 안 보인다 */
+      if(!fresh) { const box=UI.root().querySelector('.hub-home'); box.dataset.xp=1; if(window.XP) XP.row(box); }
     } else if(current==="discover") {
       Relay.discover(c,(html, handlers, best)=>{
         if(best!==undefined) topMission=best;
@@ -190,7 +192,7 @@ const Hub = (() => {
       const dubs=Dubs.row(3);
       display((MyClips.list.length?Maker.entry():"")+(dubs || card("solo","cut1",w.replay,w.empty))+Dare.shelf()+
         (Daily.on()?Screens.dailyEntry():card("first","b2",w.show,w.unlock))+
-        button("shop",__t('상점'),"gold","gem")+button("settings",__t('설정'),"blue","gear")+Screens.starterEntry());
+        button("shop",__t('상점'),"gold","gem")+button("settings",__t('설정'),"blue","gear")+(window.XP?button("more",UI.esc(XP.label()),"green","play"):"")+Screens.starterEntry());
     }
     funnelTrack("hub_view",{tab:current});
   }
