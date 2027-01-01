@@ -2,7 +2,7 @@
 <html lang="en" data-feedback="menu">
   <head>
     <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"tofudodge","build":"574f7b8ada","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"tofudodge","build":"e42dc9329a","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -70,11 +70,22 @@
     if (window.__DGL_BOOT_RETRY) return; /* 스크립트를 못 받아 다시 받는 중 — 빠진 파일 때문에 난 연쇄 오류다. 끝내 못 받으면 boot-retry.js 가 한 건으로 알린다(더빙 파티 · t-261230-poqd) */
     report("error", e.message || (e.error && e.error.message), e.error && e.error.stack, e.filename, e.lineno, e.colno);
   });
-  window.addEventListener("error", function (e) { var t = e && e.target; if (t && t !== window && (t.src || t.href)) crumb("못 불러옴 " + String(t.src || t.href).split("/").pop()); }, true);
+  /* 다 뜨기 전에 손님이 새로고침한 판 — WebKit(아이폰 브라우저 전부)은 load 전에 떠나는 페이지에 pagehide 를 안 쏘고(아이폰은 beforeunload 도 없다)
+   * 받던 파일만 한꺼번에 끊는다 → 느린 망에서 기다리다 새로고침한 판이 «앞 화면에서 꺼짐»으로 섰다(합사주 #r/ch4 · «못 불러옴» 16칸이 같은 0.1초 · t-261231-lg15).
+   * cut = load 전에 둘 넘게 한꺼번에 끊긴 시각. 망이 끊긴 것뿐이면 곧 load 가 와서 지운다. 새 페이지가 금방 뜨니 0.5초 미루지 않고 바로 적는다 */
+  var cutN = 0, cutT = 0;
+  window.addEventListener("error", function (e) {
+    var t = e && e.target; if (!t || t === window || !(t.src || t.href)) return;
+    crumb("못 불러옴 " + String(t.src || t.href).split("/").pop());
+    if (document.readyState === "complete") return;
+    var n = Date.now(); cutN = n - cutT < 300 ? cutN + 1 : 1; cutT = n;
+    if (cutN > 1) { run.cut = n; store(run); }
+  }, true);
+  window.addEventListener("load", function () { if (run.cut) { run.cut = 0; store(run); } });
   window.addEventListener("unhandledrejection", function (e) {
     var r = e && e.reason;
-    /* 화면 전환 애니메이션이 취소된 것뿐 — 페이지는 그대로 넘어간다. 게임이 삼켜도 수집기가 <head> 맨 앞이라 먼저 받는다 → 여기서 거른다(합사주 · t-261223-jz3u) */
-    if (r && /^(Abort|InvalidState)Error$/.test(r.name) && /^(Transition was (skipped|aborted because of invalid state)|Skipping view transition because )/.test(r.message)) return;
+    /* 화면 전환 애니메이션이 취소된 것뿐 — 페이지는 그대로 넘어간다. 게임이 삼켜도 수집기가 <head> 맨 앞이라 먼저 받는다 → 여기서 거른다(합사주 · t-261223-jz3u · 다음 화면이 4초 안에 안 떠 애니메이션만 포기한 TimeoutError 도 t-261231-lahq) */
+    if (r && /^(Abort|InvalidState|Timeout)Error$/.test(r.name) && /^(Transition was (skipped|aborted because of (invalid state|timeout in DOM update))|Skipping view transition because )/.test(r.message)) return;
     /* 배포 뒤 옛 묶음 — 페이지가 이미 새 판으로 새로 여는 중이면(HapSaju stale-chunk.inline.js) 고쳐지는 중이라 안 센다 · 새로 열고도 또 못 부르면 그대로 온다(t-261226-qszh) */
     if (window.__DGL_STALE_RELOAD && /dynamically imported module|Importing a module script failed|Unable to preload CSS/i.test(String(r && r.message || r))) return;
     report("promise", (r && (r.message || r)) || "unhandled rejection", r && r.stack, "", 0, 0);
@@ -204,7 +215,7 @@
    * 첫 화면을 한 시간 띄운 JS 힙은 평탄(6.8MB)했다 — 플레이어가 없던 탭의 끝(브라우저 다시 켜기·세션 복원·기기 쪽 정리)과 앞 화면 죽음을 못 가른다.
    * 하던 판(10분 안에 누름)은 그대로 센다 · lt 를 안 적던 옛 번들 기록은 예전처럼 센다 */
   var idleTab = !!prev && prev.lt !== undefined && !(+prev.lt > 0 && prevAlive - +prev.lt < 600000);
-  var webDied = !native && !!prev && navType() === "reload" && tabPrev === prev.sid && !document.wasDiscarded && !!prevAlive && Date.now() - prevAlive < 180000 && !idleTab;
+  var webDied = !native && !!prev && navType() === "reload" && tabPrev === prev.sid && !document.wasDiscarded && !!prevAlive && Date.now() - prevAlive < 180000 && !idleTab && !prev.cut;
   if (prev && prev.fg === 1 && prev.sid && !iosGone && !prev.ia && !inApp && (native ? !(prev.hb && Date.now() - prev.hb < 12000) : webDied)) {
     /* 지난 판 기록으로 보낸다(그 판의 버전·행동) — 지문이 «비정상 종료 + 마지막 화면» 으로 묶인다 */
     var last = (prev.crumbs || []).filter(function (c) { return / 화면 /.test(c); }).pop() || "";
@@ -391,9 +402,37 @@
     var live = function (el) {
       return el.__dglAnims = (el.__dglAnims || []).filter(function (r) { var s = r.a.playState; return s !== 'idle' && (s !== 'finished' || r.keep); });
     };
+    /* 같은 웹뷰(Chrome 84 미만)는 첫·끝 칸에 빠진 속성이 있으면 animate() 가 «Partial keyframes are not supported.» 로 던진다
+     * (정리왕 t-261211-yrbm · 두부 피하기 셰프 판 t-261231-w715). 표준은 빠진 값을 지금 모습으로 읽는다 → 지금 계산된 값을 담은 칸을 0·1 자리에 더한다 */
+    var META = { offset: 1, easing: 1, composite: 1 };
+    var whole = function (el, frames) {
+      if (!frames || typeof frames !== 'object') return frames;
+      var cs = null, now = function (k) { cs = cs || window.getComputedStyle(el); return k.indexOf('--') === 0 ? cs.getPropertyValue(k) : cs[k]; };
+      var copy = function (o) { var r = {}; for (var k in o) r[k] = o[k]; return r; };
+      if (!Array.isArray(frames)) { /* { opacity: 0 } · { opacity: [0] } = 끝값만 준 꼴 */
+        var one = copy(frames);
+        for (var p in one) if (!META[p]) { var v = Array.isArray(one[p]) ? one[p] : [one[p]], from = v.length === 1 ? now(p) : null; if (from) one[p] = [from, v[0]]; }
+        return one;
+      }
+      if (!frames.length) return frames;
+      var out = frames.map(copy), last = out.length - 1, head = {}, tail = {}, addHead = false, addTail = false;
+      if (out[last].offset == null) out[last].offset = 1;
+      if (last && out[0].offset == null) out[0].offset = 0;
+      var has = function (k, at) { return out.some(function (f) { return f.offset === at && f[k] != null; }); };
+      out.forEach(function (f) {
+        for (var k in f) {
+          if (META[k] || f[k] == null) continue;
+          if (!has(k, 0) && !(k in head)) { head[k] = now(k); if (head[k]) addHead = true; else delete head[k]; }
+          if (!has(k, 1) && !(k in tail)) { tail[k] = now(k); if (tail[k]) addTail = true; else delete tail[k]; }
+        }
+      });
+      if (addHead) { head.offset = 0; out.unshift(head); }
+      if (addTail) { tail.offset = 1; out.push(tail); }
+      return addHead || addTail ? out : frames;
+    };
     var animate = EP.animate;
     if (animate) EP.animate = function (frames, opt) {
-      var a = animate.apply(this, arguments), fill = opt && opt.fill;
+      var a = animate.call(this, whole(this, frames), opt), fill = opt && opt.fill;
       live(this).push({ a: a, keep: fill === 'forwards' || fill === 'both' });
       return a;
     };
@@ -405,6 +444,56 @@
     });
     if (window.Document) def(window.Document.prototype, 'getAnimations', function () { return this.documentElement ? this.documentElement.getAnimations({ subtree: true }) : []; });
   }
+  /* AbortController(Chrome 66·iOS 11.3) — 옛 웹뷰는 첫 원음을 받다 «AbortController is not defined» 로 첫 화면이 안 뜬다(더빙 파티 audio.js · t-261231-j0mv).
+   * 그런 판은 fetch 도 signal 을 모르니 같이 감싼다 — 끊으면 답 기다림과 본문 읽기를 AbortError 로 놓는다(통신 자체는 못 끊고 결과만 버린다).
+   * AbortSignal.timeout(Chrome 103·iOS 16)은 진짜 AbortController 가 있는 판에도 없을 수 있어 따로 채운다 */
+  if (typeof window.AbortController !== 'function') {
+    var abortError = function () { var e = new Error('The operation was aborted.'); e.name = 'AbortError'; return e; };
+    var Sig = function () { this.aborted = false; this.reason = undefined; this.onabort = null; this._l = []; };
+    Sig.prototype.addEventListener = function (t, f, o) {
+      if (t === 'abort' && f && !this._l.some(function (r) { return r.f === f; })) this._l.push({ f: f, once: !!o && o.once === true });
+    };
+    Sig.prototype.removeEventListener = function (t, f) { if (t === 'abort') this._l = this._l.filter(function (r) { return r.f !== f; }); };
+    Sig.prototype.dispatchEvent = function (e) {
+      var me = this, call = function (f) { try { if (typeof f === 'function') f.call(me, e); else f.handleEvent(e); } catch (x) { setTimeout(function () { throw x; }); } };
+      if (e.type !== 'abort') return true;
+      if (me.onabort) call(me.onabort);
+      me._l.slice().forEach(function (r) { if (r.once) me.removeEventListener('abort', r.f); call(r.f); });
+      return true;
+    };
+    Sig.prototype.throwIfAborted = function () { if (this.aborted) throw this.reason; };
+    var AC = function () { this.signal = new Sig(); };
+    AC.prototype.abort = function (why) {
+      var s = this.signal; if (s.aborted) return;
+      s.aborted = true; s.reason = why === undefined ? abortError() : why;
+      s.dispatchEvent({ type: 'abort', target: s, currentTarget: s });
+    };
+    def(window, 'AbortSignal', Sig); def(window, 'AbortController', AC);
+    var until = function (s, p) {
+      return new Promise(function (ok, no) {
+        var stop = function () { no(s.reason); };
+        if (s.aborted) { p.catch(function () {}); return stop(); }
+        s.addEventListener('abort', stop);
+        p.then(function (v) { s.removeEventListener('abort', stop); ok(v); }, function (e) { s.removeEventListener('abort', stop); no(e); });
+      });
+    };
+    var rawFetch = window.fetch;
+    if (rawFetch) window.fetch = function (u, o) {
+      var s = o && o.signal;
+      if (!(s instanceof Sig)) return rawFetch.apply(window, arguments);
+      if (s.aborted) return Promise.reject(s.reason);
+      var bare = {}; Object.keys(o).forEach(function (k) { if (k !== 'signal') bare[k] = o[k]; });   // 진짜 fetch 가 우리 신호를 보면 «Failed to convert value to 'AbortSignal'» 로 거절할 수 있다
+      return until(s, rawFetch.call(window, u, bare)).then(function (r) {
+        ['arrayBuffer', 'blob', 'formData', 'json', 'text'].forEach(function (k) { var f = r[k]; if (f) Object.defineProperty(r, k, { configurable: true, writable: true, value: function () { return until(s, f.call(r)); } }); });
+        return r;
+      });
+    };
+  }
+  if (window.AbortSignal) def(window.AbortSignal, 'timeout', function (ms) {
+    var c = new window.AbortController();
+    setTimeout(function () { var e = new Error('signal timed out'); e.name = 'TimeoutError'; c.abort(e); }, ms);
+    return c.signal;
+  });
   /* ResizeObserver(Chrome 64·iOS 13.4) — 옛 웹뷰는 첫 화면을 붙이다 «ResizeObserver is not defined» 로 죽어 로딩에서 안 넘어간다(두부 피하기 app.ts · t-261230-nya0).
    * 0.1초마다(창 크기가 바뀌면 바로) 안쪽 크기를 재서 달라진 칸만 알린다 · 지켜보는 칸이 없으면 시계도 멈춘다.
    * ★ 표준처럼 observe 뒤 첫 알림이 한 번 온다(크기 0 이면 안 온다) */
@@ -682,7 +771,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"574f7b8ada","game":"tofudodge"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"e42dc9329a","game":"tofudodge"};</script>
 <meta name="description" content="You are the tofu. The chef is your friend. · 두부가 되어 친구의 칼을 피한다 · 豆腐になって友だちの包丁をよける">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tofu Dodge">
@@ -699,6 +788,8 @@
 <link rel="canonical" href="https://dumbgamelab.com/play/tofu-dodge/">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#0d0b09" />
+    <!-- 공유 링크(?to=app · src/share.ts) — 안드로이드는 게임을 받기 전에 Play 로 넘긴다. 아이폰·컴퓨터는 그대로 웹에서 한 판 -->
+    <script>if (/[?&]to=app(&|$)/.test(location.search) && /Android/.test(navigator.userAgent) && !window.Capacitor) location.replace('https://play.google.com/store/apps/details?id=com.dumbgamelab.tofudodge&referrer=utm_source%3Dshare%26utm_medium%3Dapp');</script>
     <title>Tofu Dodge: Slice Game</title>
     <!-- 공장 기본 폰트(core/brand/fonts/fonts.json body) — stamp.mjs 가 원본 OTF 를 public/fonts 로 복사(무변형 · 고지 = fonts/FONT-LICENSES.md)
          POP 의 빈 글리프(– — • ✖ · 한자 · ー U+30FC · CJK 기호)와 가나(U+3040-30FF — 한국 글꼴 가나라 작은 글씨 «き»가 뭉개지고 기기 글꼴 한자와 섞인다)는 unicode-range 로 뺀다 — 일본어는 통째로 기기 일본어 글꼴(check-font-glyph-gap) -->
@@ -712,8 +803,8 @@
     <script src="js/audio-env.js"></script>
     <script src="js/splash.js"></script>
     <script src="js/analytics.js"></script>
-    <script type="module" crossorigin src="./assets/index-BOa89DPP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DvD76srL.css">
+    <script type="module" crossorigin src="./assets/index-C4QV19WE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PVqTALcL.css">
   </head>
   <body>
     <div id="app"></div>
@@ -839,9 +930,21 @@
     ko: { btn: "의견", ph: "불편한 점이나 바라는 점을 한 줄로", send: "보내기", close: "닫기", thanks: "받았어요. 고맙습니다", empty: "한 줄만 적어 주세요" },
     en: { btn: "Feedback", ph: "Tell us what bugged you, in one line", send: "Send", close: "Close", thanks: "Got it. Thank you", empty: "Please write one line" },
     ja: { btn: "ご意見", ph: "不便な点やご要望をひとことで", send: "送信", close: "閉じる", thanks: "受け取りました。ありがとうございます", empty: "ひとことだけ書いてください" },
+    "zh-hans": { btn: "反馈", ph: "一句话告诉我们哪里不顺手", send: "发送", close: "关闭", thanks: "收到了，谢谢你", empty: "请先写一句话" },
+    "zh-hant": { btn: "回饋", ph: "用一句話告訴我們哪裡不順手", send: "送出", close: "關閉", thanks: "收到了，謝謝你", empty: "請先寫一句話" },
+    es: { btn: "Opinión", ph: "Dinos en una línea qué te molestó", send: "Enviar", close: "Cerrar", thanks: "Recibido. ¡Gracias!", empty: "Escribe una línea, por favor" },
+    pt: { btn: "Feedback", ph: "Conte em uma linha o que te incomodou", send: "Enviar", close: "Fechar", thanks: "Recebido. Obrigado!", empty: "Escreva uma linha, por favor" },
+    fr: { btn: "Avis", ph: "Dis-nous en une ligne ce qui t'a gêné", send: "Envoyer", close: "Fermer", thanks: "Bien reçu. Merci !", empty: "Écris une ligne, s'il te plaît" },
+    de: { btn: "Feedback", ph: "Sag uns in einer Zeile, was dich gestört hat", send: "Senden", close: "Schließen", thanks: "Erhalten. Danke!", empty: "Bitte schreib eine Zeile" },
+    id: { btn: "Masukan", ph: "Ceritakan dalam satu baris apa yang mengganggumu", send: "Kirim", close: "Tutup", thanks: "Diterima. Terima kasih!", empty: "Tolong tulis satu baris" },
+    th: { btn: "ติชม", ph: "บอกเราสั้นๆ ในหนึ่งบรรทัดว่าอะไรที่ขัดใจ", send: "ส่ง", close: "ปิด", thanks: "ได้รับแล้ว ขอบคุณนะ", empty: "กรุณาพิมพ์อย่างน้อยหนึ่งบรรทัด" },
+    vi: { btn: "Góp ý", ph: "Nói ngắn gọn trong một dòng điều làm bạn khó chịu", send: "Gửi", close: "Đóng", thanks: "Đã nhận. Cảm ơn bạn!", empty: "Vui lòng viết một dòng" },
+    tr: { btn: "Geri Bildirim", ph: "Seni neyin rahatsız ettiğini tek satırda yaz", send: "Gönder", close: "Kapat", thanks: "Aldık. Teşekkürler!", empty: "Lütfen bir satır yaz" },
+    ru: { btn: "Отзыв", ph: "Напиши в одну строку, что не понравилось", send: "Отправить", close: "Закрыть", thanks: "Принято. Спасибо!", empty: "Напиши хотя бы строчку" },
+    ar: { btn: "ملاحظات", ph: "أخبرنا في سطر واحد بما أزعجك", send: "إرسال", close: "إغلاق", thanks: "تم الاستلام. شكرًا لك", empty: "يرجى كتابة سطر واحد" },
   };
   /* 설정 줄 문구 — 키는 언어 접두(중국어만 간·번체를 나눈다). 없으면 영어 */
-  var MENU_LABEL = { ko: "의견 보내기", en: "Send feedback", ja: "ご意見を送る", "zh-hans": "发送反馈", "zh-hant": "傳送意見", id: "Kirim masukan", th: "ส่งความคิดเห็น", vi: "Gửi góp ý", es: "Enviar comentarios", pt: "Enviar sugestão", tr: "Geri bildirim gönder" };
+  var MENU_LABEL = { ko: "의견 보내기", en: "Send feedback", ja: "ご意見を送る", "zh-hans": "发送反馈", "zh-hant": "傳送意見", id: "Kirim masukan", th: "ส่งความคิดเห็น", vi: "Gửi góp ý", es: "Enviar comentarios", pt: "Enviar sugestão", tr: "Geri bildirim gönder", fr: "Envoyer un avis", de: "Feedback senden", ru: "Отправить отзыв", ar: "إرسال ملاحظات" };
   var MIN_REWARD_LEN = 10; /* 알맹이 글자 수 — 공백·자음모음(ㅋㅎㅠ)·기호를 뺀 뒤 센다 */
   var MIN_REWARD_KINDS = 5; /* 서로 다른 글자 수 — «아아아아아아아아아아» 같은 반복을 거른다 */
   /* 보상 판정 — 알맹이 10자 이상 · 서로 다른 글자 5개 이상 · 한 글자가 절반을 넘지 않음 · 직전 보상 글과 다름 */
@@ -867,13 +970,13 @@
     if (l.indexOf("zh") === 0) return MENU_LABEL[/hant|tw|hk|mo/.test(l) ? "zh-hant" : "zh-hans"];
     return MENU_LABEL[l.split("-")[0]] || MENU_LABEL.en;
   }
-  /* 위젯 말 = ko·en·ja 셋. 게임 언어(DGL_I18N.locale·html lang)가 ko 면 ko 그대로, ja 면 ja.
-   * 그 밖엔 기기 언어(navigator.language)가 ja 일 때만 ja — 일본 기기에서 «Close/Send» 가 나오던 것(2026-12-11 SeimeiJp).
-   * 게임 언어가 비었고 기기도 ja 가 아니면 예전처럼 ko · 나머지는 en. */
+  /* 위젯 말 = COPY 에 있는 언어. 게임 언어(DGL_I18N.locale·html lang)가 그중 하나면 그대로(중국어는 간·번체를 나눈다).
+   * 게임 언어가 영어·없음·COPY 밖인데 기기 언어(navigator.language)가 ja 면 ja — 일본 기기에서 «Close/Send» 가 나오던 것(2026-12-11 SeimeiJp).
+   * 게임 언어가 비었고 기기도 ja 가 아니면 예전처럼 ko · COPY 밖은 en. */
   function lang() {
-    var l = String((window.DGL_I18N && window.DGL_I18N.locale) || document.documentElement.lang || "").toLowerCase();
-    if (l.indexOf("ko") === 0) return "ko";
-    if (l.indexOf("ja") === 0) return "ja";
+    var l = String((window.DGL_I18N && window.DGL_I18N.locale) || document.documentElement.lang || "").toLowerCase().replace("_", "-");
+    var k = l.indexOf("zh") === 0 ? (/hant|tw|hk|mo/.test(l) ? "zh-hant" : "zh-hans") : l.split("-")[0];
+    if (k !== "en" && COPY.hasOwnProperty(k)) return k;
     var dev = String((window.navigator && (navigator.language || (navigator.languages && navigator.languages[0]))) || "").toLowerCase();
     if (dev.indexOf("ja") === 0) return "ja";
     return l ? "en" : "ko";
@@ -882,6 +985,7 @@
     var C = COPY[lang()];
     var root = document.createElement("div");
     root.id = "dgl-feedback";
+    if (lang() === "ar") root.dir = "rtl";
     /* 자리 — 게임이 <html data-feedback-top="56%"> 로 옮길 수 있다(화면 글·아이콘을 가리지 않는 높이) */
     var top = document.documentElement.getAttribute("data-feedback-top") || "42%";
     /* 메뉴형 — 게임이 <html data-feedback="menu"> 로 선언하면 떠 있는 탭을 안 그리고 window.DGL_FEEDBACK.open() 만 내준다.
@@ -999,7 +1103,7 @@
    * 젬을 주는 손은 게임이 건다: window.DGL_LETTER_TAKER = { icon: "<그림 주소>", show: function (n) { return 보일 수 }, take: function (n, id) {} } (타이쿤 = render/devLetterHost).
    * 손이 없는 게임에서 젬이 든 편지는 손이 생길 때까지(2분) 기다렸다가 이번 판은 넘긴다 — 젬을 허공에 받지 않는다.
    * 딤을 누르면 닫힌다(안 받음 · 다음에 켤 때 또 뜬다). 문구 = 맥이 그 사람 말로 쓴 편지 · 단추만 여기 말. */
-  var LETTER = { ko: { title: "개발자의 편지", take: "받기", ok: "확인" }, en: { title: "A note from the developer", take: "Claim", ok: "OK" }, ja: { title: "開発者からの手紙", take: "受け取る", ok: "OK" } };
+  var LETTER = { ko: { title: "개발자의 편지", take: "받기", ok: "확인" }, en: { title: "A note from the developer", take: "Claim", ok: "OK" }, ja: { title: "開発者からの手紙", take: "受け取る", ok: "OK" }, "zh-hans": { title: "开发者的留言", take: "领取", ok: "好的" }, "zh-hant": { title: "開發者的留言", take: "領取", ok: "好的" }, es: { title: "Una nota del desarrollador", take: "Reclamar", ok: "OK" }, pt: { title: "Um recado do desenvolvedor", take: "Resgatar", ok: "OK" }, fr: { title: "Un mot du développeur", take: "Récupérer", ok: "OK" }, de: { title: "Eine Nachricht vom Entwickler", take: "Abholen", ok: "OK" }, id: { title: "Catatan dari pengembang", take: "Klaim", ok: "OK" }, th: { title: "ข้อความจากผู้พัฒนา", take: "รับ", ok: "ตกลง" }, vi: { title: "Lời nhắn từ nhà phát triển", take: "Nhận", ok: "OK" }, tr: { title: "Geliştiriciden bir not", take: "Al", ok: "Tamam" }, ru: { title: "Записка от разработчика", take: "Забрать", ok: "ОК" }, ar: { title: "رسالة من المطوّر", take: "استلام", ok: "حسنًا" } };
   function letterOn() {
     var C = window.Capacitor, native = !!(C && C.isNativePlatform && C.isNativePlatform());
     if (robot || BETA || !CFG.game || !player.id || !player.fbn) return false;
@@ -1013,6 +1117,7 @@
     var T = LETTER[lang()];
     var dim = document.createElement("div");
     dim.id = "dgl-letter";
+    if (lang() === "ar") dim.dir = "rtl";
     dim.setAttribute("style", "position:fixed;inset:0;z-index:2147483002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.55);font:600 15px/1.5 system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent");
     var card = document.createElement("div");
     card.setAttribute("role", "dialog"); card.setAttribute("aria-label", T.title);
