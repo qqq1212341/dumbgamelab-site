@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="UTF-8">
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"ppijukland","build":"40b395cfbf","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"ppijukland","build":"f4579f5ee4","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -14,6 +14,7 @@
   var native = !!(C && C.isNativePlatform && C.isNativePlatform());
   if (!CFG.game || /^(localhost|127\.|192\.168\.)/.test(location.hostname) && !native) return; /* 로컬 미리보기는 안 보낸다 */
   if (!native && typeof navigator !== "undefined" && navigator.webdriver === true) return; /* 자동 조종 브라우저(배포 점검·촬영)는 플레이어가 아니다 — 판 수를 부풀리고 수집 서버 하루 한도를 먹는다(2026-12-27). 앱 웹뷰(실기기 QA)는 그대로 */
+  if (native && location.protocol === "http:" && location.port) return; /* 앱 화면을 맥에서 띄운 시험 — 가짜 Capacitor 를 심은 http://localhost:<포트>. 진짜 앱은 capacitor://localhost · https://localhost 라 포트가 없다(단둘이 1.9.0 가짜 S1 · t-270101-68eg) */
   var URL_ = "https://e.dumbgamelab.com";
   var plat = C && C.getPlatform ? C.getPlatform() : "web";
   var ver = String(CFG.build || "").replace(/^[a-z]+:/, "") || "?";
@@ -66,13 +67,25 @@
   /* ── 오류 ── */
   window.addEventListener("error", function (e) {
     if (!e || (!e.message && !e.error)) return; /* 이미지·소리 못 불러옴(리소스 오류)은 브레드크럼으로만 */
+    if (window.__DGL_BOOT_RETRY) return; /* 스크립트를 못 받아 다시 받는 중 — 빠진 파일 때문에 난 연쇄 오류다. 끝내 못 받으면 boot-retry.js 가 한 건으로 알린다(더빙 파티 · t-261230-poqd) */
     report("error", e.message || (e.error && e.error.message), e.error && e.error.stack, e.filename, e.lineno, e.colno);
   });
-  window.addEventListener("error", function (e) { var t = e && e.target; if (t && t !== window && (t.src || t.href)) crumb("못 불러옴 " + String(t.src || t.href).split("/").pop()); }, true);
+  /* 다 뜨기 전에 손님이 새로고침한 판 — WebKit(아이폰 브라우저 전부)은 load 전에 떠나는 페이지에 pagehide 를 안 쏘고(아이폰은 beforeunload 도 없다)
+   * 받던 파일만 한꺼번에 끊는다 → 느린 망에서 기다리다 새로고침한 판이 «앞 화면에서 꺼짐»으로 섰다(합사주 #r/ch4 · «못 불러옴» 16칸이 같은 0.1초 · t-261231-lg15).
+   * cut = load 전에 둘 넘게 한꺼번에 끊긴 시각. 망이 끊긴 것뿐이면 곧 load 가 와서 지운다. 새 페이지가 금방 뜨니 0.5초 미루지 않고 바로 적는다 */
+  var cutN = 0, cutT = 0;
+  window.addEventListener("error", function (e) {
+    var t = e && e.target; if (!t || t === window || !(t.src || t.href)) return;
+    crumb("못 불러옴 " + String(t.src || t.href).split("/").pop());
+    if (document.readyState === "complete") return;
+    var n = Date.now(); cutN = n - cutT < 300 ? cutN + 1 : 1; cutT = n;
+    if (cutN > 1) { run.cut = n; store(run); }
+  }, true);
+  window.addEventListener("load", function () { if (run.cut) { run.cut = 0; store(run); } });
   window.addEventListener("unhandledrejection", function (e) {
     var r = e && e.reason;
-    /* 화면 전환 애니메이션이 취소된 것뿐 — 페이지는 그대로 넘어간다. 게임이 삼켜도 수집기가 <head> 맨 앞이라 먼저 받는다 → 여기서 거른다(합사주 · t-261223-jz3u) */
-    if (r && /^(Abort|InvalidState)Error$/.test(r.name) && /^(Transition was (skipped|aborted because of invalid state)|Skipping view transition because )/.test(r.message)) return;
+    /* 화면 전환 애니메이션이 취소된 것뿐 — 페이지는 그대로 넘어간다. 게임이 삼켜도 수집기가 <head> 맨 앞이라 먼저 받는다 → 여기서 거른다(합사주 · t-261223-jz3u · 다음 화면이 4초 안에 안 떠 애니메이션만 포기한 TimeoutError 도 t-261231-lahq) */
+    if (r && /^(Abort|InvalidState|Timeout)Error$/.test(r.name) && /^(Transition was (skipped|aborted because of (invalid state|timeout in DOM update))|Skipping view transition because )/.test(r.message)) return;
     /* 배포 뒤 옛 묶음 — 페이지가 이미 새 판으로 새로 여는 중이면(HapSaju stale-chunk.inline.js) 고쳐지는 중이라 안 센다 · 새로 열고도 또 못 부르면 그대로 온다(t-261226-qszh) */
     if (window.__DGL_STALE_RELOAD && /dynamically imported module|Importing a module script failed|Unable to preload CSS/i.test(String(r && r.message || r))) return;
     report("promise", (r && (r.message || r)) || "unhandled rejection", r && r.stack, "", 0, 0);
@@ -80,6 +93,7 @@
   /* ── 브레드크럼 ── */
   function label(el) {
     if (!el || !el.tagName) return "?";
+    if (el.closest && el.closest(".ph-no-capture")) return "(가림)"; /* 녹화에서 빼는 자리(PostHog 와 같은 이름)는 누른 글도 안 적는다 — 민감한 답을 고르는 단추 */
     var s = el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className ? "." + el.className.split(/\s+/).slice(0, 2).join(".") : "");
     var tx = (el.innerText || el.getAttribute && el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 20);
     return s + (tx ? " «" + tx + "»" : "");
@@ -202,7 +216,7 @@
    * 첫 화면을 한 시간 띄운 JS 힙은 평탄(6.8MB)했다 — 플레이어가 없던 탭의 끝(브라우저 다시 켜기·세션 복원·기기 쪽 정리)과 앞 화면 죽음을 못 가른다.
    * 하던 판(10분 안에 누름)은 그대로 센다 · lt 를 안 적던 옛 번들 기록은 예전처럼 센다 */
   var idleTab = !!prev && prev.lt !== undefined && !(+prev.lt > 0 && prevAlive - +prev.lt < 600000);
-  var webDied = !native && !!prev && navType() === "reload" && tabPrev === prev.sid && !document.wasDiscarded && !!prevAlive && Date.now() - prevAlive < 180000 && !idleTab;
+  var webDied = !native && !!prev && navType() === "reload" && tabPrev === prev.sid && !document.wasDiscarded && !!prevAlive && Date.now() - prevAlive < 180000 && !idleTab && !prev.cut;
   if (prev && prev.fg === 1 && prev.sid && !iosGone && !prev.ia && !inApp && (native ? !(prev.hb && Date.now() - prev.hb < 12000) : webDied)) {
     /* 지난 판 기록으로 보낸다(그 판의 버전·행동) — 지문이 «비정상 종료 + 마지막 화면» 으로 묶인다 */
     var last = (prev.crumbs || []).filter(function (c) { return / 화면 /.test(c); }).pop() || "";
@@ -389,9 +403,37 @@
     var live = function (el) {
       return el.__dglAnims = (el.__dglAnims || []).filter(function (r) { var s = r.a.playState; return s !== 'idle' && (s !== 'finished' || r.keep); });
     };
+    /* 같은 웹뷰(Chrome 84 미만)는 첫·끝 칸에 빠진 속성이 있으면 animate() 가 «Partial keyframes are not supported.» 로 던진다
+     * (정리왕 t-261211-yrbm · 두부 피하기 셰프 판 t-261231-w715). 표준은 빠진 값을 지금 모습으로 읽는다 → 지금 계산된 값을 담은 칸을 0·1 자리에 더한다 */
+    var META = { offset: 1, easing: 1, composite: 1 };
+    var whole = function (el, frames) {
+      if (!frames || typeof frames !== 'object') return frames;
+      var cs = null, now = function (k) { cs = cs || window.getComputedStyle(el); return k.indexOf('--') === 0 ? cs.getPropertyValue(k) : cs[k]; };
+      var copy = function (o) { var r = {}; for (var k in o) r[k] = o[k]; return r; };
+      if (!Array.isArray(frames)) { /* { opacity: 0 } · { opacity: [0] } = 끝값만 준 꼴 */
+        var one = copy(frames);
+        for (var p in one) if (!META[p]) { var v = Array.isArray(one[p]) ? one[p] : [one[p]], from = v.length === 1 ? now(p) : null; if (from) one[p] = [from, v[0]]; }
+        return one;
+      }
+      if (!frames.length) return frames;
+      var out = frames.map(copy), last = out.length - 1, head = {}, tail = {}, addHead = false, addTail = false;
+      if (out[last].offset == null) out[last].offset = 1;
+      if (last && out[0].offset == null) out[0].offset = 0;
+      var has = function (k, at) { return out.some(function (f) { return f.offset === at && f[k] != null; }); };
+      out.forEach(function (f) {
+        for (var k in f) {
+          if (META[k] || f[k] == null) continue;
+          if (!has(k, 0) && !(k in head)) { head[k] = now(k); if (head[k]) addHead = true; else delete head[k]; }
+          if (!has(k, 1) && !(k in tail)) { tail[k] = now(k); if (tail[k]) addTail = true; else delete tail[k]; }
+        }
+      });
+      if (addHead) { head.offset = 0; out.unshift(head); }
+      if (addTail) { tail.offset = 1; out.push(tail); }
+      return addHead || addTail ? out : frames;
+    };
     var animate = EP.animate;
     if (animate) EP.animate = function (frames, opt) {
-      var a = animate.apply(this, arguments), fill = opt && opt.fill;
+      var a = animate.call(this, whole(this, frames), opt), fill = opt && opt.fill;
       live(this).push({ a: a, keep: fill === 'forwards' || fill === 'both' });
       return a;
     };
@@ -403,6 +445,161 @@
     });
     if (window.Document) def(window.Document.prototype, 'getAnimations', function () { return this.documentElement ? this.documentElement.getAnimations({ subtree: true }) : []; });
   }
+  /* AbortController(Chrome 66·iOS 11.3) — 옛 웹뷰는 첫 원음을 받다 «AbortController is not defined» 로 첫 화면이 안 뜬다(더빙 파티 audio.js · t-261231-j0mv).
+   * 그런 판은 fetch 도 signal 을 모르니 같이 감싼다 — 끊으면 답 기다림과 본문 읽기를 AbortError 로 놓는다(통신 자체는 못 끊고 결과만 버린다).
+   * AbortSignal.timeout(Chrome 103·iOS 16)은 진짜 AbortController 가 있는 판에도 없을 수 있어 따로 채운다 */
+  if (typeof window.AbortController !== 'function') {
+    var abortError = function () { var e = new Error('The operation was aborted.'); e.name = 'AbortError'; return e; };
+    var Sig = function () { this.aborted = false; this.reason = undefined; this.onabort = null; this._l = []; };
+    Sig.prototype.addEventListener = function (t, f, o) {
+      if (t === 'abort' && f && !this._l.some(function (r) { return r.f === f; })) this._l.push({ f: f, once: !!o && o.once === true });
+    };
+    Sig.prototype.removeEventListener = function (t, f) { if (t === 'abort') this._l = this._l.filter(function (r) { return r.f !== f; }); };
+    Sig.prototype.dispatchEvent = function (e) {
+      var me = this, call = function (f) { try { if (typeof f === 'function') f.call(me, e); else f.handleEvent(e); } catch (x) { setTimeout(function () { throw x; }); } };
+      if (e.type !== 'abort') return true;
+      if (me.onabort) call(me.onabort);
+      me._l.slice().forEach(function (r) { if (r.once) me.removeEventListener('abort', r.f); call(r.f); });
+      return true;
+    };
+    Sig.prototype.throwIfAborted = function () { if (this.aborted) throw this.reason; };
+    var AC = function () { this.signal = new Sig(); };
+    AC.prototype.abort = function (why) {
+      var s = this.signal; if (s.aborted) return;
+      s.aborted = true; s.reason = why === undefined ? abortError() : why;
+      s.dispatchEvent({ type: 'abort', target: s, currentTarget: s });
+    };
+    def(window, 'AbortSignal', Sig); def(window, 'AbortController', AC);
+    var until = function (s, p) {
+      return new Promise(function (ok, no) {
+        var stop = function () { no(s.reason); };
+        if (s.aborted) { p.catch(function () {}); return stop(); }
+        s.addEventListener('abort', stop);
+        p.then(function (v) { s.removeEventListener('abort', stop); ok(v); }, function (e) { s.removeEventListener('abort', stop); no(e); });
+      });
+    };
+    var rawFetch = window.fetch;
+    if (rawFetch) window.fetch = function (u, o) {
+      var s = o && o.signal;
+      if (!(s instanceof Sig)) return rawFetch.apply(window, arguments);
+      if (s.aborted) return Promise.reject(s.reason);
+      var bare = {}; Object.keys(o).forEach(function (k) { if (k !== 'signal') bare[k] = o[k]; });   // 진짜 fetch 가 우리 신호를 보면 «Failed to convert value to 'AbortSignal'» 로 거절할 수 있다
+      return until(s, rawFetch.call(window, u, bare)).then(function (r) {
+        ['arrayBuffer', 'blob', 'formData', 'json', 'text'].forEach(function (k) { var f = r[k]; if (f) Object.defineProperty(r, k, { configurable: true, writable: true, value: function () { return until(s, f.call(r)); } }); });
+        return r;
+      });
+    };
+  }
+  if (window.AbortSignal) def(window.AbortSignal, 'timeout', function (ms) {
+    var c = new window.AbortController();
+    setTimeout(function () { var e = new Error('signal timed out'); e.name = 'TimeoutError'; c.abort(e); }, ms);
+    return c.signal;
+  });
+  /* ResizeObserver(Chrome 64·iOS 13.4) — 옛 웹뷰는 첫 화면을 붙이다 «ResizeObserver is not defined» 로 죽어 로딩에서 안 넘어간다(두부 피하기 app.ts · t-261230-nya0).
+   * 0.1초마다(창 크기가 바뀌면 바로) 안쪽 크기를 재서 달라진 칸만 알린다 · 지켜보는 칸이 없으면 시계도 멈춘다.
+   * ★ 표준처럼 observe 뒤 첫 알림이 한 번 온다(크기 0 이면 안 온다) */
+  if (typeof window.ResizeObserver !== 'function') {
+    var watching = [], timer = 0;
+    var inner = function (el) {
+      var c = window.getComputedStyle(el), n = function (k) { return parseFloat(c[k]) || 0; };
+      var l = n('paddingLeft'), t = n('paddingTop'), w = el.clientWidth, h = el.clientHeight;
+      if (window.SVGElement && el instanceof window.SVGElement) { var b = el.getBoundingClientRect(); w = b.width; h = b.height; }
+      return { l: l, t: t, w: Math.max(0, w - l - n('paddingRight')), h: Math.max(0, h - t - n('paddingBottom')), bw: el.offsetWidth || w, bh: el.offsetHeight || h };
+    };
+    var look = function () {
+      watching.slice().forEach(function (ro) {
+        var out = [];
+        ro._w.forEach(function (r) {
+          var s = inner(r.el), w = r.border ? s.bw : s.w, h = r.border ? s.bh : s.h;
+          if (w === r.w && h === r.h) return;
+          r.w = w; r.h = h;
+          out.push({ target: r.el, contentRect: { x: s.l, y: s.t, left: s.l, top: s.t, width: s.w, height: s.h, right: s.l + s.w, bottom: s.t + s.h },
+            contentBoxSize: [{ inlineSize: s.w, blockSize: s.h }], borderBoxSize: [{ inlineSize: s.bw, blockSize: s.bh }] });
+        });
+        /* 하나가 던져도 나머지는 알린다 — 오류는 그대로 수집기로 */
+        if (out.length) try { ro._f.call(ro, out, ro); } catch (e) { setTimeout(function () { throw e; }); }
+      });
+    };
+    var clock = function () {
+      if (watching.length && !timer) { timer = setInterval(look, 100); window.addEventListener('resize', look); }
+      else if (!watching.length && timer) { clearInterval(timer); timer = 0; window.removeEventListener('resize', look); }
+    };
+    var RO = function (f) {
+      if (typeof f !== 'function') throw new TypeError('ResizeObserver: callback is not a function');
+      this._f = f; this._w = [];
+    };
+    RO.prototype.observe = function (el, o) {
+      this.unobserve(el);
+      this._w.push({ el: el, border: !!o && o.box === 'border-box', w: 0, h: 0 });
+      if (watching.indexOf(this) < 0) watching.push(this);
+      clock();
+    };
+    RO.prototype.unobserve = function (el) {
+      this._w = this._w.filter(function (r) { return r.el !== el; });
+      if (!this._w.length) this.disconnect();
+    };
+    RO.prototype.disconnect = function () {
+      var me = this; this._w = []; watching = watching.filter(function (r) { return r !== me; }); clock();
+    };
+    def(window, 'ResizeObserver', RO);
+  }
+})();
+</script>
+<script>/* 부팅 재시도 — 게임 스크립트를 네트워크 때문에 못 받으면 다시 받아 새로 연다. 굽는 도구가 site 판 head 의 오류 수집기 바로 뒤에 심는다(web/lib/inject.mjs).
+ * 왜: <script src> 를 수십 개 늘어놓은 게임은 연결이 한 번 끊기면 몇십 개만 빠진 채 나머지가 돌아 «UI is not defined» 로 죽고
+ *   플레이어는 멈춘 화면만 봤다(더빙 파티 웹 · 한 판에서 24개 실패 · t-261230-poqd). 브라우저는 실패한 스크립트를 다시 안 부른다.
+ * 하는 일: 못 받은 것을 다시 받아 본다(1·2·4초) → 받아지면 새로 연다(최대 2번) → 그래도 안 되면 안내 + «다시 시도»(인터넷이 돌아오면 저절로).
+ *   서버가 404 등으로 «없다»고 답하면 연결 문제가 아니다 — 건드리지 않고 오류로 알린다.
+ * 그동안의 연쇄 오류(__DGL_BOOT_RETRY)는 수집기가 안 센다. 코드가 나중에 붙인 스크립트(async)와 남의 도메인은 대상이 아니다.
+ * 시험 = node --test core/tools/web/shim/boot-retry.test.mjs */
+(function () {
+  if (window.__DGL_BOOT_RETRY_ON || !window.fetch) return;
+  window.__DGL_BOOT_RETRY_ON = 1;
+  var KEY = "dgl.bootRetry:" + location.pathname, MAX = 2, WAIT = window.__DGL_BOOT_WAIT || [1000, 2000, 4000];
+  var failed = [], started = false, busy = false, box = null;
+  function count(v) { try { if (v == null) return +sessionStorage.getItem(KEY) || 0; if (v) sessionStorage.setItem(KEY, v); else sessionStorage.removeItem(KEY); return v; } catch (e) { return MAX; } } /* 못 적으면 끝없이 새로 열 수 있다 — 저절로는 안 연다 */
+  function names() { return failed.slice(0, 5).map(function (u) { return u.split("?")[0].split("/").pop(); }).join(", ") + (failed.length > 5 ? " 외 " + (failed.length - 5) : ""); }
+  function report(m) { try { window.__DGL_CRASH && window.__DGL_CRASH.report(m, ""); } catch (e) { /* 게임을 막지 않는다 */ } }
+  function get(u) {
+    var c = window.AbortController ? new AbortController() : null, t = c && setTimeout(function () { c.abort(); }, 15000);
+    return fetch(u, { cache: "reload", signal: c ? c.signal : undefined }).then(function (r) { return r.blob().then(function () { clearTimeout(t); return r.ok; }); }, function (e) { clearTimeout(t); throw e; });
+  }
+  function reopen() { try { window.__DGL_CRASH && window.__DGL_CRASH.leaving(); } catch (e) { /* 그만 */ } location.reload(); }
+  function attempt(i, byHand) {
+    busy = true;
+    Promise.all(failed.map(get)).then(function (oks) {
+      if (oks.indexOf(false) >= 0) { window.__DGL_BOOT_RETRY = 0; busy = false; if (box) box.remove(); report("스크립트가 서버에 없음: " + names()); return; }
+      if (byHand) { count(0); reopen(); return; }
+      if (count() < MAX) { count(count() + 1); reopen(); return; }
+      ask();
+    }, function () {
+      if (byHand || i >= WAIT.length) ask(); else setTimeout(function () { attempt(i + 1); }, WAIT[i]);
+    });
+  }
+  function ask() {
+    busy = false;
+    if (box) { box.lastChild.disabled = false; box.lastChild.style.opacity = 1; return; }
+    report("스크립트를 끝내 못 받음: " + names());
+    var l = (navigator.language || "en").slice(0, 2);
+    var T = { ko: ["인터넷 연결이 끊겼어요", "다시 시도"], ja: ["インターネット接続が切れました", "再試行"] }[l] || ["Connection lost", "Try again"];
+    box = document.createElement("div"); box.id = "dgl-boot-retry"; box.setAttribute("role", "alert");
+    box.style.cssText = "position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#1b1b22;color:#fff;font:600 18px/1.4 system-ui,sans-serif;text-align:center";
+    var p = document.createElement("div"); p.textContent = T[0];
+    var b = document.createElement("button"); b.type = "button"; b.textContent = T[1];
+    b.style.cssText = "min-width:160px;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#ffd23f;color:#1b1b22;font:700 18px system-ui,sans-serif";
+    b.onclick = again; box.appendChild(p); box.appendChild(b); (document.body || document.documentElement).appendChild(box);
+  }
+  function again() { if (busy) return; box.lastChild.disabled = true; box.lastChild.style.opacity = .5; attempt(0, true); }
+  function start() { if (!started) { started = true; attempt(0); } }
+  window.addEventListener("error", function (e) {
+    var t = e && e.target;
+    if (!t || t.tagName !== "SCRIPT" || !t.src || t.async || t.src.indexOf(location.origin + "/") !== 0 || started) return;
+    window.__DGL_BOOT_RETRY = 1; failed.push(t.src);
+    /* 나머지 스크립트까지 받아 캐시에 넣은 뒤 시작한다 — 오래 끌리면 4초에 시작 */
+    if (failed.length === 1) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); setTimeout(start, 4000); }
+  }, true);
+  window.addEventListener("online", function () { if (box) again(); });
+  window.addEventListener("load", function () { if (!failed.length) count(0); });
 })();
 </script>
 <script id="dgl-posthog-cfg">/* DGL PostHog 층(GA 옆 두 번째 싱크) — 굽는 도구가 index.html <head> 앞쪽(오류 수집기 바로 뒤)에 심는다. SOT = core/docs/tracking-playbook.md «PostHog»
@@ -575,7 +772,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"ppijukland","build":"40b395cfbf","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.ppijukland","ios":"https://apps.apple.com/app/id6829152435","web":"https://dumbgamelab.com/play/ppijukland/"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"ppijukland","build":"f4579f5ee4","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.ppijukland","ios":"https://apps.apple.com/app/id6829152435","web":"https://dumbgamelab.com/play/ppijukland/"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1188,7 +1385,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"40b395cfbf","game":"ppijukland"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"f4579f5ee4","game":"ppijukland"};</script>
 <meta name="description" content="작고 소란스러운 우리 동네 놀이공원. 표를 끊고, 레버를 당기고, 맛있는 하루를 만들어 봐.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="삐죽랜드 · Critter Park">
@@ -1201,7 +1398,7 @@ window.DGLInvite = {
 <link rel="canonical" href="https://dumbgamelab.com/play/ppijukland/"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4ecd8"><title>삐죽랜드</title>
 <link rel="stylesheet" href="css/i18n-fonts.css">
 <!-- 공장 기본값 3종(순서가 계약): 소리 환경 -> 스튜디오 스플래시 -> 계측(GA4) -> 다국어. 게임 모듈(type=module)은 defer 라 항상 이 뒤에 돈다 -->
-<script src="js/audio-env.js"></script><script src="js/splash.js"></script><script src="js/analytics.js"></script><script src="js/i18n.js"></script>  <script type="module" crossorigin src="./assets/index-CFu-s3oa.js"></script>
+<script src="js/audio-env.js"></script><script src="js/splash.js"></script><script src="js/analytics.js"></script><script src="js/i18n.js"></script>  <script type="module" crossorigin src="./assets/index-De1SumCy.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CcGSfesC.css">
 </head>
 <body><div id="app"></div><script>"use strict";
@@ -1326,9 +1523,21 @@ window.DGLInvite = {
     ko: { btn: "의견", ph: "불편한 점이나 바라는 점을 한 줄로", send: "보내기", close: "닫기", thanks: "받았어요. 고맙습니다", empty: "한 줄만 적어 주세요" },
     en: { btn: "Feedback", ph: "Tell us what bugged you, in one line", send: "Send", close: "Close", thanks: "Got it. Thank you", empty: "Please write one line" },
     ja: { btn: "ご意見", ph: "不便な点やご要望をひとことで", send: "送信", close: "閉じる", thanks: "受け取りました。ありがとうございます", empty: "ひとことだけ書いてください" },
+    "zh-hans": { btn: "反馈", ph: "一句话告诉我们哪里不顺手", send: "发送", close: "关闭", thanks: "收到了，谢谢你", empty: "请先写一句话" },
+    "zh-hant": { btn: "回饋", ph: "用一句話告訴我們哪裡不順手", send: "送出", close: "關閉", thanks: "收到了，謝謝你", empty: "請先寫一句話" },
+    es: { btn: "Opinión", ph: "Dinos en una línea qué te molestó", send: "Enviar", close: "Cerrar", thanks: "Recibido. ¡Gracias!", empty: "Escribe una línea, por favor" },
+    pt: { btn: "Feedback", ph: "Conte em uma linha o que te incomodou", send: "Enviar", close: "Fechar", thanks: "Recebido. Obrigado!", empty: "Escreva uma linha, por favor" },
+    fr: { btn: "Avis", ph: "Dis-nous en une ligne ce qui t'a gêné", send: "Envoyer", close: "Fermer", thanks: "Bien reçu. Merci !", empty: "Écris une ligne, s'il te plaît" },
+    de: { btn: "Feedback", ph: "Sag uns in einer Zeile, was dich gestört hat", send: "Senden", close: "Schließen", thanks: "Erhalten. Danke!", empty: "Bitte schreib eine Zeile" },
+    id: { btn: "Masukan", ph: "Ceritakan dalam satu baris apa yang mengganggumu", send: "Kirim", close: "Tutup", thanks: "Diterima. Terima kasih!", empty: "Tolong tulis satu baris" },
+    th: { btn: "ติชม", ph: "บอกเราสั้นๆ ในหนึ่งบรรทัดว่าอะไรที่ขัดใจ", send: "ส่ง", close: "ปิด", thanks: "ได้รับแล้ว ขอบคุณนะ", empty: "กรุณาพิมพ์อย่างน้อยหนึ่งบรรทัด" },
+    vi: { btn: "Góp ý", ph: "Nói ngắn gọn trong một dòng điều làm bạn khó chịu", send: "Gửi", close: "Đóng", thanks: "Đã nhận. Cảm ơn bạn!", empty: "Vui lòng viết một dòng" },
+    tr: { btn: "Geri Bildirim", ph: "Seni neyin rahatsız ettiğini tek satırda yaz", send: "Gönder", close: "Kapat", thanks: "Aldık. Teşekkürler!", empty: "Lütfen bir satır yaz" },
+    ru: { btn: "Отзыв", ph: "Напиши в одну строку, что не понравилось", send: "Отправить", close: "Закрыть", thanks: "Принято. Спасибо!", empty: "Напиши хотя бы строчку" },
+    ar: { btn: "ملاحظات", ph: "أخبرنا في سطر واحد بما أزعجك", send: "إرسال", close: "إغلاق", thanks: "تم الاستلام. شكرًا لك", empty: "يرجى كتابة سطر واحد" },
   };
   /* 설정 줄 문구 — 키는 언어 접두(중국어만 간·번체를 나눈다). 없으면 영어 */
-  var MENU_LABEL = { ko: "의견 보내기", en: "Send feedback", ja: "ご意見を送る", "zh-hans": "发送反馈", "zh-hant": "傳送意見", id: "Kirim masukan", th: "ส่งความคิดเห็น", vi: "Gửi góp ý", es: "Enviar comentarios", pt: "Enviar sugestão", tr: "Geri bildirim gönder" };
+  var MENU_LABEL = { ko: "의견 보내기", en: "Send feedback", ja: "ご意見を送る", "zh-hans": "发送反馈", "zh-hant": "傳送意見", id: "Kirim masukan", th: "ส่งความคิดเห็น", vi: "Gửi góp ý", es: "Enviar comentarios", pt: "Enviar sugestão", tr: "Geri bildirim gönder", fr: "Envoyer un avis", de: "Feedback senden", ru: "Отправить отзыв", ar: "إرسال ملاحظات" };
   var MIN_REWARD_LEN = 10; /* 알맹이 글자 수 — 공백·자음모음(ㅋㅎㅠ)·기호를 뺀 뒤 센다 */
   var MIN_REWARD_KINDS = 5; /* 서로 다른 글자 수 — «아아아아아아아아아아» 같은 반복을 거른다 */
   /* 보상 판정 — 알맹이 10자 이상 · 서로 다른 글자 5개 이상 · 한 글자가 절반을 넘지 않음 · 직전 보상 글과 다름 */
@@ -1354,13 +1563,13 @@ window.DGLInvite = {
     if (l.indexOf("zh") === 0) return MENU_LABEL[/hant|tw|hk|mo/.test(l) ? "zh-hant" : "zh-hans"];
     return MENU_LABEL[l.split("-")[0]] || MENU_LABEL.en;
   }
-  /* 위젯 말 = ko·en·ja 셋. 게임 언어(DGL_I18N.locale·html lang)가 ko 면 ko 그대로, ja 면 ja.
-   * 그 밖엔 기기 언어(navigator.language)가 ja 일 때만 ja — 일본 기기에서 «Close/Send» 가 나오던 것(2026-12-11 SeimeiJp).
-   * 게임 언어가 비었고 기기도 ja 가 아니면 예전처럼 ko · 나머지는 en. */
+  /* 위젯 말 = COPY 에 있는 언어. 게임 언어(DGL_I18N.locale·html lang)가 그중 하나면 그대로(중국어는 간·번체를 나눈다).
+   * 게임 언어가 영어·없음·COPY 밖인데 기기 언어(navigator.language)가 ja 면 ja — 일본 기기에서 «Close/Send» 가 나오던 것(2026-12-11 SeimeiJp).
+   * 게임 언어가 비었고 기기도 ja 가 아니면 예전처럼 ko · COPY 밖은 en. */
   function lang() {
-    var l = String((window.DGL_I18N && window.DGL_I18N.locale) || document.documentElement.lang || "").toLowerCase();
-    if (l.indexOf("ko") === 0) return "ko";
-    if (l.indexOf("ja") === 0) return "ja";
+    var l = String((window.DGL_I18N && window.DGL_I18N.locale) || document.documentElement.lang || "").toLowerCase().replace("_", "-");
+    var k = l.indexOf("zh") === 0 ? (/hant|tw|hk|mo/.test(l) ? "zh-hant" : "zh-hans") : l.split("-")[0];
+    if (k !== "en" && COPY.hasOwnProperty(k)) return k;
     var dev = String((window.navigator && (navigator.language || (navigator.languages && navigator.languages[0]))) || "").toLowerCase();
     if (dev.indexOf("ja") === 0) return "ja";
     return l ? "en" : "ko";
@@ -1369,6 +1578,7 @@ window.DGLInvite = {
     var C = COPY[lang()];
     var root = document.createElement("div");
     root.id = "dgl-feedback";
+    if (lang() === "ar") root.dir = "rtl";
     /* 자리 — 게임이 <html data-feedback-top="56%"> 로 옮길 수 있다(화면 글·아이콘을 가리지 않는 높이) */
     var top = document.documentElement.getAttribute("data-feedback-top") || "42%";
     /* 메뉴형 — 게임이 <html data-feedback="menu"> 로 선언하면 떠 있는 탭을 안 그리고 window.DGL_FEEDBACK.open() 만 내준다.
@@ -1486,7 +1696,7 @@ window.DGLInvite = {
    * 젬을 주는 손은 게임이 건다: window.DGL_LETTER_TAKER = { icon: "<그림 주소>", show: function (n) { return 보일 수 }, take: function (n, id) {} } (타이쿤 = render/devLetterHost).
    * 손이 없는 게임에서 젬이 든 편지는 손이 생길 때까지(2분) 기다렸다가 이번 판은 넘긴다 — 젬을 허공에 받지 않는다.
    * 딤을 누르면 닫힌다(안 받음 · 다음에 켤 때 또 뜬다). 문구 = 맥이 그 사람 말로 쓴 편지 · 단추만 여기 말. */
-  var LETTER = { ko: { title: "개발자의 편지", take: "받기", ok: "확인" }, en: { title: "A note from the developer", take: "Claim", ok: "OK" }, ja: { title: "開発者からの手紙", take: "受け取る", ok: "OK" } };
+  var LETTER = { ko: { title: "개발자의 편지", take: "받기", ok: "확인" }, en: { title: "A note from the developer", take: "Claim", ok: "OK" }, ja: { title: "開発者からの手紙", take: "受け取る", ok: "OK" }, "zh-hans": { title: "开发者的留言", take: "领取", ok: "好的" }, "zh-hant": { title: "開發者的留言", take: "領取", ok: "好的" }, es: { title: "Una nota del desarrollador", take: "Reclamar", ok: "OK" }, pt: { title: "Um recado do desenvolvedor", take: "Resgatar", ok: "OK" }, fr: { title: "Un mot du développeur", take: "Récupérer", ok: "OK" }, de: { title: "Eine Nachricht vom Entwickler", take: "Abholen", ok: "OK" }, id: { title: "Catatan dari pengembang", take: "Klaim", ok: "OK" }, th: { title: "ข้อความจากผู้พัฒนา", take: "รับ", ok: "ตกลง" }, vi: { title: "Lời nhắn từ nhà phát triển", take: "Nhận", ok: "OK" }, tr: { title: "Geliştiriciden bir not", take: "Al", ok: "Tamam" }, ru: { title: "Записка от разработчика", take: "Забрать", ok: "ОК" }, ar: { title: "رسالة من المطوّر", take: "استلام", ok: "حسنًا" } };
   function letterOn() {
     var C = window.Capacitor, native = !!(C && C.isNativePlatform && C.isNativePlatform());
     if (robot || BETA || !CFG.game || !player.id || !player.fbn) return false;
@@ -1500,6 +1710,7 @@ window.DGLInvite = {
     var T = LETTER[lang()];
     var dim = document.createElement("div");
     dim.id = "dgl-letter";
+    if (lang() === "ar") dim.dir = "rtl";
     dim.setAttribute("style", "position:fixed;inset:0;z-index:2147483002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.55);font:600 15px/1.5 system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent");
     var card = document.createElement("div");
     card.setAttribute("role", "dialog"); card.setAttribute("aria-label", T.title);
