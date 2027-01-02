@@ -304,6 +304,7 @@ async function boot() {
   window.DGL && (window.DGL.ctx = () => ({ screen: UI.root().dataset.screen, mode: P && P.mode, clip: clipTag(P && P.clip), plays: state.plays }));
   if (!await Links.arrive()) Hub.start();   // 받은 링크·설치 리퍼러면 그 방·그 이어 더빙·그 장면으로 바로(share.js)
   Links.listen();
+  Duel.init();   // 바로 대결 — 서버가 켜져 있을 때만 입구가 선다
   Dare.check();   // 내가 넘긴 대결에 답장이 왔나
 }
 window.addEventListener("DOMContentLoaded", boot);   // daily.js(Game·Screens 에 얹는 층)까지 읽은 뒤

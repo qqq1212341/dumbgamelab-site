@@ -153,7 +153,7 @@ const Hub = (() => {
       friends:()=>open("party"), party:()=>Game.clips("party"), room:()=>Screens.roomMenu(),
       relay:()=>Relay.open(c,"menu",back), photos:()=>Relay.open(c,"photos",back),
       mynew:()=>Maker.pick(current,back), myscene:el=>Maker.shelf(el.dataset.id),
-      ...Scenes.acts,
+      ...Scenes.acts, ...Duel.acts,
       send:()=>Relay.open(c,"send",back), inbox:()=>Relay.open(c,"inbox",back),
       adlib:()=>Adlib.menu(c,back)
     };
@@ -165,7 +165,7 @@ const Hub = (() => {
     }
     if(current==="home") {
       let cancel;
-      display(Dare.news()+hero(w,c,mission)+button("first",w.dub,"gold","mic")+(fresh?"":Maker.entry()+Scenes.rail())+
+      display((Dare.news()||Duel.news())+hero(w,c,mission)+button("first",w.dub,"gold","mic")+(fresh?"":Duel.entry("home")+Maker.entry()+Scenes.rail())+
         /* 처음 온 사람 = 할 일 하나 — 단추 넷이 붙은 12-16 뒤 첫 고르기가 한국 86→74%·터키 95→83% */
         (fresh?button("friends",w.together,"blue","share"):'<div class="hub-actions">'+button("photos",w.photo,"green")+button("relay",Relay.title(),"green","chat")+
         button("friends",w.together,"blue","share")+button("solo",w.solo,"blue","speaker")+'</div>')+
@@ -186,7 +186,7 @@ const Hub = (() => {
         card("send","b2",w.send,w.write)+card("inbox","v2",__t('받은 미션'),w.answer)+rail(w,clips,c));
     } else if(current==="party") {
       display(UI.marquee('<img class="scene" src="'+IMG(c.cuts[0].img)+'" alt=""><div class="scene-cap"><b>'+
-        esc(__t(c.title))+'</b></div>')+card("party","g2",w.same,w.pass)+card("room","b4",w.room,w.join)+
+        esc(__t(c.title))+'</b></div>')+Duel.entry("party")+card("party","g2",w.same,w.pass)+card("room","b4",w.room,w.join)+
         card("adlib","cut2",Adlib.title(),w.battle)+card("relay","d2",Relay.title(),w.chain));
     } else {
       const dubs=Dubs.row(3);

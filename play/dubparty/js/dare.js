@@ -52,6 +52,7 @@ const Dare = (() => {
         ${UI.marquee(`<img class="scene" src="${IMG(Scene.cutAt(clip, line.start))}" alt="">`, "sm")}
         <div class="act-say">“${UI.esc(__t(line.text))}”</div>
         <button class="btn btn-gold btn-xl" data-act="go">${UI.icon("share")}<span>${__t('링크 보내기')}</span></button>
+        ${Duel.entry("dare")}
         <p class="dare-note">${__t('링크를 받은 사람은 내 목소리를 들을 수 있어요. 7일 뒤 지워져요.')}</p>
         <div class="dare-me">
           <button class="player-face" data-act="face" aria-label="${__t('얼굴 바꾸기')}">${UI.av(me, "lg")}</button>
@@ -61,6 +62,7 @@ const Dare = (() => {
       <footer class="foot"><button class="btn btn-ghost" data-act="back">${__t('뒤로')}</button></footer>`, {
       face: (el) => { me.av = (me.av + 1) % AVATARS.length; el.innerHTML = UI.av(me, "lg"); },
       back,
+      duel: () => { nick(); Duel.open("dare", Game.home); },
       go: async (el) => {
         if (el.getAttribute("aria-busy")) return;
         nick();

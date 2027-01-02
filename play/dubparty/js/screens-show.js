@@ -6,7 +6,7 @@ Object.assign(Screens, {
     const clip = P.clip;
     // 혼자 한 줄을 녹음하면 매번 질문과 내 대답부터. 전체 보기와 보관함은 처음부터 튼다.
     if (from === null) {
-      const quick = P.mode === "solo" && P.quick && P.partners && !replay && !P.adlib && (!P.dare || !state.plays);
+      const quick = P.mode === "solo" && P.quick && P.partners && !replay && !P.adlib && (!P.dare || P.dare.duel || !state.plays);
       from = quick ? Math.max(0, clip.lines[clip.lines.length - 2].start - 0.1) : 0;
     }
     const room = P.mode === "room" && !replay;   // 친구 폰 — 모든 폰이 같이 돌고 막이 끝나면 저절로 넘어간다
@@ -169,6 +169,7 @@ Object.assign(Screens, {
   },
 
   curtain() {
+    if (P.dare && P.dare.duel) return Duel.result();
     if (P.dare) return Dare.result();   // 목소리 대결 — 결과가 순위판이다
     Screens._loop = null;
     const rank = Party.ranking();

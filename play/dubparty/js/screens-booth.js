@@ -81,6 +81,7 @@ Object.assign(Screens, {
       if (P.mode === "room") return RoomPlay.leave();
       if (k) return Screens.booth(i, k - 1);
       if (P.adlib) return Adlib.menu(P.adlib.original);
+      if (P.dare && P.dare.duel) return Duel.versus(P.dare);   // 바로 대결 — 상대 화면으로
       if (P.dare) return Dare.board({ ...P.dare, tk: null });
       if (P.quick) return Game.home();
       if (clip.my && !clip.pub) return Maker.shelf(clip.id);   // 고치기·이름·지우기가 있는 자리
