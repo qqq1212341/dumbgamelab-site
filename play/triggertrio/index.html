@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichibrawl","build":"27067fcc5b","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"chichibrawl","build":"9f55eaf5d9","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -773,7 +773,7 @@
   q = [];
 })();
 </script>
-<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"chichibrawl","build":"27067fcc5b","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl","ios":"https://apps.apple.com/app/id6831485386"}};</script>
+<script id="dgl-invite-cfg">window.__DGL_INVITE={"game":"chichibrawl","build":"9f55eaf5d9","target":"site","links":{"play":"https://play.google.com/store/apps/details?id=com.dumbgamelab.chichibrawl","ios":"https://apps.apple.com/app/id6831485386"}};</script>
 <script>(function(){
 'use strict';
 /* 친구 초대 코어 — 모든 게임이 같은 규칙으로 서버(i.dumbgamelab.com)와 말한다. 설명서 = core/tools/invite/README.md
@@ -1386,7 +1386,7 @@ window.DGLInvite = {
 })();
 
 })();</script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"27067fcc5b","game":"chichibrawl"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"9f55eaf5d9","game":"chichibrawl"};</script>
 <meta name="description" content="A 2-minute 3v3 gem grab against bots. Pick a fighter, grab gems, hold ten. · 2분 3v3 보석 모으기 체험판.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trigger Trio — 3v3 gem grab prototype">
@@ -1555,7 +1555,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
 .mi.m-friend { clip-path: circle(50%); background: radial-gradient(circle at 30% 50%, #8fd2ff 0 38%, transparent 40%), radial-gradient(circle at 70% 50%, #ffd23a 0 38%, transparent 40%); }
 .select .modes button.on .mi.m-3v3, .select .modes button.on .mi.m-1v1, .select .modes button.on .mi.m-friend { filter: brightness(0.75); }
 .select .tiers { display: none; } .select.duel .tiers { display: flex; } .select .mpclose, .select .spclose { min-height: 48px; padding: 0 28px; font-family: var(--font-game); font-size: 20px; color: var(--ink); background: linear-gradient(#cfc6ff, #9c8de8); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 2px 0 var(--ink); }
-.select .setpop { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 52px); right: max(14px, env(safe-area-inset-right)); flex-direction: column; gap: 8px; padding: 10px; background: rgba(29,21,48,0.92); border: 3px solid var(--ink); border-radius: 14px; z-index: 7; }
+/* 판(설정 · 모드 · 트로피 길)이 열리면 로비 칸은 전부 숨긴다 — 반쯤 비치거나 판 밑으로 삐져나와 글자가 겹쳤다(모드 칸 201×20px · 제목과 이름표 · t-270101-inue) */
+.select.setopen > *:not(.setpop), .select.modeopen > *:not(.modepick), .select.roadopen > * { visibility: hidden; }
+.select .setpop { position: absolute; inset: 0; align-items: center; justify-content: center; background: rgba(20,12,36,0.62); z-index: 7; }
+.select .setpop .sp { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: rgba(29,21,48,0.92); border: 3px solid var(--ink); border-radius: 14px; }
 .select .setpop .snd { min-height: 48px; padding: 0 20px; font-family: var(--font-game); font-size: 20px; color: var(--ink); background: linear-gradient(#a8f07a, #4fbf3a); border: 3px solid var(--ink); border-radius: 12px; } .select .setpop .snd.off { background: linear-gradient(#8a7f9e, #635878); color: #fff; }
 .select .setpop .spclose { min-height: 44px; font-size: 17px; }
 /* VS · 난투 시작 */
@@ -1583,7 +1586,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
 .road .rhead { display: flex; align-items: center; gap: 8px; font-size: 26px; }
 .road .track { display: flex; gap: 10px; max-width: 94vw; overflow-x: auto; padding: 10px 14px 14px; scrollbar-width: none; }
 .road .node { flex: none; width: 96px; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 6px; border-radius: 14px; border: 3px solid var(--ink); background: linear-gradient(#4b3d6a, #33284b); box-shadow: 0 2px 0 var(--ink); box-sizing: border-box; }
-.road .node .at { display: flex; align-items: center; gap: 4px; font-size: 16px; } .road .node .rw { display: flex; align-items: center; gap: 4px; font-size: 18px; }
+.road .node .at { display: flex; align-items: center; gap: 4px; font-size: 16px; } .road .node .rw { display: flex; align-items: center; gap: 4px; font-size: 18px; } .road .node .rw.hero { flex-direction: column; gap: 0; } .road .node .rw.hero img { width: 78px; height: 64px; object-fit: contain; }
+.road .node .rw.big { flex-direction: column; } .road .node .rw.big .coin { width: 34px; height: 34px; } .road .node .rw.big .giftbox { width: 38px; height: 34px; }
 .road .node.done { opacity: 0.4; } .road .node.ready { background: linear-gradient(#ffcf4a, #f09a1a); color: var(--ink); }
 .road .node .take { font-family: var(--font-game); font-size: 16px; min-height: 40px; padding: 0 14px; color: #fff; background: linear-gradient(#5fd04a, #2f9a2a); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 2px 0 var(--ink); }
 .road .close { font-family: var(--font-game); font-size: 20px; min-height: 48px; padding: 0 30px; color: var(--ink); background: linear-gradient(#cfc6ff, #9c8de8); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 2px 0 var(--ink); }
@@ -1593,7 +1597,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
 .fake-ad { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; background: #000; color: #fff; font-size: 40px; }
 .loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
 </style>
-  <script type="module" crossorigin src="./assets/index-X-7XKHp4.js"></script>
+  <script type="module" crossorigin src="./assets/index-CJiD79lU.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-CmsKOCeN.js">
 </head>
 <body>
@@ -1959,6 +1963,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
   var capKb = 0;
   var capBaseH = 0; // 키보드가 뜰 때의 창 높이 — 창이 그만큼 줄었으면(안드로이드 adjustResize) 이미 비켰으니 플러그인 높이를 또 빼지 않는다 // Capacitor 키보드 플러그인이 알려 준 높이(iOS resize:"none" 이면 visualViewport 가 안 줄어 이것뿐이다)
   var root = document.documentElement;
+  var fullH = window.innerHeight, fullW = window.innerWidth; // 키보드 없을 때의 창 — 앱 창이 스스로 줄어든 경우(DglKeyboardFit)를 알아본다
 
   function isField(el) {
     if (!el || el.nodeType !== 1) return false;
@@ -2024,7 +2029,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2140; fon
   function fit() {
     var kb = kbHeight();
     root.style.setProperty('--dgl-kb-height', kb + 'px');
-    root.classList.toggle('dgl-kb-open', kb > 0);
+    /* 창이 이미 줄어든 앱(안드로이드)은 높이 0 이지만 «키보드가 떠 있다»는 표시는 켠다 — 좁은 화면용 규칙이 같이 먹게 */
+    var typing = isField(document.activeElement);
+    if (window.innerWidth !== fullW || (!typing && !capKb) || window.innerHeight > fullH) { fullH = window.innerHeight; fullW = window.innerWidth; }
+    root.classList.toggle('dgl-kb-open', kb > 0 || (typing && fullH - window.innerHeight > 120));
     paintFake(kb);
     var el = document.activeElement;
     if (!isField(el)) { drop(); return; }
