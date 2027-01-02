@@ -2,7 +2,7 @@
 <html lang="en" data-feedback="menu">
   <head>
     <meta charset="UTF-8" />
-<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"diceroller","build":"e8032d23a0","target":"site"});</script>
+<script id="dgl-crash-cfg">window.__DGL_WEB=Object.assign(window.__DGL_WEB||{},{"game":"diceroller","build":"e846a64fe1","target":"site"});</script>
 <script>/* DGL 오류 수집기(클라이언트) — 굽는 도구가 index.html <head> 맨 앞에 심는다. SOT = core/tools/crash/README.md
  * 판마다: 세션 한 번(/s) · 같은 오류는 한 번만(/e) · 판당 최대 20건. 화면 없음, 플레이어 정보 없음.
  * 직전 행동(브레드크럼) 30개 — 누른 것·화면·경고·실패한 요청·앞뒤 전환 — 를 오류에 붙인다.
@@ -15,6 +15,7 @@
   var native = !!(C && C.isNativePlatform && C.isNativePlatform());
   if (!CFG.game || /^(localhost|127\.|192\.168\.)/.test(location.hostname) && !native) return; /* 로컬 미리보기는 안 보낸다 */
   if (!native && typeof navigator !== "undefined" && navigator.webdriver === true) return; /* 자동 조종 브라우저(배포 점검·촬영)는 플레이어가 아니다 — 판 수를 부풀리고 수집 서버 하루 한도를 먹는다(2026-12-27). 앱 웹뷰(실기기 QA)는 그대로 */
+  if (native && location.protocol === "http:" && location.port) return; /* 앱 화면을 맥에서 띄운 시험 — 가짜 Capacitor 를 심은 http://localhost:<포트>. 진짜 앱은 capacitor://localhost · https://localhost 라 포트가 없다(단둘이 1.9.0 가짜 S1 · t-270101-68eg) */
   var URL_ = "https://e.dumbgamelab.com";
   var plat = C && C.getPlatform ? C.getPlatform() : "web";
   var ver = String(CFG.build || "").replace(/^[a-z]+:/, "") || "?";
@@ -70,11 +71,22 @@
     if (window.__DGL_BOOT_RETRY) return; /* 스크립트를 못 받아 다시 받는 중 — 빠진 파일 때문에 난 연쇄 오류다. 끝내 못 받으면 boot-retry.js 가 한 건으로 알린다(더빙 파티 · t-261230-poqd) */
     report("error", e.message || (e.error && e.error.message), e.error && e.error.stack, e.filename, e.lineno, e.colno);
   });
-  window.addEventListener("error", function (e) { var t = e && e.target; if (t && t !== window && (t.src || t.href)) crumb("못 불러옴 " + String(t.src || t.href).split("/").pop()); }, true);
+  /* 다 뜨기 전에 손님이 새로고침한 판 — WebKit(아이폰 브라우저 전부)은 load 전에 떠나는 페이지에 pagehide 를 안 쏘고(아이폰은 beforeunload 도 없다)
+   * 받던 파일만 한꺼번에 끊는다 → 느린 망에서 기다리다 새로고침한 판이 «앞 화면에서 꺼짐»으로 섰다(합사주 #r/ch4 · «못 불러옴» 16칸이 같은 0.1초 · t-261231-lg15).
+   * cut = load 전에 둘 넘게 한꺼번에 끊긴 시각. 망이 끊긴 것뿐이면 곧 load 가 와서 지운다. 새 페이지가 금방 뜨니 0.5초 미루지 않고 바로 적는다 */
+  var cutN = 0, cutT = 0;
+  window.addEventListener("error", function (e) {
+    var t = e && e.target; if (!t || t === window || !(t.src || t.href)) return;
+    crumb("못 불러옴 " + String(t.src || t.href).split("/").pop());
+    if (document.readyState === "complete") return;
+    var n = Date.now(); cutN = n - cutT < 300 ? cutN + 1 : 1; cutT = n;
+    if (cutN > 1) { run.cut = n; store(run); }
+  }, true);
+  window.addEventListener("load", function () { if (run.cut) { run.cut = 0; store(run); } });
   window.addEventListener("unhandledrejection", function (e) {
     var r = e && e.reason;
-    /* 화면 전환 애니메이션이 취소된 것뿐 — 페이지는 그대로 넘어간다. 게임이 삼켜도 수집기가 <head> 맨 앞이라 먼저 받는다 → 여기서 거른다(합사주 · t-261223-jz3u) */
-    if (r && /^(Abort|InvalidState)Error$/.test(r.name) && /^(Transition was (skipped|aborted because of invalid state)|Skipping view transition because )/.test(r.message)) return;
+    /* 화면 전환 애니메이션이 취소된 것뿐 — 페이지는 그대로 넘어간다. 게임이 삼켜도 수집기가 <head> 맨 앞이라 먼저 받는다 → 여기서 거른다(합사주 · t-261223-jz3u · 다음 화면이 4초 안에 안 떠 애니메이션만 포기한 TimeoutError 도 t-261231-lahq) */
+    if (r && /^(Abort|InvalidState|Timeout)Error$/.test(r.name) && /^(Transition was (skipped|aborted because of (invalid state|timeout in DOM update))|Skipping view transition because )/.test(r.message)) return;
     /* 배포 뒤 옛 묶음 — 페이지가 이미 새 판으로 새로 여는 중이면(HapSaju stale-chunk.inline.js) 고쳐지는 중이라 안 센다 · 새로 열고도 또 못 부르면 그대로 온다(t-261226-qszh) */
     if (window.__DGL_STALE_RELOAD && /dynamically imported module|Importing a module script failed|Unable to preload CSS/i.test(String(r && r.message || r))) return;
     report("promise", (r && (r.message || r)) || "unhandled rejection", r && r.stack, "", 0, 0);
@@ -82,6 +94,7 @@
   /* ── 브레드크럼 ── */
   function label(el) {
     if (!el || !el.tagName) return "?";
+    if (el.closest && el.closest(".ph-no-capture")) return "(가림)"; /* 녹화에서 빼는 자리(PostHog 와 같은 이름)는 누른 글도 안 적는다 — 민감한 답을 고르는 단추 */
     var s = el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className ? "." + el.className.split(/\s+/).slice(0, 2).join(".") : "");
     var tx = (el.innerText || el.getAttribute && el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 20);
     return s + (tx ? " «" + tx + "»" : "");
@@ -204,7 +217,7 @@
    * 첫 화면을 한 시간 띄운 JS 힙은 평탄(6.8MB)했다 — 플레이어가 없던 탭의 끝(브라우저 다시 켜기·세션 복원·기기 쪽 정리)과 앞 화면 죽음을 못 가른다.
    * 하던 판(10분 안에 누름)은 그대로 센다 · lt 를 안 적던 옛 번들 기록은 예전처럼 센다 */
   var idleTab = !!prev && prev.lt !== undefined && !(+prev.lt > 0 && prevAlive - +prev.lt < 600000);
-  var webDied = !native && !!prev && navType() === "reload" && tabPrev === prev.sid && !document.wasDiscarded && !!prevAlive && Date.now() - prevAlive < 180000 && !idleTab;
+  var webDied = !native && !!prev && navType() === "reload" && tabPrev === prev.sid && !document.wasDiscarded && !!prevAlive && Date.now() - prevAlive < 180000 && !idleTab && !prev.cut;
   if (prev && prev.fg === 1 && prev.sid && !iosGone && !prev.ia && !inApp && (native ? !(prev.hb && Date.now() - prev.hb < 12000) : webDied)) {
     /* 지난 판 기록으로 보낸다(그 판의 버전·행동) — 지문이 «비정상 종료 + 마지막 화면» 으로 묶인다 */
     var last = (prev.crumbs || []).filter(function (c) { return / 화면 /.test(c); }).pop() || "";
@@ -391,9 +404,37 @@
     var live = function (el) {
       return el.__dglAnims = (el.__dglAnims || []).filter(function (r) { var s = r.a.playState; return s !== 'idle' && (s !== 'finished' || r.keep); });
     };
+    /* 같은 웹뷰(Chrome 84 미만)는 첫·끝 칸에 빠진 속성이 있으면 animate() 가 «Partial keyframes are not supported.» 로 던진다
+     * (정리왕 t-261211-yrbm · 두부 피하기 셰프 판 t-261231-w715). 표준은 빠진 값을 지금 모습으로 읽는다 → 지금 계산된 값을 담은 칸을 0·1 자리에 더한다 */
+    var META = { offset: 1, easing: 1, composite: 1 };
+    var whole = function (el, frames) {
+      if (!frames || typeof frames !== 'object') return frames;
+      var cs = null, now = function (k) { cs = cs || window.getComputedStyle(el); return k.indexOf('--') === 0 ? cs.getPropertyValue(k) : cs[k]; };
+      var copy = function (o) { var r = {}; for (var k in o) r[k] = o[k]; return r; };
+      if (!Array.isArray(frames)) { /* { opacity: 0 } · { opacity: [0] } = 끝값만 준 꼴 */
+        var one = copy(frames);
+        for (var p in one) if (!META[p]) { var v = Array.isArray(one[p]) ? one[p] : [one[p]], from = v.length === 1 ? now(p) : null; if (from) one[p] = [from, v[0]]; }
+        return one;
+      }
+      if (!frames.length) return frames;
+      var out = frames.map(copy), last = out.length - 1, head = {}, tail = {}, addHead = false, addTail = false;
+      if (out[last].offset == null) out[last].offset = 1;
+      if (last && out[0].offset == null) out[0].offset = 0;
+      var has = function (k, at) { return out.some(function (f) { return f.offset === at && f[k] != null; }); };
+      out.forEach(function (f) {
+        for (var k in f) {
+          if (META[k] || f[k] == null) continue;
+          if (!has(k, 0) && !(k in head)) { head[k] = now(k); if (head[k]) addHead = true; else delete head[k]; }
+          if (!has(k, 1) && !(k in tail)) { tail[k] = now(k); if (tail[k]) addTail = true; else delete tail[k]; }
+        }
+      });
+      if (addHead) { head.offset = 0; out.unshift(head); }
+      if (addTail) { tail.offset = 1; out.push(tail); }
+      return addHead || addTail ? out : frames;
+    };
     var animate = EP.animate;
     if (animate) EP.animate = function (frames, opt) {
-      var a = animate.apply(this, arguments), fill = opt && opt.fill;
+      var a = animate.call(this, whole(this, frames), opt), fill = opt && opt.fill;
       live(this).push({ a: a, keep: fill === 'forwards' || fill === 'both' });
       return a;
     };
@@ -405,6 +446,56 @@
     });
     if (window.Document) def(window.Document.prototype, 'getAnimations', function () { return this.documentElement ? this.documentElement.getAnimations({ subtree: true }) : []; });
   }
+  /* AbortController(Chrome 66·iOS 11.3) — 옛 웹뷰는 첫 원음을 받다 «AbortController is not defined» 로 첫 화면이 안 뜬다(더빙 파티 audio.js · t-261231-j0mv).
+   * 그런 판은 fetch 도 signal 을 모르니 같이 감싼다 — 끊으면 답 기다림과 본문 읽기를 AbortError 로 놓는다(통신 자체는 못 끊고 결과만 버린다).
+   * AbortSignal.timeout(Chrome 103·iOS 16)은 진짜 AbortController 가 있는 판에도 없을 수 있어 따로 채운다 */
+  if (typeof window.AbortController !== 'function') {
+    var abortError = function () { var e = new Error('The operation was aborted.'); e.name = 'AbortError'; return e; };
+    var Sig = function () { this.aborted = false; this.reason = undefined; this.onabort = null; this._l = []; };
+    Sig.prototype.addEventListener = function (t, f, o) {
+      if (t === 'abort' && f && !this._l.some(function (r) { return r.f === f; })) this._l.push({ f: f, once: !!o && o.once === true });
+    };
+    Sig.prototype.removeEventListener = function (t, f) { if (t === 'abort') this._l = this._l.filter(function (r) { return r.f !== f; }); };
+    Sig.prototype.dispatchEvent = function (e) {
+      var me = this, call = function (f) { try { if (typeof f === 'function') f.call(me, e); else f.handleEvent(e); } catch (x) { setTimeout(function () { throw x; }); } };
+      if (e.type !== 'abort') return true;
+      if (me.onabort) call(me.onabort);
+      me._l.slice().forEach(function (r) { if (r.once) me.removeEventListener('abort', r.f); call(r.f); });
+      return true;
+    };
+    Sig.prototype.throwIfAborted = function () { if (this.aborted) throw this.reason; };
+    var AC = function () { this.signal = new Sig(); };
+    AC.prototype.abort = function (why) {
+      var s = this.signal; if (s.aborted) return;
+      s.aborted = true; s.reason = why === undefined ? abortError() : why;
+      s.dispatchEvent({ type: 'abort', target: s, currentTarget: s });
+    };
+    def(window, 'AbortSignal', Sig); def(window, 'AbortController', AC);
+    var until = function (s, p) {
+      return new Promise(function (ok, no) {
+        var stop = function () { no(s.reason); };
+        if (s.aborted) { p.catch(function () {}); return stop(); }
+        s.addEventListener('abort', stop);
+        p.then(function (v) { s.removeEventListener('abort', stop); ok(v); }, function (e) { s.removeEventListener('abort', stop); no(e); });
+      });
+    };
+    var rawFetch = window.fetch;
+    if (rawFetch) window.fetch = function (u, o) {
+      var s = o && o.signal;
+      if (!(s instanceof Sig)) return rawFetch.apply(window, arguments);
+      if (s.aborted) return Promise.reject(s.reason);
+      var bare = {}; Object.keys(o).forEach(function (k) { if (k !== 'signal') bare[k] = o[k]; });   // 진짜 fetch 가 우리 신호를 보면 «Failed to convert value to 'AbortSignal'» 로 거절할 수 있다
+      return until(s, rawFetch.call(window, u, bare)).then(function (r) {
+        ['arrayBuffer', 'blob', 'formData', 'json', 'text'].forEach(function (k) { var f = r[k]; if (f) Object.defineProperty(r, k, { configurable: true, writable: true, value: function () { return until(s, f.call(r)); } }); });
+        return r;
+      });
+    };
+  }
+  if (window.AbortSignal) def(window.AbortSignal, 'timeout', function (ms) {
+    var c = new window.AbortController();
+    setTimeout(function () { var e = new Error('signal timed out'); e.name = 'TimeoutError'; c.abort(e); }, ms);
+    return c.signal;
+  });
   /* ResizeObserver(Chrome 64·iOS 13.4) — 옛 웹뷰는 첫 화면을 붙이다 «ResizeObserver is not defined» 로 죽어 로딩에서 안 넘어간다(두부 피하기 app.ts · t-261230-nya0).
    * 0.1초마다(창 크기가 바뀌면 바로) 안쪽 크기를 재서 달라진 칸만 알린다 · 지켜보는 칸이 없으면 시계도 멈춘다.
    * ★ 표준처럼 observe 뒤 첫 알림이 한 번 온다(크기 0 이면 안 온다) */
@@ -682,7 +773,7 @@
   q = [];
 })();
 </script>
-<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"e8032d23a0","game":"diceroller"};</script>
+<script>window.__DGL_WEB={"portal":"","gameId":"","target":"site","build":"e846a64fe1","game":"diceroller"};</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#2a160c" />
     <title>Dice Roller: Roll & Lock Dice</title>
@@ -699,10 +790,10 @@
     <script src="js/audio-env.js"></script>
     <!-- 계측(GA4) — 앱에서는 Firebase 로 간다 -->
     <script src="js/analytics.js"></script>
-    <script type="module" crossorigin src="./assets/index-CcUl7dN9.js"></script>
+    <script type="module" crossorigin src="./assets/index-ZZFgxb3k.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-libs-B17ehW-w.js">
     <link rel="stylesheet" crossorigin href="./assets/index-DPV7qkgB.css">
-  <meta name="description" content="주사위 굴리기와 TRPG 주사위. d4~d100을 섞어 최대 10개를 굴리고 보정값 합계까지 봐요.">
+    <meta name="description" content="주사위 굴리기와 TRPG 주사위. d4~d100을 섞어 최대 10개를 굴리고 보정값 합계까지 봐요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="주사위 굴리기 - TRPG 주사위 D20">
 <meta property="og:description" content="주사위 굴리기와 TRPG 주사위. d4~d100을 섞어 최대 10개를 굴리고 보정값 합계까지 봐요.">
