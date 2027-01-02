@@ -27,6 +27,7 @@
 .pw-outlet { font-family: var(--display); font-size: clamp(32px, 4vw, 44px); color: var(--y); line-height: 1; }
 .pw-local { font-size: 14px; font-weight: 700; color: rgba(255,255,255,.55); letter-spacing: .04em; }
 .pw q { font-size: 21px; line-height: 1.45; font-weight: 700; color: var(--white); margin: 8px 0 6px; }
+.pw-more { margin: 32px 0 0; }
 .pw-go { margin-top: auto; font-weight: 800; color: var(--y); font-size: 15px; }
 
 /* 게임 */
