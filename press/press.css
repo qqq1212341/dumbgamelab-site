@@ -49,6 +49,7 @@
 @media (max-width: 640px) { .nav nav a.nav-news { display: inline; } .nav nav { gap: 12px; } .nav .brand { white-space: nowrap; } }
 @media (max-width: 380px) { .nav .brand { font-size: 16px; gap: 8px; } .nav nav a.nav-cta { padding: 9px 14px; } }
 @media (max-width: 345px) { .nav .brand span { display: none; } }
+@media (min-width: 641px) and (max-width: 960px) { .nav nav { gap: 14px; } .nav nav a[href="#studio"], .nav nav a[href="/support/"] { display: none; } }
 .nav nav a[aria-current] { color: var(--y); }
 
 /* /news/ — 기사 모음 */
@@ -68,3 +69,8 @@
 .creators { margin-top: 36px; padding: 24px 28px; border-radius: 20px; background: #fff7d6; }
 .creators h3 { margin: 0 0 8px; }
 .creators p { margin: 0 0 16px; }
+/* /news/ ↔ /videos/ 탭 */
+.n-tabs { display: flex; gap: 10px; margin-top: 24px; }
+.n-tabs a { padding: 10px 18px; border-radius: 999px; border: 2px solid rgba(255,255,255,.25); color: var(--white); text-decoration: none; font-weight: 800; }
+.n-tabs a b { opacity: .65; } .n-tabs a[aria-current] { background: var(--y); border-color: var(--y); color: var(--navy); }
+.v-main .ch-grid { padding-top: 32px; }

@@ -40,7 +40,7 @@
       <a href="#studio">Studio</a>
       <a href="/support/">Support</a>
       <a href="/en/blog/">Blog</a>
-      <a href="/about/">About</a><a class="nav-news" href="/news/">News</a><a href="/press/">Press</a>
+      <a href="/about/">About</a><a class="nav-news" href="/news/">News</a><a href="/videos/">Videos</a><a href="/press/">Press</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
   </div>
@@ -96,6 +96,7 @@
   <style>
     .creators-home { max-width: 1120px; margin: 0 auto; padding: 56px 24px 0; }
     .creators-home h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 4vw, 38px); margin: 6px 0 22px; color: var(--navy); }
+    .ch-more { margin: 22px 0 0; text-align: center; }
     .ch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
     .ch-card { display: block; text-decoration: none; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .25s; }
     .ch-card:hover { transform: translateY(-4px); }
@@ -105,6 +106,7 @@
     .ch-meta { padding: 12px 16px 14px; }
     .ch-meta b { display: block; font-size: 16px; }
     .ch-meta span { font-size: 13px; color: #6b7280; font-weight: 600; }
+    @media (max-width: 640px) { .ch-grid { grid-template-columns: 1fr 1fr; gap: 12px; } .ch-meta { padding: 10px 12px 12px; } .ch-meta b { font-size: 14px; } .ch-meta span { font-size: 12px; } .ch-thumb::after { width: 42px; height: 30px; margin: -15px 0 0 -21px; } }
   </style>
   <p class="kicker dark">On YouTube</p>
   <h2>Creators are playing</h2>
@@ -113,25 +115,9 @@
       <div class="ch-thumb"><img src="https://i.ytimg.com/vi/qG6ah8DayNI/hqdefault.jpg" alt="쥬디의 게임 기록장 plays Squishy Tower Obby: Wakppu" loading="lazy"></div>
       <div class="ch-meta"><b>쥬디의 게임 기록장</b><span>Squishy Tower Obby: Wakppu · Korea</span></div>
     </a>
-    <a class="ch-card" href="https://www.youtube.com/watch?v=23Ee7uGV7tI" target="_blank" rel="noopener">
-      <div class="ch-thumb"><img src="https://i.ytimg.com/vi/23Ee7uGV7tI/hqdefault.jpg" alt="쥬디의 게임 기록장 plays Squishy Tower Obby: Wakppu" loading="lazy"></div>
-      <div class="ch-meta"><b>쥬디의 게임 기록장</b><span>Squishy Tower Obby: Wakppu · South Korea</span></div>
-    </a>
     <a class="ch-card" href="https://www.youtube.com/watch?v=x67IP73JIT4" target="_blank" rel="noopener">
       <div class="ch-thumb"><img src="https://i.ytimg.com/vi/x67IP73JIT4/hqdefault.jpg" alt="킷싱 plays Idle Internet &amp; PC Cafe Tycoon" loading="lazy"></div>
       <div class="ch-meta"><b>킷싱</b><span>Idle Internet &amp; PC Cafe Tycoon · Korea</span></div>
-    </a>
-    <a class="ch-card" href="https://www.youtube.com/watch?v=0C-OBF3WE_s" target="_blank" rel="noopener">
-      <div class="ch-thumb"><img src="https://i.ytimg.com/vi/0C-OBF3WE_s/hqdefault.jpg" alt="쥬디의 게임 기록장 plays Squishy Tower Obby: Wakppu" loading="lazy"></div>
-      <div class="ch-meta"><b>쥬디의 게임 기록장</b><span>Squishy Tower Obby: Wakppu · Korea</span></div>
-    </a>
-    <a class="ch-card" href="https://www.youtube.com/watch?v=S86Ez8JoLsA" target="_blank" rel="noopener">
-      <div class="ch-thumb"><img src="https://i.ytimg.com/vi/S86Ez8JoLsA/hqdefault.jpg" alt="쥬디의 게임 기록장 plays Squishy Tower Obby: Wakppu" loading="lazy"></div>
-      <div class="ch-meta"><b>쥬디의 게임 기록장</b><span>Squishy Tower Obby: Wakppu · South Korea</span></div>
-    </a>
-    <a class="ch-card" href="https://www.youtube.com/watch?v=0et2qmSGZho" target="_blank" rel="noopener">
-      <div class="ch-thumb"><img src="https://i.ytimg.com/vi/0et2qmSGZho/hqdefault.jpg" alt="킷싱 plays Critter Park: Carnival Tycoon" loading="lazy"></div>
-      <div class="ch-meta"><b>킷싱</b><span>Critter Park: Carnival Tycoon · Korea</span></div>
     </a>
     <a class="ch-card" href="https://www.youtube.com/watch?v=_uucsa7M1r4" target="_blank" rel="noopener">
       <div class="ch-thumb"><img src="https://i.ytimg.com/vi/_uucsa7M1r4/hqdefault.jpg" alt="熱愛手作 Love handmade plays Idle Internet &amp; PC Cafe Tycoon" loading="lazy"></div>
@@ -141,11 +127,8 @@
       <div class="ch-thumb"><img src="https://i.ytimg.com/vi/W668-pMqjGE/hqdefault.jpg" alt="咖啡樂's plays Idle Internet &amp; PC Cafe Tycoon" loading="lazy"></div>
       <div class="ch-meta"><b>咖啡樂's</b><span>Idle Internet &amp; PC Cafe Tycoon · Taiwan</span></div>
     </a>
-    <a class="ch-card" href="https://www.youtube.com/watch?v=CiOWP9TBVf4" target="_blank" rel="noopener">
-      <div class="ch-thumb"><img src="https://i.ytimg.com/vi/CiOWP9TBVf4/hqdefault.jpg" alt="最終の哈姆 plays Idle Internet &amp; PC Cafe Tycoon" loading="lazy"></div>
-      <div class="ch-meta"><b>最終の哈姆</b><span>Idle Internet &amp; PC Cafe Tycoon · Taiwan</span></div>
-    </a>
   </div>
+  <p class="ch-more"><a class="btn btn-y" href="/videos/">plus 7 more &rarr;</a></p>
 </section>
 <!-- creators:end -->
 
