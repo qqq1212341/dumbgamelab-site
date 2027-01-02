@@ -51,11 +51,15 @@
 .gm .duel-small .chip .ic { width: 20px; height: 20px; }
 .gm .duel-small [aria-pressed="true"] { background: #FFE58A; color: var(--bz-ink); }
 .gm .duel-report .btn { width: 100%; }
+.gm .duel-report .btn span { text-wrap: balance; }
 .gm .duel-sum { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; padding: 12px; color: var(--bz-ink); text-align: center; }
 .gm .duel-sum span { display: grid; font: 400 15px var(--bz-pop); }
 .gm .duel-sum b { font: 400 30px/1.1 var(--bz-pop); }
 .gm .duel-mine .dare-row { grid-template-columns: auto minmax(0, 1fr) auto; }
 .gm .duel-mine .dare-row:active { transform: none; }
-.gm[data-screen="duel"] .marquee.sm { width: 74%; }
+.gm[data-screen="duel"] .marquee.sm { width: 62%; }
 @media (max-height: 700px) { .gm[data-screen="duel"] .marquee.sm { width: 52%; } .gm .duel-side > .ic { display: none; } .gm .duel-verdict b { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { .gm .duel-pair > *, .gm .duel-q.spin, .gm .duel-side, .gm .duel-verdict { animation: none !important; } }
+:lang(ja) .gm .duel-rules b, :lang(ja) .gm .duel-rules ul, :lang(ja) .gm .duel-line, :lang(ja) .gm .duel-txt small { word-break: normal; line-break: strict; }
+.gm [data-act="duelmine"] .dare-who b { white-space: normal; overflow: visible; text-wrap: balance; }
+:lang(ja) .gm [data-act="duelmine"] .dare-who b { word-break: normal; }
